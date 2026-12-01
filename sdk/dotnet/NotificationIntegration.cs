@@ -116,24 +116,28 @@ namespace Pulumi.Snowflake
         /// AWS SQS queue ARN for notification integration to connect to
         /// </summary>
         [Output("awsSqsArn")]
+        [Obsolete(@"No longer supported notification method")]
         public Output<string?> AwsSqsArn { get; private set; } = null!;
 
         /// <summary>
         /// The external ID that Snowflake will use when assuming the AWS role
         /// </summary>
         [Output("awsSqsExternalId")]
+        [Obsolete(@"No longer supported notification method")]
         public Output<string> AwsSqsExternalId { get; private set; } = null!;
 
         /// <summary>
         /// The Snowflake user that will attempt to assume the AWS role.
         /// </summary>
         [Output("awsSqsIamUserArn")]
+        [Obsolete(@"No longer supported notification method")]
         public Output<string> AwsSqsIamUserArn { get; private set; } = null!;
 
         /// <summary>
         /// AWS IAM role ARN for notification integration to assume
         /// </summary>
         [Output("awsSqsRoleArn")]
+        [Obsolete(@"No longer supported notification method")]
         public Output<string?> AwsSqsRoleArn { get; private set; } = null!;
 
         /// <summary>
@@ -164,6 +168,7 @@ namespace Pulumi.Snowflake
         /// Direction of the cloud messaging with respect to Snowflake (required only for error notifications)
         /// </summary>
         [Output("direction")]
+        [Obsolete(@"Will be removed - it is added automatically on the SDK level.")]
         public Output<string?> Direction { get; private set; } = null!;
 
         /// <summary>
@@ -209,6 +214,7 @@ namespace Pulumi.Snowflake
         /// (Default: `QUEUE`) A type of integration
         /// </summary>
         [Output("type")]
+        [Obsolete(@"Will be removed - it is added automatically on the SDK level.")]
         public Output<string?> Type { get; private set; } = null!;
 
 
@@ -273,12 +279,14 @@ namespace Pulumi.Snowflake
         /// AWS SQS queue ARN for notification integration to connect to
         /// </summary>
         [Input("awsSqsArn")]
+        [Obsolete(@"No longer supported notification method")]
         public Input<string>? AwsSqsArn { get; set; }
 
         /// <summary>
         /// AWS IAM role ARN for notification integration to assume
         /// </summary>
         [Input("awsSqsRoleArn")]
+        [Obsolete(@"No longer supported notification method")]
         public Input<string>? AwsSqsRoleArn { get; set; }
 
         /// <summary>
@@ -303,6 +311,7 @@ namespace Pulumi.Snowflake
         /// Direction of the cloud messaging with respect to Snowflake (required only for error notifications)
         /// </summary>
         [Input("direction")]
+        [Obsolete(@"Will be removed - it is added automatically on the SDK level.")]
         public Input<string>? Direction { get; set; }
 
         /// <summary>
@@ -336,6 +345,7 @@ namespace Pulumi.Snowflake
         /// (Default: `QUEUE`) A type of integration
         /// </summary>
         [Input("type")]
+        [Obsolete(@"Will be removed - it is added automatically on the SDK level.")]
         public Input<string>? Type { get; set; }
 
         public NotificationIntegrationArgs()
@@ -374,24 +384,28 @@ namespace Pulumi.Snowflake
         /// AWS SQS queue ARN for notification integration to connect to
         /// </summary>
         [Input("awsSqsArn")]
+        [Obsolete(@"No longer supported notification method")]
         public Input<string>? AwsSqsArn { get; set; }
 
         /// <summary>
         /// The external ID that Snowflake will use when assuming the AWS role
         /// </summary>
         [Input("awsSqsExternalId")]
+        [Obsolete(@"No longer supported notification method")]
         public Input<string>? AwsSqsExternalId { get; set; }
 
         /// <summary>
         /// The Snowflake user that will attempt to assume the AWS role.
         /// </summary>
         [Input("awsSqsIamUserArn")]
+        [Obsolete(@"No longer supported notification method")]
         public Input<string>? AwsSqsIamUserArn { get; set; }
 
         /// <summary>
         /// AWS IAM role ARN for notification integration to assume
         /// </summary>
         [Input("awsSqsRoleArn")]
+        [Obsolete(@"No longer supported notification method")]
         public Input<string>? AwsSqsRoleArn { get; set; }
 
         /// <summary>
@@ -422,6 +436,7 @@ namespace Pulumi.Snowflake
         /// Direction of the cloud messaging with respect to Snowflake (required only for error notifications)
         /// </summary>
         [Input("direction")]
+        [Obsolete(@"Will be removed - it is added automatically on the SDK level.")]
         public Input<string>? Direction { get; set; }
 
         /// <summary>
@@ -467,6 +482,7 @@ namespace Pulumi.Snowflake
         /// (Default: `QUEUE`) A type of integration
         /// </summary>
         [Input("type")]
+        [Obsolete(@"Will be removed - it is added automatically on the SDK level.")]
         public Input<string>? Type { get; set; }
 
         public NotificationIntegrationState()

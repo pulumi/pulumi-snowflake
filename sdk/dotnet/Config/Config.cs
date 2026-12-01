@@ -76,6 +76,7 @@ namespace Pulumi.Snowflake
         /// <summary>
         /// This field is deprecated. It will be removed in the next major release. The driver was accepting this value in the previous versions but it had no impact. Setting this field causes no action on the provider side. Can also be sourced from the `SNOWFLAKE_CLIENT_IP` environment variable.
         /// </summary>
+        [Obsolete(@"This field is deprecated. It will be removed in the next major release. The driver was accepting this value in the previous versions but it had no impact. Setting this field causes no action on the provider side.")]
         public static string? ClientIp
         {
             get => _clientIp.Get();
@@ -196,6 +197,7 @@ namespace Pulumi.Snowflake
         /// <summary>
         /// This field is deprecated. It will be removed in the next major release. Use `Params` to set `CLIENT_TELEMETRY_ENABLED` session parameter instead. Setting this field adds `CLIENT_TELEMETRY_ENABLED` with value `False` to `Params`. Disables telemetry in the driver. Can also be sourced from the `DISABLE_TELEMETRY` environment variable.
         /// </summary>
+        [Obsolete(@"This field is deprecated. It will be removed in the next major release. Use `Params` to set `CLIENT_TELEMETRY_ENABLED` session parameter instead. Setting this field adds `CLIENT_TELEMETRY_ENABLED` with value `False` to `Params`.")]
         public static bool? DisableTelemetry
         {
             get => _disableTelemetry.Get();
@@ -276,6 +278,7 @@ namespace Pulumi.Snowflake
         /// <summary>
         /// This field is deprecated. It will be removed in the next major release. Use `DisableOcspChecks` instead. Setting this field sets `DisableOcspChecks` in the underlying driver. If true, bypass the Online Certificate Status Protocol (OCSP) certificate revocation check. IMPORTANT: Change the default value for testing or emergency situations only. Can also be sourced from the `SNOWFLAKE_INSECURE_MODE` environment variable.
         /// </summary>
+        [Obsolete(@"This field is deprecated. It will be removed in the next major release. Use `DisableOcspChecks` instead. Setting this field sets `DisableOcspChecks` in the underlying driver.")]
         public static bool? InsecureMode
         {
             get => _insecureMode.Get();
@@ -626,6 +629,7 @@ namespace Pulumi.Snowflake
         /// <summary>
         /// This field is deprecated. It will be removed in the next major release. False by default. Skips TOML configuration file permission verification. This flag has no effect on Windows systems, as the permissions are not checked on this platform. Instead of skipping the permissions verification, we recommend setting the proper privileges - see the section below. Can also be sourced from the `SNOWFLAKE_SKIP_TOML_FILE_PERMISSION_VERIFICATION` environment variable.
         /// </summary>
+        [Obsolete(@"This field is deprecated. It will be removed in the next major release. Skipping TOML configuration file permission verification will be disallowed in the next major release. Make sure the TOML configuration file permissions are set correctly before removing this flag.")]
         public static bool? SkipTomlFilePermissionVerification
         {
             get => _skipTomlFilePermissionVerification.Get();

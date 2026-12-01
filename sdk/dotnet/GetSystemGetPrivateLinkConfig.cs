@@ -82,7 +82,7 @@ namespace Pulumi.Snowflake
         ///         Ttl = "300",
         ///         Records = new[]
         ///         {
-        ///             snowflakePrivateLinkVpcEndpoint.DnsEntry[0].Dns_name,
+        ///             snowflakePrivateLinkVpcEndpoint.DnsEntry[0]["dns_name"],
         ///         },
         ///     });
         /// 
@@ -94,7 +94,7 @@ namespace Pulumi.Snowflake
         ///         Ttl = "300",
         ///         Records = new[]
         ///         {
-        ///             snowflakePrivateLinkVpcEndpoint.DnsEntry[0].Dns_name,
+        ///             snowflakePrivateLinkVpcEndpoint.DnsEntry[0]["dns_name"],
         ///         },
         ///     });
         /// 
@@ -177,7 +177,7 @@ namespace Pulumi.Snowflake
         ///         Ttl = "300",
         ///         Records = new[]
         ///         {
-        ///             snowflakePrivateLinkVpcEndpoint.DnsEntry[0].Dns_name,
+        ///             snowflakePrivateLinkVpcEndpoint.DnsEntry[0]["dns_name"],
         ///         },
         ///     });
         /// 
@@ -189,7 +189,7 @@ namespace Pulumi.Snowflake
         ///         Ttl = "300",
         ///         Records = new[]
         ///         {
-        ///             snowflakePrivateLinkVpcEndpoint.DnsEntry[0].Dns_name,
+        ///             snowflakePrivateLinkVpcEndpoint.DnsEntry[0]["dns_name"],
         ///         },
         ///     });
         /// 
@@ -272,7 +272,7 @@ namespace Pulumi.Snowflake
         ///         Ttl = "300",
         ///         Records = new[]
         ///         {
-        ///             snowflakePrivateLinkVpcEndpoint.DnsEntry[0].Dns_name,
+        ///             snowflakePrivateLinkVpcEndpoint.DnsEntry[0]["dns_name"],
         ///         },
         ///     });
         /// 
@@ -284,7 +284,7 @@ namespace Pulumi.Snowflake
         ///         Ttl = "300",
         ///         Records = new[]
         ///         {
-        ///             snowflakePrivateLinkVpcEndpoint.DnsEntry[0].Dns_name,
+        ///             snowflakePrivateLinkVpcEndpoint.DnsEntry[0]["dns_name"],
         ///         },
         ///     });
         /// 

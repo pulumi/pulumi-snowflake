@@ -27,267 +27,28 @@ Coverage is focused on part of Snowflake related to access control.
 
 This is an example configuration of the provider. More examples are provided below.
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    snowflake:accountName:
-        value: '...'
-    snowflake:host:
-        value: '...'
-    snowflake:organizationName:
-        value: '...'
-    snowflake:params:
-        value:
-            query_tag: '...'
-    snowflake:password:
-        value: '...'
-    snowflake:role:
-        value: '...'
-    snowflake:user:
-        value: '...'
-    snowflake:warehouse:
-        value: '...'
-
+```bash
+pulumi config set snowflake:organizationName ...
+pulumi config set snowflake:accountName ...
+pulumi config set snowflake:user ...
+pulumi config set --secret snowflake:password ...
+pulumi config set snowflake:role ...
+pulumi config set snowflake:host ...
+pulumi config set snowflake:warehouse ...
+pulumi config set --path 'snowflake:params.query_tag' ...
 ```
 
-```typescript
-import * as pulumi from "@pulumi/pulumi";
-
+```bash
+pulumi config set snowflake:organizationName ...
+pulumi config set snowflake:accountName ...
+pulumi config set snowflake:user ...
+pulumi config set snowflake:authenticator SNOWFLAKE_JWT
+pulumi config set --secret snowflake:privateKey '-----BEGIN ENCRYPTED PRIVATE KEY-----...'
+pulumi config set --secret snowflake:privateKeyPassphrase passphrase
 ```
 
-{{% /choosable %}}
-{{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    snowflake:accountName:
-        value: '...'
-    snowflake:host:
-        value: '...'
-    snowflake:organizationName:
-        value: '...'
-    snowflake:params:
-        value:
-            query_tag: '...'
-    snowflake:password:
-        value: '...'
-    snowflake:role:
-        value: '...'
-    snowflake:user:
-        value: '...'
-    snowflake:warehouse:
-        value: '...'
-
-```
-
-```python
-import pulumi
-
-```
-
-{{% /choosable %}}
-{{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    snowflake:accountName:
-        value: '...'
-    snowflake:host:
-        value: '...'
-    snowflake:organizationName:
-        value: '...'
-    snowflake:params:
-        value:
-            query_tag: '...'
-    snowflake:password:
-        value: '...'
-    snowflake:role:
-        value: '...'
-    snowflake:user:
-        value: '...'
-    snowflake:warehouse:
-        value: '...'
-
-```
-
-```csharp
-using System.Collections.Generic;
-using System.Linq;
-using Pulumi;
-
-return await Deployment.RunAsync(() =>
-{
-});
-
-```
-
-{{% /choosable %}}
-{{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    snowflake:accountName:
-        value: '...'
-    snowflake:host:
-        value: '...'
-    snowflake:organizationName:
-        value: '...'
-    snowflake:params:
-        value:
-            query_tag: '...'
-    snowflake:password:
-        value: '...'
-    snowflake:role:
-        value: '...'
-    snowflake:user:
-        value: '...'
-    snowflake:warehouse:
-        value: '...'
-
-```
-
-```go
-package main
-
-import (
-	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-)
-
-func main() {
-	pulumi.Run(func(ctx *pulumi.Context) error {
-		return nil
-	})
-}
-```
-
-{{% /choosable %}}
-{{% choosable language yaml %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    snowflake:accountName:
-        value: '...'
-    snowflake:host:
-        value: '...'
-    snowflake:organizationName:
-        value: '...'
-    snowflake:params:
-        value:
-            query_tag: '...'
-    snowflake:password:
-        value: '...'
-    snowflake:role:
-        value: '...'
-    snowflake:user:
-        value: '...'
-    snowflake:warehouse:
-        value: '...'
-
-```
-
-```yaml
-{}
-```
-
-{{% /choosable %}}
-{{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    snowflake:accountName:
-        value: '...'
-    snowflake:host:
-        value: '...'
-    snowflake:organizationName:
-        value: '...'
-    snowflake:params:
-        value:
-            query_tag: '...'
-    snowflake:password:
-        value: '...'
-    snowflake:role:
-        value: '...'
-    snowflake:user:
-        value: '...'
-    snowflake:warehouse:
-        value: '...'
-
-```
-
-```java
-package generated_program;
-
-import com.pulumi.Context;
-import com.pulumi.Pulumi;
-import com.pulumi.core.Output;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Map;
-import java.io.File;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-
-public class App {
-    public static void main(String[] args) {
-        Pulumi.run(App::stack);
-    }
-
-    public static void stack(Context ctx) {
-    }
-}
-```
-
-{{% /choosable %}}
-{{% choosable language hcl %}}
-```hcl
-Example currently unavailable in this language
-```
-
-{{% /choosable %}}
-{{< /chooser >}}
-
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    snowflake:accountName:
-        value: '...'
-    snowflake:authenticator:
-        value: SNOWFLAKE_JWT
-    snowflake:organizationName:
-        value: '...'
-    snowflake:privateKey:
-        value: '-----BEGIN ENCRYPTED PRIVATE KEY-----...'
-    snowflake:privateKeyPassphrase:
-        value: passphrase
-    snowflake:user:
-        value: '...'
-
-```
-
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    snowflake:profile:
-        value: securityadmin
-
+```bash
+pulumi config set snowflake:profile securityadmin
 ```
 ## Configuration Reference
 
@@ -297,6 +58,7 @@ config:
 
 > **Note** If a field has a default value, it is shown next to the type in the schema. Most of the values in provider schema can be sourced from environment value (check field descriptions), but If a specified environment variable is not found, then the driver's default value is used instead.
 ## Configuration Reference
+### Optional
 
 - `account` (String) Specifies the Snowflake account identifier. Can be provided in the `org-name` format (e.g. `"myorg-myaccount"`) or as an account locator (e.g. `"xy12345"`). Use as a fallback when `accountName` and `organizationName` are not set. If both `accountName` and `organizationName` are set, they take precedence. Requires the `PROVIDER_CONFIGURATION_ACCOUNT_FALLBACK` experiment to be enabled. Can also be sourced from the `SNOWFLAKE_ACCOUNT` environment variable; without the experiment, the variable's value is ignored with a warning instead of resulting in an error.
 - `accountName` (String) Specifies your Snowflake account name assigned by Snowflake. For information about account identifiers, see the [Snowflake documentation](https://docs.snowflake.com/en/user-guide/admin-account-identifier#account-name). Required unless using `profile`. Can also be sourced from the `SNOWFLAKE_ACCOUNT_NAME` environment variable.
@@ -515,20 +277,11 @@ One of the methods of configuring the provider is in the Pulumi module. Read mor
 
 Example content of the Pulumi file configuration:
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    snowflake:accountName:
-        value: '...'
-    snowflake:organizationName:
-        value: '...'
-    snowflake:password:
-        value: '...'
-    snowflake:username:
-        value: '...'
-
+```bash
+pulumi config set snowflake:organizationName ...
+pulumi config set snowflake:accountName ...
+pulumi config set snowflake:username ...
+pulumi config set --secret snowflake:password ...
 ```
 ### Environmental variables
 The second method is to use environmental variables. This is mainly used to provide sensitive values.
@@ -547,14 +300,8 @@ Read [TOML](https://toml.io/en/) specification for more details on the syntax.
 
 Example content of the Pulumi file configuration:
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    snowflake:profile:
-        value: default
-
+```bash
+pulumi config set snowflake:profile default
 ```
 
 Example content of the TOML file configuration is listed below. Note that this example follows a new TOML format, for the legacy format see examples section.
@@ -722,127 +469,66 @@ param_key = 'param_value'
 
 An example pulumi configuration file equivalent:
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    snowflake:accountName:
-        value: account_name
-    snowflake:authenticator:
-        value: snowflake
-    snowflake:certRevocationCheckMode:
-        value: ADVISORY
-    snowflake:clientIp:
-        value: 1.2.3.4
-    snowflake:clientRequestMfaToken:
-        value: true
-    snowflake:clientStoreTemporaryCredential:
-        value: true
-    snowflake:clientTimeout:
-        value: 40
-    snowflake:crlAllowCertificatesWithoutCrlUrl:
-        value: true
-    snowflake:crlHttpClientTimeout:
-        value: 30
-    snowflake:crlInMemoryCacheDisabled:
-        value: false
-    snowflake:crlOnDiskCacheDisabled:
-        value: true
-    snowflake:disableConsoleLogin:
-        value: true
-    snowflake:disableOcspChecks:
-        value: true
-    snowflake:disableQueryContextCache:
-        value: true
-    snowflake:disableSamlUrlCheck:
-        value: true
-    snowflake:disableTelemetry:
-        value: true
-    snowflake:driverTracing:
-        value: info
-    snowflake:enableSingleUseRefreshTokens:
-        value: true
-    snowflake:externalBrowserTimeout:
-        value: 60
-    snowflake:includeRetryReason:
-        value: true
-    snowflake:insecureMode:
-        value: true
-    snowflake:jwtClientTimeout:
-        value: 50
-    snowflake:jwtExpireTimeout:
-        value: 30
-    snowflake:keepSessionAlive:
-        value: true
-    snowflake:logQueryParameters:
-        value: false
-    snowflake:logQueryText:
-        value: false
-    snowflake:loginTimeout:
-        value: 10
-    snowflake:maxRetryCount:
-        value: 3
-    snowflake:noProxy:
-        value: localhost,snowflake.computing.com
-    snowflake:oauthAuthorizationUrl:
-        value: 'TODO: var.oauth_authorization_url'
-    snowflake:oauthClientId:
-        value: 'TODO: var.oauth_client_id'
-    snowflake:oauthClientSecret:
-        value: 'TODO: var.oauth_client_secret'
-    snowflake:oauthRedirectUri:
-        value: 'TODO: var.oauth_redirect_uri'
-    snowflake:oauthScope:
-        value: session:role:PUBLIC
-    snowflake:oauthTokenRequestUrl:
-        value: 'TODO: var.oauth_token_request_url'
-    snowflake:ocspFailOpen:
-        value: true
-    snowflake:oktaUrl:
-        value: https://example.com
-    snowflake:organizationName:
-        value: organization_name
-    snowflake:params:
-        value:
-            param_key: param_value
-    snowflake:password:
-        value: password
-    snowflake:port:
-        value: "443"
-    snowflake:protocol:
-        value: https
-    snowflake:proxyHost:
-        value: proxy.example.com
-    snowflake:proxyPassword:
-        value: 'TODO: var.proxy_password'
-    snowflake:proxyPort:
-        value: 443
-    snowflake:proxyProtocol:
-        value: https
-    snowflake:proxyUser:
-        value: username
-    snowflake:requestTimeout:
-        value: 20
-    snowflake:role:
-        value: ACCOUNTADMIN
-    snowflake:tmpDirectoryPath:
-        value: /tmp/terraform-provider/
-    snowflake:user:
-        value: user
-    snowflake:validateDefaultParameters:
-        value: true
-    snowflake:warehouse:
-        value: SNOWFLAKE
-    snowflake:workloadIdentityEntraResource:
-        value: workload_identity_entra_resource
-    snowflake:workloadIdentityProvider:
-        value: azure
-
+```bash
+pulumi config set snowflake:organizationName organization_name
+pulumi config set snowflake:accountName account_name
+pulumi config set snowflake:user user
+pulumi config set --secret snowflake:password password
+pulumi config set snowflake:warehouse SNOWFLAKE
+pulumi config set snowflake:protocol https
+pulumi config set snowflake:port 443
+pulumi config set snowflake:role ACCOUNTADMIN
+pulumi config set snowflake:validateDefaultParameters true
+pulumi config set snowflake:clientIp 1.2.3.4
+pulumi config set snowflake:authenticator snowflake
+pulumi config set snowflake:oktaUrl https://example.com
+pulumi config set snowflake:loginTimeout 10
+pulumi config set snowflake:requestTimeout 20
+pulumi config set snowflake:jwtExpireTimeout 30
+pulumi config set snowflake:clientTimeout 40
+pulumi config set snowflake:jwtClientTimeout 50
+pulumi config set snowflake:externalBrowserTimeout 60
+pulumi config set snowflake:insecureMode true
+pulumi config set snowflake:ocspFailOpen true
+pulumi config set snowflake:keepSessionAlive true
+pulumi config set snowflake:disableTelemetry true
+pulumi config set snowflake:clientRequestMfaToken true
+pulumi config set snowflake:clientStoreTemporaryCredential true
+pulumi config set snowflake:disableQueryContextCache true
+pulumi config set snowflake:includeRetryReason true
+pulumi config set snowflake:maxRetryCount 3
+pulumi config set snowflake:driverTracing info
+pulumi config set snowflake:tmpDirectoryPath /tmp/pulumi-provider/
+pulumi config set snowflake:disableConsoleLogin true
+pulumi config set --secret snowflake:oauthClientId <oauth_client_id>
+pulumi config set --secret snowflake:oauthClientSecret <oauth_client_secret>
+pulumi config set --secret snowflake:oauthTokenRequestUrl <oauth_token_request_url>
+pulumi config set --secret snowflake:oauthAuthorizationUrl <oauth_authorization_url>
+pulumi config set --secret snowflake:oauthRedirectUri <oauth_redirect_uri>
+pulumi config set snowflake:oauthScope session:role:PUBLIC
+pulumi config set snowflake:workloadIdentityProvider azure
+pulumi config set snowflake:workloadIdentityEntraResource workload_identity_entra_resource
+pulumi config set snowflake:enableSingleUseRefreshTokens true
+pulumi config set snowflake:logQueryText false
+pulumi config set snowflake:logQueryParameters false
+pulumi config set snowflake:proxyHost proxy.example.com
+pulumi config set snowflake:proxyPort 443
+pulumi config set snowflake:proxyUser username
+pulumi config set --secret snowflake:proxyPassword <proxy_password>
+pulumi config set snowflake:proxyProtocol https
+pulumi config set snowflake:noProxy localhost,snowflake.computing.com
+pulumi config set snowflake:disableOcspChecks true
+pulumi config set snowflake:certRevocationCheckMode ADVISORY
+pulumi config set snowflake:crlAllowCertificatesWithoutCrlUrl true
+pulumi config set snowflake:crlInMemoryCacheDisabled false
+pulumi config set snowflake:crlOnDiskCacheDisabled true
+pulumi config set snowflake:crlHttpClientTimeout 30
+pulumi config set snowflake:disableSamlUrlCheck true
+pulumi config set --path 'snowflake:params.param_key' param_value
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 
@@ -857,125 +543,6 @@ const oauthRedirectUri = config.require("oauthRedirectUri");
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    snowflake:accountName:
-        value: account_name
-    snowflake:authenticator:
-        value: snowflake
-    snowflake:certRevocationCheckMode:
-        value: ADVISORY
-    snowflake:clientIp:
-        value: 1.2.3.4
-    snowflake:clientRequestMfaToken:
-        value: true
-    snowflake:clientStoreTemporaryCredential:
-        value: true
-    snowflake:clientTimeout:
-        value: 40
-    snowflake:crlAllowCertificatesWithoutCrlUrl:
-        value: true
-    snowflake:crlHttpClientTimeout:
-        value: 30
-    snowflake:crlInMemoryCacheDisabled:
-        value: false
-    snowflake:crlOnDiskCacheDisabled:
-        value: true
-    snowflake:disableConsoleLogin:
-        value: true
-    snowflake:disableOcspChecks:
-        value: true
-    snowflake:disableQueryContextCache:
-        value: true
-    snowflake:disableSamlUrlCheck:
-        value: true
-    snowflake:disableTelemetry:
-        value: true
-    snowflake:driverTracing:
-        value: info
-    snowflake:enableSingleUseRefreshTokens:
-        value: true
-    snowflake:externalBrowserTimeout:
-        value: 60
-    snowflake:includeRetryReason:
-        value: true
-    snowflake:insecureMode:
-        value: true
-    snowflake:jwtClientTimeout:
-        value: 50
-    snowflake:jwtExpireTimeout:
-        value: 30
-    snowflake:keepSessionAlive:
-        value: true
-    snowflake:logQueryParameters:
-        value: false
-    snowflake:logQueryText:
-        value: false
-    snowflake:loginTimeout:
-        value: 10
-    snowflake:maxRetryCount:
-        value: 3
-    snowflake:noProxy:
-        value: localhost,snowflake.computing.com
-    snowflake:oauthAuthorizationUrl:
-        value: 'TODO: var.oauth_authorization_url'
-    snowflake:oauthClientId:
-        value: 'TODO: var.oauth_client_id'
-    snowflake:oauthClientSecret:
-        value: 'TODO: var.oauth_client_secret'
-    snowflake:oauthRedirectUri:
-        value: 'TODO: var.oauth_redirect_uri'
-    snowflake:oauthScope:
-        value: session:role:PUBLIC
-    snowflake:oauthTokenRequestUrl:
-        value: 'TODO: var.oauth_token_request_url'
-    snowflake:ocspFailOpen:
-        value: true
-    snowflake:oktaUrl:
-        value: https://example.com
-    snowflake:organizationName:
-        value: organization_name
-    snowflake:params:
-        value:
-            param_key: param_value
-    snowflake:password:
-        value: password
-    snowflake:port:
-        value: "443"
-    snowflake:protocol:
-        value: https
-    snowflake:proxyHost:
-        value: proxy.example.com
-    snowflake:proxyPassword:
-        value: 'TODO: var.proxy_password'
-    snowflake:proxyPort:
-        value: 443
-    snowflake:proxyProtocol:
-        value: https
-    snowflake:proxyUser:
-        value: username
-    snowflake:requestTimeout:
-        value: 20
-    snowflake:role:
-        value: ACCOUNTADMIN
-    snowflake:tmpDirectoryPath:
-        value: /tmp/terraform-provider/
-    snowflake:user:
-        value: user
-    snowflake:validateDefaultParameters:
-        value: true
-    snowflake:warehouse:
-        value: SNOWFLAKE
-    snowflake:workloadIdentityEntraResource:
-        value: workload_identity_entra_resource
-    snowflake:workloadIdentityProvider:
-        value: azure
-
-```
-
 ```python
 import pulumi
 
@@ -990,125 +557,6 @@ oauth_redirect_uri = config.require("oauthRedirectUri")
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    snowflake:accountName:
-        value: account_name
-    snowflake:authenticator:
-        value: snowflake
-    snowflake:certRevocationCheckMode:
-        value: ADVISORY
-    snowflake:clientIp:
-        value: 1.2.3.4
-    snowflake:clientRequestMfaToken:
-        value: true
-    snowflake:clientStoreTemporaryCredential:
-        value: true
-    snowflake:clientTimeout:
-        value: 40
-    snowflake:crlAllowCertificatesWithoutCrlUrl:
-        value: true
-    snowflake:crlHttpClientTimeout:
-        value: 30
-    snowflake:crlInMemoryCacheDisabled:
-        value: false
-    snowflake:crlOnDiskCacheDisabled:
-        value: true
-    snowflake:disableConsoleLogin:
-        value: true
-    snowflake:disableOcspChecks:
-        value: true
-    snowflake:disableQueryContextCache:
-        value: true
-    snowflake:disableSamlUrlCheck:
-        value: true
-    snowflake:disableTelemetry:
-        value: true
-    snowflake:driverTracing:
-        value: info
-    snowflake:enableSingleUseRefreshTokens:
-        value: true
-    snowflake:externalBrowserTimeout:
-        value: 60
-    snowflake:includeRetryReason:
-        value: true
-    snowflake:insecureMode:
-        value: true
-    snowflake:jwtClientTimeout:
-        value: 50
-    snowflake:jwtExpireTimeout:
-        value: 30
-    snowflake:keepSessionAlive:
-        value: true
-    snowflake:logQueryParameters:
-        value: false
-    snowflake:logQueryText:
-        value: false
-    snowflake:loginTimeout:
-        value: 10
-    snowflake:maxRetryCount:
-        value: 3
-    snowflake:noProxy:
-        value: localhost,snowflake.computing.com
-    snowflake:oauthAuthorizationUrl:
-        value: 'TODO: var.oauth_authorization_url'
-    snowflake:oauthClientId:
-        value: 'TODO: var.oauth_client_id'
-    snowflake:oauthClientSecret:
-        value: 'TODO: var.oauth_client_secret'
-    snowflake:oauthRedirectUri:
-        value: 'TODO: var.oauth_redirect_uri'
-    snowflake:oauthScope:
-        value: session:role:PUBLIC
-    snowflake:oauthTokenRequestUrl:
-        value: 'TODO: var.oauth_token_request_url'
-    snowflake:ocspFailOpen:
-        value: true
-    snowflake:oktaUrl:
-        value: https://example.com
-    snowflake:organizationName:
-        value: organization_name
-    snowflake:params:
-        value:
-            param_key: param_value
-    snowflake:password:
-        value: password
-    snowflake:port:
-        value: "443"
-    snowflake:protocol:
-        value: https
-    snowflake:proxyHost:
-        value: proxy.example.com
-    snowflake:proxyPassword:
-        value: 'TODO: var.proxy_password'
-    snowflake:proxyPort:
-        value: 443
-    snowflake:proxyProtocol:
-        value: https
-    snowflake:proxyUser:
-        value: username
-    snowflake:requestTimeout:
-        value: 20
-    snowflake:role:
-        value: ACCOUNTADMIN
-    snowflake:tmpDirectoryPath:
-        value: /tmp/terraform-provider/
-    snowflake:user:
-        value: user
-    snowflake:validateDefaultParameters:
-        value: true
-    snowflake:warehouse:
-        value: SNOWFLAKE
-    snowflake:workloadIdentityEntraResource:
-        value: workload_identity_entra_resource
-    snowflake:workloadIdentityProvider:
-        value: azure
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -1129,125 +577,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    snowflake:accountName:
-        value: account_name
-    snowflake:authenticator:
-        value: snowflake
-    snowflake:certRevocationCheckMode:
-        value: ADVISORY
-    snowflake:clientIp:
-        value: 1.2.3.4
-    snowflake:clientRequestMfaToken:
-        value: true
-    snowflake:clientStoreTemporaryCredential:
-        value: true
-    snowflake:clientTimeout:
-        value: 40
-    snowflake:crlAllowCertificatesWithoutCrlUrl:
-        value: true
-    snowflake:crlHttpClientTimeout:
-        value: 30
-    snowflake:crlInMemoryCacheDisabled:
-        value: false
-    snowflake:crlOnDiskCacheDisabled:
-        value: true
-    snowflake:disableConsoleLogin:
-        value: true
-    snowflake:disableOcspChecks:
-        value: true
-    snowflake:disableQueryContextCache:
-        value: true
-    snowflake:disableSamlUrlCheck:
-        value: true
-    snowflake:disableTelemetry:
-        value: true
-    snowflake:driverTracing:
-        value: info
-    snowflake:enableSingleUseRefreshTokens:
-        value: true
-    snowflake:externalBrowserTimeout:
-        value: 60
-    snowflake:includeRetryReason:
-        value: true
-    snowflake:insecureMode:
-        value: true
-    snowflake:jwtClientTimeout:
-        value: 50
-    snowflake:jwtExpireTimeout:
-        value: 30
-    snowflake:keepSessionAlive:
-        value: true
-    snowflake:logQueryParameters:
-        value: false
-    snowflake:logQueryText:
-        value: false
-    snowflake:loginTimeout:
-        value: 10
-    snowflake:maxRetryCount:
-        value: 3
-    snowflake:noProxy:
-        value: localhost,snowflake.computing.com
-    snowflake:oauthAuthorizationUrl:
-        value: 'TODO: var.oauth_authorization_url'
-    snowflake:oauthClientId:
-        value: 'TODO: var.oauth_client_id'
-    snowflake:oauthClientSecret:
-        value: 'TODO: var.oauth_client_secret'
-    snowflake:oauthRedirectUri:
-        value: 'TODO: var.oauth_redirect_uri'
-    snowflake:oauthScope:
-        value: session:role:PUBLIC
-    snowflake:oauthTokenRequestUrl:
-        value: 'TODO: var.oauth_token_request_url'
-    snowflake:ocspFailOpen:
-        value: true
-    snowflake:oktaUrl:
-        value: https://example.com
-    snowflake:organizationName:
-        value: organization_name
-    snowflake:params:
-        value:
-            param_key: param_value
-    snowflake:password:
-        value: password
-    snowflake:port:
-        value: "443"
-    snowflake:protocol:
-        value: https
-    snowflake:proxyHost:
-        value: proxy.example.com
-    snowflake:proxyPassword:
-        value: 'TODO: var.proxy_password'
-    snowflake:proxyPort:
-        value: 443
-    snowflake:proxyProtocol:
-        value: https
-    snowflake:proxyUser:
-        value: username
-    snowflake:requestTimeout:
-        value: 20
-    snowflake:role:
-        value: ACCOUNTADMIN
-    snowflake:tmpDirectoryPath:
-        value: /tmp/terraform-provider/
-    snowflake:user:
-        value: user
-    snowflake:validateDefaultParameters:
-        value: true
-    snowflake:warehouse:
-        value: SNOWFLAKE
-    snowflake:workloadIdentityEntraResource:
-        value: workload_identity_entra_resource
-    snowflake:workloadIdentityProvider:
-        value: azure
-
-```
-
 ```go
 package main
 
@@ -1273,125 +602,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    snowflake:accountName:
-        value: account_name
-    snowflake:authenticator:
-        value: snowflake
-    snowflake:certRevocationCheckMode:
-        value: ADVISORY
-    snowflake:clientIp:
-        value: 1.2.3.4
-    snowflake:clientRequestMfaToken:
-        value: true
-    snowflake:clientStoreTemporaryCredential:
-        value: true
-    snowflake:clientTimeout:
-        value: 40
-    snowflake:crlAllowCertificatesWithoutCrlUrl:
-        value: true
-    snowflake:crlHttpClientTimeout:
-        value: 30
-    snowflake:crlInMemoryCacheDisabled:
-        value: false
-    snowflake:crlOnDiskCacheDisabled:
-        value: true
-    snowflake:disableConsoleLogin:
-        value: true
-    snowflake:disableOcspChecks:
-        value: true
-    snowflake:disableQueryContextCache:
-        value: true
-    snowflake:disableSamlUrlCheck:
-        value: true
-    snowflake:disableTelemetry:
-        value: true
-    snowflake:driverTracing:
-        value: info
-    snowflake:enableSingleUseRefreshTokens:
-        value: true
-    snowflake:externalBrowserTimeout:
-        value: 60
-    snowflake:includeRetryReason:
-        value: true
-    snowflake:insecureMode:
-        value: true
-    snowflake:jwtClientTimeout:
-        value: 50
-    snowflake:jwtExpireTimeout:
-        value: 30
-    snowflake:keepSessionAlive:
-        value: true
-    snowflake:logQueryParameters:
-        value: false
-    snowflake:logQueryText:
-        value: false
-    snowflake:loginTimeout:
-        value: 10
-    snowflake:maxRetryCount:
-        value: 3
-    snowflake:noProxy:
-        value: localhost,snowflake.computing.com
-    snowflake:oauthAuthorizationUrl:
-        value: 'TODO: var.oauth_authorization_url'
-    snowflake:oauthClientId:
-        value: 'TODO: var.oauth_client_id'
-    snowflake:oauthClientSecret:
-        value: 'TODO: var.oauth_client_secret'
-    snowflake:oauthRedirectUri:
-        value: 'TODO: var.oauth_redirect_uri'
-    snowflake:oauthScope:
-        value: session:role:PUBLIC
-    snowflake:oauthTokenRequestUrl:
-        value: 'TODO: var.oauth_token_request_url'
-    snowflake:ocspFailOpen:
-        value: true
-    snowflake:oktaUrl:
-        value: https://example.com
-    snowflake:organizationName:
-        value: organization_name
-    snowflake:params:
-        value:
-            param_key: param_value
-    snowflake:password:
-        value: password
-    snowflake:port:
-        value: "443"
-    snowflake:protocol:
-        value: https
-    snowflake:proxyHost:
-        value: proxy.example.com
-    snowflake:proxyPassword:
-        value: 'TODO: var.proxy_password'
-    snowflake:proxyPort:
-        value: 443
-    snowflake:proxyProtocol:
-        value: https
-    snowflake:proxyUser:
-        value: username
-    snowflake:requestTimeout:
-        value: 20
-    snowflake:role:
-        value: ACCOUNTADMIN
-    snowflake:tmpDirectoryPath:
-        value: /tmp/terraform-provider/
-    snowflake:user:
-        value: user
-    snowflake:validateDefaultParameters:
-        value: true
-    snowflake:warehouse:
-        value: SNOWFLAKE
-    snowflake:workloadIdentityEntraResource:
-        value: workload_identity_entra_resource
-    snowflake:workloadIdentityProvider:
-        value: azure
-
-```
-
-```yaml
 configuration:
   # Password for the proxy.
   proxyPassword:
@@ -1415,125 +625,6 @@ configuration:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    snowflake:accountName:
-        value: account_name
-    snowflake:authenticator:
-        value: snowflake
-    snowflake:certRevocationCheckMode:
-        value: ADVISORY
-    snowflake:clientIp:
-        value: 1.2.3.4
-    snowflake:clientRequestMfaToken:
-        value: true
-    snowflake:clientStoreTemporaryCredential:
-        value: true
-    snowflake:clientTimeout:
-        value: 40
-    snowflake:crlAllowCertificatesWithoutCrlUrl:
-        value: true
-    snowflake:crlHttpClientTimeout:
-        value: 30
-    snowflake:crlInMemoryCacheDisabled:
-        value: false
-    snowflake:crlOnDiskCacheDisabled:
-        value: true
-    snowflake:disableConsoleLogin:
-        value: true
-    snowflake:disableOcspChecks:
-        value: true
-    snowflake:disableQueryContextCache:
-        value: true
-    snowflake:disableSamlUrlCheck:
-        value: true
-    snowflake:disableTelemetry:
-        value: true
-    snowflake:driverTracing:
-        value: info
-    snowflake:enableSingleUseRefreshTokens:
-        value: true
-    snowflake:externalBrowserTimeout:
-        value: 60
-    snowflake:includeRetryReason:
-        value: true
-    snowflake:insecureMode:
-        value: true
-    snowflake:jwtClientTimeout:
-        value: 50
-    snowflake:jwtExpireTimeout:
-        value: 30
-    snowflake:keepSessionAlive:
-        value: true
-    snowflake:logQueryParameters:
-        value: false
-    snowflake:logQueryText:
-        value: false
-    snowflake:loginTimeout:
-        value: 10
-    snowflake:maxRetryCount:
-        value: 3
-    snowflake:noProxy:
-        value: localhost,snowflake.computing.com
-    snowflake:oauthAuthorizationUrl:
-        value: 'TODO: var.oauth_authorization_url'
-    snowflake:oauthClientId:
-        value: 'TODO: var.oauth_client_id'
-    snowflake:oauthClientSecret:
-        value: 'TODO: var.oauth_client_secret'
-    snowflake:oauthRedirectUri:
-        value: 'TODO: var.oauth_redirect_uri'
-    snowflake:oauthScope:
-        value: session:role:PUBLIC
-    snowflake:oauthTokenRequestUrl:
-        value: 'TODO: var.oauth_token_request_url'
-    snowflake:ocspFailOpen:
-        value: true
-    snowflake:oktaUrl:
-        value: https://example.com
-    snowflake:organizationName:
-        value: organization_name
-    snowflake:params:
-        value:
-            param_key: param_value
-    snowflake:password:
-        value: password
-    snowflake:port:
-        value: "443"
-    snowflake:protocol:
-        value: https
-    snowflake:proxyHost:
-        value: proxy.example.com
-    snowflake:proxyPassword:
-        value: 'TODO: var.proxy_password'
-    snowflake:proxyPort:
-        value: 443
-    snowflake:proxyProtocol:
-        value: https
-    snowflake:proxyUser:
-        value: username
-    snowflake:requestTimeout:
-        value: 20
-    snowflake:role:
-        value: ACCOUNTADMIN
-    snowflake:tmpDirectoryPath:
-        value: /tmp/terraform-provider/
-    snowflake:user:
-        value: user
-    snowflake:validateDefaultParameters:
-        value: true
-    snowflake:warehouse:
-        value: SNOWFLAKE
-    snowflake:workloadIdentityEntraResource:
-        value: workload_identity_entra_resource
-    snowflake:workloadIdentityProvider:
-        value: azure
-
-```
-
 ```java
 package generated_program;
 

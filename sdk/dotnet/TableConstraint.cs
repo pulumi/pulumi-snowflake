@@ -157,6 +157,7 @@ namespace Pulumi.Snowflake
         /// Comment for the table constraint
         /// </summary>
         [Output("comment")]
+        [Obsolete(@"Not used. Will be removed.")]
         public Output<string?> Comment { get; private set; } = null!;
 
         /// <summary>
@@ -281,6 +282,7 @@ namespace Pulumi.Snowflake
         /// Comment for the table constraint
         /// </summary>
         [Input("comment")]
+        [Obsolete(@"Not used. Will be removed.")]
         public Input<string>? Comment { get; set; }
 
         /// <summary>
@@ -367,6 +369,7 @@ namespace Pulumi.Snowflake
         /// Comment for the table constraint
         /// </summary>
         [Input("comment")]
+        [Obsolete(@"Not used. Will be removed.")]
         public Input<string>? Comment { get; set; }
 
         /// <summary>

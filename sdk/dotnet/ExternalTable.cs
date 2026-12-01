@@ -181,6 +181,7 @@ namespace Pulumi.Snowflake
         /// Definitions of a tag to associate with the resource.
         /// </summary>
         [Output("tags")]
+        [Obsolete(@"Use the 'snowflake_tag_association' resource instead.")]
         public Output<ImmutableArray<Outputs.ExternalTableTag>> Tags { get; private set; } = null!;
 
 

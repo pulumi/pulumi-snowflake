@@ -103,6 +103,7 @@ namespace Pulumi.Snowflake
         /// (Default: `False`) Prevent overwriting a previous password policy with the same name.
         /// </summary>
         [Output("ifNotExists")]
+        [Obsolete(@"This field is a noop and will be removed in a future version of the provider.")]
         public Output<bool?> IfNotExists { get; private set; } = null!;
 
         /// <summary>
@@ -175,6 +176,7 @@ namespace Pulumi.Snowflake
         /// (Default: `False`) Whether to override a previous password policy with the same name.
         /// </summary>
         [Output("orReplace")]
+        [Obsolete(@"This field is a noop and will be removed in a future version of the provider.")]
         public Output<bool?> OrReplace { get; private set; } = null!;
 
         /// <summary>
@@ -257,6 +259,7 @@ namespace Pulumi.Snowflake
         /// (Default: `False`) Prevent overwriting a previous password policy with the same name.
         /// </summary>
         [Input("ifNotExists")]
+        [Obsolete(@"This field is a noop and will be removed in a future version of the provider.")]
         public Input<bool>? IfNotExists { get; set; }
 
         /// <summary>
@@ -329,6 +332,7 @@ namespace Pulumi.Snowflake
         /// (Default: `False`) Whether to override a previous password policy with the same name.
         /// </summary>
         [Input("orReplace")]
+        [Obsolete(@"This field is a noop and will be removed in a future version of the provider.")]
         public Input<bool>? OrReplace { get; set; }
 
         /// <summary>
@@ -385,6 +389,7 @@ namespace Pulumi.Snowflake
         /// (Default: `False`) Prevent overwriting a previous password policy with the same name.
         /// </summary>
         [Input("ifNotExists")]
+        [Obsolete(@"This field is a noop and will be removed in a future version of the provider.")]
         public Input<bool>? IfNotExists { get; set; }
 
         /// <summary>
@@ -457,6 +462,7 @@ namespace Pulumi.Snowflake
         /// (Default: `False`) Whether to override a previous password policy with the same name.
         /// </summary>
         [Input("orReplace")]
+        [Obsolete(@"This field is a noop and will be removed in a future version of the provider.")]
         public Input<bool>? OrReplace { get; set; }
 
         /// <summary>
