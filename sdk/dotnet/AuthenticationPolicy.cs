@@ -162,6 +162,7 @@ namespace Pulumi.Snowflake
         /// A list of authentication methods that enforce multi-factor authentication (MFA) during login. Authentication methods not listed in this parameter do not prompt for multi-factor authentication. Valid values are (case-insensitive): `ALL` | `SAML` | `PASSWORD`.
         /// </summary>
         [Output("mfaAuthenticationMethods")]
+        [Obsolete(@"This field is deprecated and will be removed in the future. Currently, it has no effect. Use the new `EnforceMfaOnExternalAuthentication` field instead. Read our [BCR Migration Guide](https://github.com/snowflakedb/terraform-provider-snowflake/blob/main/SNOWFLAKE_BCR_MIGRATION_GUIDE.md#changes-in-authentication-policies) for more migration steps and more details.")]
         public Output<ImmutableArray<string>> MfaAuthenticationMethods { get; private set; } = null!;
 
         /// <summary>

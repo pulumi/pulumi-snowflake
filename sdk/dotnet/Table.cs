@@ -169,6 +169,7 @@ namespace Pulumi.Snowflake
         /// Definitions of primary key constraint to create on table
         /// </summary>
         [Output("primaryKey")]
+        [Obsolete(@"Use snowflake.TableConstraint instead")]
         public Output<Outputs.TablePrimaryKey?> PrimaryKey { get; private set; } = null!;
 
         /// <summary>
@@ -181,6 +182,7 @@ namespace Pulumi.Snowflake
         /// Definitions of a tag to associate with the resource.
         /// </summary>
         [Output("tags")]
+        [Obsolete(@"Use the 'snowflake_tag_association' resource instead.")]
         public Output<ImmutableArray<Outputs.TableTag>> Tags { get; private set; } = null!;
 
 
@@ -287,6 +289,7 @@ namespace Pulumi.Snowflake
         /// Definitions of primary key constraint to create on table
         /// </summary>
         [Input("primaryKey")]
+        [Obsolete(@"Use snowflake.TableConstraint instead")]
         public Input<Inputs.TablePrimaryKeyArgs>? PrimaryKey { get; set; }
 
         /// <summary>
@@ -386,6 +389,7 @@ namespace Pulumi.Snowflake
         /// Definitions of primary key constraint to create on table
         /// </summary>
         [Input("primaryKey")]
+        [Obsolete(@"Use snowflake.TableConstraint instead")]
         public Input<Inputs.TablePrimaryKeyGetArgs>? PrimaryKey { get; set; }
 
         /// <summary>

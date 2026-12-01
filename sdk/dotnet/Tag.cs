@@ -31,6 +31,7 @@ namespace Pulumi.Snowflake
         /// Set of allowed values for the tag (unordered). When specified, only these values can be assigned. When the `TAGS_ALLOW_EMPTY_ALLOWED_VALUES` experiment is enabled, removing this field from the configuration reverts the tag to accepting any value. Conflicts with `NoAllowedValues` and `OrderedAllowedValues`.
         /// </summary>
         [Output("allowedValues")]
+        [Obsolete(@"This field is deprecated and will be removed in the next major version. Use `OrderedAllowedValues` instead.")]
         public Output<ImmutableArray<string>> AllowedValues { get; private set; } = null!;
 
         /// <summary>

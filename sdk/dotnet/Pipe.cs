@@ -93,12 +93,14 @@ namespace Pulumi.Snowflake
         /// Amazon Resource Name of the Amazon SQS queue for the stage named in the DEFINITION column.
         /// </summary>
         [Output("notificationChannel")]
+        [Obsolete(@"Use the `ShowOutput` field instead (`show_output.0.notification_channel`). It will be removed in the next major version.")]
         public Output<string> NotificationChannel { get; private set; } = null!;
 
         /// <summary>
         /// Name of the role that owns the pipe.
         /// </summary>
         [Output("owner")]
+        [Obsolete(@"Use the `ShowOutput` field instead (`show_output.0.owner`). It will be removed in the next major version.")]
         public Output<string> Owner { get; private set; } = null!;
 
         /// <summary>
@@ -321,12 +323,14 @@ namespace Pulumi.Snowflake
         /// Amazon Resource Name of the Amazon SQS queue for the stage named in the DEFINITION column.
         /// </summary>
         [Input("notificationChannel")]
+        [Obsolete(@"Use the `ShowOutput` field instead (`show_output.0.notification_channel`). It will be removed in the next major version.")]
         public Input<string>? NotificationChannel { get; set; }
 
         /// <summary>
         /// Name of the role that owns the pipe.
         /// </summary>
         [Input("owner")]
+        [Obsolete(@"Use the `ShowOutput` field instead (`show_output.0.owner`). It will be removed in the next major version.")]
         public Input<string>? Owner { get; set; }
 
         [Input("parameters")]
