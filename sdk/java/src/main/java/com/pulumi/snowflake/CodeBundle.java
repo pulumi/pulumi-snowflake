@@ -20,7 +20,7 @@ import javax.annotation.Nullable;
 /**
  * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
  * 
- * Resource used to manage code bundles. For more information, check [code bundle documentation](https://docs.snowflake.com/en/developer-guide/code-bundles/code-bundles).
+ * Resource used to manage code bundles. For more information, check [code bundle documentation](https://docs.snowflake.com/en/sql-reference/sql/create-code-bundle).
  * 
  * ## Example Usage
  * 
@@ -112,14 +112,14 @@ public class CodeBundle extends com.pulumi.resources.CustomResource {
         return this.database;
     }
     /**
-     * Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+     * Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
      * 
      */
     @Export(name="describeOutputs", refs={List.class,CodeBundleDescribeOutput.class}, tree="[0,1]")
     private Output<List<CodeBundleDescribeOutput>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+     * @return Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
      * 
      */
     public Output<List<CodeBundleDescribeOutput>> describeOutputs() {
@@ -182,14 +182,14 @@ public class CodeBundle extends com.pulumi.resources.CustomResource {
         return this.schema;
     }
     /**
-     * Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+     * Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
      * 
      */
     @Export(name="showOutputs", refs={List.class,CodeBundleShowOutput.class}, tree="[0,1]")
     private Output<List<CodeBundleShowOutput>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+     * @return Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
      * 
      */
     public Output<List<CodeBundleShowOutput>> showOutputs() {

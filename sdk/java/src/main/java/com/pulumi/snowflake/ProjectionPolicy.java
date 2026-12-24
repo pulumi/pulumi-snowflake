@@ -125,14 +125,14 @@ public class ProjectionPolicy extends com.pulumi.resources.CustomResource {
         return this.database;
     }
     /**
-     * Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+     * Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
      * 
      */
     @Export(name="describeOutputs", refs={List.class,ProjectionPolicyDescribeOutput.class}, tree="[0,1]")
     private Output<List<ProjectionPolicyDescribeOutput>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+     * @return Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
      * 
      */
     public Output<List<ProjectionPolicyDescribeOutput>> describeOutputs() {
@@ -181,14 +181,14 @@ public class ProjectionPolicy extends com.pulumi.resources.CustomResource {
         return this.schema;
     }
     /**
-     * Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+     * Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
      * 
      */
     @Export(name="showOutputs", refs={List.class,ProjectionPolicyShowOutput.class}, tree="[0,1]")
     private Output<List<ProjectionPolicyShowOutput>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+     * @return Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
      * 
      */
     public Output<List<ProjectionPolicyShowOutput>> showOutputs() {

@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetFailoverGroupsResult {
     /**
-     * @return List of all the failover groups available in the system.
+     * @return Holds the output of SHOW FAILOVER GROUPS.
      * 
      */
     private List<GetFailoverGroupsFailoverGroup> failoverGroups;
@@ -25,14 +25,14 @@ public final class GetFailoverGroupsResult {
      */
     private String id;
     /**
-     * @return Specifies the identifier for the account
+     * @return Limits results to failover groups in this account, as organization and account name. Matches [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) `IN ACCOUNT`.
      * 
      */
     private @Nullable String inAccount;
 
     private GetFailoverGroupsResult() {}
     /**
-     * @return List of all the failover groups available in the system.
+     * @return Holds the output of SHOW FAILOVER GROUPS.
      * 
      */
     public List<GetFailoverGroupsFailoverGroup> failoverGroups() {
@@ -46,7 +46,7 @@ public final class GetFailoverGroupsResult {
         return this.id;
     }
     /**
-     * @return Specifies the identifier for the account
+     * @return Limits results to failover groups in this account, as organization and account name. Matches [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) `IN ACCOUNT`.
      * 
      */
     public Optional<String> inAccount() {

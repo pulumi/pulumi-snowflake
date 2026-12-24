@@ -90,7 +90,7 @@ export class CatalogIntegrationObjectStorage extends pulumi.CustomResource {
      */
     declare public readonly comment: pulumi.Output<string | undefined>;
     /**
-     * Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+     * Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      */
     declare public /*out*/ readonly describeOutputs: pulumi.Output<outputs.CatalogIntegrationObjectStorageDescribeOutput[]>;
     /**
@@ -110,7 +110,7 @@ export class CatalogIntegrationObjectStorage extends pulumi.CustomResource {
      */
     declare public readonly refreshIntervalSeconds: pulumi.Output<number | undefined>;
     /**
-     * Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration object storage.
+     * Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      */
     declare public /*out*/ readonly showOutputs: pulumi.Output<outputs.CatalogIntegrationObjectStorageShowOutput[]>;
     /**
@@ -176,7 +176,7 @@ export interface CatalogIntegrationObjectStorageState {
      */
     comment?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+     * Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      */
     describeOutputs?: pulumi.Input<pulumi.Input<inputs.CatalogIntegrationObjectStorageDescribeOutput>[] | undefined>;
     /**
@@ -196,7 +196,7 @@ export interface CatalogIntegrationObjectStorageState {
      */
     refreshIntervalSeconds?: pulumi.Input<number | undefined>;
     /**
-     * Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration object storage.
+     * Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      */
     showOutputs?: pulumi.Input<pulumi.Input<inputs.CatalogIntegrationObjectStorageShowOutput>[] | undefined>;
     /**

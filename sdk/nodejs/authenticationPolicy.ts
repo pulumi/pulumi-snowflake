@@ -11,7 +11,7 @@ import * as utilities from "./utilities";
  *
  * > **Note** External changes are not detected for the following fields: `mfaPolicy`, `patPolicy`, `workloadIdentityPolicy`. Also, they cannot be imported and should be manually set to the correct values during the import operation.
  *
- * Resource used to manage authentication policy objects. For more information, check [authentication policy documentation](https://docs.snowflake.com/en/sql-reference/sql/create-authentication-policy).
+ * Resource used to manage authentication policies. For more information, check [authentication policy documentation](https://docs.snowflake.com/en/sql-reference/sql/create-authentication-policy).
  *
  * ## Example Usage
  *
@@ -135,7 +135,7 @@ export class AuthenticationPolicy extends pulumi.CustomResource {
      */
     declare public readonly database: pulumi.Output<string>;
     /**
-     * Outputs the result of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
+     * Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
      */
     declare public /*out*/ readonly describeOutputs: pulumi.Output<outputs.AuthenticationPolicyDescribeOutput[]>;
     /**
@@ -173,7 +173,7 @@ export class AuthenticationPolicy extends pulumi.CustomResource {
      */
     declare public readonly securityIntegrations: pulumi.Output<string[] | undefined>;
     /**
-     * Outputs the result of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
+     * Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
      */
     declare public /*out*/ readonly showOutputs: pulumi.Output<outputs.AuthenticationPolicyShowOutput[]>;
     /**
@@ -265,7 +265,7 @@ export interface AuthenticationPolicyState {
      */
     database?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
+     * Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
      */
     describeOutputs?: pulumi.Input<pulumi.Input<inputs.AuthenticationPolicyDescribeOutput>[] | undefined>;
     /**
@@ -303,7 +303,7 @@ export interface AuthenticationPolicyState {
      */
     securityIntegrations?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Outputs the result of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
+     * Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
      */
     showOutputs?: pulumi.Input<pulumi.Input<inputs.AuthenticationPolicyShowOutput>[] | undefined>;
     /**

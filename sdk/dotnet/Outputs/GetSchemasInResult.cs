@@ -26,7 +26,7 @@ namespace Pulumi.Snowflake.Outputs
         /// </summary>
         public readonly string? ApplicationPackage;
         /// <summary>
-        /// Returns records for the current database in use or for a specified database (db_name).
+        /// Returns records for the current database in use or for a specified database.
         /// </summary>
         public readonly string? Database;
 

@@ -22,7 +22,7 @@ import (
 //
 // > **Shares with more than three accounts** `SHOW SHARES` lists at most three accounts of a share. For a share with more than three accounts, the provider reads the full list from the `SNOWFLAKE.ACCOUNT_USAGE.SHARES` view. This requires a warehouse in the connection (set a `DEFAULT_WAREHOUSE` for the user or specify a warehouse in the provider configuration) and `SELECT` on that view for the role used by the provider (for example through `IMPORTED PRIVILEGES` on the `SNOWFLAKE` database). The view can be up to 3 hours behind, so for up to 3 hours after accounts are added or removed outside the three listed by `SHOW SHARES`, a plan can still show them as changes; applying it does not alter the share. Without the warehouse or the privilege, the provider reports a warning and only the listed accounts are known.
 //
-// Resource used to manage share objects. For more information, check [share documentation](https://docs.snowflake.com/en/sql-reference/sql/create-share).
+// Resource used to manage shares. For more information, check [share documentation](https://docs.snowflake.com/en/sql-reference/sql/create-share).
 //
 // ## Example Usage
 //
@@ -90,7 +90,7 @@ type Share struct {
 	Accounts pulumi.StringArrayOutput `pulumi:"accounts"`
 	// Specifies a comment for the share.
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
-	// Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+	// Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
 	DescribeOutputs ShareDescribeOutputArrayOutput `pulumi:"describeOutputs"`
 	// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
 	FullyQualifiedName pulumi.StringOutput `pulumi:"fullyQualifiedName"`
@@ -98,7 +98,7 @@ type Share struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether only secure objects can be added to the share. Once set to false, it cannot be set back to true. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
 	SecureObjectsOnly pulumi.StringPtrOutput `pulumi:"secureObjectsOnly"`
-	// Outputs the result of `SHOW SHARES` for the given share.
+	// Holds the output of `SHOW SHARES` for the given share.
 	ShowOutputs ShareShowOutputArrayOutput `pulumi:"showOutputs"`
 }
 
@@ -136,7 +136,7 @@ type shareState struct {
 	Accounts []string `pulumi:"accounts"`
 	// Specifies a comment for the share.
 	Comment *string `pulumi:"comment"`
-	// Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+	// Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
 	DescribeOutputs []ShareDescribeOutput `pulumi:"describeOutputs"`
 	// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
 	FullyQualifiedName *string `pulumi:"fullyQualifiedName"`
@@ -144,7 +144,7 @@ type shareState struct {
 	Name *string `pulumi:"name"`
 	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether only secure objects can be added to the share. Once set to false, it cannot be set back to true. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
 	SecureObjectsOnly *string `pulumi:"secureObjectsOnly"`
-	// Outputs the result of `SHOW SHARES` for the given share.
+	// Holds the output of `SHOW SHARES` for the given share.
 	ShowOutputs []ShareShowOutput `pulumi:"showOutputs"`
 }
 
@@ -153,7 +153,7 @@ type ShareState struct {
 	Accounts pulumi.StringArrayInput
 	// Specifies a comment for the share.
 	Comment pulumi.StringPtrInput
-	// Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+	// Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
 	DescribeOutputs ShareDescribeOutputArrayInput
 	// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
 	FullyQualifiedName pulumi.StringPtrInput
@@ -161,7 +161,7 @@ type ShareState struct {
 	Name pulumi.StringPtrInput
 	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether only secure objects can be added to the share. Once set to false, it cannot be set back to true. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
 	SecureObjectsOnly pulumi.StringPtrInput
-	// Outputs the result of `SHOW SHARES` for the given share.
+	// Holds the output of `SHOW SHARES` for the given share.
 	ShowOutputs ShareShowOutputArrayInput
 }
 
@@ -295,7 +295,7 @@ func (o ShareOutput) Comment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Share) pulumi.StringPtrOutput { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
-// Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+// Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
 func (o ShareOutput) DescribeOutputs() ShareDescribeOutputArrayOutput {
 	return o.ApplyT(func(v *Share) ShareDescribeOutputArrayOutput { return v.DescribeOutputs }).(ShareDescribeOutputArrayOutput)
 }
@@ -315,7 +315,7 @@ func (o ShareOutput) SecureObjectsOnly() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Share) pulumi.StringPtrOutput { return v.SecureObjectsOnly }).(pulumi.StringPtrOutput)
 }
 
-// Outputs the result of `SHOW SHARES` for the given share.
+// Holds the output of `SHOW SHARES` for the given share.
 func (o ShareOutput) ShowOutputs() ShareShowOutputArrayOutput {
 	return o.ApplyT(func(v *Share) ShareShowOutputArrayOutput { return v.ShowOutputs }).(ShareShowOutputArrayOutput)
 }

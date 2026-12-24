@@ -12,6 +12,9 @@ namespace Pulumi.Snowflake.Inputs
 
     public sealed class CatalogIntegrationIcebergRestDescribeOutputGetArgs : global::Pulumi.ResourceArgs
     {
+        [Input("apiAwsIamUserArn")]
+        public Input<string>? ApiAwsIamUserArn { get; set; }
+
         [Input("bearerRestAuthentications")]
         private InputList<Inputs.CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthenticationGetArgs>? _bearerRestAuthentications;
         public InputList<Inputs.CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthenticationGetArgs> BearerRestAuthentications

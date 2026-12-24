@@ -65,6 +65,7 @@ import javax.annotation.Nullable;
  *             .name("my_deployment_complete")
  *             .displayName("My deployment")
  *             .eventTable("}&#92;{@code "<database_name>}&#92;{@code ".}&#92;{@code "<schema_name>}&#92;{@code ".}&#92;{@code "<event_table_name>}&#92;{@code "")
+ *             .usePrivateLink("true")
  *             .comment("Managed by Terraform.")
  *             .build());
  * 
@@ -209,6 +210,20 @@ public class OpenflowDeploymentSnowflakeManaged extends com.pulumi.resources.Cus
      */
     public Output<String> type() {
         return this.type;
+    }
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    @Export(name="usePrivateLink", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> usePrivateLink;
+
+    /**
+     * @return (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    public Output<Optional<String>> usePrivateLink() {
+        return Codegen.optional(this.usePrivateLink);
     }
 
     /**

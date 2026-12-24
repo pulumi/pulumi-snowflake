@@ -48,10 +48,11 @@ import (
 //			}
 //			// complete resource
 //			_, err = snowflake.NewOpenflowDeploymentSnowflakeManaged(ctx, "complete", &snowflake.OpenflowDeploymentSnowflakeManagedArgs{
-//				Name:        pulumi.String("my_deployment_complete"),
-//				DisplayName: pulumi.String("My deployment"),
-//				EventTable:  pulumi.String("\"<database_name>\".\"<schema_name>\".\"<event_table_name>\""),
-//				Comment:     pulumi.String("Managed by Terraform."),
+//				Name:           pulumi.String("my_deployment_complete"),
+//				DisplayName:    pulumi.String("My deployment"),
+//				EventTable:     pulumi.String("\"<database_name>\".\"<schema_name>\".\"<event_table_name>\""),
+//				UsePrivateLink: pulumi.String("true"),
+//				Comment:        pulumi.String("Managed by Terraform."),
 //			})
 //			if err != nil {
 //				return err
@@ -90,6 +91,8 @@ type OpenflowDeploymentSnowflakeManaged struct {
 	ShowOutputs OpenflowDeploymentSnowflakeManagedShowOutputArrayOutput `pulumi:"showOutputs"`
 	// Specifies the type of the Openflow deployment. This field is used to detect when the deployment type was changed outside of Terraform and to recreate the resource when that happens.
 	Type pulumi.StringOutput `pulumi:"type"`
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	UsePrivateLink pulumi.StringPtrOutput `pulumi:"usePrivateLink"`
 }
 
 // NewOpenflowDeploymentSnowflakeManaged registers a new resource with the given unique name, arguments, and options.
@@ -140,6 +143,8 @@ type openflowDeploymentSnowflakeManagedState struct {
 	ShowOutputs []OpenflowDeploymentSnowflakeManagedShowOutput `pulumi:"showOutputs"`
 	// Specifies the type of the Openflow deployment. This field is used to detect when the deployment type was changed outside of Terraform and to recreate the resource when that happens.
 	Type *string `pulumi:"type"`
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	UsePrivateLink *string `pulumi:"usePrivateLink"`
 }
 
 type OpenflowDeploymentSnowflakeManagedState struct {
@@ -161,6 +166,8 @@ type OpenflowDeploymentSnowflakeManagedState struct {
 	ShowOutputs OpenflowDeploymentSnowflakeManagedShowOutputArrayInput
 	// Specifies the type of the Openflow deployment. This field is used to detect when the deployment type was changed outside of Terraform and to recreate the resource when that happens.
 	Type pulumi.StringPtrInput
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	UsePrivateLink pulumi.StringPtrInput
 }
 
 func (OpenflowDeploymentSnowflakeManagedState) ElementType() reflect.Type {
@@ -182,6 +189,8 @@ type openflowDeploymentSnowflakeManagedArgs struct {
 	EventTable *string `pulumi:"eventTable"`
 	// Specifies the identifier for the Openflow deployment; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Name *string `pulumi:"name"`
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	UsePrivateLink *string `pulumi:"usePrivateLink"`
 }
 
 // The set of arguments for constructing a OpenflowDeploymentSnowflakeManaged resource.
@@ -194,6 +203,8 @@ type OpenflowDeploymentSnowflakeManagedArgs struct {
 	EventTable pulumi.StringPtrInput
 	// Specifies the identifier for the Openflow deployment; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Name pulumi.StringPtrInput
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	UsePrivateLink pulumi.StringPtrInput
 }
 
 func (OpenflowDeploymentSnowflakeManagedArgs) ElementType() reflect.Type {
@@ -332,6 +343,11 @@ func (o OpenflowDeploymentSnowflakeManagedOutput) ShowOutputs() OpenflowDeployme
 // Specifies the type of the Openflow deployment. This field is used to detect when the deployment type was changed outside of Terraform and to recreate the resource when that happens.
 func (o OpenflowDeploymentSnowflakeManagedOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *OpenflowDeploymentSnowflakeManaged) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
+}
+
+// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+func (o OpenflowDeploymentSnowflakeManagedOutput) UsePrivateLink() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OpenflowDeploymentSnowflakeManaged) pulumi.StringPtrOutput { return v.UsePrivateLink }).(pulumi.StringPtrOutput)
 }
 
 type OpenflowDeploymentSnowflakeManagedArrayOutput struct{ *pulumi.OutputState }

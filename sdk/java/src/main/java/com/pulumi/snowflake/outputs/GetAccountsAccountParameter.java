@@ -117,6 +117,7 @@ import com.pulumi.snowflake.outputs.GetAccountsAccountParameterS3StageVpceDnsNam
 import com.pulumi.snowflake.outputs.GetAccountsAccountParameterSearchPath;
 import com.pulumi.snowflake.outputs.GetAccountsAccountParameterServerlessTaskMaxStatementSize;
 import com.pulumi.snowflake.outputs.GetAccountsAccountParameterServerlessTaskMinStatementSize;
+import com.pulumi.snowflake.outputs.GetAccountsAccountParameterServiceCallerTokenValiditySec;
 import com.pulumi.snowflake.outputs.GetAccountsAccountParameterShareRestriction;
 import com.pulumi.snowflake.outputs.GetAccountsAccountParameterSimulatedDataSharingConsumer;
 import com.pulumi.snowflake.outputs.GetAccountsAccountParameterSqlTraceQueryText;
@@ -266,6 +267,7 @@ public final class GetAccountsAccountParameter {
     private List<GetAccountsAccountParameterSearchPath> searchPaths;
     private List<GetAccountsAccountParameterServerlessTaskMaxStatementSize> serverlessTaskMaxStatementSizes;
     private List<GetAccountsAccountParameterServerlessTaskMinStatementSize> serverlessTaskMinStatementSizes;
+    private List<GetAccountsAccountParameterServiceCallerTokenValiditySec> serviceCallerTokenValiditySecs;
     private List<GetAccountsAccountParameterShareRestriction> shareRestrictions;
     private List<GetAccountsAccountParameterSimulatedDataSharingConsumer> simulatedDataSharingConsumers;
     private List<GetAccountsAccountParameterSqlTraceQueryText> sqlTraceQueryTexts;
@@ -636,6 +638,9 @@ public final class GetAccountsAccountParameter {
     public List<GetAccountsAccountParameterServerlessTaskMinStatementSize> serverlessTaskMinStatementSizes() {
         return this.serverlessTaskMinStatementSizes;
     }
+    public List<GetAccountsAccountParameterServiceCallerTokenValiditySec> serviceCallerTokenValiditySecs() {
+        return this.serviceCallerTokenValiditySecs;
+    }
     public List<GetAccountsAccountParameterShareRestriction> shareRestrictions() {
         return this.shareRestrictions;
     }
@@ -854,6 +859,7 @@ public final class GetAccountsAccountParameter {
         private List<GetAccountsAccountParameterSearchPath> searchPaths;
         private List<GetAccountsAccountParameterServerlessTaskMaxStatementSize> serverlessTaskMaxStatementSizes;
         private List<GetAccountsAccountParameterServerlessTaskMinStatementSize> serverlessTaskMinStatementSizes;
+        private List<GetAccountsAccountParameterServiceCallerTokenValiditySec> serviceCallerTokenValiditySecs;
         private List<GetAccountsAccountParameterShareRestriction> shareRestrictions;
         private List<GetAccountsAccountParameterSimulatedDataSharingConsumer> simulatedDataSharingConsumers;
         private List<GetAccountsAccountParameterSqlTraceQueryText> sqlTraceQueryTexts;
@@ -1001,6 +1007,7 @@ public final class GetAccountsAccountParameter {
     	      this.searchPaths = defaults.searchPaths;
     	      this.serverlessTaskMaxStatementSizes = defaults.serverlessTaskMaxStatementSizes;
     	      this.serverlessTaskMinStatementSizes = defaults.serverlessTaskMinStatementSizes;
+    	      this.serviceCallerTokenValiditySecs = defaults.serviceCallerTokenValiditySecs;
     	      this.shareRestrictions = defaults.shareRestrictions;
     	      this.simulatedDataSharingConsumers = defaults.simulatedDataSharingConsumers;
     	      this.sqlTraceQueryTexts = defaults.sqlTraceQueryTexts;
@@ -2268,6 +2275,17 @@ public final class GetAccountsAccountParameter {
             return serverlessTaskMinStatementSizes(List.of(serverlessTaskMinStatementSizes));
         }
         @CustomType.Setter
+        public Builder serviceCallerTokenValiditySecs(List<GetAccountsAccountParameterServiceCallerTokenValiditySec> serviceCallerTokenValiditySecs) {
+            if (serviceCallerTokenValiditySecs == null) {
+              throw new MissingRequiredPropertyException("GetAccountsAccountParameter", "serviceCallerTokenValiditySecs");
+            }
+            this.serviceCallerTokenValiditySecs = serviceCallerTokenValiditySecs;
+            return this;
+        }
+        public Builder serviceCallerTokenValiditySecs(GetAccountsAccountParameterServiceCallerTokenValiditySec... serviceCallerTokenValiditySecs) {
+            return serviceCallerTokenValiditySecs(List.of(serviceCallerTokenValiditySecs));
+        }
+        @CustomType.Setter
         public Builder shareRestrictions(List<GetAccountsAccountParameterShareRestriction> shareRestrictions) {
             if (shareRestrictions == null) {
               throw new MissingRequiredPropertyException("GetAccountsAccountParameter", "shareRestrictions");
@@ -2733,6 +2751,7 @@ public final class GetAccountsAccountParameter {
             _resultValue.searchPaths = searchPaths;
             _resultValue.serverlessTaskMaxStatementSizes = serverlessTaskMaxStatementSizes;
             _resultValue.serverlessTaskMinStatementSizes = serverlessTaskMinStatementSizes;
+            _resultValue.serviceCallerTokenValiditySecs = serviceCallerTokenValiditySecs;
             _resultValue.shareRestrictions = shareRestrictions;
             _resultValue.simulatedDataSharingConsumers = simulatedDataSharingConsumers;
             _resultValue.sqlTraceQueryTexts = sqlTraceQueryTexts;

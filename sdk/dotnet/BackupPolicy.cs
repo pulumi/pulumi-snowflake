@@ -93,7 +93,7 @@ namespace Pulumi.Snowflake
         public Output<string> Database { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+        /// Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
         /// </summary>
         [Output("describeOutputs")]
         public Output<ImmutableArray<Outputs.BackupPolicyDescribeOutput>> DescribeOutputs { get; private set; } = null!;
@@ -129,7 +129,7 @@ namespace Pulumi.Snowflake
         public Output<string> Schema { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+        /// Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
         /// </summary>
         [Output("showOutputs")]
         public Output<ImmutableArray<Outputs.BackupPolicyShowOutput>> ShowOutputs { get; private set; } = null!;
@@ -252,7 +252,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.BackupPolicyDescribeOutputGetArgs>? _describeOutputs;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+        /// Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
         /// </summary>
         public InputList<Inputs.BackupPolicyDescribeOutputGetArgs> DescribeOutputs
         {
@@ -294,7 +294,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.BackupPolicyShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+        /// Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
         /// </summary>
         public InputList<Inputs.BackupPolicyShowOutputGetArgs> ShowOutputs
         {

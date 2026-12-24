@@ -12,7 +12,7 @@ namespace Pulumi.Snowflake
     /// <summary>
     /// &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `PreviewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
     /// 
-    /// Resource used to manage code bundles. For more information, check [code bundle documentation](https://docs.snowflake.com/en/developer-guide/code-bundles/code-bundles).
+    /// Resource used to manage code bundles. For more information, check [code bundle documentation](https://docs.snowflake.com/en/sql-reference/sql/create-code-bundle).
     /// 
     /// ## Example Usage
     /// 
@@ -74,7 +74,7 @@ namespace Pulumi.Snowflake
         public Output<string> Database { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+        /// Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
         /// </summary>
         [Output("describeOutputs")]
         public Output<ImmutableArray<Outputs.CodeBundleDescribeOutput>> DescribeOutputs { get; private set; } = null!;
@@ -104,7 +104,7 @@ namespace Pulumi.Snowflake
         public Output<string> Schema { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+        /// Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
         /// </summary>
         [Output("showOutputs")]
         public Output<ImmutableArray<Outputs.CodeBundleShowOutput>> ShowOutputs { get; private set; } = null!;
@@ -209,7 +209,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.CodeBundleDescribeOutputGetArgs>? _describeOutputs;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+        /// Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
         /// </summary>
         public InputList<Inputs.CodeBundleDescribeOutputGetArgs> DescribeOutputs
         {
@@ -245,7 +245,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.CodeBundleShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+        /// Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
         /// </summary>
         public InputList<Inputs.CodeBundleShowOutputGetArgs> ShowOutputs
         {

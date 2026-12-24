@@ -34,7 +34,7 @@ type StreamOnTable struct {
 	Before StreamOnTableBeforePtrOutput `pulumi:"before"`
 	// Specifies a comment for the stream.
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
-	// (Default: `false`) Retains the access permissions from the original stream when a stream is recreated using the OR REPLACE clause. This is used when the provider detects changes for fields that can not be changed by ALTER. This value will not have any effect during creating a new object with Terraform.
+	// (Default: `false`) Retains the access permissions from the original stream when a stream is recreated using the OR REPLACE clause. This is used when the provider detects changes for fields that can not be changed by ALTER. This value will not have any effect during creating a new object with Terraform. When set to `true`, `COPY GRANTS` is added to the CREATE OR REPLACE statement. When set to `false` explicitly, `IGNORE GRANTS` is added. When not set, neither of them is added and Snowflake applies its default behavior.
 	CopyGrants pulumi.BoolPtrOutput `pulumi:"copyGrants"`
 	// The database in which to create the stream. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringOutput `pulumi:"database"`
@@ -105,7 +105,7 @@ type streamOnTableState struct {
 	Before *StreamOnTableBefore `pulumi:"before"`
 	// Specifies a comment for the stream.
 	Comment *string `pulumi:"comment"`
-	// (Default: `false`) Retains the access permissions from the original stream when a stream is recreated using the OR REPLACE clause. This is used when the provider detects changes for fields that can not be changed by ALTER. This value will not have any effect during creating a new object with Terraform.
+	// (Default: `false`) Retains the access permissions from the original stream when a stream is recreated using the OR REPLACE clause. This is used when the provider detects changes for fields that can not be changed by ALTER. This value will not have any effect during creating a new object with Terraform. When set to `true`, `COPY GRANTS` is added to the CREATE OR REPLACE statement. When set to `false` explicitly, `IGNORE GRANTS` is added. When not set, neither of them is added and Snowflake applies its default behavior.
 	CopyGrants *bool `pulumi:"copyGrants"`
 	// The database in which to create the stream. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database *string `pulumi:"database"`
@@ -138,7 +138,7 @@ type StreamOnTableState struct {
 	Before StreamOnTableBeforePtrInput
 	// Specifies a comment for the stream.
 	Comment pulumi.StringPtrInput
-	// (Default: `false`) Retains the access permissions from the original stream when a stream is recreated using the OR REPLACE clause. This is used when the provider detects changes for fields that can not be changed by ALTER. This value will not have any effect during creating a new object with Terraform.
+	// (Default: `false`) Retains the access permissions from the original stream when a stream is recreated using the OR REPLACE clause. This is used when the provider detects changes for fields that can not be changed by ALTER. This value will not have any effect during creating a new object with Terraform. When set to `true`, `COPY GRANTS` is added to the CREATE OR REPLACE statement. When set to `false` explicitly, `IGNORE GRANTS` is added. When not set, neither of them is added and Snowflake applies its default behavior.
 	CopyGrants pulumi.BoolPtrInput
 	// The database in which to create the stream. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringPtrInput
@@ -181,7 +181,7 @@ type streamOnTableArgs struct {
 	Before *StreamOnTableBefore `pulumi:"before"`
 	// Specifies a comment for the stream.
 	Comment *string `pulumi:"comment"`
-	// (Default: `false`) Retains the access permissions from the original stream when a stream is recreated using the OR REPLACE clause. This is used when the provider detects changes for fields that can not be changed by ALTER. This value will not have any effect during creating a new object with Terraform.
+	// (Default: `false`) Retains the access permissions from the original stream when a stream is recreated using the OR REPLACE clause. This is used when the provider detects changes for fields that can not be changed by ALTER. This value will not have any effect during creating a new object with Terraform. When set to `true`, `COPY GRANTS` is added to the CREATE OR REPLACE statement. When set to `false` explicitly, `IGNORE GRANTS` is added. When not set, neither of them is added and Snowflake applies its default behavior.
 	CopyGrants *bool `pulumi:"copyGrants"`
 	// The database in which to create the stream. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database string `pulumi:"database"`
@@ -205,7 +205,7 @@ type StreamOnTableArgs struct {
 	Before StreamOnTableBeforePtrInput
 	// Specifies a comment for the stream.
 	Comment pulumi.StringPtrInput
-	// (Default: `false`) Retains the access permissions from the original stream when a stream is recreated using the OR REPLACE clause. This is used when the provider detects changes for fields that can not be changed by ALTER. This value will not have any effect during creating a new object with Terraform.
+	// (Default: `false`) Retains the access permissions from the original stream when a stream is recreated using the OR REPLACE clause. This is used when the provider detects changes for fields that can not be changed by ALTER. This value will not have any effect during creating a new object with Terraform. When set to `true`, `COPY GRANTS` is added to the CREATE OR REPLACE statement. When set to `false` explicitly, `IGNORE GRANTS` is added. When not set, neither of them is added and Snowflake applies its default behavior.
 	CopyGrants pulumi.BoolPtrInput
 	// The database in which to create the stream. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringInput
@@ -326,7 +326,7 @@ func (o StreamOnTableOutput) Comment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StreamOnTable) pulumi.StringPtrOutput { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
-// (Default: `false`) Retains the access permissions from the original stream when a stream is recreated using the OR REPLACE clause. This is used when the provider detects changes for fields that can not be changed by ALTER. This value will not have any effect during creating a new object with Terraform.
+// (Default: `false`) Retains the access permissions from the original stream when a stream is recreated using the OR REPLACE clause. This is used when the provider detects changes for fields that can not be changed by ALTER. This value will not have any effect during creating a new object with Terraform. When set to `true`, `COPY GRANTS` is added to the CREATE OR REPLACE statement. When set to `false` explicitly, `IGNORE GRANTS` is added. When not set, neither of them is added and Snowflake applies its default behavior.
 func (o StreamOnTableOutput) CopyGrants() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *StreamOnTable) pulumi.BoolPtrOutput { return v.CopyGrants }).(pulumi.BoolPtrOutput)
 }

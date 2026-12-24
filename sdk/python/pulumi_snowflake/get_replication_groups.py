@@ -79,7 +79,7 @@ def get_replication_groups(in_account: Optional[_builtins.str] = None,
     """
     > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `preview_features_enabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
 
-    Data source used to get details of replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replication_groups`.
+    Data source used to get details of filtered replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replication_groups`.
 
     ## Example Usage
 
@@ -114,7 +114,7 @@ def get_replication_groups_output(in_account: pulumi.Input[Optional[_builtins.st
     """
     > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `preview_features_enabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
 
-    Data source used to get details of replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replication_groups`.
+    Data source used to get details of filtered replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replication_groups`.
 
     ## Example Usage
 

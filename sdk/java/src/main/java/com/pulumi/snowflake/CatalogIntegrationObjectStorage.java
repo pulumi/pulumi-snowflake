@@ -110,14 +110,14 @@ public class CatalogIntegrationObjectStorage extends com.pulumi.resources.Custom
         return Codegen.optional(this.comment);
     }
     /**
-     * Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+     * Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      * 
      */
     @Export(name="describeOutputs", refs={List.class,CatalogIntegrationObjectStorageDescribeOutput.class}, tree="[0,1]")
     private Output<List<CatalogIntegrationObjectStorageDescribeOutput>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+     * @return Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      * 
      */
     public Output<List<CatalogIntegrationObjectStorageDescribeOutput>> describeOutputs() {
@@ -180,14 +180,14 @@ public class CatalogIntegrationObjectStorage extends com.pulumi.resources.Custom
         return Codegen.optional(this.refreshIntervalSeconds);
     }
     /**
-     * Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration object storage.
+     * Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      * 
      */
     @Export(name="showOutputs", refs={List.class,CatalogIntegrationObjectStorageShowOutput.class}, tree="[0,1]")
     private Output<List<CatalogIntegrationObjectStorageShowOutput>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration object storage.
+     * @return Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      * 
      */
     public Output<List<CatalogIntegrationObjectStorageShowOutput>> showOutputs() {

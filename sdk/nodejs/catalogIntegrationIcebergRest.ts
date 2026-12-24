@@ -7,8 +7,6 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * > **Known limitation for SigV4 authentication:** `sigv4_rest_authentication.sigv4_external_id` is not returned by Snowflake, cannot be altered after creation, and is marked as `ForceNew` in the provider. If your configuration specifies this field after import, Terraform may still produce a destroy-before-create plan because the value cannot be populated in state during import and cannot be synced via an in-place update. To avoid recreation after import for `sigv4RestAuthentication` you can omit `sigv4ExternalId` if you don't need to track its changes within the configuration, adjust the state manually for this field, or accept a one-time recreation plan. We plan to address this limitation in a future release; for now, this behavior is expected. See the migration guide for details.
- *
  * > **Note on import behavior** After import, the first `pulumi preview` may show an in-place **update** (not recreation) for write-only authentication secrets that Snowflake does not return: `oauth_rest_authentication.oauth_client_secret` and `bearer_rest_authentication.bearer_token`. Run `pulumi up` once to sync these values into state.
  *
  * Resource used to manage catalog integration objects for Apache Iceberg™ tables managed in a remote catalog that complies with the open source Apache Iceberg™ REST OpenAPI specification. For more information, check [catalog integration documentation](https://docs.snowflake.com/en/sql-reference/sql/create-catalog-integration-rest).
@@ -146,7 +144,7 @@ export class CatalogIntegrationIcebergRest extends pulumi.CustomResource {
      */
     declare public readonly comment: pulumi.Output<string | undefined>;
     /**
-     * Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+     * Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      */
     declare public /*out*/ readonly describeOutputs: pulumi.Output<outputs.CatalogIntegrationIcebergRestDescribeOutput[]>;
     /**
@@ -174,7 +172,7 @@ export class CatalogIntegrationIcebergRest extends pulumi.CustomResource {
      */
     declare public readonly restConfig: pulumi.Output<outputs.CatalogIntegrationIcebergRestRestConfig>;
     /**
-     * Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration iceberg rest.
+     * Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      */
     declare public /*out*/ readonly showOutputs: pulumi.Output<outputs.CatalogIntegrationIcebergRestShowOutput[]>;
     /**
@@ -256,7 +254,7 @@ export interface CatalogIntegrationIcebergRestState {
      */
     comment?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+     * Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      */
     describeOutputs?: pulumi.Input<pulumi.Input<inputs.CatalogIntegrationIcebergRestDescribeOutput>[] | undefined>;
     /**
@@ -284,7 +282,7 @@ export interface CatalogIntegrationIcebergRestState {
      */
     restConfig?: pulumi.Input<inputs.CatalogIntegrationIcebergRestRestConfig | undefined>;
     /**
-     * Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration iceberg rest.
+     * Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      */
     showOutputs?: pulumi.Input<pulumi.Input<inputs.CatalogIntegrationIcebergRestShowOutput>[] | undefined>;
     /**

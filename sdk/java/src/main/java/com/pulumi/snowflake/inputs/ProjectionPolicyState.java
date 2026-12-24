@@ -64,14 +64,14 @@ public final class ProjectionPolicyState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+     * Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
      * 
      */
     @Import(name="describeOutputs")
     private @Nullable Output<List<ProjectionPolicyDescribeOutputArgs>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+     * @return Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
      * 
      */
     public Optional<Output<List<ProjectionPolicyDescribeOutputArgs>>> describeOutputs() {
@@ -124,14 +124,14 @@ public final class ProjectionPolicyState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+     * Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
      * 
      */
     @Import(name="showOutputs")
     private @Nullable Output<List<ProjectionPolicyShowOutputArgs>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+     * @return Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
      * 
      */
     public Optional<Output<List<ProjectionPolicyShowOutputArgs>>> showOutputs() {
@@ -233,7 +233,7 @@ public final class ProjectionPolicyState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+         * @param describeOutputs Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class ProjectionPolicyState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+         * @param describeOutputs Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class ProjectionPolicyState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+         * @param describeOutputs Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class ProjectionPolicyState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+         * @param showOutputs Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
          * 
          * @return builder
          * 
@@ -338,7 +338,7 @@ public final class ProjectionPolicyState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+         * @param showOutputs Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
          * 
          * @return builder
          * 
@@ -348,7 +348,7 @@ public final class ProjectionPolicyState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+         * @param showOutputs Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
          * 
          * @return builder
          * 

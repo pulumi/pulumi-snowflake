@@ -5,10 +5,9 @@ package com.pulumi.snowflake.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 
 public final class TableColumnDefaultArgs extends com.pulumi.resources.ResourceArgs {
@@ -16,56 +15,24 @@ public final class TableColumnDefaultArgs extends com.pulumi.resources.ResourceA
     public static final TableColumnDefaultArgs Empty = new TableColumnDefaultArgs();
 
     /**
-     * The default constant value for the column
+     * The default value as a SQL expression, sent unchanged as `DEFAULT &lt;expression&gt;`. Quote string literals, for example `&#39;pending&#39;`. An empty string (`&#34;&#34;`) is an empty string default: it is sent as `&#39;&#39;`, and Snowflake returns it as `&#39;&#39;`, so `&#34;&#34;` and `&#34;&#39;&#39;&#34;` show no difference. Use `&lt;sequence&gt;.NEXTVAL` for a sequence, for example `&#34;${snowflake_sequence.example.fully_qualified_name}.NEXTVAL&#34;`.
      * 
      */
-    @Import(name="constant")
-    private @Nullable Output<String> constant;
+    @Import(name="expression", required=true)
+    private Output<String> expression;
 
     /**
-     * @return The default constant value for the column
+     * @return The default value as a SQL expression, sent unchanged as `DEFAULT &lt;expression&gt;`. Quote string literals, for example `&#39;pending&#39;`. An empty string (`&#34;&#34;`) is an empty string default: it is sent as `&#39;&#39;`, and Snowflake returns it as `&#39;&#39;`, so `&#34;&#34;` and `&#34;&#39;&#39;&#34;` show no difference. Use `&lt;sequence&gt;.NEXTVAL` for a sequence, for example `&#34;${snowflake_sequence.example.fully_qualified_name}.NEXTVAL&#34;`.
      * 
      */
-    public Optional<Output<String>> constant() {
-        return Optional.ofNullable(this.constant);
-    }
-
-    /**
-     * The default expression value for the column
-     * 
-     */
-    @Import(name="expression")
-    private @Nullable Output<String> expression;
-
-    /**
-     * @return The default expression value for the column
-     * 
-     */
-    public Optional<Output<String>> expression() {
-        return Optional.ofNullable(this.expression);
-    }
-
-    /**
-     * The default sequence to use for the column
-     * 
-     */
-    @Import(name="sequence")
-    private @Nullable Output<String> sequence;
-
-    /**
-     * @return The default sequence to use for the column
-     * 
-     */
-    public Optional<Output<String>> sequence() {
-        return Optional.ofNullable(this.sequence);
+    public Output<String> expression() {
+        return this.expression;
     }
 
     private TableColumnDefaultArgs() {}
 
     private TableColumnDefaultArgs(TableColumnDefaultArgs $) {
-        this.constant = $.constant;
         this.expression = $.expression;
-        this.sequence = $.sequence;
     }
 
     public static Builder builder() {
@@ -87,39 +54,18 @@ public final class TableColumnDefaultArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param constant The default constant value for the column
+         * @param expression The default value as a SQL expression, sent unchanged as `DEFAULT &lt;expression&gt;`. Quote string literals, for example `&#39;pending&#39;`. An empty string (`&#34;&#34;`) is an empty string default: it is sent as `&#39;&#39;`, and Snowflake returns it as `&#39;&#39;`, so `&#34;&#34;` and `&#34;&#39;&#39;&#34;` show no difference. Use `&lt;sequence&gt;.NEXTVAL` for a sequence, for example `&#34;${snowflake_sequence.example.fully_qualified_name}.NEXTVAL&#34;`.
          * 
          * @return builder
          * 
          */
-        public Builder constant(@Nullable Output<String> constant) {
-            $.constant = constant;
-            return this;
-        }
-
-        /**
-         * @param constant The default constant value for the column
-         * 
-         * @return builder
-         * 
-         */
-        public Builder constant(String constant) {
-            return constant(Output.of(constant));
-        }
-
-        /**
-         * @param expression The default expression value for the column
-         * 
-         * @return builder
-         * 
-         */
-        public Builder expression(@Nullable Output<String> expression) {
+        public Builder expression(Output<String> expression) {
             $.expression = expression;
             return this;
         }
 
         /**
-         * @param expression The default expression value for the column
+         * @param expression The default value as a SQL expression, sent unchanged as `DEFAULT &lt;expression&gt;`. Quote string literals, for example `&#39;pending&#39;`. An empty string (`&#34;&#34;`) is an empty string default: it is sent as `&#39;&#39;`, and Snowflake returns it as `&#39;&#39;`, so `&#34;&#34;` and `&#34;&#39;&#39;&#34;` show no difference. Use `&lt;sequence&gt;.NEXTVAL` for a sequence, for example `&#34;${snowflake_sequence.example.fully_qualified_name}.NEXTVAL&#34;`.
          * 
          * @return builder
          * 
@@ -128,28 +74,10 @@ public final class TableColumnDefaultArgs extends com.pulumi.resources.ResourceA
             return expression(Output.of(expression));
         }
 
-        /**
-         * @param sequence The default sequence to use for the column
-         * 
-         * @return builder
-         * 
-         */
-        public Builder sequence(@Nullable Output<String> sequence) {
-            $.sequence = sequence;
-            return this;
-        }
-
-        /**
-         * @param sequence The default sequence to use for the column
-         * 
-         * @return builder
-         * 
-         */
-        public Builder sequence(String sequence) {
-            return sequence(Output.of(sequence));
-        }
-
         public TableColumnDefaultArgs build() {
+            if ($.expression == null) {
+                throw new MissingRequiredPropertyException("TableColumnDefaultArgs", "expression");
+            }
             return $;
         }
     }

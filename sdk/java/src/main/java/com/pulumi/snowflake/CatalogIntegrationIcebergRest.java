@@ -24,8 +24,6 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * &gt; **Known limitation for SigV4 authentication:** `sigv4_rest_authentication.sigv4_external_id` is not returned by Snowflake, cannot be altered after creation, and is marked as `ForceNew` in the provider. If your configuration specifies this field after import, Terraform may still produce a destroy-before-create plan because the value cannot be populated in state during import and cannot be synced via an in-place update. To avoid recreation after import for `sigv4RestAuthentication` you can omit `sigv4ExternalId` if you don&#39;t need to track its changes within the configuration, adjust the state manually for this field, or accept a one-time recreation plan. We plan to address this limitation in a future release; for now, this behavior is expected. See the migration guide for details.
- * 
  * &gt; **Note on import behavior** After import, the first `pulumi preview` may show an in-place **update** (not recreation) for write-only authentication secrets that Snowflake does not return: `oauth_rest_authentication.oauth_client_secret` and `bearer_rest_authentication.bearer_token`. Run `pulumi up` once to sync these values into state.
  * 
  * Resource used to manage catalog integration objects for Apache Iceberg™ tables managed in a remote catalog that complies with the open source Apache Iceberg™ REST OpenAPI specification. For more information, check [catalog integration documentation](https://docs.snowflake.com/en/sql-reference/sql/create-catalog-integration-rest).
@@ -196,14 +194,14 @@ public class CatalogIntegrationIcebergRest extends com.pulumi.resources.CustomRe
         return Codegen.optional(this.comment);
     }
     /**
-     * Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+     * Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      * 
      */
     @Export(name="describeOutputs", refs={List.class,CatalogIntegrationIcebergRestDescribeOutput.class}, tree="[0,1]")
     private Output<List<CatalogIntegrationIcebergRestDescribeOutput>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+     * @return Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      * 
      */
     public Output<List<CatalogIntegrationIcebergRestDescribeOutput>> describeOutputs() {
@@ -294,14 +292,14 @@ public class CatalogIntegrationIcebergRest extends com.pulumi.resources.CustomRe
         return this.restConfig;
     }
     /**
-     * Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration iceberg rest.
+     * Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      * 
      */
     @Export(name="showOutputs", refs={List.class,CatalogIntegrationIcebergRestShowOutput.class}, tree="[0,1]")
     private Output<List<CatalogIntegrationIcebergRestShowOutput>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration iceberg rest.
+     * @return Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      * 
      */
     public Output<List<CatalogIntegrationIcebergRestShowOutput>> showOutputs() {

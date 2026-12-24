@@ -45,7 +45,7 @@ class GetCatalogIntegrationsResult:
     @pulumi.getter(name="catalogIntegrations")
     def catalog_integrations(self) -> Sequence['outputs.GetCatalogIntegrationsCatalogIntegrationResult']:
         """
-        Holds the aggregated output of all catalog integrations details queries.
+        Holds the aggregated output of all catalog integration details queries.
         """
         return pulumi.get(self, "catalog_integrations")
 
@@ -69,7 +69,7 @@ class GetCatalogIntegrationsResult:
     @pulumi.getter(name="withDescribe")
     def with_describe(self) -> Optional[_builtins.bool]:
         """
-        (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+        (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the describe_output field. By default this value is set to true.
         """
         return pulumi.get(self, "with_describe")
 
@@ -94,7 +94,7 @@ def get_catalog_integrations(like: Optional[_builtins.str] = None,
 
 
     :param _builtins.str like: Filters the output with **case-insensitive** pattern, with support for SQL wildcard characters (`%` and `_`).
-    :param _builtins.bool with_describe: (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+    :param _builtins.bool with_describe: (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the describe_output field. By default this value is set to true.
     """
     __args__ = dict()
     __args__['like'] = like
@@ -115,7 +115,7 @@ def get_catalog_integrations_output(like: pulumi.Input[Optional[_builtins.str]] 
 
 
     :param _builtins.str like: Filters the output with **case-insensitive** pattern, with support for SQL wildcard characters (`%` and `_`).
-    :param _builtins.bool with_describe: (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+    :param _builtins.bool with_describe: (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the describe_output field. By default this value is set to true.
     """
     __args__ = dict()
     __args__['like'] = like

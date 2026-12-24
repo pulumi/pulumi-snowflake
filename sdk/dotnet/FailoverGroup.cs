@@ -12,6 +12,8 @@ namespace Pulumi.Snowflake
     /// <summary>
     /// &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `PreviewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
     /// 
+    /// Resource used to manage failover groups in the source account. To manage a failover group in a target account, use `snowflake.FailoverGroupSecondary`. For more information, check [failover group documentation](https://docs.snowflake.com/en/sql-reference/sql/create-failover-group).
+    /// 
     /// ## Example Usage
     /// 
     /// &gt; **Note** Instead of using fully_qualified_name, you can reference objects managed outside Terraform by constructing a correct ID, consult identifiers guide.
@@ -25,98 +27,124 @@ namespace Pulumi.Snowflake
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var db = new Snowflake.Database("db", new()
+    ///     //# Minimal
+    ///     var basic = new Snowflake.FailoverGroup("basic", new()
     ///     {
-    ///         Name = "db1",
-    ///     });
-    /// 
-    ///     var sourceFailoverGroup = new Snowflake.FailoverGroup("source_failover_group", new()
-    ///     {
-    ///         Name = "FG1",
+    ///         Name = "failover_group_name",
     ///         ObjectTypes = new[]
     ///         {
-    ///             "WAREHOUSES",
     ///             "DATABASES",
-    ///             "INTEGRATIONS",
-    ///             "ROLES",
     ///         },
     ///         AllowedAccounts = new[]
     ///         {
-    ///             "&lt;org_name&gt;.&lt;target_account_name1&gt;",
-    ///             "&lt;org_name&gt;.&lt;target_account_name2&gt;",
+    ///             "\"&lt;organization_name&gt;\".\"&lt;account_name&gt;\"",
     ///         },
     ///         AllowedDatabases = new[]
     ///         {
-    ///             db.Name,
-    ///         },
-    ///         AllowedIntegrationTypes = new[]
-    ///         {
-    ///             "SECURITY INTEGRATIONS",
-    ///         },
-    ///         ReplicationSchedule = new Snowflake.Inputs.FailoverGroupReplicationScheduleArgs
-    ///         {
-    ///             Cron = new Snowflake.Inputs.FailoverGroupReplicationScheduleCronArgs
-    ///             {
-    ///                 Expression = "0 0 10-20 * TUE,THU",
-    ///                 TimeZone = "UTC",
-    ///             },
+    ///             example.FullyQualifiedName,
     ///         },
     ///     });
     /// 
-    ///     var targetFailoverGroup = new Snowflake.FailoverGroup("target_failover_group", new()
+    ///     //# Complete
+    ///     var complete = new Snowflake.FailoverGroup("complete", new()
     ///     {
-    ///         Name = "FG1",
-    ///         FromReplica = new Snowflake.Inputs.FailoverGroupFromReplicaArgs
+    ///         Name = "failover_group_name",
+    ///         ObjectTypes = new[]
     ///         {
-    ///             OrganizationName = "...",
-    ///             SourceAccountName = "...",
-    ///             Name = sourceFailoverGroup.Name,
+    ///             "DATABASES",
+    ///             "ROLES",
+    ///             "EXTERNAL VOLUMES",
+    ///             "SHARES",
+    ///             "INTEGRATIONS",
     ///         },
+    ///         AllowedAccounts = new[]
+    ///         {
+    ///             "\"&lt;organization_name&gt;\".\"&lt;account_name&gt;\"",
+    ///         },
+    ///         AllowedDatabases = new[]
+    ///         {
+    ///             example.FullyQualifiedName,
+    ///         },
+    ///         AllowedExternalVolumes = new[]
+    ///         {
+    ///             exampleSnowflakeExternalVolume.FullyQualifiedName,
+    ///         },
+    ///         AllowedShares = new[]
+    ///         {
+    ///             exampleSnowflakeShare.FullyQualifiedName,
+    ///         },
+    ///         AllowedIntegrationTypes = new[]
+    ///         {
+    ///             "API INTEGRATIONS",
+    ///             "EXTERNAL ACCESS INTEGRATIONS",
+    ///             "NOTIFICATION INTEGRATIONS",
+    ///             "SECURITY INTEGRATIONS",
+    ///             "STORAGE INTEGRATIONS",
+    ///         },
+    ///         IgnoreEditionCheck = true,
+    ///         ReplicationSchedule = "10 MINUTE",
+    ///         OptimizedRefresh = true,
+    ///         ErrorIntegration = exampleSnowflakeNotificationIntegration.FullyQualifiedName,
+    ///         Comment = "My failover group",
     ///     });
     /// 
     /// });
     /// ```
+    /// 
+    /// &gt; **Note** When this failover group is no longer primary, Terraform recreates it as a primary group. Snowflake adds the source account to every failover group, and this resource leaves it out of `AllowedAccounts`: list only the target accounts. A failover group that was created in the target account with `FromReplica` is managed by `snowflake.FailoverGroupSecondary` now. Moving the object is a manual state migration. See resource migration.
     /// 
     /// &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
     /// 
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import snowflake:index/failoverGroup:FailoverGroup example 'fg1'
+    /// $ pulumi import snowflake:index/failoverGroup:FailoverGroup example '"&lt;failover_group_name&gt;"'
     /// ```
     /// </summary>
     [SnowflakeResourceType("snowflake:index/failoverGroup:FailoverGroup")]
     public partial class FailoverGroup : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `&lt;org_name&gt;.&lt;target_account_name&gt;`. This value is case-sensitive.
+        /// Target accounts, in the form `&lt;organization_name&gt;.&lt;account_name&gt;`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
         /// </summary>
         [Output("allowedAccounts")]
         public Output<ImmutableArray<string>> AllowedAccounts { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
+        /// Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
         /// </summary>
         [Output("allowedDatabases")]
         public Output<ImmutableArray<string>> AllowedDatabases { get; private set; } = null!;
 
         /// <summary>
-        /// Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: "SECURITY INTEGRATIONS", "API INTEGRATIONS", "STORAGE INTEGRATIONS", "EXTERNAL ACCESS INTEGRATIONS", "NOTIFICATION INTEGRATIONS"
+        /// External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+        /// </summary>
+        [Output("allowedExternalVolumes")]
+        public Output<ImmutableArray<string>> AllowedExternalVolumes { get; private set; } = null!;
+
+        /// <summary>
+        /// Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
         /// </summary>
         [Output("allowedIntegrationTypes")]
         public Output<ImmutableArray<string>> AllowedIntegrationTypes { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
+        /// Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
         /// </summary>
         [Output("allowedShares")]
         public Output<ImmutableArray<string>> AllowedShares { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the name of the replica to use as the source for the failover group.
+        /// Comment for the failover group.
         /// </summary>
-        [Output("fromReplica")]
-        public Output<Outputs.FailoverGroupFromReplica?> FromReplica { get; private set; } = null!;
+        [Output("comment")]
+        public Output<string?> Comment { get; private set; } = null!;
+
+        /// <summary>
+        /// Notification integration that receives refresh error notifications.
+        /// </summary>
+        [Output("errorIntegration")]
+        public Output<string?> ErrorIntegration { get; private set; } = null!;
 
         /// <summary>
         /// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
@@ -125,40 +153,58 @@ namespace Pulumi.Snowflake
         public Output<string> FullyQualifiedName { get; private set; } = null!;
 
         /// <summary>
-        /// (Default: `False`) Allows replicating objects to accounts on lower editions.
+        /// Allows replicating objects to accounts on lower editions.
         /// </summary>
         [Output("ignoreEditionCheck")]
         public Output<bool?> IgnoreEditionCheck { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the identifier for the failover group. The identifier must start with an alphabetic character and cannot contain spaces or special characters unless the identifier string is enclosed in double quotes (e.g. "My object"). Identifiers enclosed in double quotes are also case-sensitive.
+        /// Indicates if the failover group is primary. When Terraform detects that the primary status changed outside of Terraform, the resource is recreated.
+        /// </summary>
+        [Output("isPrimary")]
+        public Output<bool> IsPrimary { get; private set; } = null!;
+
+        /// <summary>
+        /// Specifies the identifier for the failover group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: "ACCOUNT PARAMETERS", "DATABASES", "INTEGRATIONS", "NETWORK POLICIES", "RESOURCE MONITORS", "ROLES", "SHARES", "USERS", "WAREHOUSES"
+        /// Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
         /// </summary>
         [Output("objectTypes")]
         public Output<ImmutableArray<string>> ObjectTypes { get; private set; } = null!;
 
         /// <summary>
-        /// (Default: `False`) Specifies whether the failover group uses Optimized Refresh. Can be set on the primary failover group only. When true, a replication*schedule with an interval of 6 hours or less is required (Snowflake recommends 10 MINUTE or less). Do not set when rpo*assurance is true. Default: false.
+        /// Specifies whether the failover group uses Optimized Refresh. Set on the primary failover group only. When true, a `ReplicationSchedule` with an interval of 6 hours or less is required (Snowflake recommends `10 MINUTE` or less). Cannot be set together with `RpoAssurance`.
         /// </summary>
         [Output("optimizedRefresh")]
         public Output<bool?> OptimizedRefresh { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the schedule for refreshing secondary failover groups.
+        /// Enables the read-only mode of a primary failover group. Snowflake rejects changes to `ObjectTypes`, `AllowedDatabases`, `AllowedExternalVolumes`, `AllowedShares` and `AllowedIntegrationTypes` in this mode, so set it to false (or remove it) before changing them. With the `FAILOVER_GROUP_READ_ONLY_AUTO_SWITCH` experiment listed in `ExperimentalFeaturesEnabled` in the provider block, the provider leaves the read-only mode and enters it again around these changes.
         /// </summary>
-        [Output("replicationSchedule")]
-        public Output<Outputs.FailoverGroupReplicationSchedule?> ReplicationSchedule { get; private set; } = null!;
+        [Output("readOnly")]
+        public Output<bool?> ReadOnly { get; private set; } = null!;
 
         /// <summary>
-        /// (Default: `False`) Specifies whether the failover group uses RPO Assurance. Can be set on the primary failover group only. Cannot be set with replication*schedule (unset the schedule first). Enables Optimized Refresh automatically; do not also set optimized*refresh. Default: false.
+        /// Schedule for refreshing secondary failover groups. An interval (`&lt;num&gt; MINUTE`) or `USING CRON &lt;expr&gt; &lt;time_zone&gt;`. Remove the attribute to unset the schedule.
+        /// </summary>
+        [Output("replicationSchedule")]
+        public Output<string?> ReplicationSchedule { get; private set; } = null!;
+
+        /// <summary>
+        /// Specifies whether the failover group uses RPO Assurance. Set on the primary failover group only. Needs no replication schedule, enables Optimized Refresh automatically, and cannot be set together with `OptimizedRefresh`.
         /// </summary>
         [Output("rpoAssurance")]
         public Output<bool?> RpoAssurance { get; private set; } = null!;
+
+        /// <summary>
+        /// Holds the output of `SHOW FAILOVER GROUPS` for the given failover group.
+        /// </summary>
+        [Output("showOutputs")]
+        public Output<ImmutableArray<Outputs.FailoverGroupShowOutput>> ShowOutputs { get; private set; } = null!;
 
 
         /// <summary>
@@ -168,7 +214,7 @@ namespace Pulumi.Snowflake
         /// <param name="name">The unique name of the resource</param>
         /// <param name="args">The arguments used to populate this resource's properties</param>
         /// <param name="options">A bag of options that control this resource's behavior</param>
-        public FailoverGroup(string name, FailoverGroupArgs? args = null, CustomResourceOptions? options = null)
+        public FailoverGroup(string name, FailoverGroupArgs args, CustomResourceOptions? options = null)
             : base("snowflake:index/failoverGroup:FailoverGroup", name, args ?? new FailoverGroupArgs(), MakeResourceOptions(options, ""))
         {
         }
@@ -206,11 +252,11 @@ namespace Pulumi.Snowflake
 
     public sealed class FailoverGroupArgs : global::Pulumi.ResourceArgs
     {
-        [Input("allowedAccounts")]
+        [Input("allowedAccounts", required: true)]
         private InputList<string>? _allowedAccounts;
 
         /// <summary>
-        /// Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `&lt;org_name&gt;.&lt;target_account_name&gt;`. This value is case-sensitive.
+        /// Target accounts, in the form `&lt;organization_name&gt;.&lt;account_name&gt;`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
         /// </summary>
         public InputList<string> AllowedAccounts
         {
@@ -222,7 +268,7 @@ namespace Pulumi.Snowflake
         private InputList<string>? _allowedDatabases;
 
         /// <summary>
-        /// Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
+        /// Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
         /// </summary>
         public InputList<string> AllowedDatabases
         {
@@ -230,11 +276,23 @@ namespace Pulumi.Snowflake
             set => _allowedDatabases = value;
         }
 
+        [Input("allowedExternalVolumes")]
+        private InputList<string>? _allowedExternalVolumes;
+
+        /// <summary>
+        /// External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+        /// </summary>
+        public InputList<string> AllowedExternalVolumes
+        {
+            get => _allowedExternalVolumes ?? (_allowedExternalVolumes = new InputList<string>());
+            set => _allowedExternalVolumes = value;
+        }
+
         [Input("allowedIntegrationTypes")]
         private InputList<string>? _allowedIntegrationTypes;
 
         /// <summary>
-        /// Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: "SECURITY INTEGRATIONS", "API INTEGRATIONS", "STORAGE INTEGRATIONS", "EXTERNAL ACCESS INTEGRATIONS", "NOTIFICATION INTEGRATIONS"
+        /// Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
         /// </summary>
         public InputList<string> AllowedIntegrationTypes
         {
@@ -246,7 +304,7 @@ namespace Pulumi.Snowflake
         private InputList<string>? _allowedShares;
 
         /// <summary>
-        /// Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
+        /// Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
         /// </summary>
         public InputList<string> AllowedShares
         {
@@ -255,28 +313,34 @@ namespace Pulumi.Snowflake
         }
 
         /// <summary>
-        /// Specifies the name of the replica to use as the source for the failover group.
+        /// Comment for the failover group.
         /// </summary>
-        [Input("fromReplica")]
-        public Input<Inputs.FailoverGroupFromReplicaArgs>? FromReplica { get; set; }
+        [Input("comment")]
+        public Input<string>? Comment { get; set; }
 
         /// <summary>
-        /// (Default: `False`) Allows replicating objects to accounts on lower editions.
+        /// Notification integration that receives refresh error notifications.
+        /// </summary>
+        [Input("errorIntegration")]
+        public Input<string>? ErrorIntegration { get; set; }
+
+        /// <summary>
+        /// Allows replicating objects to accounts on lower editions.
         /// </summary>
         [Input("ignoreEditionCheck")]
         public Input<bool>? IgnoreEditionCheck { get; set; }
 
         /// <summary>
-        /// Specifies the identifier for the failover group. The identifier must start with an alphabetic character and cannot contain spaces or special characters unless the identifier string is enclosed in double quotes (e.g. "My object"). Identifiers enclosed in double quotes are also case-sensitive.
+        /// Specifies the identifier for the failover group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
-        [Input("objectTypes")]
+        [Input("objectTypes", required: true)]
         private InputList<string>? _objectTypes;
 
         /// <summary>
-        /// Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: "ACCOUNT PARAMETERS", "DATABASES", "INTEGRATIONS", "NETWORK POLICIES", "RESOURCE MONITORS", "ROLES", "SHARES", "USERS", "WAREHOUSES"
+        /// Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
         /// </summary>
         public InputList<string> ObjectTypes
         {
@@ -285,19 +349,25 @@ namespace Pulumi.Snowflake
         }
 
         /// <summary>
-        /// (Default: `False`) Specifies whether the failover group uses Optimized Refresh. Can be set on the primary failover group only. When true, a replication*schedule with an interval of 6 hours or less is required (Snowflake recommends 10 MINUTE or less). Do not set when rpo*assurance is true. Default: false.
+        /// Specifies whether the failover group uses Optimized Refresh. Set on the primary failover group only. When true, a `ReplicationSchedule` with an interval of 6 hours or less is required (Snowflake recommends `10 MINUTE` or less). Cannot be set together with `RpoAssurance`.
         /// </summary>
         [Input("optimizedRefresh")]
         public Input<bool>? OptimizedRefresh { get; set; }
 
         /// <summary>
-        /// Specifies the schedule for refreshing secondary failover groups.
+        /// Enables the read-only mode of a primary failover group. Snowflake rejects changes to `ObjectTypes`, `AllowedDatabases`, `AllowedExternalVolumes`, `AllowedShares` and `AllowedIntegrationTypes` in this mode, so set it to false (or remove it) before changing them. With the `FAILOVER_GROUP_READ_ONLY_AUTO_SWITCH` experiment listed in `ExperimentalFeaturesEnabled` in the provider block, the provider leaves the read-only mode and enters it again around these changes.
         /// </summary>
-        [Input("replicationSchedule")]
-        public Input<Inputs.FailoverGroupReplicationScheduleArgs>? ReplicationSchedule { get; set; }
+        [Input("readOnly")]
+        public Input<bool>? ReadOnly { get; set; }
 
         /// <summary>
-        /// (Default: `False`) Specifies whether the failover group uses RPO Assurance. Can be set on the primary failover group only. Cannot be set with replication*schedule (unset the schedule first). Enables Optimized Refresh automatically; do not also set optimized*refresh. Default: false.
+        /// Schedule for refreshing secondary failover groups. An interval (`&lt;num&gt; MINUTE`) or `USING CRON &lt;expr&gt; &lt;time_zone&gt;`. Remove the attribute to unset the schedule.
+        /// </summary>
+        [Input("replicationSchedule")]
+        public Input<string>? ReplicationSchedule { get; set; }
+
+        /// <summary>
+        /// Specifies whether the failover group uses RPO Assurance. Set on the primary failover group only. Needs no replication schedule, enables Optimized Refresh automatically, and cannot be set together with `OptimizedRefresh`.
         /// </summary>
         [Input("rpoAssurance")]
         public Input<bool>? RpoAssurance { get; set; }
@@ -314,7 +384,7 @@ namespace Pulumi.Snowflake
         private InputList<string>? _allowedAccounts;
 
         /// <summary>
-        /// Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `&lt;org_name&gt;.&lt;target_account_name&gt;`. This value is case-sensitive.
+        /// Target accounts, in the form `&lt;organization_name&gt;.&lt;account_name&gt;`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
         /// </summary>
         public InputList<string> AllowedAccounts
         {
@@ -326,7 +396,7 @@ namespace Pulumi.Snowflake
         private InputList<string>? _allowedDatabases;
 
         /// <summary>
-        /// Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
+        /// Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
         /// </summary>
         public InputList<string> AllowedDatabases
         {
@@ -334,11 +404,23 @@ namespace Pulumi.Snowflake
             set => _allowedDatabases = value;
         }
 
+        [Input("allowedExternalVolumes")]
+        private InputList<string>? _allowedExternalVolumes;
+
+        /// <summary>
+        /// External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+        /// </summary>
+        public InputList<string> AllowedExternalVolumes
+        {
+            get => _allowedExternalVolumes ?? (_allowedExternalVolumes = new InputList<string>());
+            set => _allowedExternalVolumes = value;
+        }
+
         [Input("allowedIntegrationTypes")]
         private InputList<string>? _allowedIntegrationTypes;
 
         /// <summary>
-        /// Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: "SECURITY INTEGRATIONS", "API INTEGRATIONS", "STORAGE INTEGRATIONS", "EXTERNAL ACCESS INTEGRATIONS", "NOTIFICATION INTEGRATIONS"
+        /// Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
         /// </summary>
         public InputList<string> AllowedIntegrationTypes
         {
@@ -350,7 +432,7 @@ namespace Pulumi.Snowflake
         private InputList<string>? _allowedShares;
 
         /// <summary>
-        /// Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
+        /// Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
         /// </summary>
         public InputList<string> AllowedShares
         {
@@ -359,10 +441,16 @@ namespace Pulumi.Snowflake
         }
 
         /// <summary>
-        /// Specifies the name of the replica to use as the source for the failover group.
+        /// Comment for the failover group.
         /// </summary>
-        [Input("fromReplica")]
-        public Input<Inputs.FailoverGroupFromReplicaGetArgs>? FromReplica { get; set; }
+        [Input("comment")]
+        public Input<string>? Comment { get; set; }
+
+        /// <summary>
+        /// Notification integration that receives refresh error notifications.
+        /// </summary>
+        [Input("errorIntegration")]
+        public Input<string>? ErrorIntegration { get; set; }
 
         /// <summary>
         /// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
@@ -371,13 +459,19 @@ namespace Pulumi.Snowflake
         public Input<string>? FullyQualifiedName { get; set; }
 
         /// <summary>
-        /// (Default: `False`) Allows replicating objects to accounts on lower editions.
+        /// Allows replicating objects to accounts on lower editions.
         /// </summary>
         [Input("ignoreEditionCheck")]
         public Input<bool>? IgnoreEditionCheck { get; set; }
 
         /// <summary>
-        /// Specifies the identifier for the failover group. The identifier must start with an alphabetic character and cannot contain spaces or special characters unless the identifier string is enclosed in double quotes (e.g. "My object"). Identifiers enclosed in double quotes are also case-sensitive.
+        /// Indicates if the failover group is primary. When Terraform detects that the primary status changed outside of Terraform, the resource is recreated.
+        /// </summary>
+        [Input("isPrimary")]
+        public Input<bool>? IsPrimary { get; set; }
+
+        /// <summary>
+        /// Specifies the identifier for the failover group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -386,7 +480,7 @@ namespace Pulumi.Snowflake
         private InputList<string>? _objectTypes;
 
         /// <summary>
-        /// Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: "ACCOUNT PARAMETERS", "DATABASES", "INTEGRATIONS", "NETWORK POLICIES", "RESOURCE MONITORS", "ROLES", "SHARES", "USERS", "WAREHOUSES"
+        /// Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
         /// </summary>
         public InputList<string> ObjectTypes
         {
@@ -395,22 +489,40 @@ namespace Pulumi.Snowflake
         }
 
         /// <summary>
-        /// (Default: `False`) Specifies whether the failover group uses Optimized Refresh. Can be set on the primary failover group only. When true, a replication*schedule with an interval of 6 hours or less is required (Snowflake recommends 10 MINUTE or less). Do not set when rpo*assurance is true. Default: false.
+        /// Specifies whether the failover group uses Optimized Refresh. Set on the primary failover group only. When true, a `ReplicationSchedule` with an interval of 6 hours or less is required (Snowflake recommends `10 MINUTE` or less). Cannot be set together with `RpoAssurance`.
         /// </summary>
         [Input("optimizedRefresh")]
         public Input<bool>? OptimizedRefresh { get; set; }
 
         /// <summary>
-        /// Specifies the schedule for refreshing secondary failover groups.
+        /// Enables the read-only mode of a primary failover group. Snowflake rejects changes to `ObjectTypes`, `AllowedDatabases`, `AllowedExternalVolumes`, `AllowedShares` and `AllowedIntegrationTypes` in this mode, so set it to false (or remove it) before changing them. With the `FAILOVER_GROUP_READ_ONLY_AUTO_SWITCH` experiment listed in `ExperimentalFeaturesEnabled` in the provider block, the provider leaves the read-only mode and enters it again around these changes.
         /// </summary>
-        [Input("replicationSchedule")]
-        public Input<Inputs.FailoverGroupReplicationScheduleGetArgs>? ReplicationSchedule { get; set; }
+        [Input("readOnly")]
+        public Input<bool>? ReadOnly { get; set; }
 
         /// <summary>
-        /// (Default: `False`) Specifies whether the failover group uses RPO Assurance. Can be set on the primary failover group only. Cannot be set with replication*schedule (unset the schedule first). Enables Optimized Refresh automatically; do not also set optimized*refresh. Default: false.
+        /// Schedule for refreshing secondary failover groups. An interval (`&lt;num&gt; MINUTE`) or `USING CRON &lt;expr&gt; &lt;time_zone&gt;`. Remove the attribute to unset the schedule.
+        /// </summary>
+        [Input("replicationSchedule")]
+        public Input<string>? ReplicationSchedule { get; set; }
+
+        /// <summary>
+        /// Specifies whether the failover group uses RPO Assurance. Set on the primary failover group only. Needs no replication schedule, enables Optimized Refresh automatically, and cannot be set together with `OptimizedRefresh`.
         /// </summary>
         [Input("rpoAssurance")]
         public Input<bool>? RpoAssurance { get; set; }
+
+        [Input("showOutputs")]
+        private InputList<Inputs.FailoverGroupShowOutputGetArgs>? _showOutputs;
+
+        /// <summary>
+        /// Holds the output of `SHOW FAILOVER GROUPS` for the given failover group.
+        /// </summary>
+        public InputList<Inputs.FailoverGroupShowOutputGetArgs> ShowOutputs
+        {
+            get => _showOutputs ?? (_showOutputs = new InputList<Inputs.FailoverGroupShowOutputGetArgs>());
+            set => _showOutputs = value;
+        }
 
         public FailoverGroupState()
         {

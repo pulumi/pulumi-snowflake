@@ -13,15 +13,19 @@ namespace Pulumi.Snowflake.Outputs
     [OutputType]
     public sealed class GetCatalogIntegrationsCatalogIntegrationDescribeOutputSigv4RestAuthenticationResult
     {
+        public readonly string Sigv4ExternalId;
         public readonly string Sigv4IamRole;
         public readonly string Sigv4SigningRegion;
 
         [OutputConstructor]
         private GetCatalogIntegrationsCatalogIntegrationDescribeOutputSigv4RestAuthenticationResult(
+            string sigv4ExternalId,
+
             string sigv4IamRole,
 
             string sigv4SigningRegion)
         {
+            Sigv4ExternalId = sigv4ExternalId;
             Sigv4IamRole = sigv4IamRole;
             Sigv4SigningRegion = sigv4SigningRegion;
         }

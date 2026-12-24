@@ -22,14 +22,20 @@ public final class GetTablesTableShowOutput {
     private String databaseName;
     private String droppedOn;
     private Boolean enableSchemaEvolution;
+    private Boolean errorLogging;
     private Boolean isDynamic;
     private Boolean isEvent;
     private Boolean isExternal;
+    private Boolean isHybrid;
+    private Boolean isIceberg;
+    private Boolean isImmutable;
+    private Boolean isInteractive;
     private String kind;
     private String name;
     private String owner;
     private String ownerRoleType;
     private Integer retentionTime;
+    private Boolean rowTimestamp;
     private Integer rows;
     private String schemaName;
     private Boolean searchOptimization;
@@ -67,6 +73,9 @@ public final class GetTablesTableShowOutput {
     public Boolean enableSchemaEvolution() {
         return this.enableSchemaEvolution;
     }
+    public Boolean errorLogging() {
+        return this.errorLogging;
+    }
     public Boolean isDynamic() {
         return this.isDynamic;
     }
@@ -75,6 +84,18 @@ public final class GetTablesTableShowOutput {
     }
     public Boolean isExternal() {
         return this.isExternal;
+    }
+    public Boolean isHybrid() {
+        return this.isHybrid;
+    }
+    public Boolean isIceberg() {
+        return this.isIceberg;
+    }
+    public Boolean isImmutable() {
+        return this.isImmutable;
+    }
+    public Boolean isInteractive() {
+        return this.isInteractive;
     }
     public String kind() {
         return this.kind;
@@ -90,6 +111,9 @@ public final class GetTablesTableShowOutput {
     }
     public Integer retentionTime() {
         return this.retentionTime;
+    }
+    public Boolean rowTimestamp() {
+        return this.rowTimestamp;
     }
     public Integer rows() {
         return this.rows;
@@ -126,14 +150,20 @@ public final class GetTablesTableShowOutput {
         private String databaseName;
         private String droppedOn;
         private Boolean enableSchemaEvolution;
+        private Boolean errorLogging;
         private Boolean isDynamic;
         private Boolean isEvent;
         private Boolean isExternal;
+        private Boolean isHybrid;
+        private Boolean isIceberg;
+        private Boolean isImmutable;
+        private Boolean isInteractive;
         private String kind;
         private String name;
         private String owner;
         private String ownerRoleType;
         private Integer retentionTime;
+        private Boolean rowTimestamp;
         private Integer rows;
         private String schemaName;
         private Boolean searchOptimization;
@@ -152,14 +182,20 @@ public final class GetTablesTableShowOutput {
     	      this.databaseName = defaults.databaseName;
     	      this.droppedOn = defaults.droppedOn;
     	      this.enableSchemaEvolution = defaults.enableSchemaEvolution;
+    	      this.errorLogging = defaults.errorLogging;
     	      this.isDynamic = defaults.isDynamic;
     	      this.isEvent = defaults.isEvent;
     	      this.isExternal = defaults.isExternal;
+    	      this.isHybrid = defaults.isHybrid;
+    	      this.isIceberg = defaults.isIceberg;
+    	      this.isImmutable = defaults.isImmutable;
+    	      this.isInteractive = defaults.isInteractive;
     	      this.kind = defaults.kind;
     	      this.name = defaults.name;
     	      this.owner = defaults.owner;
     	      this.ownerRoleType = defaults.ownerRoleType;
     	      this.retentionTime = defaults.retentionTime;
+    	      this.rowTimestamp = defaults.rowTimestamp;
     	      this.rows = defaults.rows;
     	      this.schemaName = defaults.schemaName;
     	      this.searchOptimization = defaults.searchOptimization;
@@ -248,6 +284,14 @@ public final class GetTablesTableShowOutput {
             return this;
         }
         @CustomType.Setter
+        public Builder errorLogging(Boolean errorLogging) {
+            if (errorLogging == null) {
+              throw new MissingRequiredPropertyException("GetTablesTableShowOutput", "errorLogging");
+            }
+            this.errorLogging = errorLogging;
+            return this;
+        }
+        @CustomType.Setter
         public Builder isDynamic(Boolean isDynamic) {
             if (isDynamic == null) {
               throw new MissingRequiredPropertyException("GetTablesTableShowOutput", "isDynamic");
@@ -269,6 +313,38 @@ public final class GetTablesTableShowOutput {
               throw new MissingRequiredPropertyException("GetTablesTableShowOutput", "isExternal");
             }
             this.isExternal = isExternal;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder isHybrid(Boolean isHybrid) {
+            if (isHybrid == null) {
+              throw new MissingRequiredPropertyException("GetTablesTableShowOutput", "isHybrid");
+            }
+            this.isHybrid = isHybrid;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder isIceberg(Boolean isIceberg) {
+            if (isIceberg == null) {
+              throw new MissingRequiredPropertyException("GetTablesTableShowOutput", "isIceberg");
+            }
+            this.isIceberg = isIceberg;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder isImmutable(Boolean isImmutable) {
+            if (isImmutable == null) {
+              throw new MissingRequiredPropertyException("GetTablesTableShowOutput", "isImmutable");
+            }
+            this.isImmutable = isImmutable;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder isInteractive(Boolean isInteractive) {
+            if (isInteractive == null) {
+              throw new MissingRequiredPropertyException("GetTablesTableShowOutput", "isInteractive");
+            }
+            this.isInteractive = isInteractive;
             return this;
         }
         @CustomType.Setter
@@ -309,6 +385,14 @@ public final class GetTablesTableShowOutput {
               throw new MissingRequiredPropertyException("GetTablesTableShowOutput", "retentionTime");
             }
             this.retentionTime = retentionTime;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder rowTimestamp(Boolean rowTimestamp) {
+            if (rowTimestamp == null) {
+              throw new MissingRequiredPropertyException("GetTablesTableShowOutput", "rowTimestamp");
+            }
+            this.rowTimestamp = rowTimestamp;
             return this;
         }
         @CustomType.Setter
@@ -363,14 +447,20 @@ public final class GetTablesTableShowOutput {
             _resultValue.databaseName = databaseName;
             _resultValue.droppedOn = droppedOn;
             _resultValue.enableSchemaEvolution = enableSchemaEvolution;
+            _resultValue.errorLogging = errorLogging;
             _resultValue.isDynamic = isDynamic;
             _resultValue.isEvent = isEvent;
             _resultValue.isExternal = isExternal;
+            _resultValue.isHybrid = isHybrid;
+            _resultValue.isIceberg = isIceberg;
+            _resultValue.isImmutable = isImmutable;
+            _resultValue.isInteractive = isInteractive;
             _resultValue.kind = kind;
             _resultValue.name = name;
             _resultValue.owner = owner;
             _resultValue.ownerRoleType = ownerRoleType;
             _resultValue.retentionTime = retentionTime;
+            _resultValue.rowTimestamp = rowTimestamp;
             _resultValue.rows = rows;
             _resultValue.schemaName = schemaName;
             _resultValue.searchOptimization = searchOptimization;

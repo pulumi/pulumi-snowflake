@@ -26,19 +26,19 @@ func GetCatalogIntegrations(ctx *pulumi.Context, args *GetCatalogIntegrationsArg
 type GetCatalogIntegrationsArgs struct {
 	// Filters the output with **case-insensitive** pattern, with support for SQL wildcard characters (`%` and `_`).
 	Like *string `pulumi:"like"`
-	// (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+	// (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the describeOutput field. By default this value is set to true.
 	WithDescribe *bool `pulumi:"withDescribe"`
 }
 
 // A collection of values returned by getCatalogIntegrations.
 type GetCatalogIntegrationsResult struct {
-	// Holds the aggregated output of all catalog integrations details queries.
+	// Holds the aggregated output of all catalog integration details queries.
 	CatalogIntegrations []GetCatalogIntegrationsCatalogIntegration `pulumi:"catalogIntegrations"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
 	// Filters the output with **case-insensitive** pattern, with support for SQL wildcard characters (`%` and `_`).
 	Like *string `pulumi:"like"`
-	// (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+	// (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the describeOutput field. By default this value is set to true.
 	WithDescribe *bool `pulumi:"withDescribe"`
 }
 
@@ -51,7 +51,7 @@ func GetCatalogIntegrationsOutput(ctx *pulumi.Context, args GetCatalogIntegratio
 type GetCatalogIntegrationsOutputArgs struct {
 	// Filters the output with **case-insensitive** pattern, with support for SQL wildcard characters (`%` and `_`).
 	Like pulumi.StringPtrInput `pulumi:"like"`
-	// (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+	// (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the describeOutput field. By default this value is set to true.
 	WithDescribe pulumi.BoolPtrInput `pulumi:"withDescribe"`
 }
 
@@ -74,7 +74,7 @@ func (o GetCatalogIntegrationsResultOutput) ToGetCatalogIntegrationsResultOutput
 	return o
 }
 
-// Holds the aggregated output of all catalog integrations details queries.
+// Holds the aggregated output of all catalog integration details queries.
 func (o GetCatalogIntegrationsResultOutput) CatalogIntegrations() GetCatalogIntegrationsCatalogIntegrationArrayOutput {
 	return o.ApplyT(func(v GetCatalogIntegrationsResult) []GetCatalogIntegrationsCatalogIntegration {
 		return v.CatalogIntegrations
@@ -91,7 +91,7 @@ func (o GetCatalogIntegrationsResultOutput) Like() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCatalogIntegrationsResult) *string { return v.Like }).(pulumi.StringPtrOutput)
 }
 
-// (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+// (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the describeOutput field. By default this value is set to true.
 func (o GetCatalogIntegrationsResultOutput) WithDescribe() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetCatalogIntegrationsResult) *bool { return v.WithDescribe }).(pulumi.BoolPtrOutput)
 }

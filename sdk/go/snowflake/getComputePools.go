@@ -30,13 +30,13 @@ type GetComputePoolsArgs struct {
 	Limit *GetComputePoolsLimit `pulumi:"limit"`
 	// Filters the output with **case-sensitive** characters indicating the beginning of the object name.
 	StartsWith *string `pulumi:"startsWith"`
-	// (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+	// (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the describeOutput field. By default this value is set to true.
 	WithDescribe *bool `pulumi:"withDescribe"`
 }
 
 // A collection of values returned by getComputePools.
 type GetComputePoolsResult struct {
-	// Holds the aggregated output of all compute pools details queries.
+	// Holds the aggregated output of all compute pool details queries.
 	ComputePools []GetComputePoolsComputePool `pulumi:"computePools"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
@@ -46,7 +46,7 @@ type GetComputePoolsResult struct {
 	Limit *GetComputePoolsLimit `pulumi:"limit"`
 	// Filters the output with **case-sensitive** characters indicating the beginning of the object name.
 	StartsWith *string `pulumi:"startsWith"`
-	// (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+	// (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the describeOutput field. By default this value is set to true.
 	WithDescribe *bool `pulumi:"withDescribe"`
 }
 
@@ -63,7 +63,7 @@ type GetComputePoolsOutputArgs struct {
 	Limit GetComputePoolsLimitPtrInput `pulumi:"limit"`
 	// Filters the output with **case-sensitive** characters indicating the beginning of the object name.
 	StartsWith pulumi.StringPtrInput `pulumi:"startsWith"`
-	// (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+	// (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the describeOutput field. By default this value is set to true.
 	WithDescribe pulumi.BoolPtrInput `pulumi:"withDescribe"`
 }
 
@@ -86,7 +86,7 @@ func (o GetComputePoolsResultOutput) ToGetComputePoolsResultOutputWithContext(ct
 	return o
 }
 
-// Holds the aggregated output of all compute pools details queries.
+// Holds the aggregated output of all compute pool details queries.
 func (o GetComputePoolsResultOutput) ComputePools() GetComputePoolsComputePoolArrayOutput {
 	return o.ApplyT(func(v GetComputePoolsResult) []GetComputePoolsComputePool { return v.ComputePools }).(GetComputePoolsComputePoolArrayOutput)
 }
@@ -111,7 +111,7 @@ func (o GetComputePoolsResultOutput) StartsWith() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetComputePoolsResult) *string { return v.StartsWith }).(pulumi.StringPtrOutput)
 }
 
-// (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+// (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the describeOutput field. By default this value is set to true.
 func (o GetComputePoolsResultOutput) WithDescribe() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetComputePoolsResult) *bool { return v.WithDescribe }).(pulumi.BoolPtrOutput)
 }

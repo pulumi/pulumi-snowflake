@@ -234,7 +234,7 @@ class _ReplicationGroupState:
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the replication group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] object_types: Types of objects replicated from the source account to the target accounts. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `NETWORK POLICIES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
         :param pulumi.Input[_builtins.str] replication_schedule: Schedule for refreshing secondary replication groups. An interval (`<num> MINUTE`) or `USING CRON <expr> <time_zone>`. NULL when unset.
-        :param pulumi.Input[Sequence[pulumi.Input['ReplicationGroupShowOutputArgs']]] show_outputs: Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+        :param pulumi.Input[Sequence[pulumi.Input['ReplicationGroupShowOutputArgs']]] show_outputs: Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
         """
         if allowed_accounts is not None:
             pulumi.set(__self__, "allowed_accounts", allowed_accounts)
@@ -425,7 +425,7 @@ class _ReplicationGroupState:
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ReplicationGroupShowOutputArgs']]]]:
         """
-        Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+        Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
         """
         return pulumi.get(self, "show_outputs")
 
@@ -685,7 +685,7 @@ class ReplicationGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the replication group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] object_types: Types of objects replicated from the source account to the target accounts. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `NETWORK POLICIES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
         :param pulumi.Input[_builtins.str] replication_schedule: Schedule for refreshing secondary replication groups. An interval (`<num> MINUTE`) or `USING CRON <expr> <time_zone>`. NULL when unset.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ReplicationGroupShowOutputArgs', 'ReplicationGroupShowOutputArgsDict', 'outputs.ReplicationGroupShowOutput']]]] show_outputs: Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ReplicationGroupShowOutputArgs', 'ReplicationGroupShowOutputArgsDict', 'outputs.ReplicationGroupShowOutput']]]] show_outputs: Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -849,7 +849,7 @@ class ReplicationGroup(pulumi.CustomResource):
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Output[Sequence['outputs.ReplicationGroupShowOutput']]:
         """
-        Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+        Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
         """
         return pulumi.get(self, "show_outputs")
 

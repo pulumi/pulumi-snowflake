@@ -34,10 +34,12 @@ class DatabaseArgs:
                  log_event_level: pulumi.Input[Optional[_builtins.str]] = None,
                  log_level: pulumi.Input[Optional[_builtins.str]] = None,
                  max_data_extension_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 metric_level: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  quoted_identifiers_ignore_case: pulumi.Input[Optional[_builtins.bool]] = None,
                  replace_invalid_characters: pulumi.Input[Optional[_builtins.bool]] = None,
                  replication: pulumi.Input[Optional['DatabaseReplicationArgs']] = None,
+                 service_caller_token_validity_secs: pulumi.Input[Optional[_builtins.int]] = None,
                  storage_serialization_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  suspend_task_after_num_failures: pulumi.Input[Optional[_builtins.int]] = None,
                  task_auto_retry_attempts: pulumi.Input[Optional[_builtins.int]] = None,
@@ -61,10 +63,12 @@ class DatabaseArgs:
         :param pulumi.Input[_builtins.str] log_event_level: Specifies the severity level of log events (rows with record type EVENT) that should be ingested and made available in the active event table. Log events at the specified level (and at more severe levels) are ingested. Valid values are (case-insensitive): `TRACE` | `DEBUG` | `INFO` | `WARN` | `ERROR` | `FATAL` | `OFF`. For more information, check [LOG*EVENT*LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#log-event-level).
         :param pulumi.Input[_builtins.str] log_level: Specifies the severity level of messages that should be ingested and made available in the active event table. Messages at the specified level (and at more severe levels) are ingested. Valid values are (case-insensitive): `TRACE` | `DEBUG` | `INFO` | `WARN` | `ERROR` | `FATAL` | `OFF`. For more information, check [LOG_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#log-level).
         :param pulumi.Input[_builtins.int] max_data_extension_time_in_days: Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+        :param pulumi.Input[_builtins.str] metric_level: Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the database; must be unique for your account. As a best practice for [Database Replication and Failover](https://docs.snowflake.com/en/user-guide/db-replication-intro), it is recommended to give each secondary database the same name as its primary database. This practice supports referencing fully-qualified objects (i.e. '\\n\\n.\\n\\n.\\n\\n') by other objects in the same database, such as querying a fully-qualified table name in a view. If a secondary database has a different name from the primary database, then these object references would break in the secondary database. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.bool] quoted_identifiers_ignore_case: If true, the case of quoted identifiers is ignored. For more information, check [QUOTED*IDENTIFIERS*IGNORE_CASE docs](https://docs.snowflake.com/en/sql-reference/parameters#quoted-identifiers-ignore-case).
         :param pulumi.Input[_builtins.bool] replace_invalid_characters: Specifies whether to replace invalid UTF-8 characters with the Unicode replacement character in query results for an Iceberg table. You can only set this parameter for tables that use an external Iceberg catalog. For more information, check [REPLACE*INVALID*CHARACTERS docs](https://docs.snowflake.com/en/sql-reference/parameters#replace-invalid-characters).
         :param pulumi.Input['DatabaseReplicationArgs'] replication: Configures replication for a given database. When specified, this database will be promoted to serve as a primary database for replication. A primary database can be replicated in one or more accounts, allowing users in those accounts to query objects in each secondary (i.e. replica) database.
+        :param pulumi.Input[_builtins.int] service_caller_token_validity_secs: Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
         :param pulumi.Input[_builtins.str] storage_serialization_policy: The storage serialization policy for Iceberg tables that use Snowflake as the catalog. COMPATIBLE: Snowflake performs encoding and compression of data files that ensures interoperability with third-party compute engines. OPTIMIZED: Snowflake performs encoding and compression of data files that ensures the best table performance within Snowflake. Valid values are (case-insensitive): `COMPATIBLE` | `OPTIMIZED`. For more information, check [STORAGE*SERIALIZATION*POLICY docs](https://docs.snowflake.com/en/sql-reference/parameters#storage-serialization-policy).
         :param pulumi.Input[_builtins.int] suspend_task_after_num_failures: How many times a task must fail in a row before it is automatically suspended. 0 disables auto-suspending. For more information, check [SUSPEND*TASK*AFTER*NUM*FAILURES docs](https://docs.snowflake.com/en/sql-reference/parameters#suspend-task-after-num-failures).
         :param pulumi.Input[_builtins.int] task_auto_retry_attempts: Maximum automatic retries allowed for a user task. For more information, check [TASK*AUTO*RETRY_ATTEMPTS docs](https://docs.snowflake.com/en/sql-reference/parameters#task-auto-retry-attempts).
@@ -99,6 +103,8 @@ class DatabaseArgs:
             pulumi.set(__self__, "log_level", log_level)
         if max_data_extension_time_in_days is not None:
             pulumi.set(__self__, "max_data_extension_time_in_days", max_data_extension_time_in_days)
+        if metric_level is not None:
+            pulumi.set(__self__, "metric_level", metric_level)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if quoted_identifiers_ignore_case is not None:
@@ -107,6 +113,8 @@ class DatabaseArgs:
             pulumi.set(__self__, "replace_invalid_characters", replace_invalid_characters)
         if replication is not None:
             pulumi.set(__self__, "replication", replication)
+        if service_caller_token_validity_secs is not None:
+            pulumi.set(__self__, "service_caller_token_validity_secs", service_caller_token_validity_secs)
         if storage_serialization_policy is not None:
             pulumi.set(__self__, "storage_serialization_policy", storage_serialization_policy)
         if suspend_task_after_num_failures is not None:
@@ -279,6 +287,18 @@ class DatabaseArgs:
         pulumi.set(self, "max_data_extension_time_in_days", value)
 
     @_builtins.property
+    @pulumi.getter(name="metricLevel")
+    def metric_level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
+        """
+        return pulumi.get(self, "metric_level")
+
+    @metric_level.setter
+    def metric_level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "metric_level", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -325,6 +345,18 @@ class DatabaseArgs:
     @replication.setter
     def replication(self, value: pulumi.Input[Optional['DatabaseReplicationArgs']]):
         pulumi.set(self, "replication", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceCallerTokenValiditySecs")
+    def service_caller_token_validity_secs(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+        """
+        return pulumi.get(self, "service_caller_token_validity_secs")
+
+    @service_caller_token_validity_secs.setter
+    def service_caller_token_validity_secs(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "service_caller_token_validity_secs", value)
 
     @_builtins.property
     @pulumi.getter(name="storageSerializationPolicy")
@@ -428,11 +460,13 @@ class _DatabaseState:
                  log_event_level: pulumi.Input[Optional[_builtins.str]] = None,
                  log_level: pulumi.Input[Optional[_builtins.str]] = None,
                  max_data_extension_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 metric_level: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parameters: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterArgs']]]] = None,
                  quoted_identifiers_ignore_case: pulumi.Input[Optional[_builtins.bool]] = None,
                  replace_invalid_characters: pulumi.Input[Optional[_builtins.bool]] = None,
                  replication: pulumi.Input[Optional['DatabaseReplicationArgs']] = None,
+                 service_caller_token_validity_secs: pulumi.Input[Optional[_builtins.int]] = None,
                  storage_serialization_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  suspend_task_after_num_failures: pulumi.Input[Optional[_builtins.int]] = None,
                  task_auto_retry_attempts: pulumi.Input[Optional[_builtins.int]] = None,
@@ -457,11 +491,13 @@ class _DatabaseState:
         :param pulumi.Input[_builtins.str] log_event_level: Specifies the severity level of log events (rows with record type EVENT) that should be ingested and made available in the active event table. Log events at the specified level (and at more severe levels) are ingested. Valid values are (case-insensitive): `TRACE` | `DEBUG` | `INFO` | `WARN` | `ERROR` | `FATAL` | `OFF`. For more information, check [LOG*EVENT*LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#log-event-level).
         :param pulumi.Input[_builtins.str] log_level: Specifies the severity level of messages that should be ingested and made available in the active event table. Messages at the specified level (and at more severe levels) are ingested. Valid values are (case-insensitive): `TRACE` | `DEBUG` | `INFO` | `WARN` | `ERROR` | `FATAL` | `OFF`. For more information, check [LOG_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#log-level).
         :param pulumi.Input[_builtins.int] max_data_extension_time_in_days: Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+        :param pulumi.Input[_builtins.str] metric_level: Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the database; must be unique for your account. As a best practice for [Database Replication and Failover](https://docs.snowflake.com/en/user-guide/db-replication-intro), it is recommended to give each secondary database the same name as its primary database. This practice supports referencing fully-qualified objects (i.e. '\\n\\n.\\n\\n.\\n\\n') by other objects in the same database, such as querying a fully-qualified table name in a view. If a secondary database has a different name from the primary database, then these object references would break in the secondary database. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[Sequence[pulumi.Input['DatabaseParameterArgs']]] parameters: Outputs the result of `SHOW PARAMETERS IN DATABASE` for the given object.
         :param pulumi.Input[_builtins.bool] quoted_identifiers_ignore_case: If true, the case of quoted identifiers is ignored. For more information, check [QUOTED*IDENTIFIERS*IGNORE_CASE docs](https://docs.snowflake.com/en/sql-reference/parameters#quoted-identifiers-ignore-case).
         :param pulumi.Input[_builtins.bool] replace_invalid_characters: Specifies whether to replace invalid UTF-8 characters with the Unicode replacement character in query results for an Iceberg table. You can only set this parameter for tables that use an external Iceberg catalog. For more information, check [REPLACE*INVALID*CHARACTERS docs](https://docs.snowflake.com/en/sql-reference/parameters#replace-invalid-characters).
         :param pulumi.Input['DatabaseReplicationArgs'] replication: Configures replication for a given database. When specified, this database will be promoted to serve as a primary database for replication. A primary database can be replicated in one or more accounts, allowing users in those accounts to query objects in each secondary (i.e. replica) database.
+        :param pulumi.Input[_builtins.int] service_caller_token_validity_secs: Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
         :param pulumi.Input[_builtins.str] storage_serialization_policy: The storage serialization policy for Iceberg tables that use Snowflake as the catalog. COMPATIBLE: Snowflake performs encoding and compression of data files that ensures interoperability with third-party compute engines. OPTIMIZED: Snowflake performs encoding and compression of data files that ensures the best table performance within Snowflake. Valid values are (case-insensitive): `COMPATIBLE` | `OPTIMIZED`. For more information, check [STORAGE*SERIALIZATION*POLICY docs](https://docs.snowflake.com/en/sql-reference/parameters#storage-serialization-policy).
         :param pulumi.Input[_builtins.int] suspend_task_after_num_failures: How many times a task must fail in a row before it is automatically suspended. 0 disables auto-suspending. For more information, check [SUSPEND*TASK*AFTER*NUM*FAILURES docs](https://docs.snowflake.com/en/sql-reference/parameters#suspend-task-after-num-failures).
         :param pulumi.Input[_builtins.int] task_auto_retry_attempts: Maximum automatic retries allowed for a user task. For more information, check [TASK*AUTO*RETRY_ATTEMPTS docs](https://docs.snowflake.com/en/sql-reference/parameters#task-auto-retry-attempts).
@@ -498,6 +534,8 @@ class _DatabaseState:
             pulumi.set(__self__, "log_level", log_level)
         if max_data_extension_time_in_days is not None:
             pulumi.set(__self__, "max_data_extension_time_in_days", max_data_extension_time_in_days)
+        if metric_level is not None:
+            pulumi.set(__self__, "metric_level", metric_level)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if parameters is not None:
@@ -508,6 +546,8 @@ class _DatabaseState:
             pulumi.set(__self__, "replace_invalid_characters", replace_invalid_characters)
         if replication is not None:
             pulumi.set(__self__, "replication", replication)
+        if service_caller_token_validity_secs is not None:
+            pulumi.set(__self__, "service_caller_token_validity_secs", service_caller_token_validity_secs)
         if storage_serialization_policy is not None:
             pulumi.set(__self__, "storage_serialization_policy", storage_serialization_policy)
         if suspend_task_after_num_failures is not None:
@@ -692,6 +732,18 @@ class _DatabaseState:
         pulumi.set(self, "max_data_extension_time_in_days", value)
 
     @_builtins.property
+    @pulumi.getter(name="metricLevel")
+    def metric_level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
+        """
+        return pulumi.get(self, "metric_level")
+
+    @metric_level.setter
+    def metric_level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "metric_level", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -750,6 +802,18 @@ class _DatabaseState:
     @replication.setter
     def replication(self, value: pulumi.Input[Optional['DatabaseReplicationArgs']]):
         pulumi.set(self, "replication", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceCallerTokenValiditySecs")
+    def service_caller_token_validity_secs(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+        """
+        return pulumi.get(self, "service_caller_token_validity_secs")
+
+    @service_caller_token_validity_secs.setter
+    def service_caller_token_validity_secs(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "service_caller_token_validity_secs", value)
 
     @_builtins.property
     @pulumi.getter(name="storageSerializationPolicy")
@@ -855,10 +919,12 @@ class Database(pulumi.CustomResource):
                  log_event_level: pulumi.Input[Optional[_builtins.str]] = None,
                  log_level: pulumi.Input[Optional[_builtins.str]] = None,
                  max_data_extension_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 metric_level: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  quoted_identifiers_ignore_case: pulumi.Input[Optional[_builtins.bool]] = None,
                  replace_invalid_characters: pulumi.Input[Optional[_builtins.bool]] = None,
                  replication: pulumi.Input[Optional[Union['DatabaseReplicationArgs', 'DatabaseReplicationArgsDict', 'outputs.DatabaseReplication']]] = None,
+                 service_caller_token_validity_secs: pulumi.Input[Optional[_builtins.int]] = None,
                  storage_serialization_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  suspend_task_after_num_failures: pulumi.Input[Optional[_builtins.int]] = None,
                  task_auto_retry_attempts: pulumi.Input[Optional[_builtins.int]] = None,
@@ -899,10 +965,12 @@ class Database(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] log_event_level: Specifies the severity level of log events (rows with record type EVENT) that should be ingested and made available in the active event table. Log events at the specified level (and at more severe levels) are ingested. Valid values are (case-insensitive): `TRACE` | `DEBUG` | `INFO` | `WARN` | `ERROR` | `FATAL` | `OFF`. For more information, check [LOG*EVENT*LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#log-event-level).
         :param pulumi.Input[_builtins.str] log_level: Specifies the severity level of messages that should be ingested and made available in the active event table. Messages at the specified level (and at more severe levels) are ingested. Valid values are (case-insensitive): `TRACE` | `DEBUG` | `INFO` | `WARN` | `ERROR` | `FATAL` | `OFF`. For more information, check [LOG_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#log-level).
         :param pulumi.Input[_builtins.int] max_data_extension_time_in_days: Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+        :param pulumi.Input[_builtins.str] metric_level: Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the database; must be unique for your account. As a best practice for [Database Replication and Failover](https://docs.snowflake.com/en/user-guide/db-replication-intro), it is recommended to give each secondary database the same name as its primary database. This practice supports referencing fully-qualified objects (i.e. '\\n\\n.\\n\\n.\\n\\n') by other objects in the same database, such as querying a fully-qualified table name in a view. If a secondary database has a different name from the primary database, then these object references would break in the secondary database. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.bool] quoted_identifiers_ignore_case: If true, the case of quoted identifiers is ignored. For more information, check [QUOTED*IDENTIFIERS*IGNORE_CASE docs](https://docs.snowflake.com/en/sql-reference/parameters#quoted-identifiers-ignore-case).
         :param pulumi.Input[_builtins.bool] replace_invalid_characters: Specifies whether to replace invalid UTF-8 characters with the Unicode replacement character in query results for an Iceberg table. You can only set this parameter for tables that use an external Iceberg catalog. For more information, check [REPLACE*INVALID*CHARACTERS docs](https://docs.snowflake.com/en/sql-reference/parameters#replace-invalid-characters).
         :param pulumi.Input[Union['DatabaseReplicationArgs', 'DatabaseReplicationArgsDict', 'outputs.DatabaseReplication']] replication: Configures replication for a given database. When specified, this database will be promoted to serve as a primary database for replication. A primary database can be replicated in one or more accounts, allowing users in those accounts to query objects in each secondary (i.e. replica) database.
+        :param pulumi.Input[_builtins.int] service_caller_token_validity_secs: Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
         :param pulumi.Input[_builtins.str] storage_serialization_policy: The storage serialization policy for Iceberg tables that use Snowflake as the catalog. COMPATIBLE: Snowflake performs encoding and compression of data files that ensures interoperability with third-party compute engines. OPTIMIZED: Snowflake performs encoding and compression of data files that ensures the best table performance within Snowflake. Valid values are (case-insensitive): `COMPATIBLE` | `OPTIMIZED`. For more information, check [STORAGE*SERIALIZATION*POLICY docs](https://docs.snowflake.com/en/sql-reference/parameters#storage-serialization-policy).
         :param pulumi.Input[_builtins.int] suspend_task_after_num_failures: How many times a task must fail in a row before it is automatically suspended. 0 disables auto-suspending. For more information, check [SUSPEND*TASK*AFTER*NUM*FAILURES docs](https://docs.snowflake.com/en/sql-reference/parameters#suspend-task-after-num-failures).
         :param pulumi.Input[_builtins.int] task_auto_retry_attempts: Maximum automatic retries allowed for a user task. For more information, check [TASK*AUTO*RETRY_ATTEMPTS docs](https://docs.snowflake.com/en/sql-reference/parameters#task-auto-retry-attempts).
@@ -962,10 +1030,12 @@ class Database(pulumi.CustomResource):
                  log_event_level: pulumi.Input[Optional[_builtins.str]] = None,
                  log_level: pulumi.Input[Optional[_builtins.str]] = None,
                  max_data_extension_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 metric_level: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  quoted_identifiers_ignore_case: pulumi.Input[Optional[_builtins.bool]] = None,
                  replace_invalid_characters: pulumi.Input[Optional[_builtins.bool]] = None,
                  replication: pulumi.Input[Optional[Union['DatabaseReplicationArgs', 'DatabaseReplicationArgsDict', 'outputs.DatabaseReplication']]] = None,
+                 service_caller_token_validity_secs: pulumi.Input[Optional[_builtins.int]] = None,
                  storage_serialization_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  suspend_task_after_num_failures: pulumi.Input[Optional[_builtins.int]] = None,
                  task_auto_retry_attempts: pulumi.Input[Optional[_builtins.int]] = None,
@@ -995,10 +1065,12 @@ class Database(pulumi.CustomResource):
             __props__.__dict__["log_event_level"] = log_event_level
             __props__.__dict__["log_level"] = log_level
             __props__.__dict__["max_data_extension_time_in_days"] = max_data_extension_time_in_days
+            __props__.__dict__["metric_level"] = metric_level
             __props__.__dict__["name"] = name
             __props__.__dict__["quoted_identifiers_ignore_case"] = quoted_identifiers_ignore_case
             __props__.__dict__["replace_invalid_characters"] = replace_invalid_characters
             __props__.__dict__["replication"] = replication
+            __props__.__dict__["service_caller_token_validity_secs"] = service_caller_token_validity_secs
             __props__.__dict__["storage_serialization_policy"] = storage_serialization_policy
             __props__.__dict__["suspend_task_after_num_failures"] = suspend_task_after_num_failures
             __props__.__dict__["task_auto_retry_attempts"] = task_auto_retry_attempts
@@ -1032,11 +1104,13 @@ class Database(pulumi.CustomResource):
             log_event_level: pulumi.Input[Optional[_builtins.str]] = None,
             log_level: pulumi.Input[Optional[_builtins.str]] = None,
             max_data_extension_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
+            metric_level: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseParameterArgs', 'DatabaseParameterArgsDict', 'outputs.DatabaseParameter']]]]] = None,
             quoted_identifiers_ignore_case: pulumi.Input[Optional[_builtins.bool]] = None,
             replace_invalid_characters: pulumi.Input[Optional[_builtins.bool]] = None,
             replication: pulumi.Input[Optional[Union['DatabaseReplicationArgs', 'DatabaseReplicationArgsDict', 'outputs.DatabaseReplication']]] = None,
+            service_caller_token_validity_secs: pulumi.Input[Optional[_builtins.int]] = None,
             storage_serialization_policy: pulumi.Input[Optional[_builtins.str]] = None,
             suspend_task_after_num_failures: pulumi.Input[Optional[_builtins.int]] = None,
             task_auto_retry_attempts: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1065,11 +1139,13 @@ class Database(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] log_event_level: Specifies the severity level of log events (rows with record type EVENT) that should be ingested and made available in the active event table. Log events at the specified level (and at more severe levels) are ingested. Valid values are (case-insensitive): `TRACE` | `DEBUG` | `INFO` | `WARN` | `ERROR` | `FATAL` | `OFF`. For more information, check [LOG*EVENT*LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#log-event-level).
         :param pulumi.Input[_builtins.str] log_level: Specifies the severity level of messages that should be ingested and made available in the active event table. Messages at the specified level (and at more severe levels) are ingested. Valid values are (case-insensitive): `TRACE` | `DEBUG` | `INFO` | `WARN` | `ERROR` | `FATAL` | `OFF`. For more information, check [LOG_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#log-level).
         :param pulumi.Input[_builtins.int] max_data_extension_time_in_days: Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+        :param pulumi.Input[_builtins.str] metric_level: Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the database; must be unique for your account. As a best practice for [Database Replication and Failover](https://docs.snowflake.com/en/user-guide/db-replication-intro), it is recommended to give each secondary database the same name as its primary database. This practice supports referencing fully-qualified objects (i.e. '\\n\\n.\\n\\n.\\n\\n') by other objects in the same database, such as querying a fully-qualified table name in a view. If a secondary database has a different name from the primary database, then these object references would break in the secondary database. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DatabaseParameterArgs', 'DatabaseParameterArgsDict', 'outputs.DatabaseParameter']]]] parameters: Outputs the result of `SHOW PARAMETERS IN DATABASE` for the given object.
         :param pulumi.Input[_builtins.bool] quoted_identifiers_ignore_case: If true, the case of quoted identifiers is ignored. For more information, check [QUOTED*IDENTIFIERS*IGNORE_CASE docs](https://docs.snowflake.com/en/sql-reference/parameters#quoted-identifiers-ignore-case).
         :param pulumi.Input[_builtins.bool] replace_invalid_characters: Specifies whether to replace invalid UTF-8 characters with the Unicode replacement character in query results for an Iceberg table. You can only set this parameter for tables that use an external Iceberg catalog. For more information, check [REPLACE*INVALID*CHARACTERS docs](https://docs.snowflake.com/en/sql-reference/parameters#replace-invalid-characters).
         :param pulumi.Input[Union['DatabaseReplicationArgs', 'DatabaseReplicationArgsDict', 'outputs.DatabaseReplication']] replication: Configures replication for a given database. When specified, this database will be promoted to serve as a primary database for replication. A primary database can be replicated in one or more accounts, allowing users in those accounts to query objects in each secondary (i.e. replica) database.
+        :param pulumi.Input[_builtins.int] service_caller_token_validity_secs: Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
         :param pulumi.Input[_builtins.str] storage_serialization_policy: The storage serialization policy for Iceberg tables that use Snowflake as the catalog. COMPATIBLE: Snowflake performs encoding and compression of data files that ensures interoperability with third-party compute engines. OPTIMIZED: Snowflake performs encoding and compression of data files that ensures the best table performance within Snowflake. Valid values are (case-insensitive): `COMPATIBLE` | `OPTIMIZED`. For more information, check [STORAGE*SERIALIZATION*POLICY docs](https://docs.snowflake.com/en/sql-reference/parameters#storage-serialization-policy).
         :param pulumi.Input[_builtins.int] suspend_task_after_num_failures: How many times a task must fail in a row before it is automatically suspended. 0 disables auto-suspending. For more information, check [SUSPEND*TASK*AFTER*NUM*FAILURES docs](https://docs.snowflake.com/en/sql-reference/parameters#suspend-task-after-num-failures).
         :param pulumi.Input[_builtins.int] task_auto_retry_attempts: Maximum automatic retries allowed for a user task. For more information, check [TASK*AUTO*RETRY_ATTEMPTS docs](https://docs.snowflake.com/en/sql-reference/parameters#task-auto-retry-attempts).
@@ -1096,11 +1172,13 @@ class Database(pulumi.CustomResource):
         __props__.__dict__["log_event_level"] = log_event_level
         __props__.__dict__["log_level"] = log_level
         __props__.__dict__["max_data_extension_time_in_days"] = max_data_extension_time_in_days
+        __props__.__dict__["metric_level"] = metric_level
         __props__.__dict__["name"] = name
         __props__.__dict__["parameters"] = parameters
         __props__.__dict__["quoted_identifiers_ignore_case"] = quoted_identifiers_ignore_case
         __props__.__dict__["replace_invalid_characters"] = replace_invalid_characters
         __props__.__dict__["replication"] = replication
+        __props__.__dict__["service_caller_token_validity_secs"] = service_caller_token_validity_secs
         __props__.__dict__["storage_serialization_policy"] = storage_serialization_policy
         __props__.__dict__["suspend_task_after_num_failures"] = suspend_task_after_num_failures
         __props__.__dict__["task_auto_retry_attempts"] = task_auto_retry_attempts
@@ -1127,11 +1205,13 @@ class Database(pulumi.CustomResource):
             log_event_level: pulumi.Input[Optional[_builtins.str]] = None,
             log_level: pulumi.Input[Optional[_builtins.str]] = None,
             max_data_extension_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
+            metric_level: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DatabaseParameterArgs', 'DatabaseParameterArgsDict', 'outputs.DatabaseParameter']]]]] = None,
             quoted_identifiers_ignore_case: pulumi.Input[Optional[_builtins.bool]] = None,
             replace_invalid_characters: pulumi.Input[Optional[_builtins.bool]] = None,
             replication: pulumi.Input[Optional[Union['DatabaseReplicationArgs', 'DatabaseReplicationArgsDict', 'outputs.DatabaseReplication']]] = None,
+            service_caller_token_validity_secs: pulumi.Input[Optional[_builtins.int]] = None,
             storage_serialization_policy: pulumi.Input[Optional[_builtins.str]] = None,
             suspend_task_after_num_failures: pulumi.Input[Optional[_builtins.int]] = None,
             task_auto_retry_attempts: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1154,11 +1234,13 @@ class Database(pulumi.CustomResource):
         __props__["logEventLevel"] = log_event_level
         __props__["logLevel"] = log_level
         __props__["maxDataExtensionTimeInDays"] = max_data_extension_time_in_days
+        __props__["metricLevel"] = metric_level
         __props__["name"] = name
         __props__["parameters"] = parameters
         __props__["quotedIdentifiersIgnoreCase"] = quoted_identifiers_ignore_case
         __props__["replaceInvalidCharacters"] = replace_invalid_characters
         __props__["replication"] = replication
+        __props__["serviceCallerTokenValiditySecs"] = service_caller_token_validity_secs
         __props__["storageSerializationPolicy"] = storage_serialization_policy
         __props__["suspendTaskAfterNumFailures"] = suspend_task_after_num_failures
         __props__["taskAutoRetryAttempts"] = task_auto_retry_attempts
@@ -1281,6 +1363,14 @@ class Database(pulumi.CustomResource):
         return pulumi.get(self, "max_data_extension_time_in_days")
 
     @_builtins.property
+    @pulumi.getter(name="metricLevel")
+    def metric_level(self) -> pulumi.Output[_builtins.str]:
+        """
+        Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
+        """
+        return pulumi.get(self, "metric_level")
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
@@ -1319,6 +1409,14 @@ class Database(pulumi.CustomResource):
         Configures replication for a given database. When specified, this database will be promoted to serve as a primary database for replication. A primary database can be replicated in one or more accounts, allowing users in those accounts to query objects in each secondary (i.e. replica) database.
         """
         return pulumi.get(self, "replication")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceCallerTokenValiditySecs")
+    def service_caller_token_validity_secs(self) -> pulumi.Output[_builtins.int]:
+        """
+        Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+        """
+        return pulumi.get(self, "service_caller_token_validity_secs")
 
     @_builtins.property
     @pulumi.getter(name="storageSerializationPolicy")

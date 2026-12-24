@@ -4,50 +4,25 @@
 package com.pulumi.snowflake.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class TableColumnDefault {
     /**
-     * @return The default constant value for the column
+     * @return The default value as a SQL expression, sent unchanged as `DEFAULT &lt;expression&gt;`. Quote string literals, for example `&#39;pending&#39;`. An empty string (`&#34;&#34;`) is an empty string default: it is sent as `&#39;&#39;`, and Snowflake returns it as `&#39;&#39;`, so `&#34;&#34;` and `&#34;&#39;&#39;&#34;` show no difference. Use `&lt;sequence&gt;.NEXTVAL` for a sequence, for example `&#34;${snowflake_sequence.example.fully_qualified_name}.NEXTVAL&#34;`.
      * 
      */
-    private @Nullable String constant;
-    /**
-     * @return The default expression value for the column
-     * 
-     */
-    private @Nullable String expression;
-    /**
-     * @return The default sequence to use for the column
-     * 
-     */
-    private @Nullable String sequence;
+    private String expression;
 
     private TableColumnDefault() {}
     /**
-     * @return The default constant value for the column
+     * @return The default value as a SQL expression, sent unchanged as `DEFAULT &lt;expression&gt;`. Quote string literals, for example `&#39;pending&#39;`. An empty string (`&#34;&#34;`) is an empty string default: it is sent as `&#39;&#39;`, and Snowflake returns it as `&#39;&#39;`, so `&#34;&#34;` and `&#34;&#39;&#39;&#34;` show no difference. Use `&lt;sequence&gt;.NEXTVAL` for a sequence, for example `&#34;${snowflake_sequence.example.fully_qualified_name}.NEXTVAL&#34;`.
      * 
      */
-    public Optional<String> constant() {
-        return Optional.ofNullable(this.constant);
-    }
-    /**
-     * @return The default expression value for the column
-     * 
-     */
-    public Optional<String> expression() {
-        return Optional.ofNullable(this.expression);
-    }
-    /**
-     * @return The default sequence to use for the column
-     * 
-     */
-    public Optional<String> sequence() {
-        return Optional.ofNullable(this.sequence);
+    public String expression() {
+        return this.expression;
     }
 
     public static Builder builder() {
@@ -59,40 +34,24 @@ public final class TableColumnDefault {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String constant;
-        private @Nullable String expression;
-        private @Nullable String sequence;
+        private String expression;
         public Builder() {}
         public Builder(TableColumnDefault defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.constant = defaults.constant;
     	      this.expression = defaults.expression;
-    	      this.sequence = defaults.sequence;
         }
 
         @CustomType.Setter
-        public Builder constant(@Nullable String constant) {
-
-            this.constant = constant;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder expression(@Nullable String expression) {
-
+        public Builder expression(String expression) {
+            if (expression == null) {
+              throw new MissingRequiredPropertyException("TableColumnDefault", "expression");
+            }
             this.expression = expression;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder sequence(@Nullable String sequence) {
-
-            this.sequence = sequence;
             return this;
         }
         public TableColumnDefault build() {
             final var _resultValue = new TableColumnDefault();
-            _resultValue.constant = constant;
             _resultValue.expression = expression;
-            _resultValue.sequence = sequence;
             return _resultValue;
         }
     }

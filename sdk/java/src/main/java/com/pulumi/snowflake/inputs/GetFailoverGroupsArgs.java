@@ -16,14 +16,14 @@ public final class GetFailoverGroupsArgs extends com.pulumi.resources.InvokeArgs
     public static final GetFailoverGroupsArgs Empty = new GetFailoverGroupsArgs();
 
     /**
-     * Specifies the identifier for the account
+     * Limits results to failover groups in this account, as organization and account name. Matches [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) `IN ACCOUNT`.
      * 
      */
     @Import(name="inAccount")
     private @Nullable Output<String> inAccount;
 
     /**
-     * @return Specifies the identifier for the account
+     * @return Limits results to failover groups in this account, as organization and account name. Matches [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) `IN ACCOUNT`.
      * 
      */
     public Optional<Output<String>> inAccount() {
@@ -55,7 +55,7 @@ public final class GetFailoverGroupsArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param inAccount Specifies the identifier for the account
+         * @param inAccount Limits results to failover groups in this account, as organization and account name. Matches [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) `IN ACCOUNT`.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class GetFailoverGroupsArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param inAccount Specifies the identifier for the account
+         * @param inAccount Limits results to failover groups in this account, as organization and account name. Matches [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) `IN ACCOUNT`.
          * 
          * @return builder
          * 

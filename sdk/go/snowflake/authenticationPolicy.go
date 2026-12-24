@@ -16,7 +16,7 @@ import (
 //
 // > **Note** External changes are not detected for the following fields: `mfaPolicy`, `patPolicy`, `workloadIdentityPolicy`. Also, they cannot be imported and should be manually set to the correct values during the import operation.
 //
-// Resource used to manage authentication policy objects. For more information, check [authentication policy documentation](https://docs.snowflake.com/en/sql-reference/sql/create-authentication-policy).
+// Resource used to manage authentication policies. For more information, check [authentication policy documentation](https://docs.snowflake.com/en/sql-reference/sql/create-authentication-policy).
 //
 // ## Example Usage
 //
@@ -124,7 +124,7 @@ type AuthenticationPolicy struct {
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
 	// The database in which to create the authentication policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringOutput `pulumi:"database"`
-	// Outputs the result of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
+	// Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
 	DescribeOutputs AuthenticationPolicyDescribeOutputArrayOutput `pulumi:"describeOutputs"`
 	// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
 	FullyQualifiedName pulumi.StringOutput `pulumi:"fullyQualifiedName"`
@@ -144,7 +144,7 @@ type AuthenticationPolicy struct {
 	Schema pulumi.StringOutput `pulumi:"schema"`
 	// A list of security integrations the authentication policy is associated with. This parameter has no effect when `saml` or `oauth` are not in the `authenticationMethods` list. All values in the `securityIntegrations` list must be compatible with the values in the `authenticationMethods` list. For example, if `securityIntegrations` contains a SAML security integration, and `authenticationMethods` contains OAUTH, then you cannot create the authentication policy. To allow all security integrations use `ALL` as parameter.
 	SecurityIntegrations pulumi.StringArrayOutput `pulumi:"securityIntegrations"`
-	// Outputs the result of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
+	// Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
 	ShowOutputs AuthenticationPolicyShowOutputArrayOutput `pulumi:"showOutputs"`
 	// Specifies the policy for workload identity federation.
 	WorkloadIdentityPolicy AuthenticationPolicyWorkloadIdentityPolicyPtrOutput `pulumi:"workloadIdentityPolicy"`
@@ -196,7 +196,7 @@ type authenticationPolicyState struct {
 	Comment *string `pulumi:"comment"`
 	// The database in which to create the authentication policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database *string `pulumi:"database"`
-	// Outputs the result of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
+	// Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
 	DescribeOutputs []AuthenticationPolicyDescribeOutput `pulumi:"describeOutputs"`
 	// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
 	FullyQualifiedName *string `pulumi:"fullyQualifiedName"`
@@ -216,7 +216,7 @@ type authenticationPolicyState struct {
 	Schema *string `pulumi:"schema"`
 	// A list of security integrations the authentication policy is associated with. This parameter has no effect when `saml` or `oauth` are not in the `authenticationMethods` list. All values in the `securityIntegrations` list must be compatible with the values in the `authenticationMethods` list. For example, if `securityIntegrations` contains a SAML security integration, and `authenticationMethods` contains OAUTH, then you cannot create the authentication policy. To allow all security integrations use `ALL` as parameter.
 	SecurityIntegrations []string `pulumi:"securityIntegrations"`
-	// Outputs the result of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
+	// Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
 	ShowOutputs []AuthenticationPolicyShowOutput `pulumi:"showOutputs"`
 	// Specifies the policy for workload identity federation.
 	WorkloadIdentityPolicy *AuthenticationPolicyWorkloadIdentityPolicy `pulumi:"workloadIdentityPolicy"`
@@ -233,7 +233,7 @@ type AuthenticationPolicyState struct {
 	Comment pulumi.StringPtrInput
 	// The database in which to create the authentication policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringPtrInput
-	// Outputs the result of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
+	// Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
 	DescribeOutputs AuthenticationPolicyDescribeOutputArrayInput
 	// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
 	FullyQualifiedName pulumi.StringPtrInput
@@ -253,7 +253,7 @@ type AuthenticationPolicyState struct {
 	Schema pulumi.StringPtrInput
 	// A list of security integrations the authentication policy is associated with. This parameter has no effect when `saml` or `oauth` are not in the `authenticationMethods` list. All values in the `securityIntegrations` list must be compatible with the values in the `authenticationMethods` list. For example, if `securityIntegrations` contains a SAML security integration, and `authenticationMethods` contains OAUTH, then you cannot create the authentication policy. To allow all security integrations use `ALL` as parameter.
 	SecurityIntegrations pulumi.StringArrayInput
-	// Outputs the result of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
+	// Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
 	ShowOutputs AuthenticationPolicyShowOutputArrayInput
 	// Specifies the policy for workload identity federation.
 	WorkloadIdentityPolicy AuthenticationPolicyWorkloadIdentityPolicyPtrInput
@@ -444,7 +444,7 @@ func (o AuthenticationPolicyOutput) Database() pulumi.StringOutput {
 	return o.ApplyT(func(v *AuthenticationPolicy) pulumi.StringOutput { return v.Database }).(pulumi.StringOutput)
 }
 
-// Outputs the result of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
+// Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
 func (o AuthenticationPolicyOutput) DescribeOutputs() AuthenticationPolicyDescribeOutputArrayOutput {
 	return o.ApplyT(func(v *AuthenticationPolicy) AuthenticationPolicyDescribeOutputArrayOutput { return v.DescribeOutputs }).(AuthenticationPolicyDescribeOutputArrayOutput)
 }
@@ -491,7 +491,7 @@ func (o AuthenticationPolicyOutput) SecurityIntegrations() pulumi.StringArrayOut
 	return o.ApplyT(func(v *AuthenticationPolicy) pulumi.StringArrayOutput { return v.SecurityIntegrations }).(pulumi.StringArrayOutput)
 }
 
-// Outputs the result of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
+// Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
 func (o AuthenticationPolicyOutput) ShowOutputs() AuthenticationPolicyShowOutputArrayOutput {
 	return o.ApplyT(func(v *AuthenticationPolicy) AuthenticationPolicyShowOutputArrayOutput { return v.ShowOutputs }).(AuthenticationPolicyShowOutputArrayOutput)
 }

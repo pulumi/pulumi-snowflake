@@ -93,7 +93,7 @@ type BackupPolicy struct {
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
 	// The database in which to create the backup policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringOutput `pulumi:"database"`
-	// Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+	// Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
 	DescribeOutputs BackupPolicyDescribeOutputArrayOutput `pulumi:"describeOutputs"`
 	// Specifies the number of days until a backup expires. The minimum is 1. The maximum is 3653 when SCHEDULE is omitted.
 	ExpireAfterDays pulumi.IntPtrOutput `pulumi:"expireAfterDays"`
@@ -105,7 +105,7 @@ type BackupPolicy struct {
 	Schedule BackupPolicySchedulePtrOutput `pulumi:"schedule"`
 	// The schema in which to create the backup policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema pulumi.StringOutput `pulumi:"schema"`
-	// Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+	// Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
 	ShowOutputs BackupPolicyShowOutputArrayOutput `pulumi:"showOutputs"`
 	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a retention lock. Backups created under the policy cannot be deleted before they expire, including by a privileged user. The lock cannot be changed on an existing backup policy. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
 	WithRetentionLock pulumi.StringPtrOutput `pulumi:"withRetentionLock"`
@@ -151,7 +151,7 @@ type backupPolicyState struct {
 	Comment *string `pulumi:"comment"`
 	// The database in which to create the backup policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database *string `pulumi:"database"`
-	// Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+	// Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
 	DescribeOutputs []BackupPolicyDescribeOutput `pulumi:"describeOutputs"`
 	// Specifies the number of days until a backup expires. The minimum is 1. The maximum is 3653 when SCHEDULE is omitted.
 	ExpireAfterDays *int `pulumi:"expireAfterDays"`
@@ -163,7 +163,7 @@ type backupPolicyState struct {
 	Schedule *BackupPolicySchedule `pulumi:"schedule"`
 	// The schema in which to create the backup policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema *string `pulumi:"schema"`
-	// Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+	// Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
 	ShowOutputs []BackupPolicyShowOutput `pulumi:"showOutputs"`
 	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a retention lock. Backups created under the policy cannot be deleted before they expire, including by a privileged user. The lock cannot be changed on an existing backup policy. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
 	WithRetentionLock *string `pulumi:"withRetentionLock"`
@@ -174,7 +174,7 @@ type BackupPolicyState struct {
 	Comment pulumi.StringPtrInput
 	// The database in which to create the backup policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringPtrInput
-	// Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+	// Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
 	DescribeOutputs BackupPolicyDescribeOutputArrayInput
 	// Specifies the number of days until a backup expires. The minimum is 1. The maximum is 3653 when SCHEDULE is omitted.
 	ExpireAfterDays pulumi.IntPtrInput
@@ -186,7 +186,7 @@ type BackupPolicyState struct {
 	Schedule BackupPolicySchedulePtrInput
 	// The schema in which to create the backup policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema pulumi.StringPtrInput
-	// Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+	// Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
 	ShowOutputs BackupPolicyShowOutputArrayInput
 	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a retention lock. Backups created under the policy cannot be deleted before they expire, including by a privileged user. The lock cannot be changed on an existing backup policy. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
 	WithRetentionLock pulumi.StringPtrInput
@@ -334,7 +334,7 @@ func (o BackupPolicyOutput) Database() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringOutput { return v.Database }).(pulumi.StringOutput)
 }
 
-// Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+// Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
 func (o BackupPolicyOutput) DescribeOutputs() BackupPolicyDescribeOutputArrayOutput {
 	return o.ApplyT(func(v *BackupPolicy) BackupPolicyDescribeOutputArrayOutput { return v.DescribeOutputs }).(BackupPolicyDescribeOutputArrayOutput)
 }
@@ -364,7 +364,7 @@ func (o BackupPolicyOutput) Schema() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringOutput { return v.Schema }).(pulumi.StringOutput)
 }
 
-// Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+// Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
 func (o BackupPolicyOutput) ShowOutputs() BackupPolicyShowOutputArrayOutput {
 	return o.ApplyT(func(v *BackupPolicy) BackupPolicyShowOutputArrayOutput { return v.ShowOutputs }).(BackupPolicyShowOutputArrayOutput)
 }

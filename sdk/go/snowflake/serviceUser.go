@@ -272,7 +272,7 @@ type ServiceUser struct {
 	DefaultSecondaryRolesOption pulumi.StringPtrOutput `pulumi:"defaultSecondaryRolesOption"`
 	// Specifies the virtual warehouse that is active by default for the user’s session upon login. Note that the CREATE USER operation does not verify that the warehouse exists. For more information about this resource, see docs.
 	DefaultWarehouse pulumi.StringPtrOutput `pulumi:"defaultWarehouse"`
-	// Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users. This field is enabled by default as part of the `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` experimental feature. You can opt out by listing `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.24.0 or v2.25.0. If this experiment is opted out, attempting to set this field will result in an error. The provider will not get WIF information from Snowflake.
+	// Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users.
 	DefaultWorkloadIdentity ServiceUserDefaultWorkloadIdentityPtrOutput `pulumi:"defaultWorkloadIdentity"`
 	// Specifies whether the user is disabled, which prevents logging in and aborts all the currently-running queries for the user. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
 	Disabled pulumi.StringPtrOutput `pulumi:"disabled"`
@@ -507,7 +507,7 @@ type serviceUserState struct {
 	DefaultSecondaryRolesOption *string `pulumi:"defaultSecondaryRolesOption"`
 	// Specifies the virtual warehouse that is active by default for the user’s session upon login. Note that the CREATE USER operation does not verify that the warehouse exists. For more information about this resource, see docs.
 	DefaultWarehouse *string `pulumi:"defaultWarehouse"`
-	// Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users. This field is enabled by default as part of the `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` experimental feature. You can opt out by listing `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.24.0 or v2.25.0. If this experiment is opted out, attempting to set this field will result in an error. The provider will not get WIF information from Snowflake.
+	// Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users.
 	DefaultWorkloadIdentity *ServiceUserDefaultWorkloadIdentity `pulumi:"defaultWorkloadIdentity"`
 	// Specifies whether the user is disabled, which prevents logging in and aborts all the currently-running queries for the user. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
 	Disabled *string `pulumi:"disabled"`
@@ -694,7 +694,7 @@ type ServiceUserState struct {
 	DefaultSecondaryRolesOption pulumi.StringPtrInput
 	// Specifies the virtual warehouse that is active by default for the user’s session upon login. Note that the CREATE USER operation does not verify that the warehouse exists. For more information about this resource, see docs.
 	DefaultWarehouse pulumi.StringPtrInput
-	// Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users. This field is enabled by default as part of the `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` experimental feature. You can opt out by listing `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.24.0 or v2.25.0. If this experiment is opted out, attempting to set this field will result in an error. The provider will not get WIF information from Snowflake.
+	// Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users.
 	DefaultWorkloadIdentity ServiceUserDefaultWorkloadIdentityPtrInput
 	// Specifies whether the user is disabled, which prevents logging in and aborts all the currently-running queries for the user. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
 	Disabled pulumi.StringPtrInput
@@ -891,7 +891,7 @@ type serviceUserArgs struct {
 	DefaultSecondaryRolesOption *string `pulumi:"defaultSecondaryRolesOption"`
 	// Specifies the virtual warehouse that is active by default for the user’s session upon login. Note that the CREATE USER operation does not verify that the warehouse exists. For more information about this resource, see docs.
 	DefaultWarehouse *string `pulumi:"defaultWarehouse"`
-	// Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users. This field is enabled by default as part of the `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` experimental feature. You can opt out by listing `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.24.0 or v2.25.0. If this experiment is opted out, attempting to set this field will result in an error. The provider will not get WIF information from Snowflake.
+	// Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users.
 	DefaultWorkloadIdentity *ServiceUserDefaultWorkloadIdentity `pulumi:"defaultWorkloadIdentity"`
 	// Specifies whether the user is disabled, which prevents logging in and aborts all the currently-running queries for the user. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
 	Disabled *string `pulumi:"disabled"`
@@ -1071,7 +1071,7 @@ type ServiceUserArgs struct {
 	DefaultSecondaryRolesOption pulumi.StringPtrInput
 	// Specifies the virtual warehouse that is active by default for the user’s session upon login. Note that the CREATE USER operation does not verify that the warehouse exists. For more information about this resource, see docs.
 	DefaultWarehouse pulumi.StringPtrInput
-	// Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users. This field is enabled by default as part of the `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` experimental feature. You can opt out by listing `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.24.0 or v2.25.0. If this experiment is opted out, attempting to set this field will result in an error. The provider will not get WIF information from Snowflake.
+	// Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users.
 	DefaultWorkloadIdentity ServiceUserDefaultWorkloadIdentityPtrInput
 	// Specifies whether the user is disabled, which prevents logging in and aborts all the currently-running queries for the user. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
 	Disabled pulumi.StringPtrInput
@@ -1408,7 +1408,7 @@ func (o ServiceUserOutput) DefaultWarehouse() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceUser) pulumi.StringPtrOutput { return v.DefaultWarehouse }).(pulumi.StringPtrOutput)
 }
 
-// Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users. This field is enabled by default as part of the `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` experimental feature. You can opt out by listing `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.24.0 or v2.25.0. If this experiment is opted out, attempting to set this field will result in an error. The provider will not get WIF information from Snowflake.
+// Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users.
 func (o ServiceUserOutput) DefaultWorkloadIdentity() ServiceUserDefaultWorkloadIdentityPtrOutput {
 	return o.ApplyT(func(v *ServiceUser) ServiceUserDefaultWorkloadIdentityPtrOutput { return v.DefaultWorkloadIdentity }).(ServiceUserDefaultWorkloadIdentityPtrOutput)
 }

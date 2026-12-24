@@ -45,6 +45,7 @@ namespace Pulumi.Snowflake
     ///         Name = "my_deployment_complete",
     ///         DisplayName = "My deployment",
     ///         EventTable = "\"&lt;database_name&gt;\".\"&lt;schema_name&gt;\".\"&lt;event_table_name&gt;\"",
+    ///         UsePrivateLink = "true",
     ///         Comment = "Managed by Terraform.",
     ///     });
     /// 
@@ -116,6 +117,12 @@ namespace Pulumi.Snowflake
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
 
+        /// <summary>
+        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`Default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        /// </summary>
+        [Output("usePrivateLink")]
+        public Output<string?> UsePrivateLink { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a OpenflowDeploymentSnowflakeManaged resource with the given unique name, arguments, and options.
@@ -185,6 +192,12 @@ namespace Pulumi.Snowflake
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`Default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        /// </summary>
+        [Input("usePrivateLink")]
+        public Input<string>? UsePrivateLink { get; set; }
 
         public OpenflowDeploymentSnowflakeManagedArgs()
         {
@@ -265,6 +278,12 @@ namespace Pulumi.Snowflake
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
+
+        /// <summary>
+        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`Default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        /// </summary>
+        [Input("usePrivateLink")]
+        public Input<string>? UsePrivateLink { get; set; }
 
         public OpenflowDeploymentSnowflakeManagedState()
         {

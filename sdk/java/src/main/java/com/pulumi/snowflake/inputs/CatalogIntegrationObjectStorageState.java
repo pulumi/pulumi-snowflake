@@ -51,14 +51,14 @@ public final class CatalogIntegrationObjectStorageState extends com.pulumi.resou
     }
 
     /**
-     * Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+     * Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      * 
      */
     @Import(name="describeOutputs")
     private @Nullable Output<List<CatalogIntegrationObjectStorageDescribeOutputArgs>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+     * @return Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      * 
      */
     public Optional<Output<List<CatalogIntegrationObjectStorageDescribeOutputArgs>>> describeOutputs() {
@@ -126,14 +126,14 @@ public final class CatalogIntegrationObjectStorageState extends com.pulumi.resou
     }
 
     /**
-     * Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration object storage.
+     * Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      * 
      */
     @Import(name="showOutputs")
     private @Nullable Output<List<CatalogIntegrationObjectStorageShowOutputArgs>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration object storage.
+     * @return Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      * 
      */
     public Optional<Output<List<CatalogIntegrationObjectStorageShowOutputArgs>>> showOutputs() {
@@ -230,7 +230,7 @@ public final class CatalogIntegrationObjectStorageState extends com.pulumi.resou
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+         * @param describeOutputs Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class CatalogIntegrationObjectStorageState extends com.pulumi.resou
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+         * @param describeOutputs Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class CatalogIntegrationObjectStorageState extends com.pulumi.resou
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+         * @param describeOutputs Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
          * 
          * @return builder
          * 
@@ -345,7 +345,7 @@ public final class CatalogIntegrationObjectStorageState extends com.pulumi.resou
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration object storage.
+         * @param showOutputs Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
          * 
          * @return builder
          * 
@@ -356,7 +356,7 @@ public final class CatalogIntegrationObjectStorageState extends com.pulumi.resou
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration object storage.
+         * @param showOutputs Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
          * 
          * @return builder
          * 
@@ -366,7 +366,7 @@ public final class CatalogIntegrationObjectStorageState extends com.pulumi.resou
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration object storage.
+         * @param showOutputs Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
          * 
          * @return builder
          * 

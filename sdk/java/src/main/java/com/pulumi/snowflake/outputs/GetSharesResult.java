@@ -32,7 +32,7 @@ public final class GetSharesResult {
      */
     private @Nullable GetSharesLimit limit;
     /**
-     * @return Holds the aggregated output of all shares details queries.
+     * @return Holds the aggregated output of all share details queries.
      * 
      */
     private List<GetSharesShare> shares;
@@ -70,7 +70,7 @@ public final class GetSharesResult {
         return Optional.ofNullable(this.limit);
     }
     /**
-     * @return Holds the aggregated output of all shares details queries.
+     * @return Holds the aggregated output of all share details queries.
      * 
      */
     public List<GetSharesShare> shares() {

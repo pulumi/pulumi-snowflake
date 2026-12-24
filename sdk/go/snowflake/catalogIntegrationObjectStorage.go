@@ -71,7 +71,7 @@ type CatalogIntegrationObjectStorage struct {
 	CatalogSource pulumi.StringOutput `pulumi:"catalogSource"`
 	// Specifies a comment for the catalog integration.
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
-	// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+	// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
 	DescribeOutputs CatalogIntegrationObjectStorageDescribeOutputArrayOutput `pulumi:"describeOutputs"`
 	// Specifies whether the catalog integration is available for use for Iceberg tables. `true` allows users to create new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration function normally. `false` prevents users from creating new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration cannot access the catalog in the table definition.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
@@ -81,7 +81,7 @@ type CatalogIntegrationObjectStorage struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Specifies the number of seconds to wait between attempts to poll the external Iceberg catalog for metadata updates for automated refresh. For Delta-based tables, specifies the number of seconds to wait between attempts to poll your external cloud storage for new metadata.
 	RefreshIntervalSeconds pulumi.IntPtrOutput `pulumi:"refreshIntervalSeconds"`
-	// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration object storage.
+	// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
 	ShowOutputs CatalogIntegrationObjectStorageShowOutputArrayOutput `pulumi:"showOutputs"`
 	// Specifies the table format. Valid values are (case-insensitive): `ICEBERG` | `DELTA`.
 	TableFormat pulumi.StringOutput `pulumi:"tableFormat"`
@@ -127,7 +127,7 @@ type catalogIntegrationObjectStorageState struct {
 	CatalogSource *string `pulumi:"catalogSource"`
 	// Specifies a comment for the catalog integration.
 	Comment *string `pulumi:"comment"`
-	// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+	// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
 	DescribeOutputs []CatalogIntegrationObjectStorageDescribeOutput `pulumi:"describeOutputs"`
 	// Specifies whether the catalog integration is available for use for Iceberg tables. `true` allows users to create new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration function normally. `false` prevents users from creating new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration cannot access the catalog in the table definition.
 	Enabled *bool `pulumi:"enabled"`
@@ -137,7 +137,7 @@ type catalogIntegrationObjectStorageState struct {
 	Name *string `pulumi:"name"`
 	// Specifies the number of seconds to wait between attempts to poll the external Iceberg catalog for metadata updates for automated refresh. For Delta-based tables, specifies the number of seconds to wait between attempts to poll your external cloud storage for new metadata.
 	RefreshIntervalSeconds *int `pulumi:"refreshIntervalSeconds"`
-	// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration object storage.
+	// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
 	ShowOutputs []CatalogIntegrationObjectStorageShowOutput `pulumi:"showOutputs"`
 	// Specifies the table format. Valid values are (case-insensitive): `ICEBERG` | `DELTA`.
 	TableFormat *string `pulumi:"tableFormat"`
@@ -148,7 +148,7 @@ type CatalogIntegrationObjectStorageState struct {
 	CatalogSource pulumi.StringPtrInput
 	// Specifies a comment for the catalog integration.
 	Comment pulumi.StringPtrInput
-	// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+	// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
 	DescribeOutputs CatalogIntegrationObjectStorageDescribeOutputArrayInput
 	// Specifies whether the catalog integration is available for use for Iceberg tables. `true` allows users to create new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration function normally. `false` prevents users from creating new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration cannot access the catalog in the table definition.
 	Enabled pulumi.BoolPtrInput
@@ -158,7 +158,7 @@ type CatalogIntegrationObjectStorageState struct {
 	Name pulumi.StringPtrInput
 	// Specifies the number of seconds to wait between attempts to poll the external Iceberg catalog for metadata updates for automated refresh. For Delta-based tables, specifies the number of seconds to wait between attempts to poll your external cloud storage for new metadata.
 	RefreshIntervalSeconds pulumi.IntPtrInput
-	// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration object storage.
+	// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
 	ShowOutputs CatalogIntegrationObjectStorageShowOutputArrayInput
 	// Specifies the table format. Valid values are (case-insensitive): `ICEBERG` | `DELTA`.
 	TableFormat pulumi.StringPtrInput
@@ -298,7 +298,7 @@ func (o CatalogIntegrationObjectStorageOutput) Comment() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v *CatalogIntegrationObjectStorage) pulumi.StringPtrOutput { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
-// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
 func (o CatalogIntegrationObjectStorageOutput) DescribeOutputs() CatalogIntegrationObjectStorageDescribeOutputArrayOutput {
 	return o.ApplyT(func(v *CatalogIntegrationObjectStorage) CatalogIntegrationObjectStorageDescribeOutputArrayOutput {
 		return v.DescribeOutputs
@@ -325,7 +325,7 @@ func (o CatalogIntegrationObjectStorageOutput) RefreshIntervalSeconds() pulumi.I
 	return o.ApplyT(func(v *CatalogIntegrationObjectStorage) pulumi.IntPtrOutput { return v.RefreshIntervalSeconds }).(pulumi.IntPtrOutput)
 }
 
-// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration object storage.
+// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
 func (o CatalogIntegrationObjectStorageOutput) ShowOutputs() CatalogIntegrationObjectStorageShowOutputArrayOutput {
 	return o.ApplyT(func(v *CatalogIntegrationObjectStorage) CatalogIntegrationObjectStorageShowOutputArrayOutput {
 		return v.ShowOutputs

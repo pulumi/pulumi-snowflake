@@ -49,7 +49,7 @@ export interface GetAuthenticationPoliciesArgs {
      */
     startsWith?: string;
     /**
-     * (Default: `true`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     withDescribe?: boolean;
 }
@@ -59,7 +59,7 @@ export interface GetAuthenticationPoliciesArgs {
  */
 export interface GetAuthenticationPoliciesResult {
     /**
-     * Holds the aggregated output of all authentication policies details queries.
+     * Holds the aggregated output of all authentication policy details queries.
      */
     readonly authenticationPolicies: outputs.GetAuthenticationPoliciesAuthenticationPolicy[];
     /**
@@ -87,7 +87,7 @@ export interface GetAuthenticationPoliciesResult {
      */
     readonly startsWith?: string;
     /**
-     * (Default: `true`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     readonly withDescribe?: boolean;
 }
@@ -134,7 +134,7 @@ export interface GetAuthenticationPoliciesOutputArgs {
      */
     startsWith?: pulumi.Input<string | undefined>;
     /**
-     * (Default: `true`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     withDescribe?: pulumi.Input<boolean | undefined>;
 }

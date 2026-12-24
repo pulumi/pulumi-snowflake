@@ -42,7 +42,7 @@ class GetFailoverGroupsResult:
     @pulumi.getter(name="failoverGroups")
     def failover_groups(self) -> Sequence['outputs.GetFailoverGroupsFailoverGroupResult']:
         """
-        List of all the failover groups available in the system.
+        Holds the output of SHOW FAILOVER GROUPS.
         """
         return pulumi.get(self, "failover_groups")
 
@@ -58,7 +58,7 @@ class GetFailoverGroupsResult:
     @pulumi.getter(name="inAccount")
     def in_account(self) -> Optional[_builtins.str]:
         """
-        Specifies the identifier for the account
+        Limits results to failover groups in this account, as organization and account name. Matches [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) `IN ACCOUNT`.
         """
         return pulumi.get(self, "in_account")
 
@@ -79,10 +79,12 @@ def get_failover_groups(in_account: Optional[_builtins.str] = None,
     """
     > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `preview_features_enabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
 
+    Data source used to get details of filtered failover groups. Filtering is aligned with the current possibilities for [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) query. The results of SHOW are encapsulated in one output collection `failover_groups`.
+
     > **Note** If a field has a default value, it is shown next to the type in the schema.
 
 
-    :param _builtins.str in_account: Specifies the identifier for the account
+    :param _builtins.str in_account: Limits results to failover groups in this account, as organization and account name. Matches [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) `IN ACCOUNT`.
     """
     __args__ = dict()
     __args__['inAccount'] = in_account
@@ -98,10 +100,12 @@ def get_failover_groups_output(in_account: pulumi.Input[Optional[_builtins.str]]
     """
     > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `preview_features_enabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
 
+    Data source used to get details of filtered failover groups. Filtering is aligned with the current possibilities for [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) query. The results of SHOW are encapsulated in one output collection `failover_groups`.
+
     > **Note** If a field has a default value, it is shown next to the type in the schema.
 
 
-    :param _builtins.str in_account: Specifies the identifier for the account
+    :param _builtins.str in_account: Limits results to failover groups in this account, as organization and account name. Matches [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) `IN ACCOUNT`.
     """
     __args__ = dict()
     __args__['inAccount'] = in_account

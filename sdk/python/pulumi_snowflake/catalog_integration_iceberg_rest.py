@@ -192,14 +192,14 @@ class _CatalogIntegrationIcebergRestState:
         :param pulumi.Input[_builtins.str] catalog_namespace: Specifies the default namespace for all Iceberg tables that you associate with the catalog integration.
         :param pulumi.Input[_builtins.str] catalog_source: Specifies the type of catalog source. This field is used to detect when the catalog source was changed outside of Terraform and to recreate the resource when that happens.
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the catalog integration.
-        :param pulumi.Input[Sequence[pulumi.Input['CatalogIntegrationIcebergRestDescribeOutputArgs']]] describe_outputs: Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+        :param pulumi.Input[Sequence[pulumi.Input['CatalogIntegrationIcebergRestDescribeOutputArgs']]] describe_outputs: Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
         :param pulumi.Input[_builtins.bool] enabled: Specifies whether the catalog integration is available for use for Iceberg tables. `true` allows users to create new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration function normally. `false` prevents users from creating new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration cannot access the catalog in the table definition.
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the catalog integration iceberg rest; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input['CatalogIntegrationIcebergRestOauthRestAuthenticationArgs'] oauth_rest_authentication: Specifies OAuth as the authentication type for Snowflake to use to connect to the Iceberg REST catalog.
         :param pulumi.Input[_builtins.int] refresh_interval_seconds: Specifies the number of seconds to wait between attempts to poll the external Iceberg catalog for metadata updates for automated refresh. For Delta-based tables, specifies the number of seconds to wait between attempts to poll your external cloud storage for new metadata.
         :param pulumi.Input['CatalogIntegrationIcebergRestRestConfigArgs'] rest_config: Specifies information about REST configuration.
-        :param pulumi.Input[Sequence[pulumi.Input['CatalogIntegrationIcebergRestShowOutputArgs']]] show_outputs: Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration iceberg rest.
+        :param pulumi.Input[Sequence[pulumi.Input['CatalogIntegrationIcebergRestShowOutputArgs']]] show_outputs: Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
         :param pulumi.Input['CatalogIntegrationIcebergRestSigv4RestAuthenticationArgs'] sigv4_rest_authentication: Specifies Signature Version 4 as the authentication type for Snowflake to use to connect to the Iceberg REST catalog.
         """
         if bearer_rest_authentication is not None:
@@ -281,7 +281,7 @@ class _CatalogIntegrationIcebergRestState:
     @pulumi.getter(name="describeOutputs")
     def describe_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CatalogIntegrationIcebergRestDescribeOutputArgs']]]]:
         """
-        Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+        Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
         """
         return pulumi.get(self, "describe_outputs")
 
@@ -365,7 +365,7 @@ class _CatalogIntegrationIcebergRestState:
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CatalogIntegrationIcebergRestShowOutputArgs']]]]:
         """
-        Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration iceberg rest.
+        Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
         """
         return pulumi.get(self, "show_outputs")
 
@@ -403,8 +403,6 @@ class CatalogIntegrationIcebergRest(pulumi.CustomResource):
                  sigv4_rest_authentication: pulumi.Input[Optional[Union['CatalogIntegrationIcebergRestSigv4RestAuthenticationArgs', 'CatalogIntegrationIcebergRestSigv4RestAuthenticationArgsDict', 'outputs.CatalogIntegrationIcebergRestSigv4RestAuthentication']]] = None,
                  __props__=None):
         """
-        > **Known limitation for SigV4 authentication:** `sigv4_rest_authentication.sigv4_external_id` is not returned by Snowflake, cannot be altered after creation, and is marked as `ForceNew` in the provider. If your configuration specifies this field after import, Terraform may still produce a destroy-before-create plan because the value cannot be populated in state during import and cannot be synced via an in-place update. To avoid recreation after import for `sigv4_rest_authentication` you can omit `sigv4_external_id` if you don't need to track its changes within the configuration, adjust the state manually for this field, or accept a one-time recreation plan. We plan to address this limitation in a future release; for now, this behavior is expected. See the migration guide for details.
-
         > **Note on import behavior** After import, the first `pulumi preview` may show an in-place **update** (not recreation) for write-only authentication secrets that Snowflake does not return: `oauth_rest_authentication.oauth_client_secret` and `bearer_rest_authentication.bearer_token`. Run `pulumi up` once to sync these values into state.
 
         Resource used to manage catalog integration objects for Apache Iceberg™ tables managed in a remote catalog that complies with the open source Apache Iceberg™ REST OpenAPI specification. For more information, check [catalog integration documentation](https://docs.snowflake.com/en/sql-reference/sql/create-catalog-integration-rest).
@@ -502,8 +500,6 @@ class CatalogIntegrationIcebergRest(pulumi.CustomResource):
                  args: CatalogIntegrationIcebergRestArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        > **Known limitation for SigV4 authentication:** `sigv4_rest_authentication.sigv4_external_id` is not returned by Snowflake, cannot be altered after creation, and is marked as `ForceNew` in the provider. If your configuration specifies this field after import, Terraform may still produce a destroy-before-create plan because the value cannot be populated in state during import and cannot be synced via an in-place update. To avoid recreation after import for `sigv4_rest_authentication` you can omit `sigv4_external_id` if you don't need to track its changes within the configuration, adjust the state manually for this field, or accept a one-time recreation plan. We plan to address this limitation in a future release; for now, this behavior is expected. See the migration guide for details.
-
         > **Note on import behavior** After import, the first `pulumi preview` may show an in-place **update** (not recreation) for write-only authentication secrets that Snowflake does not return: `oauth_rest_authentication.oauth_client_secret` and `bearer_rest_authentication.bearer_token`. Run `pulumi up` once to sync these values into state.
 
         Resource used to manage catalog integration objects for Apache Iceberg™ tables managed in a remote catalog that complies with the open source Apache Iceberg™ REST OpenAPI specification. For more information, check [catalog integration documentation](https://docs.snowflake.com/en/sql-reference/sql/create-catalog-integration-rest).
@@ -666,14 +662,14 @@ class CatalogIntegrationIcebergRest(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] catalog_namespace: Specifies the default namespace for all Iceberg tables that you associate with the catalog integration.
         :param pulumi.Input[_builtins.str] catalog_source: Specifies the type of catalog source. This field is used to detect when the catalog source was changed outside of Terraform and to recreate the resource when that happens.
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the catalog integration.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CatalogIntegrationIcebergRestDescribeOutputArgs', 'CatalogIntegrationIcebergRestDescribeOutputArgsDict', 'outputs.CatalogIntegrationIcebergRestDescribeOutput']]]] describe_outputs: Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CatalogIntegrationIcebergRestDescribeOutputArgs', 'CatalogIntegrationIcebergRestDescribeOutputArgsDict', 'outputs.CatalogIntegrationIcebergRestDescribeOutput']]]] describe_outputs: Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
         :param pulumi.Input[_builtins.bool] enabled: Specifies whether the catalog integration is available for use for Iceberg tables. `true` allows users to create new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration function normally. `false` prevents users from creating new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration cannot access the catalog in the table definition.
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the catalog integration iceberg rest; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[Union['CatalogIntegrationIcebergRestOauthRestAuthenticationArgs', 'CatalogIntegrationIcebergRestOauthRestAuthenticationArgsDict', 'outputs.CatalogIntegrationIcebergRestOauthRestAuthentication']] oauth_rest_authentication: Specifies OAuth as the authentication type for Snowflake to use to connect to the Iceberg REST catalog.
         :param pulumi.Input[_builtins.int] refresh_interval_seconds: Specifies the number of seconds to wait between attempts to poll the external Iceberg catalog for metadata updates for automated refresh. For Delta-based tables, specifies the number of seconds to wait between attempts to poll your external cloud storage for new metadata.
         :param pulumi.Input[Union['CatalogIntegrationIcebergRestRestConfigArgs', 'CatalogIntegrationIcebergRestRestConfigArgsDict', 'outputs.CatalogIntegrationIcebergRestRestConfig']] rest_config: Specifies information about REST configuration.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CatalogIntegrationIcebergRestShowOutputArgs', 'CatalogIntegrationIcebergRestShowOutputArgsDict', 'outputs.CatalogIntegrationIcebergRestShowOutput']]]] show_outputs: Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration iceberg rest.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CatalogIntegrationIcebergRestShowOutputArgs', 'CatalogIntegrationIcebergRestShowOutputArgsDict', 'outputs.CatalogIntegrationIcebergRestShowOutput']]]] show_outputs: Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
         :param pulumi.Input[Union['CatalogIntegrationIcebergRestSigv4RestAuthenticationArgs', 'CatalogIntegrationIcebergRestSigv4RestAuthenticationArgsDict', 'outputs.CatalogIntegrationIcebergRestSigv4RestAuthentication']] sigv4_rest_authentication: Specifies Signature Version 4 as the authentication type for Snowflake to use to connect to the Iceberg REST catalog.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -763,7 +759,7 @@ class CatalogIntegrationIcebergRest(pulumi.CustomResource):
     @pulumi.getter(name="describeOutputs")
     def describe_outputs(self) -> pulumi.Output[Sequence['outputs.CatalogIntegrationIcebergRestDescribeOutput']]:
         """
-        Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+        Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
         """
         return pulumi.get(self, "describe_outputs")
 
@@ -819,7 +815,7 @@ class CatalogIntegrationIcebergRest(pulumi.CustomResource):
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Output[Sequence['outputs.CatalogIntegrationIcebergRestShowOutput']]:
         """
-        Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration iceberg rest.
+        Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
         """
         return pulumi.get(self, "show_outputs")
 

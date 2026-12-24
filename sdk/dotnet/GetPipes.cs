@@ -14,7 +14,7 @@ namespace Pulumi.Snowflake
         /// <summary>
         /// &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `PreviewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
         /// 
-        /// Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query (`Like` and `In`, including `Application` and `ApplicationPackage`). The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `Pipes`.
+        /// Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `Pipes`.
         /// </summary>
         public static Task<GetPipesResult> InvokeAsync(GetPipesArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetPipesResult>("snowflake:index/getPipes:getPipes", args ?? new GetPipesArgs(), options.WithDefaults());
@@ -22,7 +22,7 @@ namespace Pulumi.Snowflake
         /// <summary>
         /// &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `PreviewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
         /// 
-        /// Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query (`Like` and `In`, including `Application` and `ApplicationPackage`). The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `Pipes`.
+        /// Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `Pipes`.
         /// </summary>
         public static Output<GetPipesResult> Invoke(GetPipesInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetPipesResult>("snowflake:index/getPipes:getPipes", args ?? new GetPipesInvokeArgs(), options.WithDefaults());
@@ -30,7 +30,7 @@ namespace Pulumi.Snowflake
         /// <summary>
         /// &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `PreviewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
         /// 
-        /// Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query (`Like` and `In`, including `Application` and `ApplicationPackage`). The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `Pipes`.
+        /// Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `Pipes`.
         /// </summary>
         public static Output<GetPipesResult> Invoke(GetPipesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetPipesResult>("snowflake:index/getPipes:getPipes", args ?? new GetPipesInvokeArgs(), options.WithDefaults());
@@ -58,7 +58,7 @@ namespace Pulumi.Snowflake
         public bool? WithDescribe { get; set; }
 
         /// <summary>
-        /// (Default: `True`) Runs SHOW PARAMETERS FOR PIPE for each pipe returned by SHOW PIPES. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+        /// (Default: `True`) Runs SHOW PARAMETERS FOR PIPE for each pipe returned by SHOW PIPES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
         /// </summary>
         [Input("withParameters")]
         public bool? WithParameters { get; set; }
@@ -90,7 +90,7 @@ namespace Pulumi.Snowflake
         public Input<bool>? WithDescribe { get; set; }
 
         /// <summary>
-        /// (Default: `True`) Runs SHOW PARAMETERS FOR PIPE for each pipe returned by SHOW PIPES. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+        /// (Default: `True`) Runs SHOW PARAMETERS FOR PIPE for each pipe returned by SHOW PIPES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
         /// </summary>
         [Input("withParameters")]
         public Input<bool>? WithParameters { get; set; }
@@ -126,7 +126,7 @@ namespace Pulumi.Snowflake
         /// </summary>
         public readonly bool? WithDescribe;
         /// <summary>
-        /// (Default: `True`) Runs SHOW PARAMETERS FOR PIPE for each pipe returned by SHOW PIPES. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+        /// (Default: `True`) Runs SHOW PARAMETERS FOR PIPE for each pipe returned by SHOW PIPES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
         /// </summary>
         public readonly bool? WithParameters;
 

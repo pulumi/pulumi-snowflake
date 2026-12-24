@@ -14,11 +14,11 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class GetAlertsAlertResult
     {
         /// <summary>
-        /// Holds the output of DESCRIBE ALERT.
+        /// Holds the output of `DESCRIBE ALERT` for the given alert.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertsAlertDescribeOutputResult> DescribeOutputs;
         /// <summary>
-        /// Holds the output of SHOW ALERTS.
+        /// Holds the output of `SHOW ALERTS` for the given alert.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertsAlertShowOutputResult> ShowOutputs;
 

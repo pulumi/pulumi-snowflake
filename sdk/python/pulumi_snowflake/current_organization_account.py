@@ -134,6 +134,7 @@ class CurrentOrganizationAccountArgs:
                  search_path: pulumi.Input[Optional[_builtins.str]] = None,
                  serverless_task_max_statement_size: pulumi.Input[Optional[_builtins.str]] = None,
                  serverless_task_min_statement_size: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_caller_token_validity_secs: pulumi.Input[Optional[_builtins.int]] = None,
                  session_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  simulated_data_sharing_consumer: pulumi.Input[Optional[_builtins.str]] = None,
                  sql_trace_query_text: pulumi.Input[Optional[_builtins.str]] = None,
@@ -282,6 +283,7 @@ class CurrentOrganizationAccountArgs:
         :param pulumi.Input[_builtins.str] search_path: Specifies the path to search to resolve unqualified object names in queries. For more information, see [Name resolution in queries](https://docs.snowflake.com/en/sql-reference/name-resolution.html#label-object-name-resolution-search-path). Comma-separated list of identifiers. An identifier can be a fully or partially qualified schema name. For more information, check [SEARCH_PATH docs](https://docs.snowflake.com/en/sql-reference/parameters#search-path).
         :param pulumi.Input[_builtins.str] serverless_task_max_statement_size: Specifies the maximum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MAX*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-max-statement-size).
         :param pulumi.Input[_builtins.str] serverless_task_min_statement_size: Specifies the minimum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MIN*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-min-statement-size).
+        :param pulumi.Input[_builtins.int] service_caller_token_validity_secs: Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
         :param pulumi.Input[_builtins.str] session_policy: Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.
         :param pulumi.Input[_builtins.str] simulated_data_sharing_consumer: Specifies the name of a consumer account to simulate for testing/validating shared data, particularly shared secure views. When this parameter is set in a session, shared views return rows as if executed in the specified consumer account rather than the provider account. For more information, check [SIMULATED*DATA*SHARING_CONSUMER docs](https://docs.snowflake.com/en/sql-reference/parameters#simulated-data-sharing-consumer).
         :param pulumi.Input[_builtins.str] sql_trace_query_text: Used to specify whether to capture the SQL text of a traced SQL statement. For more information, check [SQL*TRACE*QUERY_TEXT docs](https://docs.snowflake.com/en/sql-reference/parameters#sql-trace-query-text).
@@ -541,6 +543,8 @@ class CurrentOrganizationAccountArgs:
             pulumi.set(__self__, "serverless_task_max_statement_size", serverless_task_max_statement_size)
         if serverless_task_min_statement_size is not None:
             pulumi.set(__self__, "serverless_task_min_statement_size", serverless_task_min_statement_size)
+        if service_caller_token_validity_secs is not None:
+            pulumi.set(__self__, "service_caller_token_validity_secs", service_caller_token_validity_secs)
         if session_policy is not None:
             pulumi.set(__self__, "session_policy", session_policy)
         if simulated_data_sharing_consumer is not None:
@@ -1963,6 +1967,18 @@ class CurrentOrganizationAccountArgs:
         pulumi.set(self, "serverless_task_min_statement_size", value)
 
     @_builtins.property
+    @pulumi.getter(name="serviceCallerTokenValiditySecs")
+    def service_caller_token_validity_secs(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+        """
+        return pulumi.get(self, "service_caller_token_validity_secs")
+
+    @service_caller_token_validity_secs.setter
+    def service_caller_token_validity_secs(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "service_caller_token_validity_secs", value)
+
+    @_builtins.property
     @pulumi.getter(name="sessionPolicy")
     def session_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -2463,6 +2479,7 @@ class _CurrentOrganizationAccountState:
                  search_path: pulumi.Input[Optional[_builtins.str]] = None,
                  serverless_task_max_statement_size: pulumi.Input[Optional[_builtins.str]] = None,
                  serverless_task_min_statement_size: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_caller_token_validity_secs: pulumi.Input[Optional[_builtins.int]] = None,
                  session_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  show_outputs: pulumi.Input[Optional[Sequence[pulumi.Input['CurrentOrganizationAccountShowOutputArgs']]]] = None,
                  simulated_data_sharing_consumer: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2612,6 +2629,7 @@ class _CurrentOrganizationAccountState:
         :param pulumi.Input[_builtins.str] search_path: Specifies the path to search to resolve unqualified object names in queries. For more information, see [Name resolution in queries](https://docs.snowflake.com/en/sql-reference/name-resolution.html#label-object-name-resolution-search-path). Comma-separated list of identifiers. An identifier can be a fully or partially qualified schema name. For more information, check [SEARCH_PATH docs](https://docs.snowflake.com/en/sql-reference/parameters#search-path).
         :param pulumi.Input[_builtins.str] serverless_task_max_statement_size: Specifies the maximum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MAX*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-max-statement-size).
         :param pulumi.Input[_builtins.str] serverless_task_min_statement_size: Specifies the minimum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MIN*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-min-statement-size).
+        :param pulumi.Input[_builtins.int] service_caller_token_validity_secs: Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
         :param pulumi.Input[_builtins.str] session_policy: Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.
         :param pulumi.Input[Sequence[pulumi.Input['CurrentOrganizationAccountShowOutputArgs']]] show_outputs: Saved output for the result of `SHOW ORGANIZATION ACCOUNTS`
         :param pulumi.Input[_builtins.str] simulated_data_sharing_consumer: Specifies the name of a consumer account to simulate for testing/validating shared data, particularly shared secure views. When this parameter is set in a session, shared views return rows as if executed in the specified consumer account rather than the provider account. For more information, check [SIMULATED*DATA*SHARING_CONSUMER docs](https://docs.snowflake.com/en/sql-reference/parameters#simulated-data-sharing-consumer).
@@ -2872,6 +2890,8 @@ class _CurrentOrganizationAccountState:
             pulumi.set(__self__, "serverless_task_max_statement_size", serverless_task_max_statement_size)
         if serverless_task_min_statement_size is not None:
             pulumi.set(__self__, "serverless_task_min_statement_size", serverless_task_min_statement_size)
+        if service_caller_token_validity_secs is not None:
+            pulumi.set(__self__, "service_caller_token_validity_secs", service_caller_token_validity_secs)
         if session_policy is not None:
             pulumi.set(__self__, "session_policy", session_policy)
         if show_outputs is not None:
@@ -4296,6 +4316,18 @@ class _CurrentOrganizationAccountState:
         pulumi.set(self, "serverless_task_min_statement_size", value)
 
     @_builtins.property
+    @pulumi.getter(name="serviceCallerTokenValiditySecs")
+    def service_caller_token_validity_secs(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+        """
+        return pulumi.get(self, "service_caller_token_validity_secs")
+
+    @service_caller_token_validity_secs.setter
+    def service_caller_token_validity_secs(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "service_caller_token_validity_secs", value)
+
+    @_builtins.property
     @pulumi.getter(name="sessionPolicy")
     def session_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -4811,6 +4843,7 @@ class CurrentOrganizationAccount(pulumi.CustomResource):
                  search_path: pulumi.Input[Optional[_builtins.str]] = None,
                  serverless_task_max_statement_size: pulumi.Input[Optional[_builtins.str]] = None,
                  serverless_task_min_statement_size: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_caller_token_validity_secs: pulumi.Input[Optional[_builtins.int]] = None,
                  session_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  simulated_data_sharing_consumer: pulumi.Input[Optional[_builtins.str]] = None,
                  sql_trace_query_text: pulumi.Input[Optional[_builtins.str]] = None,
@@ -5144,6 +5177,7 @@ class CurrentOrganizationAccount(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] search_path: Specifies the path to search to resolve unqualified object names in queries. For more information, see [Name resolution in queries](https://docs.snowflake.com/en/sql-reference/name-resolution.html#label-object-name-resolution-search-path). Comma-separated list of identifiers. An identifier can be a fully or partially qualified schema name. For more information, check [SEARCH_PATH docs](https://docs.snowflake.com/en/sql-reference/parameters#search-path).
         :param pulumi.Input[_builtins.str] serverless_task_max_statement_size: Specifies the maximum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MAX*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-max-statement-size).
         :param pulumi.Input[_builtins.str] serverless_task_min_statement_size: Specifies the minimum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MIN*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-min-statement-size).
+        :param pulumi.Input[_builtins.int] service_caller_token_validity_secs: Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
         :param pulumi.Input[_builtins.str] session_policy: Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.
         :param pulumi.Input[_builtins.str] simulated_data_sharing_consumer: Specifies the name of a consumer account to simulate for testing/validating shared data, particularly shared secure views. When this parameter is set in a session, shared views return rows as if executed in the specified consumer account rather than the provider account. For more information, check [SIMULATED*DATA*SHARING_CONSUMER docs](https://docs.snowflake.com/en/sql-reference/parameters#simulated-data-sharing-consumer).
         :param pulumi.Input[_builtins.str] sql_trace_query_text: Used to specify whether to capture the SQL text of a traced SQL statement. For more information, check [SQL*TRACE*QUERY_TEXT docs](https://docs.snowflake.com/en/sql-reference/parameters#sql-trace-query-text).
@@ -5496,6 +5530,7 @@ class CurrentOrganizationAccount(pulumi.CustomResource):
                  search_path: pulumi.Input[Optional[_builtins.str]] = None,
                  serverless_task_max_statement_size: pulumi.Input[Optional[_builtins.str]] = None,
                  serverless_task_min_statement_size: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_caller_token_validity_secs: pulumi.Input[Optional[_builtins.int]] = None,
                  session_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  simulated_data_sharing_consumer: pulumi.Input[Optional[_builtins.str]] = None,
                  sql_trace_query_text: pulumi.Input[Optional[_builtins.str]] = None,
@@ -5650,6 +5685,7 @@ class CurrentOrganizationAccount(pulumi.CustomResource):
             __props__.__dict__["search_path"] = search_path
             __props__.__dict__["serverless_task_max_statement_size"] = serverless_task_max_statement_size
             __props__.__dict__["serverless_task_min_statement_size"] = serverless_task_min_statement_size
+            __props__.__dict__["service_caller_token_validity_secs"] = service_caller_token_validity_secs
             __props__.__dict__["session_policy"] = session_policy
             __props__.__dict__["simulated_data_sharing_consumer"] = simulated_data_sharing_consumer
             __props__.__dict__["sql_trace_query_text"] = sql_trace_query_text
@@ -5806,6 +5842,7 @@ class CurrentOrganizationAccount(pulumi.CustomResource):
             search_path: pulumi.Input[Optional[_builtins.str]] = None,
             serverless_task_max_statement_size: pulumi.Input[Optional[_builtins.str]] = None,
             serverless_task_min_statement_size: pulumi.Input[Optional[_builtins.str]] = None,
+            service_caller_token_validity_secs: pulumi.Input[Optional[_builtins.int]] = None,
             session_policy: pulumi.Input[Optional[_builtins.str]] = None,
             show_outputs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CurrentOrganizationAccountShowOutputArgs', 'CurrentOrganizationAccountShowOutputArgsDict', 'outputs.CurrentOrganizationAccountShowOutput']]]]] = None,
             simulated_data_sharing_consumer: pulumi.Input[Optional[_builtins.str]] = None,
@@ -5959,6 +5996,7 @@ class CurrentOrganizationAccount(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] search_path: Specifies the path to search to resolve unqualified object names in queries. For more information, see [Name resolution in queries](https://docs.snowflake.com/en/sql-reference/name-resolution.html#label-object-name-resolution-search-path). Comma-separated list of identifiers. An identifier can be a fully or partially qualified schema name. For more information, check [SEARCH_PATH docs](https://docs.snowflake.com/en/sql-reference/parameters#search-path).
         :param pulumi.Input[_builtins.str] serverless_task_max_statement_size: Specifies the maximum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MAX*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-max-statement-size).
         :param pulumi.Input[_builtins.str] serverless_task_min_statement_size: Specifies the minimum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MIN*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-min-statement-size).
+        :param pulumi.Input[_builtins.int] service_caller_token_validity_secs: Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
         :param pulumi.Input[_builtins.str] session_policy: Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.
         :param pulumi.Input[Sequence[pulumi.Input[Union['CurrentOrganizationAccountShowOutputArgs', 'CurrentOrganizationAccountShowOutputArgsDict', 'outputs.CurrentOrganizationAccountShowOutput']]]] show_outputs: Saved output for the result of `SHOW ORGANIZATION ACCOUNTS`
         :param pulumi.Input[_builtins.str] simulated_data_sharing_consumer: Specifies the name of a consumer account to simulate for testing/validating shared data, particularly shared secure views. When this parameter is set in a session, shared views return rows as if executed in the specified consumer account rather than the provider account. For more information, check [SIMULATED*DATA*SHARING_CONSUMER docs](https://docs.snowflake.com/en/sql-reference/parameters#simulated-data-sharing-consumer).
@@ -6110,6 +6148,7 @@ class CurrentOrganizationAccount(pulumi.CustomResource):
         __props__.__dict__["search_path"] = search_path
         __props__.__dict__["serverless_task_max_statement_size"] = serverless_task_max_statement_size
         __props__.__dict__["serverless_task_min_statement_size"] = serverless_task_min_statement_size
+        __props__.__dict__["service_caller_token_validity_secs"] = service_caller_token_validity_secs
         __props__.__dict__["session_policy"] = session_policy
         __props__.__dict__["show_outputs"] = show_outputs
         __props__.__dict__["simulated_data_sharing_consumer"] = simulated_data_sharing_consumer
@@ -6261,6 +6300,7 @@ class CurrentOrganizationAccount(pulumi.CustomResource):
             search_path: pulumi.Input[Optional[_builtins.str]] = None,
             serverless_task_max_statement_size: pulumi.Input[Optional[_builtins.str]] = None,
             serverless_task_min_statement_size: pulumi.Input[Optional[_builtins.str]] = None,
+            service_caller_token_validity_secs: pulumi.Input[Optional[_builtins.int]] = None,
             session_policy: pulumi.Input[Optional[_builtins.str]] = None,
             show_outputs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['CurrentOrganizationAccountShowOutputArgs', 'CurrentOrganizationAccountShowOutputArgsDict', 'outputs.CurrentOrganizationAccountShowOutput']]]]] = None,
             simulated_data_sharing_consumer: pulumi.Input[Optional[_builtins.str]] = None,
@@ -6408,6 +6448,7 @@ class CurrentOrganizationAccount(pulumi.CustomResource):
         __props__["searchPath"] = search_path
         __props__["serverlessTaskMaxStatementSize"] = serverless_task_max_statement_size
         __props__["serverlessTaskMinStatementSize"] = serverless_task_min_statement_size
+        __props__["serviceCallerTokenValiditySecs"] = service_caller_token_validity_secs
         __props__["sessionPolicy"] = session_policy
         __props__["showOutputs"] = show_outputs
         __props__["simulatedDataSharingConsumer"] = simulated_data_sharing_consumer
@@ -7346,6 +7387,14 @@ class CurrentOrganizationAccount(pulumi.CustomResource):
         Specifies the minimum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MIN*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-min-statement-size).
         """
         return pulumi.get(self, "serverless_task_min_statement_size")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceCallerTokenValiditySecs")
+    def service_caller_token_validity_secs(self) -> pulumi.Output[_builtins.int]:
+        """
+        Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+        """
+        return pulumi.get(self, "service_caller_token_validity_secs")
 
     @_builtins.property
     @pulumi.getter(name="sessionPolicy")

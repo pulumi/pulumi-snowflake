@@ -90,7 +90,7 @@ type ComputePool struct {
 	BackupInstanceFamilies pulumi.StringArrayOutput `pulumi:"backupInstanceFamilies"`
 	// Specifies a comment for the compute pool.
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
-	// Outputs the result of `DESCRIBE COMPUTE POOL` for the given compute pool.
+	// Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
 	DescribeOutputs ComputePoolDescribeOutputArrayOutput `pulumi:"describeOutputs"`
 	// Specifies the Snowflake Native App name.
 	ForApplication pulumi.StringPtrOutput `pulumi:"forApplication"`
@@ -106,7 +106,7 @@ type ComputePool struct {
 	MinNodes pulumi.IntOutput `pulumi:"minNodes"`
 	// Specifies the identifier for the compute pool; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Outputs the result of `SHOW COMPUTE POOLS` for the given compute pool.
+	// Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
 	ShowOutputs ComputePoolShowOutputArrayOutput `pulumi:"showOutputs"`
 }
 
@@ -157,7 +157,7 @@ type computePoolState struct {
 	BackupInstanceFamilies []string `pulumi:"backupInstanceFamilies"`
 	// Specifies a comment for the compute pool.
 	Comment *string `pulumi:"comment"`
-	// Outputs the result of `DESCRIBE COMPUTE POOL` for the given compute pool.
+	// Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
 	DescribeOutputs []ComputePoolDescribeOutput `pulumi:"describeOutputs"`
 	// Specifies the Snowflake Native App name.
 	ForApplication *string `pulumi:"forApplication"`
@@ -173,7 +173,7 @@ type computePoolState struct {
 	MinNodes *int `pulumi:"minNodes"`
 	// Specifies the identifier for the compute pool; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Name *string `pulumi:"name"`
-	// Outputs the result of `SHOW COMPUTE POOLS` for the given compute pool.
+	// Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
 	ShowOutputs []ComputePoolShowOutput `pulumi:"showOutputs"`
 }
 
@@ -186,7 +186,7 @@ type ComputePoolState struct {
 	BackupInstanceFamilies pulumi.StringArrayInput
 	// Specifies a comment for the compute pool.
 	Comment pulumi.StringPtrInput
-	// Outputs the result of `DESCRIBE COMPUTE POOL` for the given compute pool.
+	// Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
 	DescribeOutputs ComputePoolDescribeOutputArrayInput
 	// Specifies the Snowflake Native App name.
 	ForApplication pulumi.StringPtrInput
@@ -202,7 +202,7 @@ type ComputePoolState struct {
 	MinNodes pulumi.IntPtrInput
 	// Specifies the identifier for the compute pool; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Name pulumi.StringPtrInput
-	// Outputs the result of `SHOW COMPUTE POOLS` for the given compute pool.
+	// Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
 	ShowOutputs ComputePoolShowOutputArrayInput
 }
 
@@ -370,7 +370,7 @@ func (o ComputePoolOutput) Comment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ComputePool) pulumi.StringPtrOutput { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
-// Outputs the result of `DESCRIBE COMPUTE POOL` for the given compute pool.
+// Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
 func (o ComputePoolOutput) DescribeOutputs() ComputePoolDescribeOutputArrayOutput {
 	return o.ApplyT(func(v *ComputePool) ComputePoolDescribeOutputArrayOutput { return v.DescribeOutputs }).(ComputePoolDescribeOutputArrayOutput)
 }
@@ -410,7 +410,7 @@ func (o ComputePoolOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ComputePool) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Outputs the result of `SHOW COMPUTE POOLS` for the given compute pool.
+// Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
 func (o ComputePoolOutput) ShowOutputs() ComputePoolShowOutputArrayOutput {
 	return o.ApplyT(func(v *ComputePool) ComputePoolShowOutputArrayOutput { return v.ShowOutputs }).(ComputePoolShowOutputArrayOutput)
 }

@@ -228,7 +228,7 @@ class _PipeState:
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the pipe.
         :param pulumi.Input[_builtins.str] copy_statement: Specifies the copy statement for the pipe.
         :param pulumi.Input[_builtins.str] database: The database in which to create the pipe. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input['PipeDescribeOutputArgs']]] describe_outputs: Outputs the result of `DESCRIBE PIPE` for the given pipe.
+        :param pulumi.Input[Sequence[pulumi.Input['PipeDescribeOutputArgs']]] describe_outputs: Holds the output of `DESCRIBE PIPE` for the given pipe.
         :param pulumi.Input[_builtins.str] error_integration: Specifies the name of the notification integration used for error notifications.
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         :param pulumi.Input[_builtins.str] integration: Specifies an integration for the pipe.
@@ -239,7 +239,7 @@ class _PipeState:
         :param pulumi.Input[Sequence[pulumi.Input['PipeParameterArgs']]] parameters: Outputs the result of `SHOW PARAMETERS IN PIPE` for the given pipe.
         :param pulumi.Input[_builtins.bool] pipe_execution_paused: Specifies whether to pause a running pipe, primarily in preparation for transferring ownership of the pipe to a different role. For more information, check [PIPE*EXECUTION*PAUSED docs](https://docs.snowflake.com/en/sql-reference/parameters#pipe-execution-paused).
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the pipe. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input['PipeShowOutputArgs']]] show_outputs: Outputs the result of `SHOW PIPES` for the given pipe.
+        :param pulumi.Input[Sequence[pulumi.Input['PipeShowOutputArgs']]] show_outputs: Holds the output of `SHOW PIPES` for the given pipe.
         """
         if auto_ingest is not None:
             pulumi.set(__self__, "auto_ingest", auto_ingest)
@@ -346,7 +346,7 @@ class _PipeState:
     @pulumi.getter(name="describeOutputs")
     def describe_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PipeDescribeOutputArgs']]]]:
         """
-        Outputs the result of `DESCRIBE PIPE` for the given pipe.
+        Holds the output of `DESCRIBE PIPE` for the given pipe.
         """
         return pulumi.get(self, "describe_outputs")
 
@@ -480,7 +480,7 @@ class _PipeState:
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PipeShowOutputArgs']]]]:
         """
-        Outputs the result of `SHOW PIPES` for the given pipe.
+        Holds the output of `SHOW PIPES` for the given pipe.
         """
         return pulumi.get(self, "show_outputs")
 
@@ -648,7 +648,7 @@ class Pipe(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the pipe.
         :param pulumi.Input[_builtins.str] copy_statement: Specifies the copy statement for the pipe.
         :param pulumi.Input[_builtins.str] database: The database in which to create the pipe. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PipeDescribeOutputArgs', 'PipeDescribeOutputArgsDict', 'outputs.PipeDescribeOutput']]]] describe_outputs: Outputs the result of `DESCRIBE PIPE` for the given pipe.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PipeDescribeOutputArgs', 'PipeDescribeOutputArgsDict', 'outputs.PipeDescribeOutput']]]] describe_outputs: Holds the output of `DESCRIBE PIPE` for the given pipe.
         :param pulumi.Input[_builtins.str] error_integration: Specifies the name of the notification integration used for error notifications.
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         :param pulumi.Input[_builtins.str] integration: Specifies an integration for the pipe.
@@ -659,7 +659,7 @@ class Pipe(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['PipeParameterArgs', 'PipeParameterArgsDict', 'outputs.PipeParameter']]]] parameters: Outputs the result of `SHOW PARAMETERS IN PIPE` for the given pipe.
         :param pulumi.Input[_builtins.bool] pipe_execution_paused: Specifies whether to pause a running pipe, primarily in preparation for transferring ownership of the pipe to a different role. For more information, check [PIPE*EXECUTION*PAUSED docs](https://docs.snowflake.com/en/sql-reference/parameters#pipe-execution-paused).
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the pipe. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['PipeShowOutputArgs', 'PipeShowOutputArgsDict', 'outputs.PipeShowOutput']]]] show_outputs: Outputs the result of `SHOW PIPES` for the given pipe.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PipeShowOutputArgs', 'PipeShowOutputArgsDict', 'outputs.PipeShowOutput']]]] show_outputs: Holds the output of `SHOW PIPES` for the given pipe.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -768,7 +768,7 @@ class Pipe(pulumi.CustomResource):
     @pulumi.getter(name="describeOutputs")
     def describe_outputs(self) -> pulumi.Output[Sequence['outputs.PipeDescribeOutput']]:
         """
-        Outputs the result of `DESCRIBE PIPE` for the given pipe.
+        Holds the output of `DESCRIBE PIPE` for the given pipe.
         """
         return pulumi.get(self, "describe_outputs")
 
@@ -858,7 +858,7 @@ class Pipe(pulumi.CustomResource):
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Output[Sequence['outputs.PipeShowOutput']]:
         """
-        Outputs the result of `SHOW PIPES` for the given pipe.
+        Holds the output of `SHOW PIPES` for the given pipe.
         """
         return pulumi.get(self, "show_outputs")
 

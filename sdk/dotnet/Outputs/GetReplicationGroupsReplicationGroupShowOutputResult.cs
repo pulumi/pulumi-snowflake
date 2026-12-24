@@ -18,14 +18,15 @@ namespace Pulumi.Snowflake.Outputs
         public readonly ImmutableArray<string> AllowedAccounts;
         public readonly string Comment;
         public readonly string CreatedOn;
+        public readonly string ErrorIntegration;
         public readonly bool IsListingAutoFulfillmentGroup;
         public readonly bool IsPrimary;
+        public readonly bool IsPrimaryReadOnly;
         public readonly string Name;
         public readonly string NextScheduledRefresh;
         public readonly string OrganizationName;
         public readonly string Owner;
         public readonly string Primary;
-        public readonly bool ReadOnly;
         public readonly string RegionGroup;
         public readonly string ReplicationSchedule;
         public readonly string SecondaryState;
@@ -44,9 +45,13 @@ namespace Pulumi.Snowflake.Outputs
 
             string createdOn,
 
+            string errorIntegration,
+
             bool isListingAutoFulfillmentGroup,
 
             bool isPrimary,
+
+            bool isPrimaryReadOnly,
 
             string name,
 
@@ -57,8 +62,6 @@ namespace Pulumi.Snowflake.Outputs
             string owner,
 
             string primary,
-
-            bool readOnly,
 
             string regionGroup,
 
@@ -75,14 +78,15 @@ namespace Pulumi.Snowflake.Outputs
             AllowedAccounts = allowedAccounts;
             Comment = comment;
             CreatedOn = createdOn;
+            ErrorIntegration = errorIntegration;
             IsListingAutoFulfillmentGroup = isListingAutoFulfillmentGroup;
             IsPrimary = isPrimary;
+            IsPrimaryReadOnly = isPrimaryReadOnly;
             Name = name;
             NextScheduledRefresh = nextScheduledRefresh;
             OrganizationName = organizationName;
             Owner = owner;
             Primary = primary;
-            ReadOnly = readOnly;
             RegionGroup = regionGroup;
             ReplicationSchedule = replicationSchedule;
             SecondaryState = secondaryState;

@@ -77,7 +77,7 @@ type CatalogIntegrationAwsGlue struct {
 	CatalogSource pulumi.StringOutput `pulumi:"catalogSource"`
 	// Specifies a comment for the catalog integration.
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
-	// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+	// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
 	DescribeOutputs CatalogIntegrationAwsGlueDescribeOutputArrayOutput `pulumi:"describeOutputs"`
 	// Specifies whether the catalog integration is available for use for Iceberg tables. `true` allows users to create new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration function normally. `false` prevents users from creating new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration cannot access the catalog in the table definition.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
@@ -93,7 +93,7 @@ type CatalogIntegrationAwsGlue struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Specifies the number of seconds to wait between attempts to poll the external Iceberg catalog for metadata updates for automated refresh. For Delta-based tables, specifies the number of seconds to wait between attempts to poll your external cloud storage for new metadata.
 	RefreshIntervalSeconds pulumi.IntPtrOutput `pulumi:"refreshIntervalSeconds"`
-	// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration aws glue.
+	// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
 	ShowOutputs CatalogIntegrationAwsGlueShowOutputArrayOutput `pulumi:"showOutputs"`
 }
 
@@ -142,7 +142,7 @@ type catalogIntegrationAwsGlueState struct {
 	CatalogSource *string `pulumi:"catalogSource"`
 	// Specifies a comment for the catalog integration.
 	Comment *string `pulumi:"comment"`
-	// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+	// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
 	DescribeOutputs []CatalogIntegrationAwsGlueDescribeOutput `pulumi:"describeOutputs"`
 	// Specifies whether the catalog integration is available for use for Iceberg tables. `true` allows users to create new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration function normally. `false` prevents users from creating new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration cannot access the catalog in the table definition.
 	Enabled *bool `pulumi:"enabled"`
@@ -158,7 +158,7 @@ type catalogIntegrationAwsGlueState struct {
 	Name *string `pulumi:"name"`
 	// Specifies the number of seconds to wait between attempts to poll the external Iceberg catalog for metadata updates for automated refresh. For Delta-based tables, specifies the number of seconds to wait between attempts to poll your external cloud storage for new metadata.
 	RefreshIntervalSeconds *int `pulumi:"refreshIntervalSeconds"`
-	// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration aws glue.
+	// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
 	ShowOutputs []CatalogIntegrationAwsGlueShowOutput `pulumi:"showOutputs"`
 }
 
@@ -169,7 +169,7 @@ type CatalogIntegrationAwsGlueState struct {
 	CatalogSource pulumi.StringPtrInput
 	// Specifies a comment for the catalog integration.
 	Comment pulumi.StringPtrInput
-	// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+	// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
 	DescribeOutputs CatalogIntegrationAwsGlueDescribeOutputArrayInput
 	// Specifies whether the catalog integration is available for use for Iceberg tables. `true` allows users to create new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration function normally. `false` prevents users from creating new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration cannot access the catalog in the table definition.
 	Enabled pulumi.BoolPtrInput
@@ -185,7 +185,7 @@ type CatalogIntegrationAwsGlueState struct {
 	Name pulumi.StringPtrInput
 	// Specifies the number of seconds to wait between attempts to poll the external Iceberg catalog for metadata updates for automated refresh. For Delta-based tables, specifies the number of seconds to wait between attempts to poll your external cloud storage for new metadata.
 	RefreshIntervalSeconds pulumi.IntPtrInput
-	// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration aws glue.
+	// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
 	ShowOutputs CatalogIntegrationAwsGlueShowOutputArrayInput
 }
 
@@ -340,7 +340,7 @@ func (o CatalogIntegrationAwsGlueOutput) Comment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CatalogIntegrationAwsGlue) pulumi.StringPtrOutput { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
-// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
 func (o CatalogIntegrationAwsGlueOutput) DescribeOutputs() CatalogIntegrationAwsGlueDescribeOutputArrayOutput {
 	return o.ApplyT(func(v *CatalogIntegrationAwsGlue) CatalogIntegrationAwsGlueDescribeOutputArrayOutput {
 		return v.DescribeOutputs
@@ -382,7 +382,7 @@ func (o CatalogIntegrationAwsGlueOutput) RefreshIntervalSeconds() pulumi.IntPtrO
 	return o.ApplyT(func(v *CatalogIntegrationAwsGlue) pulumi.IntPtrOutput { return v.RefreshIntervalSeconds }).(pulumi.IntPtrOutput)
 }
 
-// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration aws glue.
+// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
 func (o CatalogIntegrationAwsGlueOutput) ShowOutputs() CatalogIntegrationAwsGlueShowOutputArrayOutput {
 	return o.ApplyT(func(v *CatalogIntegrationAwsGlue) CatalogIntegrationAwsGlueShowOutputArrayOutput {
 		return v.ShowOutputs

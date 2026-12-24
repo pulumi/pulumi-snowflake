@@ -98,14 +98,14 @@ public final class AuthenticationPolicyState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Outputs the result of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
+     * Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
      * 
      */
     @Import(name="describeOutputs")
     private @Nullable Output<List<AuthenticationPolicyDescribeOutputArgs>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
+     * @return Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
      * 
      */
     public Optional<Output<List<AuthenticationPolicyDescribeOutputArgs>>> describeOutputs() {
@@ -239,14 +239,14 @@ public final class AuthenticationPolicyState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Outputs the result of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
+     * Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
      * 
      */
     @Import(name="showOutputs")
     private @Nullable Output<List<AuthenticationPolicyShowOutputArgs>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
+     * @return Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
      * 
      */
     public Optional<Output<List<AuthenticationPolicyShowOutputArgs>>> showOutputs() {
@@ -443,7 +443,7 @@ public final class AuthenticationPolicyState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
+         * @param describeOutputs Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
          * 
          * @return builder
          * 
@@ -454,7 +454,7 @@ public final class AuthenticationPolicyState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
+         * @param describeOutputs Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
          * 
          * @return builder
          * 
@@ -464,7 +464,7 @@ public final class AuthenticationPolicyState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
+         * @param describeOutputs Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
          * 
          * @return builder
          * 
@@ -671,7 +671,7 @@ public final class AuthenticationPolicyState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
+         * @param showOutputs Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
          * 
          * @return builder
          * 
@@ -682,7 +682,7 @@ public final class AuthenticationPolicyState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
+         * @param showOutputs Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
          * 
          * @return builder
          * 
@@ -692,7 +692,7 @@ public final class AuthenticationPolicyState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
+         * @param showOutputs Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
          * 
          * @return builder
          * 

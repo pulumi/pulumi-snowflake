@@ -31,17 +31,17 @@ import * as utilities from "./utilities";
  *         {
  *             name: "col1",
  *             type: "text",
- *             nullable: false,
+ *             notNull: true,
  *         },
  *         {
  *             name: "col2",
  *             type: "text",
- *             nullable: false,
+ *             notNull: true,
  *         },
  *         {
  *             name: "col3",
  *             type: "text",
- *             nullable: false,
+ *             notNull: true,
  *         },
  *     ],
  * });
@@ -53,12 +53,12 @@ import * as utilities from "./utilities";
  *         {
  *             name: "fk_col1",
  *             type: "text",
- *             nullable: false,
+ *             notNull: true,
  *         },
  *         {
  *             name: "fk_col2",
  *             type: "text",
- *             nullable: false,
+ *             notNull: true,
  *         },
  *     ],
  * });

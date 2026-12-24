@@ -5,8 +5,7 @@ package com.pulumi.snowflake;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import com.pulumi.snowflake.inputs.FailoverGroupFromReplicaArgs;
-import com.pulumi.snowflake.inputs.FailoverGroupReplicationScheduleArgs;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
@@ -20,29 +19,29 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
     public static final FailoverGroupArgs Empty = new FailoverGroupArgs();
 
     /**
-     * Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `&lt;org_name&gt;.&lt;target_account_name&gt;`. This value is case-sensitive.
+     * Target accounts, in the form `&lt;organization_name&gt;.&lt;account_name&gt;`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
      * 
      */
-    @Import(name="allowedAccounts")
-    private @Nullable Output<List<String>> allowedAccounts;
+    @Import(name="allowedAccounts", required=true)
+    private Output<List<String>> allowedAccounts;
 
     /**
-     * @return Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `&lt;org_name&gt;.&lt;target_account_name&gt;`. This value is case-sensitive.
+     * @return Target accounts, in the form `&lt;organization_name&gt;.&lt;account_name&gt;`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
      * 
      */
-    public Optional<Output<List<String>>> allowedAccounts() {
-        return Optional.ofNullable(this.allowedAccounts);
+    public Output<List<String>> allowedAccounts() {
+        return this.allowedAccounts;
     }
 
     /**
-     * Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
+     * Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
      * 
      */
     @Import(name="allowedDatabases")
     private @Nullable Output<List<String>> allowedDatabases;
 
     /**
-     * @return Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
+     * @return Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
      * 
      */
     public Optional<Output<List<String>>> allowedDatabases() {
@@ -50,14 +49,29 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: &#34;SECURITY INTEGRATIONS&#34;, &#34;API INTEGRATIONS&#34;, &#34;STORAGE INTEGRATIONS&#34;, &#34;EXTERNAL ACCESS INTEGRATIONS&#34;, &#34;NOTIFICATION INTEGRATIONS&#34;
+     * External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won&#39;t be detected. In case you want to apply external changes, you can re-create the resource manually using &#34;terraform taint&#34;.
+     * 
+     */
+    @Import(name="allowedExternalVolumes")
+    private @Nullable Output<List<String>> allowedExternalVolumes;
+
+    /**
+     * @return External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won&#39;t be detected. In case you want to apply external changes, you can re-create the resource manually using &#34;terraform taint&#34;.
+     * 
+     */
+    public Optional<Output<List<String>>> allowedExternalVolumes() {
+        return Optional.ofNullable(this.allowedExternalVolumes);
+    }
+
+    /**
+     * Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
      * 
      */
     @Import(name="allowedIntegrationTypes")
     private @Nullable Output<List<String>> allowedIntegrationTypes;
 
     /**
-     * @return Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: &#34;SECURITY INTEGRATIONS&#34;, &#34;API INTEGRATIONS&#34;, &#34;STORAGE INTEGRATIONS&#34;, &#34;EXTERNAL ACCESS INTEGRATIONS&#34;, &#34;NOTIFICATION INTEGRATIONS&#34;
+     * @return Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
      * 
      */
     public Optional<Output<List<String>>> allowedIntegrationTypes() {
@@ -65,14 +79,14 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
+     * Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
      * 
      */
     @Import(name="allowedShares")
     private @Nullable Output<List<String>> allowedShares;
 
     /**
-     * @return Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
+     * @return Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
      * 
      */
     public Optional<Output<List<String>>> allowedShares() {
@@ -80,29 +94,44 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies the name of the replica to use as the source for the failover group.
+     * Comment for the failover group.
      * 
      */
-    @Import(name="fromReplica")
-    private @Nullable Output<FailoverGroupFromReplicaArgs> fromReplica;
+    @Import(name="comment")
+    private @Nullable Output<String> comment;
 
     /**
-     * @return Specifies the name of the replica to use as the source for the failover group.
+     * @return Comment for the failover group.
      * 
      */
-    public Optional<Output<FailoverGroupFromReplicaArgs>> fromReplica() {
-        return Optional.ofNullable(this.fromReplica);
+    public Optional<Output<String>> comment() {
+        return Optional.ofNullable(this.comment);
     }
 
     /**
-     * (Default: `false`) Allows replicating objects to accounts on lower editions.
+     * Notification integration that receives refresh error notifications.
+     * 
+     */
+    @Import(name="errorIntegration")
+    private @Nullable Output<String> errorIntegration;
+
+    /**
+     * @return Notification integration that receives refresh error notifications.
+     * 
+     */
+    public Optional<Output<String>> errorIntegration() {
+        return Optional.ofNullable(this.errorIntegration);
+    }
+
+    /**
+     * Allows replicating objects to accounts on lower editions.
      * 
      */
     @Import(name="ignoreEditionCheck")
     private @Nullable Output<Boolean> ignoreEditionCheck;
 
     /**
-     * @return (Default: `false`) Allows replicating objects to accounts on lower editions.
+     * @return Allows replicating objects to accounts on lower editions.
      * 
      */
     public Optional<Output<Boolean>> ignoreEditionCheck() {
@@ -110,14 +139,14 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies the identifier for the failover group. The identifier must start with an alphabetic character and cannot contain spaces or special characters unless the identifier string is enclosed in double quotes (e.g. &#34;My object&#34;). Identifiers enclosed in double quotes are also case-sensitive.
+     * Specifies the identifier for the failover group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `&#34;`.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return Specifies the identifier for the failover group. The identifier must start with an alphabetic character and cannot contain spaces or special characters unless the identifier string is enclosed in double quotes (e.g. &#34;My object&#34;). Identifiers enclosed in double quotes are also case-sensitive.
+     * @return Specifies the identifier for the failover group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `&#34;`.
      * 
      */
     public Optional<Output<String>> name() {
@@ -125,29 +154,29 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: &#34;ACCOUNT PARAMETERS&#34;, &#34;DATABASES&#34;, &#34;INTEGRATIONS&#34;, &#34;NETWORK POLICIES&#34;, &#34;RESOURCE MONITORS&#34;, &#34;ROLES&#34;, &#34;SHARES&#34;, &#34;USERS&#34;, &#34;WAREHOUSES&#34;
+     * Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
      * 
      */
-    @Import(name="objectTypes")
-    private @Nullable Output<List<String>> objectTypes;
+    @Import(name="objectTypes", required=true)
+    private Output<List<String>> objectTypes;
 
     /**
-     * @return Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: &#34;ACCOUNT PARAMETERS&#34;, &#34;DATABASES&#34;, &#34;INTEGRATIONS&#34;, &#34;NETWORK POLICIES&#34;, &#34;RESOURCE MONITORS&#34;, &#34;ROLES&#34;, &#34;SHARES&#34;, &#34;USERS&#34;, &#34;WAREHOUSES&#34;
+     * @return Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
      * 
      */
-    public Optional<Output<List<String>>> objectTypes() {
-        return Optional.ofNullable(this.objectTypes);
+    public Output<List<String>> objectTypes() {
+        return this.objectTypes;
     }
 
     /**
-     * (Default: `false`) Specifies whether the failover group uses Optimized Refresh. Can be set on the primary failover group only. When true, a replication*schedule with an interval of 6 hours or less is required (Snowflake recommends 10 MINUTE or less). Do not set when rpo*assurance is true. Default: false.
+     * Specifies whether the failover group uses Optimized Refresh. Set on the primary failover group only. When true, a `replicationSchedule` with an interval of 6 hours or less is required (Snowflake recommends `10 MINUTE` or less). Cannot be set together with `rpoAssurance`.
      * 
      */
     @Import(name="optimizedRefresh")
     private @Nullable Output<Boolean> optimizedRefresh;
 
     /**
-     * @return (Default: `false`) Specifies whether the failover group uses Optimized Refresh. Can be set on the primary failover group only. When true, a replication*schedule with an interval of 6 hours or less is required (Snowflake recommends 10 MINUTE or less). Do not set when rpo*assurance is true. Default: false.
+     * @return Specifies whether the failover group uses Optimized Refresh. Set on the primary failover group only. When true, a `replicationSchedule` with an interval of 6 hours or less is required (Snowflake recommends `10 MINUTE` or less). Cannot be set together with `rpoAssurance`.
      * 
      */
     public Optional<Output<Boolean>> optimizedRefresh() {
@@ -155,29 +184,44 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies the schedule for refreshing secondary failover groups.
+     * Enables the read-only mode of a primary failover group. Snowflake rejects changes to `objectTypes`, `allowedDatabases`, `allowedExternalVolumes`, `allowedShares` and `allowedIntegrationTypes` in this mode, so set it to false (or remove it) before changing them. With the `FAILOVER_GROUP_READ_ONLY_AUTO_SWITCH` experiment listed in `experimentalFeaturesEnabled` in the provider block, the provider leaves the read-only mode and enters it again around these changes.
+     * 
+     */
+    @Import(name="readOnly")
+    private @Nullable Output<Boolean> readOnly;
+
+    /**
+     * @return Enables the read-only mode of a primary failover group. Snowflake rejects changes to `objectTypes`, `allowedDatabases`, `allowedExternalVolumes`, `allowedShares` and `allowedIntegrationTypes` in this mode, so set it to false (or remove it) before changing them. With the `FAILOVER_GROUP_READ_ONLY_AUTO_SWITCH` experiment listed in `experimentalFeaturesEnabled` in the provider block, the provider leaves the read-only mode and enters it again around these changes.
+     * 
+     */
+    public Optional<Output<Boolean>> readOnly() {
+        return Optional.ofNullable(this.readOnly);
+    }
+
+    /**
+     * Schedule for refreshing secondary failover groups. An interval (`&lt;num&gt; MINUTE`) or `USING CRON &lt;expr&gt; &lt;time_zone&gt;`. Remove the attribute to unset the schedule.
      * 
      */
     @Import(name="replicationSchedule")
-    private @Nullable Output<FailoverGroupReplicationScheduleArgs> replicationSchedule;
+    private @Nullable Output<String> replicationSchedule;
 
     /**
-     * @return Specifies the schedule for refreshing secondary failover groups.
+     * @return Schedule for refreshing secondary failover groups. An interval (`&lt;num&gt; MINUTE`) or `USING CRON &lt;expr&gt; &lt;time_zone&gt;`. Remove the attribute to unset the schedule.
      * 
      */
-    public Optional<Output<FailoverGroupReplicationScheduleArgs>> replicationSchedule() {
+    public Optional<Output<String>> replicationSchedule() {
         return Optional.ofNullable(this.replicationSchedule);
     }
 
     /**
-     * (Default: `false`) Specifies whether the failover group uses RPO Assurance. Can be set on the primary failover group only. Cannot be set with replication*schedule (unset the schedule first). Enables Optimized Refresh automatically; do not also set optimized*refresh. Default: false.
+     * Specifies whether the failover group uses RPO Assurance. Set on the primary failover group only. Needs no replication schedule, enables Optimized Refresh automatically, and cannot be set together with `optimizedRefresh`.
      * 
      */
     @Import(name="rpoAssurance")
     private @Nullable Output<Boolean> rpoAssurance;
 
     /**
-     * @return (Default: `false`) Specifies whether the failover group uses RPO Assurance. Can be set on the primary failover group only. Cannot be set with replication*schedule (unset the schedule first). Enables Optimized Refresh automatically; do not also set optimized*refresh. Default: false.
+     * @return Specifies whether the failover group uses RPO Assurance. Set on the primary failover group only. Needs no replication schedule, enables Optimized Refresh automatically, and cannot be set together with `optimizedRefresh`.
      * 
      */
     public Optional<Output<Boolean>> rpoAssurance() {
@@ -189,13 +233,16 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
     private FailoverGroupArgs(FailoverGroupArgs $) {
         this.allowedAccounts = $.allowedAccounts;
         this.allowedDatabases = $.allowedDatabases;
+        this.allowedExternalVolumes = $.allowedExternalVolumes;
         this.allowedIntegrationTypes = $.allowedIntegrationTypes;
         this.allowedShares = $.allowedShares;
-        this.fromReplica = $.fromReplica;
+        this.comment = $.comment;
+        this.errorIntegration = $.errorIntegration;
         this.ignoreEditionCheck = $.ignoreEditionCheck;
         this.name = $.name;
         this.objectTypes = $.objectTypes;
         this.optimizedRefresh = $.optimizedRefresh;
+        this.readOnly = $.readOnly;
         this.replicationSchedule = $.replicationSchedule;
         this.rpoAssurance = $.rpoAssurance;
     }
@@ -219,18 +266,18 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allowedAccounts Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `&lt;org_name&gt;.&lt;target_account_name&gt;`. This value is case-sensitive.
+         * @param allowedAccounts Target accounts, in the form `&lt;organization_name&gt;.&lt;account_name&gt;`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
          * 
          * @return builder
          * 
          */
-        public Builder allowedAccounts(@Nullable Output<List<String>> allowedAccounts) {
+        public Builder allowedAccounts(Output<List<String>> allowedAccounts) {
             $.allowedAccounts = allowedAccounts;
             return this;
         }
 
         /**
-         * @param allowedAccounts Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `&lt;org_name&gt;.&lt;target_account_name&gt;`. This value is case-sensitive.
+         * @param allowedAccounts Target accounts, in the form `&lt;organization_name&gt;.&lt;account_name&gt;`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
          * 
          * @return builder
          * 
@@ -240,7 +287,7 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allowedAccounts Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `&lt;org_name&gt;.&lt;target_account_name&gt;`. This value is case-sensitive.
+         * @param allowedAccounts Target accounts, in the form `&lt;organization_name&gt;.&lt;account_name&gt;`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
          * 
          * @return builder
          * 
@@ -250,7 +297,7 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allowedDatabases Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
+         * @param allowedDatabases Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
          * 
          * @return builder
          * 
@@ -261,7 +308,7 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allowedDatabases Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
+         * @param allowedDatabases Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
          * 
          * @return builder
          * 
@@ -271,7 +318,7 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allowedDatabases Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
+         * @param allowedDatabases Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
          * 
          * @return builder
          * 
@@ -281,7 +328,38 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allowedIntegrationTypes Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: &#34;SECURITY INTEGRATIONS&#34;, &#34;API INTEGRATIONS&#34;, &#34;STORAGE INTEGRATIONS&#34;, &#34;EXTERNAL ACCESS INTEGRATIONS&#34;, &#34;NOTIFICATION INTEGRATIONS&#34;
+         * @param allowedExternalVolumes External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won&#39;t be detected. In case you want to apply external changes, you can re-create the resource manually using &#34;terraform taint&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowedExternalVolumes(@Nullable Output<List<String>> allowedExternalVolumes) {
+            $.allowedExternalVolumes = allowedExternalVolumes;
+            return this;
+        }
+
+        /**
+         * @param allowedExternalVolumes External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won&#39;t be detected. In case you want to apply external changes, you can re-create the resource manually using &#34;terraform taint&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowedExternalVolumes(List<String> allowedExternalVolumes) {
+            return allowedExternalVolumes(Output.of(allowedExternalVolumes));
+        }
+
+        /**
+         * @param allowedExternalVolumes External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won&#39;t be detected. In case you want to apply external changes, you can re-create the resource manually using &#34;terraform taint&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowedExternalVolumes(String... allowedExternalVolumes) {
+            return allowedExternalVolumes(List.of(allowedExternalVolumes));
+        }
+
+        /**
+         * @param allowedIntegrationTypes Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
          * 
          * @return builder
          * 
@@ -292,7 +370,7 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allowedIntegrationTypes Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: &#34;SECURITY INTEGRATIONS&#34;, &#34;API INTEGRATIONS&#34;, &#34;STORAGE INTEGRATIONS&#34;, &#34;EXTERNAL ACCESS INTEGRATIONS&#34;, &#34;NOTIFICATION INTEGRATIONS&#34;
+         * @param allowedIntegrationTypes Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
          * 
          * @return builder
          * 
@@ -302,7 +380,7 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allowedIntegrationTypes Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: &#34;SECURITY INTEGRATIONS&#34;, &#34;API INTEGRATIONS&#34;, &#34;STORAGE INTEGRATIONS&#34;, &#34;EXTERNAL ACCESS INTEGRATIONS&#34;, &#34;NOTIFICATION INTEGRATIONS&#34;
+         * @param allowedIntegrationTypes Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
          * 
          * @return builder
          * 
@@ -312,7 +390,7 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allowedShares Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
+         * @param allowedShares Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
          * 
          * @return builder
          * 
@@ -323,7 +401,7 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allowedShares Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
+         * @param allowedShares Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
          * 
          * @return builder
          * 
@@ -333,7 +411,7 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allowedShares Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
+         * @param allowedShares Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
          * 
          * @return builder
          * 
@@ -343,28 +421,49 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param fromReplica Specifies the name of the replica to use as the source for the failover group.
+         * @param comment Comment for the failover group.
          * 
          * @return builder
          * 
          */
-        public Builder fromReplica(@Nullable Output<FailoverGroupFromReplicaArgs> fromReplica) {
-            $.fromReplica = fromReplica;
+        public Builder comment(@Nullable Output<String> comment) {
+            $.comment = comment;
             return this;
         }
 
         /**
-         * @param fromReplica Specifies the name of the replica to use as the source for the failover group.
+         * @param comment Comment for the failover group.
          * 
          * @return builder
          * 
          */
-        public Builder fromReplica(FailoverGroupFromReplicaArgs fromReplica) {
-            return fromReplica(Output.of(fromReplica));
+        public Builder comment(String comment) {
+            return comment(Output.of(comment));
         }
 
         /**
-         * @param ignoreEditionCheck (Default: `false`) Allows replicating objects to accounts on lower editions.
+         * @param errorIntegration Notification integration that receives refresh error notifications.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder errorIntegration(@Nullable Output<String> errorIntegration) {
+            $.errorIntegration = errorIntegration;
+            return this;
+        }
+
+        /**
+         * @param errorIntegration Notification integration that receives refresh error notifications.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder errorIntegration(String errorIntegration) {
+            return errorIntegration(Output.of(errorIntegration));
+        }
+
+        /**
+         * @param ignoreEditionCheck Allows replicating objects to accounts on lower editions.
          * 
          * @return builder
          * 
@@ -375,7 +474,7 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ignoreEditionCheck (Default: `false`) Allows replicating objects to accounts on lower editions.
+         * @param ignoreEditionCheck Allows replicating objects to accounts on lower editions.
          * 
          * @return builder
          * 
@@ -385,7 +484,7 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Specifies the identifier for the failover group. The identifier must start with an alphabetic character and cannot contain spaces or special characters unless the identifier string is enclosed in double quotes (e.g. &#34;My object&#34;). Identifiers enclosed in double quotes are also case-sensitive.
+         * @param name Specifies the identifier for the failover group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `&#34;`.
          * 
          * @return builder
          * 
@@ -396,7 +495,7 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Specifies the identifier for the failover group. The identifier must start with an alphabetic character and cannot contain spaces or special characters unless the identifier string is enclosed in double quotes (e.g. &#34;My object&#34;). Identifiers enclosed in double quotes are also case-sensitive.
+         * @param name Specifies the identifier for the failover group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `&#34;`.
          * 
          * @return builder
          * 
@@ -406,18 +505,18 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param objectTypes Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: &#34;ACCOUNT PARAMETERS&#34;, &#34;DATABASES&#34;, &#34;INTEGRATIONS&#34;, &#34;NETWORK POLICIES&#34;, &#34;RESOURCE MONITORS&#34;, &#34;ROLES&#34;, &#34;SHARES&#34;, &#34;USERS&#34;, &#34;WAREHOUSES&#34;
+         * @param objectTypes Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
          * 
          * @return builder
          * 
          */
-        public Builder objectTypes(@Nullable Output<List<String>> objectTypes) {
+        public Builder objectTypes(Output<List<String>> objectTypes) {
             $.objectTypes = objectTypes;
             return this;
         }
 
         /**
-         * @param objectTypes Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: &#34;ACCOUNT PARAMETERS&#34;, &#34;DATABASES&#34;, &#34;INTEGRATIONS&#34;, &#34;NETWORK POLICIES&#34;, &#34;RESOURCE MONITORS&#34;, &#34;ROLES&#34;, &#34;SHARES&#34;, &#34;USERS&#34;, &#34;WAREHOUSES&#34;
+         * @param objectTypes Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
          * 
          * @return builder
          * 
@@ -427,7 +526,7 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param objectTypes Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: &#34;ACCOUNT PARAMETERS&#34;, &#34;DATABASES&#34;, &#34;INTEGRATIONS&#34;, &#34;NETWORK POLICIES&#34;, &#34;RESOURCE MONITORS&#34;, &#34;ROLES&#34;, &#34;SHARES&#34;, &#34;USERS&#34;, &#34;WAREHOUSES&#34;
+         * @param objectTypes Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
          * 
          * @return builder
          * 
@@ -437,7 +536,7 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param optimizedRefresh (Default: `false`) Specifies whether the failover group uses Optimized Refresh. Can be set on the primary failover group only. When true, a replication*schedule with an interval of 6 hours or less is required (Snowflake recommends 10 MINUTE or less). Do not set when rpo*assurance is true. Default: false.
+         * @param optimizedRefresh Specifies whether the failover group uses Optimized Refresh. Set on the primary failover group only. When true, a `replicationSchedule` with an interval of 6 hours or less is required (Snowflake recommends `10 MINUTE` or less). Cannot be set together with `rpoAssurance`.
          * 
          * @return builder
          * 
@@ -448,7 +547,7 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param optimizedRefresh (Default: `false`) Specifies whether the failover group uses Optimized Refresh. Can be set on the primary failover group only. When true, a replication*schedule with an interval of 6 hours or less is required (Snowflake recommends 10 MINUTE or less). Do not set when rpo*assurance is true. Default: false.
+         * @param optimizedRefresh Specifies whether the failover group uses Optimized Refresh. Set on the primary failover group only. When true, a `replicationSchedule` with an interval of 6 hours or less is required (Snowflake recommends `10 MINUTE` or less). Cannot be set together with `rpoAssurance`.
          * 
          * @return builder
          * 
@@ -458,28 +557,49 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param replicationSchedule Specifies the schedule for refreshing secondary failover groups.
+         * @param readOnly Enables the read-only mode of a primary failover group. Snowflake rejects changes to `objectTypes`, `allowedDatabases`, `allowedExternalVolumes`, `allowedShares` and `allowedIntegrationTypes` in this mode, so set it to false (or remove it) before changing them. With the `FAILOVER_GROUP_READ_ONLY_AUTO_SWITCH` experiment listed in `experimentalFeaturesEnabled` in the provider block, the provider leaves the read-only mode and enters it again around these changes.
          * 
          * @return builder
          * 
          */
-        public Builder replicationSchedule(@Nullable Output<FailoverGroupReplicationScheduleArgs> replicationSchedule) {
+        public Builder readOnly(@Nullable Output<Boolean> readOnly) {
+            $.readOnly = readOnly;
+            return this;
+        }
+
+        /**
+         * @param readOnly Enables the read-only mode of a primary failover group. Snowflake rejects changes to `objectTypes`, `allowedDatabases`, `allowedExternalVolumes`, `allowedShares` and `allowedIntegrationTypes` in this mode, so set it to false (or remove it) before changing them. With the `FAILOVER_GROUP_READ_ONLY_AUTO_SWITCH` experiment listed in `experimentalFeaturesEnabled` in the provider block, the provider leaves the read-only mode and enters it again around these changes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder readOnly(Boolean readOnly) {
+            return readOnly(Output.of(readOnly));
+        }
+
+        /**
+         * @param replicationSchedule Schedule for refreshing secondary failover groups. An interval (`&lt;num&gt; MINUTE`) or `USING CRON &lt;expr&gt; &lt;time_zone&gt;`. Remove the attribute to unset the schedule.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder replicationSchedule(@Nullable Output<String> replicationSchedule) {
             $.replicationSchedule = replicationSchedule;
             return this;
         }
 
         /**
-         * @param replicationSchedule Specifies the schedule for refreshing secondary failover groups.
+         * @param replicationSchedule Schedule for refreshing secondary failover groups. An interval (`&lt;num&gt; MINUTE`) or `USING CRON &lt;expr&gt; &lt;time_zone&gt;`. Remove the attribute to unset the schedule.
          * 
          * @return builder
          * 
          */
-        public Builder replicationSchedule(FailoverGroupReplicationScheduleArgs replicationSchedule) {
+        public Builder replicationSchedule(String replicationSchedule) {
             return replicationSchedule(Output.of(replicationSchedule));
         }
 
         /**
-         * @param rpoAssurance (Default: `false`) Specifies whether the failover group uses RPO Assurance. Can be set on the primary failover group only. Cannot be set with replication*schedule (unset the schedule first). Enables Optimized Refresh automatically; do not also set optimized*refresh. Default: false.
+         * @param rpoAssurance Specifies whether the failover group uses RPO Assurance. Set on the primary failover group only. Needs no replication schedule, enables Optimized Refresh automatically, and cannot be set together with `optimizedRefresh`.
          * 
          * @return builder
          * 
@@ -490,7 +610,7 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param rpoAssurance (Default: `false`) Specifies whether the failover group uses RPO Assurance. Can be set on the primary failover group only. Cannot be set with replication*schedule (unset the schedule first). Enables Optimized Refresh automatically; do not also set optimized*refresh. Default: false.
+         * @param rpoAssurance Specifies whether the failover group uses RPO Assurance. Set on the primary failover group only. Needs no replication schedule, enables Optimized Refresh automatically, and cannot be set together with `optimizedRefresh`.
          * 
          * @return builder
          * 
@@ -500,6 +620,12 @@ public final class FailoverGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         public FailoverGroupArgs build() {
+            if ($.allowedAccounts == null) {
+                throw new MissingRequiredPropertyException("FailoverGroupArgs", "allowedAccounts");
+            }
+            if ($.objectTypes == null) {
+                throw new MissingRequiredPropertyException("FailoverGroupArgs", "objectTypes");
+            }
             return $;
         }
     }

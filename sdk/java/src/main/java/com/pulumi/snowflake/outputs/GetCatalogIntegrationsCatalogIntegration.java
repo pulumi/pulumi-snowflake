@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetCatalogIntegrationsCatalogIntegration {
     /**
-     * @return Holds the output of DESCRIBE CATALOG INTEGRATION.
+     * @return Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      * 
      */
     private List<GetCatalogIntegrationsCatalogIntegrationDescribeOutput> describeOutputs;
     /**
-     * @return Holds the output of SHOW CATALOG INTEGRATIONS.
+     * @return Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      * 
      */
     private List<GetCatalogIntegrationsCatalogIntegrationShowOutput> showOutputs;
 
     private GetCatalogIntegrationsCatalogIntegration() {}
     /**
-     * @return Holds the output of DESCRIBE CATALOG INTEGRATION.
+     * @return Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      * 
      */
     public List<GetCatalogIntegrationsCatalogIntegrationDescribeOutput> describeOutputs() {
         return this.describeOutputs;
     }
     /**
-     * @return Holds the output of SHOW CATALOG INTEGRATIONS.
+     * @return Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      * 
      */
     public List<GetCatalogIntegrationsCatalogIntegrationShowOutput> showOutputs() {

@@ -283,14 +283,14 @@ public class ReplicationGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.replicationSchedule);
     }
     /**
-     * Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+     * Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
      * 
      */
     @Export(name="showOutputs", refs={List.class,ReplicationGroupShowOutput.class}, tree="[0,1]")
     private Output<List<ReplicationGroupShowOutput>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+     * @return Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
      * 
      */
     public Output<List<ReplicationGroupShowOutput>> showOutputs() {

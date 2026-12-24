@@ -27,7 +27,7 @@ export interface GetCatalogIntegrationsArgs {
      */
     like?: string;
     /**
-     * (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     withDescribe?: boolean;
 }
@@ -37,7 +37,7 @@ export interface GetCatalogIntegrationsArgs {
  */
 export interface GetCatalogIntegrationsResult {
     /**
-     * Holds the aggregated output of all catalog integrations details queries.
+     * Holds the aggregated output of all catalog integration details queries.
      */
     readonly catalogIntegrations: outputs.GetCatalogIntegrationsCatalogIntegration[];
     /**
@@ -49,7 +49,7 @@ export interface GetCatalogIntegrationsResult {
      */
     readonly like?: string;
     /**
-     * (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     readonly withDescribe?: boolean;
 }
@@ -74,7 +74,7 @@ export interface GetCatalogIntegrationsOutputArgs {
      */
     like?: pulumi.Input<string | undefined>;
     /**
-     * (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     withDescribe?: pulumi.Input<boolean | undefined>;
 }

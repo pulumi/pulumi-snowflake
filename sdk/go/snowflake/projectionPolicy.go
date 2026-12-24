@@ -76,7 +76,7 @@ type ProjectionPolicy struct {
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
 	// The database in which to create the projection policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringOutput `pulumi:"database"`
-	// Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+	// Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
 	DescribeOutputs ProjectionPolicyDescribeOutputArrayOutput `pulumi:"describeOutputs"`
 	// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
 	FullyQualifiedName pulumi.StringOutput `pulumi:"fullyQualifiedName"`
@@ -84,7 +84,7 @@ type ProjectionPolicy struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The schema in which to create the projection policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema pulumi.StringOutput `pulumi:"schema"`
-	// Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+	// Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
 	ShowOutputs ProjectionPolicyShowOutputArrayOutput `pulumi:"showOutputs"`
 }
 
@@ -133,7 +133,7 @@ type projectionPolicyState struct {
 	Comment *string `pulumi:"comment"`
 	// The database in which to create the projection policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database *string `pulumi:"database"`
-	// Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+	// Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
 	DescribeOutputs []ProjectionPolicyDescribeOutput `pulumi:"describeOutputs"`
 	// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
 	FullyQualifiedName *string `pulumi:"fullyQualifiedName"`
@@ -141,7 +141,7 @@ type projectionPolicyState struct {
 	Name *string `pulumi:"name"`
 	// The schema in which to create the projection policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema *string `pulumi:"schema"`
-	// Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+	// Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
 	ShowOutputs []ProjectionPolicyShowOutput `pulumi:"showOutputs"`
 }
 
@@ -152,7 +152,7 @@ type ProjectionPolicyState struct {
 	Comment pulumi.StringPtrInput
 	// The database in which to create the projection policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringPtrInput
-	// Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+	// Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
 	DescribeOutputs ProjectionPolicyDescribeOutputArrayInput
 	// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
 	FullyQualifiedName pulumi.StringPtrInput
@@ -160,7 +160,7 @@ type ProjectionPolicyState struct {
 	Name pulumi.StringPtrInput
 	// The schema in which to create the projection policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema pulumi.StringPtrInput
-	// Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+	// Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
 	ShowOutputs ProjectionPolicyShowOutputArrayInput
 }
 
@@ -303,7 +303,7 @@ func (o ProjectionPolicyOutput) Database() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProjectionPolicy) pulumi.StringOutput { return v.Database }).(pulumi.StringOutput)
 }
 
-// Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+// Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
 func (o ProjectionPolicyOutput) DescribeOutputs() ProjectionPolicyDescribeOutputArrayOutput {
 	return o.ApplyT(func(v *ProjectionPolicy) ProjectionPolicyDescribeOutputArrayOutput { return v.DescribeOutputs }).(ProjectionPolicyDescribeOutputArrayOutput)
 }
@@ -323,7 +323,7 @@ func (o ProjectionPolicyOutput) Schema() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProjectionPolicy) pulumi.StringOutput { return v.Schema }).(pulumi.StringOutput)
 }
 
-// Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+// Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
 func (o ProjectionPolicyOutput) ShowOutputs() ProjectionPolicyShowOutputArrayOutput {
 	return o.ApplyT(func(v *ProjectionPolicy) ProjectionPolicyShowOutputArrayOutput { return v.ShowOutputs }).(ProjectionPolicyShowOutputArrayOutput)
 }

@@ -14,7 +14,7 @@ import (
 
 // > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
 //
-// Resource used to manage alert objects. For more information, check [alert documentation](https://docs.snowflake.com/en/sql-reference/sql/create-alert).
+// Resource used to manage alerts. For more information, check [alert documentation](https://docs.snowflake.com/en/sql-reference/sql/create-alert).
 //
 // ## Example Usage
 //
@@ -95,17 +95,17 @@ import (
 type Alert struct {
 	pulumi.CustomResourceState
 
-	// The SQL statement that should be executed if the condition returns one or more rows.
+	// The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
 	Action pulumi.StringOutput `pulumi:"action"`
 	// The schedule for periodically running an alert. Without it, the alert runs when new rows arrive in the tables of the condition. Adding or removing the schedule recreates the alert.
 	AlertSchedule AlertAlertSchedulePtrOutput `pulumi:"alertSchedule"`
 	// Specifies a comment for the alert.
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
-	// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+	// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
 	Condition pulumi.StringOutput `pulumi:"condition"`
 	// The database in which to create the alert. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringOutput `pulumi:"database"`
-	// Outputs the result of `DESCRIBE ALERT` for the given alert.
+	// Holds the output of `DESCRIBE ALERT` for the given alert.
 	DescribeOutputs AlertDescribeOutputArrayOutput `pulumi:"describeOutputs"`
 	// Specifies if an alert should be 'started' (enabled) after creation or should remain 'suspended' (default).
 	Enabled pulumi.BoolPtrOutput `pulumi:"enabled"`
@@ -115,7 +115,7 @@ type Alert struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The schema in which to create the alert. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema pulumi.StringOutput `pulumi:"schema"`
-	// Outputs the result of `SHOW ALERTS` for the given alert.
+	// Holds the output of `SHOW ALERTS` for the given alert.
 	ShowOutputs AlertShowOutputArrayOutput `pulumi:"showOutputs"`
 	// The warehouse the alert will use. When not set, the alert uses serverless compute resources. Creating, resuming, or switching to a serverless alert requires the EXECUTE MANAGED ALERT privilege; using a named warehouse requires its USAGE privilege.
 	Warehouse pulumi.StringPtrOutput `pulumi:"warehouse"`
@@ -163,17 +163,17 @@ func GetAlert(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Alert resources.
 type alertState struct {
-	// The SQL statement that should be executed if the condition returns one or more rows.
+	// The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
 	Action *string `pulumi:"action"`
 	// The schedule for periodically running an alert. Without it, the alert runs when new rows arrive in the tables of the condition. Adding or removing the schedule recreates the alert.
 	AlertSchedule *AlertAlertSchedule `pulumi:"alertSchedule"`
 	// Specifies a comment for the alert.
 	Comment *string `pulumi:"comment"`
-	// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+	// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
 	Condition *string `pulumi:"condition"`
 	// The database in which to create the alert. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database *string `pulumi:"database"`
-	// Outputs the result of `DESCRIBE ALERT` for the given alert.
+	// Holds the output of `DESCRIBE ALERT` for the given alert.
 	DescribeOutputs []AlertDescribeOutput `pulumi:"describeOutputs"`
 	// Specifies if an alert should be 'started' (enabled) after creation or should remain 'suspended' (default).
 	Enabled *bool `pulumi:"enabled"`
@@ -183,24 +183,24 @@ type alertState struct {
 	Name *string `pulumi:"name"`
 	// The schema in which to create the alert. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema *string `pulumi:"schema"`
-	// Outputs the result of `SHOW ALERTS` for the given alert.
+	// Holds the output of `SHOW ALERTS` for the given alert.
 	ShowOutputs []AlertShowOutput `pulumi:"showOutputs"`
 	// The warehouse the alert will use. When not set, the alert uses serverless compute resources. Creating, resuming, or switching to a serverless alert requires the EXECUTE MANAGED ALERT privilege; using a named warehouse requires its USAGE privilege.
 	Warehouse *string `pulumi:"warehouse"`
 }
 
 type AlertState struct {
-	// The SQL statement that should be executed if the condition returns one or more rows.
+	// The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
 	Action pulumi.StringPtrInput
 	// The schedule for periodically running an alert. Without it, the alert runs when new rows arrive in the tables of the condition. Adding or removing the schedule recreates the alert.
 	AlertSchedule AlertAlertSchedulePtrInput
 	// Specifies a comment for the alert.
 	Comment pulumi.StringPtrInput
-	// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+	// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
 	Condition pulumi.StringPtrInput
 	// The database in which to create the alert. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringPtrInput
-	// Outputs the result of `DESCRIBE ALERT` for the given alert.
+	// Holds the output of `DESCRIBE ALERT` for the given alert.
 	DescribeOutputs AlertDescribeOutputArrayInput
 	// Specifies if an alert should be 'started' (enabled) after creation or should remain 'suspended' (default).
 	Enabled pulumi.BoolPtrInput
@@ -210,7 +210,7 @@ type AlertState struct {
 	Name pulumi.StringPtrInput
 	// The schema in which to create the alert. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema pulumi.StringPtrInput
-	// Outputs the result of `SHOW ALERTS` for the given alert.
+	// Holds the output of `SHOW ALERTS` for the given alert.
 	ShowOutputs AlertShowOutputArrayInput
 	// The warehouse the alert will use. When not set, the alert uses serverless compute resources. Creating, resuming, or switching to a serverless alert requires the EXECUTE MANAGED ALERT privilege; using a named warehouse requires its USAGE privilege.
 	Warehouse pulumi.StringPtrInput
@@ -227,13 +227,13 @@ func AlertExists(ctx *pulumi.Context,
 }
 
 type alertArgs struct {
-	// The SQL statement that should be executed if the condition returns one or more rows.
+	// The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
 	Action string `pulumi:"action"`
 	// The schedule for periodically running an alert. Without it, the alert runs when new rows arrive in the tables of the condition. Adding or removing the schedule recreates the alert.
 	AlertSchedule *AlertAlertSchedule `pulumi:"alertSchedule"`
 	// Specifies a comment for the alert.
 	Comment *string `pulumi:"comment"`
-	// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+	// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
 	Condition string `pulumi:"condition"`
 	// The database in which to create the alert. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database string `pulumi:"database"`
@@ -249,13 +249,13 @@ type alertArgs struct {
 
 // The set of arguments for constructing a Alert resource.
 type AlertArgs struct {
-	// The SQL statement that should be executed if the condition returns one or more rows.
+	// The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
 	Action pulumi.StringInput
 	// The schedule for periodically running an alert. Without it, the alert runs when new rows arrive in the tables of the condition. Adding or removing the schedule recreates the alert.
 	AlertSchedule AlertAlertSchedulePtrInput
 	// Specifies a comment for the alert.
 	Comment pulumi.StringPtrInput
-	// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+	// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
 	Condition pulumi.StringInput
 	// The database in which to create the alert. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringInput
@@ -356,7 +356,7 @@ func (o AlertOutput) ToAlertOutputWithContext(ctx context.Context) AlertOutput {
 	return o
 }
 
-// The SQL statement that should be executed if the condition returns one or more rows.
+// The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
 func (o AlertOutput) Action() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringOutput { return v.Action }).(pulumi.StringOutput)
 }
@@ -371,7 +371,7 @@ func (o AlertOutput) Comment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringPtrOutput { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
-// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
 func (o AlertOutput) Condition() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringOutput { return v.Condition }).(pulumi.StringOutput)
 }
@@ -381,7 +381,7 @@ func (o AlertOutput) Database() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringOutput { return v.Database }).(pulumi.StringOutput)
 }
 
-// Outputs the result of `DESCRIBE ALERT` for the given alert.
+// Holds the output of `DESCRIBE ALERT` for the given alert.
 func (o AlertOutput) DescribeOutputs() AlertDescribeOutputArrayOutput {
 	return o.ApplyT(func(v *Alert) AlertDescribeOutputArrayOutput { return v.DescribeOutputs }).(AlertDescribeOutputArrayOutput)
 }
@@ -406,7 +406,7 @@ func (o AlertOutput) Schema() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alert) pulumi.StringOutput { return v.Schema }).(pulumi.StringOutput)
 }
 
-// Outputs the result of `SHOW ALERTS` for the given alert.
+// Holds the output of `SHOW ALERTS` for the given alert.
 func (o AlertOutput) ShowOutputs() AlertShowOutputArrayOutput {
 	return o.ApplyT(func(v *Alert) AlertShowOutputArrayOutput { return v.ShowOutputs }).(AlertShowOutputArrayOutput)
 }

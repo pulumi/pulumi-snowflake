@@ -691,7 +691,7 @@ class Warehouse(pulumi.CustomResource):
 
         > **Note** Since [2025_07 BCR](https://docs.snowflake.com/en/release-notes/bcr-bundles/2025_07/bcr-2110), `describe_output` field is different from Snowflake. Now, in Snowflake always `resource_constraint` and `generation` are present. The provider, always takes the value from `resource_constraint` and dispatches it based on the warehouse type: for Standard warehouses, it sets `generation`, for Snowpark-optimized warehouses, it sets `resource_constraint`. This will be adjusted later.
 
-        Resource used to manage warehouse objects. For more information, check [warehouse documentation](https://docs.snowflake.com/en/sql-reference/commands-warehouse).
+        Resource used to manage warehouses. For more information, check [warehouse documentation](https://docs.snowflake.com/en/sql-reference/sql/create-warehouse).
 
         ## Import
 
@@ -733,7 +733,7 @@ class Warehouse(pulumi.CustomResource):
 
         > **Note** Since [2025_07 BCR](https://docs.snowflake.com/en/release-notes/bcr-bundles/2025_07/bcr-2110), `describe_output` field is different from Snowflake. Now, in Snowflake always `resource_constraint` and `generation` are present. The provider, always takes the value from `resource_constraint` and dispatches it based on the warehouse type: for Standard warehouses, it sets `generation`, for Snowpark-optimized warehouses, it sets `resource_constraint`. This will be adjusted later.
 
-        Resource used to manage warehouse objects. For more information, check [warehouse documentation](https://docs.snowflake.com/en/sql-reference/commands-warehouse).
+        Resource used to manage warehouses. For more information, check [warehouse documentation](https://docs.snowflake.com/en/sql-reference/sql/create-warehouse).
 
         ## Import
 

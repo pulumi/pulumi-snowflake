@@ -14,29 +14,14 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class TableColumnDefault
     {
         /// <summary>
-        /// The default constant value for the column
+        /// The default value as a SQL expression, sent unchanged as `DEFAULT &lt;expression&gt;`. Quote string literals, for example `'pending'`. An empty string (`""`) is an empty string default: it is sent as `''`, and Snowflake returns it as `''`, so `""` and `"''"` show no difference. Use `&lt;sequence&gt;.NEXTVAL` for a sequence, for example `"${snowflake_sequence.example.fully_qualified_name}.NEXTVAL"`.
         /// </summary>
-        public readonly string? Constant;
-        /// <summary>
-        /// The default expression value for the column
-        /// </summary>
-        public readonly string? Expression;
-        /// <summary>
-        /// The default sequence to use for the column
-        /// </summary>
-        public readonly string? Sequence;
+        public readonly string Expression;
 
         [OutputConstructor]
-        private TableColumnDefault(
-            string? constant,
-
-            string? expression,
-
-            string? sequence)
+        private TableColumnDefault(string expression)
         {
-            Constant = constant;
             Expression = expression;
-            Sequence = sequence;
         }
     }
 }

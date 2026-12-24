@@ -108,7 +108,7 @@ namespace Pulumi.Snowflake
         public Output<string?> Comment { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+        /// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
         /// </summary>
         [Output("describeOutputs")]
         public Output<ImmutableArray<Outputs.CatalogIntegrationOpenCatalogDescribeOutput>> DescribeOutputs { get; private set; } = null!;
@@ -150,7 +150,7 @@ namespace Pulumi.Snowflake
         public Output<Outputs.CatalogIntegrationOpenCatalogRestConfig> RestConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration open catalog.
+        /// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
         /// </summary>
         [Output("showOutputs")]
         public Output<ImmutableArray<Outputs.CatalogIntegrationOpenCatalogShowOutput>> ShowOutputs { get; private set; } = null!;
@@ -273,7 +273,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.CatalogIntegrationOpenCatalogDescribeOutputGetArgs>? _describeOutputs;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+        /// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
         /// </summary>
         public InputList<Inputs.CatalogIntegrationOpenCatalogDescribeOutputGetArgs> DescribeOutputs
         {
@@ -321,7 +321,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.CatalogIntegrationOpenCatalogShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration open catalog.
+        /// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
         /// </summary>
         public InputList<Inputs.CatalogIntegrationOpenCatalogShowOutputGetArgs> ShowOutputs
         {

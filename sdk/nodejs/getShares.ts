@@ -61,7 +61,7 @@ export interface GetSharesResult {
      */
     readonly limit?: outputs.GetSharesLimit;
     /**
-     * Holds the aggregated output of all shares details queries.
+     * Holds the aggregated output of all share details queries.
      */
     readonly shares: outputs.GetSharesShare[];
     /**

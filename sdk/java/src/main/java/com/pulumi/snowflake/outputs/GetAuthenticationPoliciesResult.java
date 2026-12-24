@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAuthenticationPoliciesResult {
     /**
-     * @return Holds the aggregated output of all authentication policies details queries.
+     * @return Holds the aggregated output of all authentication policy details queries.
      * 
      */
     private List<GetAuthenticationPoliciesAuthenticationPolicy> authenticationPolicies;
@@ -54,14 +54,14 @@ public final class GetAuthenticationPoliciesResult {
      */
     private @Nullable String startsWith;
     /**
-     * @return (Default: `true`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+     * @return (Default: `true`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     private @Nullable Boolean withDescribe;
 
     private GetAuthenticationPoliciesResult() {}
     /**
-     * @return Holds the aggregated output of all authentication policies details queries.
+     * @return Holds the aggregated output of all authentication policy details queries.
      * 
      */
     public List<GetAuthenticationPoliciesAuthenticationPolicy> authenticationPolicies() {
@@ -110,7 +110,7 @@ public final class GetAuthenticationPoliciesResult {
         return Optional.ofNullable(this.startsWith);
     }
     /**
-     * @return (Default: `true`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+     * @return (Default: `true`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     public Optional<Boolean> withDescribe() {

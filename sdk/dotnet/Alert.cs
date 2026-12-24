@@ -12,7 +12,7 @@ namespace Pulumi.Snowflake
     /// <summary>
     /// &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `PreviewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
     /// 
-    /// Resource used to manage alert objects. For more information, check [alert documentation](https://docs.snowflake.com/en/sql-reference/sql/create-alert).
+    /// Resource used to manage alerts. For more information, check [alert documentation](https://docs.snowflake.com/en/sql-reference/sql/create-alert).
     /// 
     /// ## Example Usage
     /// 
@@ -88,7 +88,7 @@ namespace Pulumi.Snowflake
     public partial class Alert : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The SQL statement that should be executed if the condition returns one or more rows.
+        /// The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         /// </summary>
         [Output("action")]
         public Output<string> Action { get; private set; } = null!;
@@ -106,7 +106,7 @@ namespace Pulumi.Snowflake
         public Output<string?> Comment { get; private set; } = null!;
 
         /// <summary>
-        /// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+        /// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         /// </summary>
         [Output("condition")]
         public Output<string> Condition { get; private set; } = null!;
@@ -118,7 +118,7 @@ namespace Pulumi.Snowflake
         public Output<string> Database { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE ALERT` for the given alert.
+        /// Holds the output of `DESCRIBE ALERT` for the given alert.
         /// </summary>
         [Output("describeOutputs")]
         public Output<ImmutableArray<Outputs.AlertDescribeOutput>> DescribeOutputs { get; private set; } = null!;
@@ -148,7 +148,7 @@ namespace Pulumi.Snowflake
         public Output<string> Schema { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `SHOW ALERTS` for the given alert.
+        /// Holds the output of `SHOW ALERTS` for the given alert.
         /// </summary>
         [Output("showOutputs")]
         public Output<ImmutableArray<Outputs.AlertShowOutput>> ShowOutputs { get; private set; } = null!;
@@ -206,7 +206,7 @@ namespace Pulumi.Snowflake
     public sealed class AlertArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The SQL statement that should be executed if the condition returns one or more rows.
+        /// The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         /// </summary>
         [Input("action", required: true)]
         public Input<string> Action { get; set; } = null!;
@@ -224,7 +224,7 @@ namespace Pulumi.Snowflake
         public Input<string>? Comment { get; set; }
 
         /// <summary>
-        /// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+        /// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         /// </summary>
         [Input("condition", required: true)]
         public Input<string> Condition { get; set; } = null!;
@@ -268,7 +268,7 @@ namespace Pulumi.Snowflake
     public sealed class AlertState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The SQL statement that should be executed if the condition returns one or more rows.
+        /// The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         /// </summary>
         [Input("action")]
         public Input<string>? Action { get; set; }
@@ -286,7 +286,7 @@ namespace Pulumi.Snowflake
         public Input<string>? Comment { get; set; }
 
         /// <summary>
-        /// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+        /// The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         /// </summary>
         [Input("condition")]
         public Input<string>? Condition { get; set; }
@@ -301,7 +301,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.AlertDescribeOutputGetArgs>? _describeOutputs;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE ALERT` for the given alert.
+        /// Holds the output of `DESCRIBE ALERT` for the given alert.
         /// </summary>
         public InputList<Inputs.AlertDescribeOutputGetArgs> DescribeOutputs
         {
@@ -337,7 +337,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.AlertShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Outputs the result of `SHOW ALERTS` for the given alert.
+        /// Holds the output of `SHOW ALERTS` for the given alert.
         /// </summary>
         public InputList<Inputs.AlertShowOutputGetArgs> ShowOutputs
         {

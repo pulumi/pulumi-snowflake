@@ -14,11 +14,11 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class GetSharesShareResult
     {
         /// <summary>
-        /// Holds the output of DESCRIBE SHARE: a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. A share that cannot be described (for example because of missing privileges) is reported with a warning and has an empty output.
+        /// Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. A share that cannot be described (for example because of missing privileges) is reported with a warning and has an empty output.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSharesShareDescribeOutputResult> DescribeOutputs;
         /// <summary>
-        /// Holds the output of SHOW SHARES. SHOW SHARES lists at most three accounts of an outbound share, so for a share with more accounts the full list of `To` is read from `SNOWFLAKE.ACCOUNT_USAGE.SHARES` (it needs `SELECT` on that view and a warehouse in the connection, and the view can be up to 3 hours behind). If that fails, a warning is reported and `To` holds the accounts listed by SHOW SHARES. `ToTotal` is the number of accounts reported by SHOW SHARES.
+        /// Holds the output of `SHOW SHARES` for the given share. SHOW SHARES lists at most three accounts of an outbound share, so for a share with more accounts the full list of `To` is read from `SNOWFLAKE.ACCOUNT_USAGE.SHARES` (it needs `SELECT` on that view and a warehouse in the connection, and the view can be up to 3 hours behind). If that fails, a warning is reported and `To` holds the accounts listed by SHOW SHARES. `ToTotal` is the number of accounts reported by SHOW SHARES.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSharesShareShowOutputResult> ShowOutputs;
 

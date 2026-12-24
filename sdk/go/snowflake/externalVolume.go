@@ -14,7 +14,7 @@ import (
 
 // > **Note** According to Snowflake [docs](https://docs.snowflake.com/en/sql-reference/sql/alter-external-volume), the `ALTER EXTERNAL VOLUME` statement fails if you attempt to remove the active storage location used by Iceberg tables in your account. This means that Terraform may produce an error during apply. Ensure the active storage location is not being removed, or manually adjust the external volume in Snowflake before applying.
 //
-// Resource used to manage external volume objects. For more information, check [external volume documentation](https://docs.snowflake.com/en/sql-reference/commands-data-loading#external-volume).
+// Resource used to manage external volumes. For more information, check [external volume documentation](https://docs.snowflake.com/en/sql-reference/sql/create-external-volume).
 //
 // ## Example Usage
 //
@@ -166,13 +166,13 @@ type ExternalVolume struct {
 	AllowWrites pulumi.StringPtrOutput `pulumi:"allowWrites"`
 	// Specifies a comment for the external volume.
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
-	// Outputs the result of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
+	// Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
 	DescribeOutputs ExternalVolumeDescribeOutputArrayOutput `pulumi:"describeOutputs"`
 	// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
 	FullyQualifiedName pulumi.StringOutput `pulumi:"fullyQualifiedName"`
 	// Specifies the identifier for the external volume; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Outputs the result of `SHOW EXTERNAL VOLUMES` for the given external volume.
+	// Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
 	ShowOutputs ExternalVolumeShowOutputArrayOutput `pulumi:"showOutputs"`
 	// List of named cloud storage locations in different regions and, optionally, cloud platforms. Minimum 1 required. The order of the list is important as it impacts the active storage location, and updates will be triggered if it changes. Note that not all parameter combinations are valid as they depend on the given storage*provider. Consult [the docs](https://docs.snowflake.com/en/sql-reference/sql/create-external-volume#cloud-provider-parameters-cloudproviderparams) for more details on this.
 	StorageLocations ExternalVolumeStorageLocationArrayOutput `pulumi:"storageLocations"`
@@ -215,13 +215,13 @@ type externalVolumeState struct {
 	AllowWrites *string `pulumi:"allowWrites"`
 	// Specifies a comment for the external volume.
 	Comment *string `pulumi:"comment"`
-	// Outputs the result of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
+	// Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
 	DescribeOutputs []ExternalVolumeDescribeOutput `pulumi:"describeOutputs"`
 	// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
 	FullyQualifiedName *string `pulumi:"fullyQualifiedName"`
 	// Specifies the identifier for the external volume; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Name *string `pulumi:"name"`
-	// Outputs the result of `SHOW EXTERNAL VOLUMES` for the given external volume.
+	// Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
 	ShowOutputs []ExternalVolumeShowOutput `pulumi:"showOutputs"`
 	// List of named cloud storage locations in different regions and, optionally, cloud platforms. Minimum 1 required. The order of the list is important as it impacts the active storage location, and updates will be triggered if it changes. Note that not all parameter combinations are valid as they depend on the given storage*provider. Consult [the docs](https://docs.snowflake.com/en/sql-reference/sql/create-external-volume#cloud-provider-parameters-cloudproviderparams) for more details on this.
 	StorageLocations []ExternalVolumeStorageLocation `pulumi:"storageLocations"`
@@ -232,13 +232,13 @@ type ExternalVolumeState struct {
 	AllowWrites pulumi.StringPtrInput
 	// Specifies a comment for the external volume.
 	Comment pulumi.StringPtrInput
-	// Outputs the result of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
+	// Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
 	DescribeOutputs ExternalVolumeDescribeOutputArrayInput
 	// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
 	FullyQualifiedName pulumi.StringPtrInput
 	// Specifies the identifier for the external volume; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Name pulumi.StringPtrInput
-	// Outputs the result of `SHOW EXTERNAL VOLUMES` for the given external volume.
+	// Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
 	ShowOutputs ExternalVolumeShowOutputArrayInput
 	// List of named cloud storage locations in different regions and, optionally, cloud platforms. Minimum 1 required. The order of the list is important as it impacts the active storage location, and updates will be triggered if it changes. Note that not all parameter combinations are valid as they depend on the given storage*provider. Consult [the docs](https://docs.snowflake.com/en/sql-reference/sql/create-external-volume#cloud-provider-parameters-cloudproviderparams) for more details on this.
 	StorageLocations ExternalVolumeStorageLocationArrayInput
@@ -374,7 +374,7 @@ func (o ExternalVolumeOutput) Comment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ExternalVolume) pulumi.StringPtrOutput { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
-// Outputs the result of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
+// Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
 func (o ExternalVolumeOutput) DescribeOutputs() ExternalVolumeDescribeOutputArrayOutput {
 	return o.ApplyT(func(v *ExternalVolume) ExternalVolumeDescribeOutputArrayOutput { return v.DescribeOutputs }).(ExternalVolumeDescribeOutputArrayOutput)
 }
@@ -389,7 +389,7 @@ func (o ExternalVolumeOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ExternalVolume) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Outputs the result of `SHOW EXTERNAL VOLUMES` for the given external volume.
+// Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
 func (o ExternalVolumeOutput) ShowOutputs() ExternalVolumeShowOutputArrayOutput {
 	return o.ApplyT(func(v *ExternalVolume) ExternalVolumeShowOutputArrayOutput { return v.ShowOutputs }).(ExternalVolumeShowOutputArrayOutput)
 }

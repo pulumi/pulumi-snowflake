@@ -14,11 +14,11 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class GetBackupPoliciesBackupPolicyResult
     {
         /// <summary>
-        /// Holds the output of DESCRIBE BACKUP POLICY.
+        /// Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBackupPoliciesBackupPolicyDescribeOutputResult> DescribeOutputs;
         /// <summary>
-        /// Holds the output of SHOW BACKUP POLICIES.
+        /// Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBackupPoliciesBackupPolicyShowOutputResult> ShowOutputs;
 

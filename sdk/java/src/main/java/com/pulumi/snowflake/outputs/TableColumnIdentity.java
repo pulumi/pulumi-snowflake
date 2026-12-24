@@ -5,12 +5,18 @@ package com.pulumi.snowflake.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import java.lang.Integer;
+import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
 @CustomType
 public final class TableColumnIdentity {
+    /**
+     * @return (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the identity values are generated in increasing order (`ORDER`) or with no order guarantee (`NOORDER`). When not set, Snowflake applies the [NOORDER*SEQUENCE*AS_DEFAULT](https://docs.snowflake.com/en/sql-reference/parameters#noorder-sequence-as-default) parameter. Changing it on an existing column is not applied, the same as `startNum` and `stepNum`. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    private @Nullable String order;
     /**
      * @return (Default: `1`) The number to start incrementing at.
      * 
@@ -23,6 +29,13 @@ public final class TableColumnIdentity {
     private @Nullable Integer stepNum;
 
     private TableColumnIdentity() {}
+    /**
+     * @return (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the identity values are generated in increasing order (`ORDER`) or with no order guarantee (`NOORDER`). When not set, Snowflake applies the [NOORDER*SEQUENCE*AS_DEFAULT](https://docs.snowflake.com/en/sql-reference/parameters#noorder-sequence-as-default) parameter. Changing it on an existing column is not applied, the same as `startNum` and `stepNum`. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    public Optional<String> order() {
+        return Optional.ofNullable(this.order);
+    }
     /**
      * @return (Default: `1`) The number to start incrementing at.
      * 
@@ -47,15 +60,23 @@ public final class TableColumnIdentity {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable String order;
         private @Nullable Integer startNum;
         private @Nullable Integer stepNum;
         public Builder() {}
         public Builder(TableColumnIdentity defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.order = defaults.order;
     	      this.startNum = defaults.startNum;
     	      this.stepNum = defaults.stepNum;
         }
 
+        @CustomType.Setter
+        public Builder order(@Nullable String order) {
+
+            this.order = order;
+            return this;
+        }
         @CustomType.Setter
         public Builder startNum(@Nullable Integer startNum) {
 
@@ -70,6 +91,7 @@ public final class TableColumnIdentity {
         }
         public TableColumnIdentity build() {
             final var _resultValue = new TableColumnIdentity();
+            _resultValue.order = order;
             _resultValue.startNum = startNum;
             _resultValue.stepNum = stepNum;
             return _resultValue;

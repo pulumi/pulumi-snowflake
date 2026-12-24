@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetProjectionPoliciesProjectionPolicy {
     /**
-     * @return Holds the output of DESCRIBE PROJECTION POLICY.
+     * @return Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
      * 
      */
     private List<GetProjectionPoliciesProjectionPolicyDescribeOutput> describeOutputs;
     /**
-     * @return Holds the output of SHOW PROJECTION POLICIES.
+     * @return Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
      * 
      */
     private List<GetProjectionPoliciesProjectionPolicyShowOutput> showOutputs;
 
     private GetProjectionPoliciesProjectionPolicy() {}
     /**
-     * @return Holds the output of DESCRIBE PROJECTION POLICY.
+     * @return Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
      * 
      */
     public List<GetProjectionPoliciesProjectionPolicyDescribeOutput> describeOutputs() {
         return this.describeOutputs;
     }
     /**
-     * @return Holds the output of SHOW PROJECTION POLICIES.
+     * @return Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
      * 
      */
     public List<GetProjectionPoliciesProjectionPolicyShowOutput> showOutputs() {

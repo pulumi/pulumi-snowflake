@@ -14,6 +14,8 @@ import (
 
 // > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
 //
+// Resource used to manage tables. For more information, check [CREATE TABLE documentation](https://docs.snowflake.com/en/sql-reference/sql/create-table).
+//
 // ## Example Usage
 //
 // > **Note** Instead of using fully_qualified_name, you can reference objects managed outside Terraform by constructing a correct ID, consult identifiers guide.
@@ -24,6 +26,8 @@ import (
 //
 // import (
 //
+//	"fmt"
+//
 //	"github.com/pulumi/pulumi-snowflake/sdk/v2/go/snowflake"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
@@ -31,64 +35,179 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			schema, err := snowflake.NewSchema(ctx, "schema", &snowflake.SchemaArgs{
-//				Database:          pulumi.String("database"),
-//				Name:              pulumi.String("schema"),
-//				DataRetentionDays: 1,
+//			// Basic - only required fields
+//			_, err := snowflake.NewTable(ctx, "basic", &snowflake.TableArgs{
+//				Database: pulumi.String("DATABASE"),
+//				Schema:   pulumi.String("SCHEMA"),
+//				Name:     pulumi.String("TABLE"),
+//				Columns: snowflake.TableColumnArray{
+//					&snowflake.TableColumnArgs{
+//						Name: pulumi.String("id"),
+//						Type: pulumi.String("NUMBER(38,0)"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// With constraints - Snowflake makes the primary key columns NOT NULL, so they are set to not_null.
+//			_, err = snowflake.NewTable(ctx, "constraints", &snowflake.TableArgs{
+//				Database: pulumi.String("DATABASE"),
+//				Schema:   pulumi.String("SCHEMA"),
+//				Name:     pulumi.String("ORDERS"),
+//				Columns: snowflake.TableColumnArray{
+//					&snowflake.TableColumnArgs{
+//						Name:    pulumi.String("id"),
+//						Type:    pulumi.String("NUMBER(38,0)"),
+//						NotNull: pulumi.Bool(true),
+//					},
+//					&snowflake.TableColumnArgs{
+//						Name: pulumi.String("code"),
+//						Type: pulumi.String("VARCHAR(16)"),
+//					},
+//					&snowflake.TableColumnArgs{
+//						Name: pulumi.String("customer_id"),
+//						Type: pulumi.String("NUMBER(38,0)"),
+//					},
+//				},
+//				PrimaryKeyConstraint: &snowflake.TablePrimaryKeyConstraintArgs{
+//					Name: pulumi.String("PK_ORDERS"),
+//					Columns: pulumi.StringArray{
+//						pulumi.String("id"),
+//					},
+//					Rely:    pulumi.String("true"),
+//					Comment: pulumi.String("The primary key."),
+//				},
+//				UniqueConstraints: snowflake.TableUniqueConstraintArray{
+//					&snowflake.TableUniqueConstraintArgs{
+//						Columns: pulumi.StringArray{
+//							pulumi.String("code"),
+//						},
+//					},
+//				},
+//				ForeignKeyConstraints: snowflake.TableForeignKeyConstraintArray{
+//					&snowflake.TableForeignKeyConstraintArgs{
+//						Name: pulumi.String("FK_ORDERS_CUSTOMERS"),
+//						Columns: pulumi.StringArray{
+//							pulumi.String("customer_id"),
+//						},
+//						TableName: pulumi.String("DATABASE.SCHEMA.CUSTOMERS"),
+//						RefColumns: pulumi.StringArray{
+//							pulumi.String("id"),
+//						},
+//					},
+//				},
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			sequence, err := snowflake.NewSequence(ctx, "sequence", &snowflake.SequenceArgs{
-//				Database: schema.Database,
-//				Schema:   schema.Name,
+//				Database: pulumi.String("DATABASE"),
+//				Schema:   pulumi.String("SCHEMA"),
 //				Name:     pulumi.String("sequence"),
 //			})
 //			if err != nil {
 //				return err
 //			}
-//			_, err = snowflake.NewTable(ctx, "table", &snowflake.TableArgs{
-//				Database: schema.Database,
-//				Schema:   schema.Name,
-//				Name:     pulumi.String("table"),
-//				Comment:  pulumi.String("A table."),
+//			// Complete - every configurable field set. column.default and column.identity are
+//			// mutually exclusive. column.default.expression is a raw SQL expression, so string
+//			// literals keep their quotes and a sequence is referenced with NEXTVAL. An empty
+//			// expression ("") is an empty string default, the same as the literal "''".
+//			_, err = snowflake.NewTable(ctx, "complete", &snowflake.TableArgs{
+//				Database:    pulumi.String("DATABASE"),
+//				Schema:      pulumi.String("SCHEMA"),
+//				Name:        pulumi.String("TABLE"),
+//				Comment:     pulumi.String("A table."),
+//				IsTransient: pulumi.String("true"),
 //				ClusterBies: pulumi.StringArray{
 //					pulumi.String("to_date(DATE)"),
 //				},
-//				DataRetentionTimeInDays: schema.DataRetentionTimeInDays,
-//				ChangeTracking:          pulumi.Bool(false),
+//				ChangeTracking:             pulumi.Bool(true),
+//				EnableSchemaEvolution:      pulumi.String("true"),
+//				DataRetentionTimeInDays:    pulumi.Int(1),
+//				MaxDataExtensionTimeInDays: pulumi.Int(30),
+//				DefaultDdlCollation:        pulumi.String("en-ci"),
+//				ErrorLogging:               pulumi.String("true"),
+//				RowTimestamp:               pulumi.String("true"),
 //				Columns: snowflake.TableColumnArray{
 //					&snowflake.TableColumnArgs{
-//						Name:     pulumi.String("id"),
-//						Type:     pulumi.String("int"),
-//						Nullable: pulumi.Bool(true),
+//						Name:    pulumi.String("id"),
+//						Type:    pulumi.String("NUMBER(38,0)"),
+//						NotNull: pulumi.Bool(false),
+//						Comment: pulumi.String("sequence-backed id"),
 //						Default: &snowflake.TableColumnDefaultArgs{
-//							Sequence: sequence.FullyQualifiedName,
+//							Expression: sequence.FullyQualifiedName.ApplyT(func(fullyQualifiedName string) (string, error) {
+//								return fmt.Sprintf("%v.NEXTVAL", fullyQualifiedName), nil
+//							}).(pulumi.StringOutput),
 //						},
 //					},
 //					&snowflake.TableColumnArgs{
-//						Name:     pulumi.String("identity"),
-//						Type:     pulumi.String("NUMBER(38,0)"),
-//						Nullable: pulumi.Bool(true),
+//						Name:    pulumi.String("identity"),
+//						Type:    pulumi.String("NUMBER(38,0)"),
+//						NotNull: pulumi.Bool(false),
 //						Identity: &snowflake.TableColumnIdentityArgs{
 //							StartNum: pulumi.Int(1),
 //							StepNum:  pulumi.Int(3),
 //						},
 //					},
 //					&snowflake.TableColumnArgs{
-//						Name:     pulumi.String("data"),
-//						Type:     pulumi.String("text"),
-//						Nullable: pulumi.Bool(false),
-//						Collate:  pulumi.String("en-ci"),
+//						Name:    pulumi.String("data"),
+//						Type:    pulumi.String("text"),
+//						NotNull: pulumi.Bool(true),
+//						Collate: pulumi.String("en-ci"),
+//						Comment: pulumi.String("collated text"),
+//						Default: &snowflake.TableColumnDefaultArgs{
+//							Expression: pulumi.String("'pending'"),
+//						},
+//						MaskingPolicy: &snowflake.TableColumnMaskingPolicyArgs{
+//							PolicyName: pulumi.String("DATABASE.SCHEMA.MASKING_POLICY"),
+//							Usings: pulumi.StringArray{
+//								pulumi.String("data"),
+//								pulumi.String("extra"),
+//							},
+//						},
 //					},
 //					&snowflake.TableColumnArgs{
 //						Name: pulumi.String("DATE"),
 //						Type: pulumi.String("TIMESTAMP_NTZ(9)"),
+//						Default: &snowflake.TableColumnDefaultArgs{
+//							Expression: pulumi.String("CURRENT_TIMESTAMP()"),
+//						},
+//					},
+//					&snowflake.TableColumnArgs{
+//						Name: pulumi.String("notes"),
+//						Type: pulumi.String("VARCHAR(256)"),
+//						Default: &snowflake.TableColumnDefaultArgs{
+//							Expression: pulumi.String(""),
+//						},
 //					},
 //					&snowflake.TableColumnArgs{
 //						Name:    pulumi.String("extra"),
 //						Type:    pulumi.String("VARIANT"),
 //						Comment: pulumi.String("extra data"),
+//					},
+//					&snowflake.TableColumnArgs{
+//						Name: pulumi.String("double_id"),
+//						Type: pulumi.String("NUMBER(38,0)"),
+//						As:   pulumi.String("\"id\" * 2"),
+//					},
+//				},
+//				RowAccessPolicy: &snowflake.TableRowAccessPolicyArgs{
+//					PolicyName: pulumi.String("DATABASE.SCHEMA.ROW_ACCESS_POLICY"),
+//					Ons: pulumi.StringArray{
+//						pulumi.String("id"),
+//					},
+//				},
+//				AggregationPolicy: &snowflake.TableAggregationPolicyArgs{
+//					PolicyName: pulumi.String("DATABASE.SCHEMA.AGGREGATION_POLICY"),
+//					EntityKeys: pulumi.StringArray{
+//						pulumi.String("id"),
+//					},
+//				},
+//				JoinPolicy: &snowflake.TableJoinPolicyArgs{
+//					PolicyName: pulumi.String("DATABASE.SCHEMA.JOIN_POLICY"),
+//					AllowedJoinKeys: pulumi.StringArray{
+//						pulumi.String("id"),
 //					},
 //				},
 //			})
@@ -105,15 +224,15 @@ import (
 //
 // ## Import
 //
-// format is database name | schema name | table name
-//
 // ```sh
-// $ pulumi import snowflake:index/table:Table example 'databaseName|schemaName|tableName'
+// $ pulumi import snowflake:index/table:Table example '"<database_name>"."<schema_name>"."<table_name>"'
 // ```
 type Table struct {
 	pulumi.CustomResourceState
 
-	// (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+	// Specifies the aggregation policy to set on a table.
+	AggregationPolicy TableAggregationPolicyPtrOutput `pulumi:"aggregationPolicy"`
+	// Specifies whether to enable change tracking on the table. Default false.
 	ChangeTracking pulumi.BoolPtrOutput `pulumi:"changeTracking"`
 	// A list of one or more table columns/expressions to be used as clustering key(s) for the table
 	ClusterBies pulumi.StringArrayOutput `pulumi:"clusterBies"`
@@ -121,26 +240,44 @@ type Table struct {
 	Columns TableColumnArrayOutput `pulumi:"columns"`
 	// Specifies a comment for the table.
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
-	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
-	DataRetentionTimeInDays pulumi.IntPtrOutput `pulumi:"dataRetentionTimeInDays"`
+	// Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding & Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
+	DataRetentionTimeInDays pulumi.IntOutput `pulumi:"dataRetentionTimeInDays"`
 	// The database in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringOutput `pulumi:"database"`
+	// Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+	DefaultDdlCollation pulumi.StringOutput `pulumi:"defaultDdlCollation"`
+	// Holds the output of `DESCRIBE TABLE` for the given table. The statement is DESCRIBE TABLE ... TYPE = COLUMNS.
+	DescribeOutputs TableDescribeOutputArrayOutput `pulumi:"describeOutputs"`
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	EnableSchemaEvolution pulumi.StringPtrOutput `pulumi:"enableSchemaEvolution"`
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	ErrorLogging pulumi.StringPtrOutput `pulumi:"errorLogging"`
+	// Defines table-level FOREIGN KEY constraints.
+	ForeignKeyConstraints TableForeignKeyConstraintArrayOutput `pulumi:"foreignKeyConstraints"`
 	// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
 	FullyQualifiedName pulumi.StringOutput `pulumi:"fullyQualifiedName"`
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	IsTransient pulumi.StringPtrOutput `pulumi:"isTransient"`
+	// Specifies the join policy to set on a table.
+	JoinPolicy TableJoinPolicyPtrOutput `pulumi:"joinPolicy"`
+	// Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+	MaxDataExtensionTimeInDays pulumi.IntOutput `pulumi:"maxDataExtensionTimeInDays"`
 	// Specifies the identifier for the table; must be unique for the schema in which the table is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Name of the role that owns the table.
-	Owner pulumi.StringOutput `pulumi:"owner"`
-	// Definitions of primary key constraint to create on table
-	//
-	// Deprecated: Use TableConstraint instead
-	PrimaryKey TablePrimaryKeyPtrOutput `pulumi:"primaryKey"`
+	// Outputs the result of `SHOW PARAMETERS IN TABLE` for the given table.
+	Parameters TableParameterArrayOutput `pulumi:"parameters"`
+	// Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `notNull = true` on them to avoid a diff.
+	PrimaryKeyConstraint TablePrimaryKeyConstraintPtrOutput `pulumi:"primaryKeyConstraint"`
+	// Specifies the row access policy to set on a table.
+	RowAccessPolicy TableRowAccessPolicyPtrOutput `pulumi:"rowAccessPolicy"`
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	RowTimestamp pulumi.StringPtrOutput `pulumi:"rowTimestamp"`
 	// The schema in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema pulumi.StringOutput `pulumi:"schema"`
-	// Definitions of a tag to associate with the resource.
-	//
-	// Deprecated: Use the 'snowflake_tag_association' resource instead.
-	Tags TableTagArrayOutput `pulumi:"tags"`
+	// Holds the output of `SHOW TABLES` for the given table.
+	ShowOutputs TableShowOutputArrayOutput `pulumi:"showOutputs"`
+	// Defines table-level UNIQUE constraints.
+	UniqueConstraints TableUniqueConstraintArrayOutput `pulumi:"uniqueConstraints"`
 }
 
 // NewTable registers a new resource with the given unique name, arguments, and options.
@@ -182,7 +319,9 @@ func GetTable(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Table resources.
 type tableState struct {
-	// (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+	// Specifies the aggregation policy to set on a table.
+	AggregationPolicy *TableAggregationPolicy `pulumi:"aggregationPolicy"`
+	// Specifies whether to enable change tracking on the table. Default false.
 	ChangeTracking *bool `pulumi:"changeTracking"`
 	// A list of one or more table columns/expressions to be used as clustering key(s) for the table
 	ClusterBies []string `pulumi:"clusterBies"`
@@ -190,30 +329,50 @@ type tableState struct {
 	Columns []TableColumn `pulumi:"columns"`
 	// Specifies a comment for the table.
 	Comment *string `pulumi:"comment"`
-	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+	// Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding & Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
 	DataRetentionTimeInDays *int `pulumi:"dataRetentionTimeInDays"`
 	// The database in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database *string `pulumi:"database"`
+	// Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+	DefaultDdlCollation *string `pulumi:"defaultDdlCollation"`
+	// Holds the output of `DESCRIBE TABLE` for the given table. The statement is DESCRIBE TABLE ... TYPE = COLUMNS.
+	DescribeOutputs []TableDescribeOutput `pulumi:"describeOutputs"`
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	EnableSchemaEvolution *string `pulumi:"enableSchemaEvolution"`
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	ErrorLogging *string `pulumi:"errorLogging"`
+	// Defines table-level FOREIGN KEY constraints.
+	ForeignKeyConstraints []TableForeignKeyConstraint `pulumi:"foreignKeyConstraints"`
 	// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
 	FullyQualifiedName *string `pulumi:"fullyQualifiedName"`
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	IsTransient *string `pulumi:"isTransient"`
+	// Specifies the join policy to set on a table.
+	JoinPolicy *TableJoinPolicy `pulumi:"joinPolicy"`
+	// Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+	MaxDataExtensionTimeInDays *int `pulumi:"maxDataExtensionTimeInDays"`
 	// Specifies the identifier for the table; must be unique for the schema in which the table is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Name *string `pulumi:"name"`
-	// Name of the role that owns the table.
-	Owner *string `pulumi:"owner"`
-	// Definitions of primary key constraint to create on table
-	//
-	// Deprecated: Use TableConstraint instead
-	PrimaryKey *TablePrimaryKey `pulumi:"primaryKey"`
+	// Outputs the result of `SHOW PARAMETERS IN TABLE` for the given table.
+	Parameters []TableParameter `pulumi:"parameters"`
+	// Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `notNull = true` on them to avoid a diff.
+	PrimaryKeyConstraint *TablePrimaryKeyConstraint `pulumi:"primaryKeyConstraint"`
+	// Specifies the row access policy to set on a table.
+	RowAccessPolicy *TableRowAccessPolicy `pulumi:"rowAccessPolicy"`
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	RowTimestamp *string `pulumi:"rowTimestamp"`
 	// The schema in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema *string `pulumi:"schema"`
-	// Definitions of a tag to associate with the resource.
-	//
-	// Deprecated: Use the 'snowflake_tag_association' resource instead.
-	Tags []TableTag `pulumi:"tags"`
+	// Holds the output of `SHOW TABLES` for the given table.
+	ShowOutputs []TableShowOutput `pulumi:"showOutputs"`
+	// Defines table-level UNIQUE constraints.
+	UniqueConstraints []TableUniqueConstraint `pulumi:"uniqueConstraints"`
 }
 
 type TableState struct {
-	// (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+	// Specifies the aggregation policy to set on a table.
+	AggregationPolicy TableAggregationPolicyPtrInput
+	// Specifies whether to enable change tracking on the table. Default false.
 	ChangeTracking pulumi.BoolPtrInput
 	// A list of one or more table columns/expressions to be used as clustering key(s) for the table
 	ClusterBies pulumi.StringArrayInput
@@ -221,26 +380,44 @@ type TableState struct {
 	Columns TableColumnArrayInput
 	// Specifies a comment for the table.
 	Comment pulumi.StringPtrInput
-	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+	// Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding & Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
 	DataRetentionTimeInDays pulumi.IntPtrInput
 	// The database in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringPtrInput
+	// Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+	DefaultDdlCollation pulumi.StringPtrInput
+	// Holds the output of `DESCRIBE TABLE` for the given table. The statement is DESCRIBE TABLE ... TYPE = COLUMNS.
+	DescribeOutputs TableDescribeOutputArrayInput
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	EnableSchemaEvolution pulumi.StringPtrInput
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	ErrorLogging pulumi.StringPtrInput
+	// Defines table-level FOREIGN KEY constraints.
+	ForeignKeyConstraints TableForeignKeyConstraintArrayInput
 	// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
 	FullyQualifiedName pulumi.StringPtrInput
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	IsTransient pulumi.StringPtrInput
+	// Specifies the join policy to set on a table.
+	JoinPolicy TableJoinPolicyPtrInput
+	// Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+	MaxDataExtensionTimeInDays pulumi.IntPtrInput
 	// Specifies the identifier for the table; must be unique for the schema in which the table is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Name pulumi.StringPtrInput
-	// Name of the role that owns the table.
-	Owner pulumi.StringPtrInput
-	// Definitions of primary key constraint to create on table
-	//
-	// Deprecated: Use TableConstraint instead
-	PrimaryKey TablePrimaryKeyPtrInput
+	// Outputs the result of `SHOW PARAMETERS IN TABLE` for the given table.
+	Parameters TableParameterArrayInput
+	// Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `notNull = true` on them to avoid a diff.
+	PrimaryKeyConstraint TablePrimaryKeyConstraintPtrInput
+	// Specifies the row access policy to set on a table.
+	RowAccessPolicy TableRowAccessPolicyPtrInput
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	RowTimestamp pulumi.StringPtrInput
 	// The schema in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema pulumi.StringPtrInput
-	// Definitions of a tag to associate with the resource.
-	//
-	// Deprecated: Use the 'snowflake_tag_association' resource instead.
-	Tags TableTagArrayInput
+	// Holds the output of `SHOW TABLES` for the given table.
+	ShowOutputs TableShowOutputArrayInput
+	// Defines table-level UNIQUE constraints.
+	UniqueConstraints TableUniqueConstraintArrayInput
 }
 
 func (TableState) ElementType() reflect.Type {
@@ -254,7 +431,9 @@ func TableExists(ctx *pulumi.Context,
 }
 
 type tableArgs struct {
-	// (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+	// Specifies the aggregation policy to set on a table.
+	AggregationPolicy *TableAggregationPolicy `pulumi:"aggregationPolicy"`
+	// Specifies whether to enable change tracking on the table. Default false.
 	ChangeTracking *bool `pulumi:"changeTracking"`
 	// A list of one or more table columns/expressions to be used as clustering key(s) for the table
 	ClusterBies []string `pulumi:"clusterBies"`
@@ -262,27 +441,43 @@ type tableArgs struct {
 	Columns []TableColumn `pulumi:"columns"`
 	// Specifies a comment for the table.
 	Comment *string `pulumi:"comment"`
-	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+	// Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding & Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
 	DataRetentionTimeInDays *int `pulumi:"dataRetentionTimeInDays"`
 	// The database in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database string `pulumi:"database"`
+	// Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+	DefaultDdlCollation *string `pulumi:"defaultDdlCollation"`
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	EnableSchemaEvolution *string `pulumi:"enableSchemaEvolution"`
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	ErrorLogging *string `pulumi:"errorLogging"`
+	// Defines table-level FOREIGN KEY constraints.
+	ForeignKeyConstraints []TableForeignKeyConstraint `pulumi:"foreignKeyConstraints"`
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	IsTransient *string `pulumi:"isTransient"`
+	// Specifies the join policy to set on a table.
+	JoinPolicy *TableJoinPolicy `pulumi:"joinPolicy"`
+	// Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+	MaxDataExtensionTimeInDays *int `pulumi:"maxDataExtensionTimeInDays"`
 	// Specifies the identifier for the table; must be unique for the schema in which the table is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Name *string `pulumi:"name"`
-	// Definitions of primary key constraint to create on table
-	//
-	// Deprecated: Use TableConstraint instead
-	PrimaryKey *TablePrimaryKey `pulumi:"primaryKey"`
+	// Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `notNull = true` on them to avoid a diff.
+	PrimaryKeyConstraint *TablePrimaryKeyConstraint `pulumi:"primaryKeyConstraint"`
+	// Specifies the row access policy to set on a table.
+	RowAccessPolicy *TableRowAccessPolicy `pulumi:"rowAccessPolicy"`
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	RowTimestamp *string `pulumi:"rowTimestamp"`
 	// The schema in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema string `pulumi:"schema"`
-	// Definitions of a tag to associate with the resource.
-	//
-	// Deprecated: Use the 'snowflake_tag_association' resource instead.
-	Tags []TableTag `pulumi:"tags"`
+	// Defines table-level UNIQUE constraints.
+	UniqueConstraints []TableUniqueConstraint `pulumi:"uniqueConstraints"`
 }
 
 // The set of arguments for constructing a Table resource.
 type TableArgs struct {
-	// (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+	// Specifies the aggregation policy to set on a table.
+	AggregationPolicy TableAggregationPolicyPtrInput
+	// Specifies whether to enable change tracking on the table. Default false.
 	ChangeTracking pulumi.BoolPtrInput
 	// A list of one or more table columns/expressions to be used as clustering key(s) for the table
 	ClusterBies pulumi.StringArrayInput
@@ -290,22 +485,36 @@ type TableArgs struct {
 	Columns TableColumnArrayInput
 	// Specifies a comment for the table.
 	Comment pulumi.StringPtrInput
-	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+	// Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding & Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
 	DataRetentionTimeInDays pulumi.IntPtrInput
 	// The database in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringInput
+	// Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+	DefaultDdlCollation pulumi.StringPtrInput
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	EnableSchemaEvolution pulumi.StringPtrInput
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	ErrorLogging pulumi.StringPtrInput
+	// Defines table-level FOREIGN KEY constraints.
+	ForeignKeyConstraints TableForeignKeyConstraintArrayInput
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	IsTransient pulumi.StringPtrInput
+	// Specifies the join policy to set on a table.
+	JoinPolicy TableJoinPolicyPtrInput
+	// Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+	MaxDataExtensionTimeInDays pulumi.IntPtrInput
 	// Specifies the identifier for the table; must be unique for the schema in which the table is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Name pulumi.StringPtrInput
-	// Definitions of primary key constraint to create on table
-	//
-	// Deprecated: Use TableConstraint instead
-	PrimaryKey TablePrimaryKeyPtrInput
+	// Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `notNull = true` on them to avoid a diff.
+	PrimaryKeyConstraint TablePrimaryKeyConstraintPtrInput
+	// Specifies the row access policy to set on a table.
+	RowAccessPolicy TableRowAccessPolicyPtrInput
+	// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+	RowTimestamp pulumi.StringPtrInput
 	// The schema in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema pulumi.StringInput
-	// Definitions of a tag to associate with the resource.
-	//
-	// Deprecated: Use the 'snowflake_tag_association' resource instead.
-	Tags TableTagArrayInput
+	// Defines table-level UNIQUE constraints.
+	UniqueConstraints TableUniqueConstraintArrayInput
 }
 
 func (TableArgs) ElementType() reflect.Type {
@@ -395,7 +604,12 @@ func (o TableOutput) ToTableOutputWithContext(ctx context.Context) TableOutput {
 	return o
 }
 
-// (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+// Specifies the aggregation policy to set on a table.
+func (o TableOutput) AggregationPolicy() TableAggregationPolicyPtrOutput {
+	return o.ApplyT(func(v *Table) TableAggregationPolicyPtrOutput { return v.AggregationPolicy }).(TableAggregationPolicyPtrOutput)
+}
+
+// Specifies whether to enable change tracking on the table. Default false.
 func (o TableOutput) ChangeTracking() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Table) pulumi.BoolPtrOutput { return v.ChangeTracking }).(pulumi.BoolPtrOutput)
 }
@@ -415,9 +629,9 @@ func (o TableOutput) Comment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Table) pulumi.StringPtrOutput { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
-// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
-func (o TableOutput) DataRetentionTimeInDays() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *Table) pulumi.IntPtrOutput { return v.DataRetentionTimeInDays }).(pulumi.IntPtrOutput)
+// Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding & Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
+func (o TableOutput) DataRetentionTimeInDays() pulumi.IntOutput {
+	return o.ApplyT(func(v *Table) pulumi.IntOutput { return v.DataRetentionTimeInDays }).(pulumi.IntOutput)
 }
 
 // The database in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
@@ -425,9 +639,49 @@ func (o TableOutput) Database() pulumi.StringOutput {
 	return o.ApplyT(func(v *Table) pulumi.StringOutput { return v.Database }).(pulumi.StringOutput)
 }
 
+// Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+func (o TableOutput) DefaultDdlCollation() pulumi.StringOutput {
+	return o.ApplyT(func(v *Table) pulumi.StringOutput { return v.DefaultDdlCollation }).(pulumi.StringOutput)
+}
+
+// Holds the output of `DESCRIBE TABLE` for the given table. The statement is DESCRIBE TABLE ... TYPE = COLUMNS.
+func (o TableOutput) DescribeOutputs() TableDescribeOutputArrayOutput {
+	return o.ApplyT(func(v *Table) TableDescribeOutputArrayOutput { return v.DescribeOutputs }).(TableDescribeOutputArrayOutput)
+}
+
+// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+func (o TableOutput) EnableSchemaEvolution() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Table) pulumi.StringPtrOutput { return v.EnableSchemaEvolution }).(pulumi.StringPtrOutput)
+}
+
+// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+func (o TableOutput) ErrorLogging() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Table) pulumi.StringPtrOutput { return v.ErrorLogging }).(pulumi.StringPtrOutput)
+}
+
+// Defines table-level FOREIGN KEY constraints.
+func (o TableOutput) ForeignKeyConstraints() TableForeignKeyConstraintArrayOutput {
+	return o.ApplyT(func(v *Table) TableForeignKeyConstraintArrayOutput { return v.ForeignKeyConstraints }).(TableForeignKeyConstraintArrayOutput)
+}
+
 // Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
 func (o TableOutput) FullyQualifiedName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Table) pulumi.StringOutput { return v.FullyQualifiedName }).(pulumi.StringOutput)
+}
+
+// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+func (o TableOutput) IsTransient() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Table) pulumi.StringPtrOutput { return v.IsTransient }).(pulumi.StringPtrOutput)
+}
+
+// Specifies the join policy to set on a table.
+func (o TableOutput) JoinPolicy() TableJoinPolicyPtrOutput {
+	return o.ApplyT(func(v *Table) TableJoinPolicyPtrOutput { return v.JoinPolicy }).(TableJoinPolicyPtrOutput)
+}
+
+// Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+func (o TableOutput) MaxDataExtensionTimeInDays() pulumi.IntOutput {
+	return o.ApplyT(func(v *Table) pulumi.IntOutput { return v.MaxDataExtensionTimeInDays }).(pulumi.IntOutput)
 }
 
 // Specifies the identifier for the table; must be unique for the schema in which the table is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
@@ -435,16 +689,24 @@ func (o TableOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Table) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Name of the role that owns the table.
-func (o TableOutput) Owner() pulumi.StringOutput {
-	return o.ApplyT(func(v *Table) pulumi.StringOutput { return v.Owner }).(pulumi.StringOutput)
+// Outputs the result of `SHOW PARAMETERS IN TABLE` for the given table.
+func (o TableOutput) Parameters() TableParameterArrayOutput {
+	return o.ApplyT(func(v *Table) TableParameterArrayOutput { return v.Parameters }).(TableParameterArrayOutput)
 }
 
-// Definitions of primary key constraint to create on table
-//
-// Deprecated: Use TableConstraint instead
-func (o TableOutput) PrimaryKey() TablePrimaryKeyPtrOutput {
-	return o.ApplyT(func(v *Table) TablePrimaryKeyPtrOutput { return v.PrimaryKey }).(TablePrimaryKeyPtrOutput)
+// Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `notNull = true` on them to avoid a diff.
+func (o TableOutput) PrimaryKeyConstraint() TablePrimaryKeyConstraintPtrOutput {
+	return o.ApplyT(func(v *Table) TablePrimaryKeyConstraintPtrOutput { return v.PrimaryKeyConstraint }).(TablePrimaryKeyConstraintPtrOutput)
+}
+
+// Specifies the row access policy to set on a table.
+func (o TableOutput) RowAccessPolicy() TableRowAccessPolicyPtrOutput {
+	return o.ApplyT(func(v *Table) TableRowAccessPolicyPtrOutput { return v.RowAccessPolicy }).(TableRowAccessPolicyPtrOutput)
+}
+
+// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+func (o TableOutput) RowTimestamp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Table) pulumi.StringPtrOutput { return v.RowTimestamp }).(pulumi.StringPtrOutput)
 }
 
 // The schema in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
@@ -452,11 +714,14 @@ func (o TableOutput) Schema() pulumi.StringOutput {
 	return o.ApplyT(func(v *Table) pulumi.StringOutput { return v.Schema }).(pulumi.StringOutput)
 }
 
-// Definitions of a tag to associate with the resource.
-//
-// Deprecated: Use the 'snowflake_tag_association' resource instead.
-func (o TableOutput) Tags() TableTagArrayOutput {
-	return o.ApplyT(func(v *Table) TableTagArrayOutput { return v.Tags }).(TableTagArrayOutput)
+// Holds the output of `SHOW TABLES` for the given table.
+func (o TableOutput) ShowOutputs() TableShowOutputArrayOutput {
+	return o.ApplyT(func(v *Table) TableShowOutputArrayOutput { return v.ShowOutputs }).(TableShowOutputArrayOutput)
+}
+
+// Defines table-level UNIQUE constraints.
+func (o TableOutput) UniqueConstraints() TableUniqueConstraintArrayOutput {
+	return o.ApplyT(func(v *Table) TableUniqueConstraintArrayOutput { return v.UniqueConstraints }).(TableUniqueConstraintArrayOutput)
 }
 
 type TableArrayOutput struct{ *pulumi.OutputState }

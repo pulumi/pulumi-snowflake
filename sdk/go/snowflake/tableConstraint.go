@@ -50,19 +50,19 @@ import (
 //				Name:     pulumi.String("some_table"),
 //				Columns: snowflake.TableColumnArray{
 //					&snowflake.TableColumnArgs{
-//						Name:     pulumi.String("col1"),
-//						Type:     pulumi.String("text"),
-//						Nullable: pulumi.Bool(false),
+//						Name:    pulumi.String("col1"),
+//						Type:    pulumi.String("text"),
+//						NotNull: pulumi.Bool(true),
 //					},
 //					&snowflake.TableColumnArgs{
-//						Name:     pulumi.String("col2"),
-//						Type:     pulumi.String("text"),
-//						Nullable: pulumi.Bool(false),
+//						Name:    pulumi.String("col2"),
+//						Type:    pulumi.String("text"),
+//						NotNull: pulumi.Bool(true),
 //					},
 //					&snowflake.TableColumnArgs{
-//						Name:     pulumi.String("col3"),
-//						Type:     pulumi.String("text"),
-//						Nullable: pulumi.Bool(false),
+//						Name:    pulumi.String("col3"),
+//						Type:    pulumi.String("text"),
+//						NotNull: pulumi.Bool(true),
 //					},
 //				},
 //			})
@@ -75,14 +75,14 @@ import (
 //				Name:     pulumi.String("fk_table"),
 //				Columns: snowflake.TableColumnArray{
 //					&snowflake.TableColumnArgs{
-//						Name:     pulumi.String("fk_col1"),
-//						Type:     pulumi.String("text"),
-//						Nullable: pulumi.Bool(false),
+//						Name:    pulumi.String("fk_col1"),
+//						Type:    pulumi.String("text"),
+//						NotNull: pulumi.Bool(true),
 //					},
 //					&snowflake.TableColumnArgs{
-//						Name:     pulumi.String("fk_col2"),
-//						Type:     pulumi.String("text"),
-//						Nullable: pulumi.Bool(false),
+//						Name:    pulumi.String("fk_col2"),
+//						Type:    pulumi.String("text"),
+//						NotNull: pulumi.Bool(true),
 //					},
 //				},
 //			})

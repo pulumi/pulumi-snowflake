@@ -125,6 +125,7 @@ namespace Pulumi.Snowflake.Outputs
         public readonly ImmutableArray<Outputs.GetAccountsAccountParameterSearchPathResult> SearchPaths;
         public readonly ImmutableArray<Outputs.GetAccountsAccountParameterServerlessTaskMaxStatementSizeResult> ServerlessTaskMaxStatementSizes;
         public readonly ImmutableArray<Outputs.GetAccountsAccountParameterServerlessTaskMinStatementSizeResult> ServerlessTaskMinStatementSizes;
+        public readonly ImmutableArray<Outputs.GetAccountsAccountParameterServiceCallerTokenValiditySecResult> ServiceCallerTokenValiditySecs;
         public readonly ImmutableArray<Outputs.GetAccountsAccountParameterShareRestrictionResult> ShareRestrictions;
         public readonly ImmutableArray<Outputs.GetAccountsAccountParameterSimulatedDataSharingConsumerResult> SimulatedDataSharingConsumers;
         public readonly ImmutableArray<Outputs.GetAccountsAccountParameterSqlTraceQueryTextResult> SqlTraceQueryTexts;
@@ -384,6 +385,8 @@ namespace Pulumi.Snowflake.Outputs
 
             ImmutableArray<Outputs.GetAccountsAccountParameterServerlessTaskMinStatementSizeResult> serverlessTaskMinStatementSizes,
 
+            ImmutableArray<Outputs.GetAccountsAccountParameterServiceCallerTokenValiditySecResult> serviceCallerTokenValiditySecs,
+
             ImmutableArray<Outputs.GetAccountsAccountParameterShareRestrictionResult> shareRestrictions,
 
             ImmutableArray<Outputs.GetAccountsAccountParameterSimulatedDataSharingConsumerResult> simulatedDataSharingConsumers,
@@ -560,6 +563,7 @@ namespace Pulumi.Snowflake.Outputs
             SearchPaths = searchPaths;
             ServerlessTaskMaxStatementSizes = serverlessTaskMaxStatementSizes;
             ServerlessTaskMinStatementSizes = serverlessTaskMinStatementSizes;
+            ServiceCallerTokenValiditySecs = serviceCallerTokenValiditySecs;
             ShareRestrictions = shareRestrictions;
             SimulatedDataSharingConsumers = simulatedDataSharingConsumers;
             SqlTraceQueryTexts = sqlTraceQueryTexts;

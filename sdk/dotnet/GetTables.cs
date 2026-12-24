@@ -14,7 +14,7 @@ namespace Pulumi.Snowflake
         /// <summary>
         /// &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `PreviewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
         /// 
-        /// Datasource used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW and DESCRIBE (COLUMNS) are encapsulated in one output collection `Tables`.
+        /// Data source used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `Tables`.
         /// </summary>
         public static Task<GetTablesResult> InvokeAsync(GetTablesArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetTablesResult>("snowflake:index/getTables:getTables", args ?? new GetTablesArgs(), options.WithDefaults());
@@ -22,7 +22,7 @@ namespace Pulumi.Snowflake
         /// <summary>
         /// &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `PreviewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
         /// 
-        /// Datasource used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW and DESCRIBE (COLUMNS) are encapsulated in one output collection `Tables`.
+        /// Data source used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `Tables`.
         /// </summary>
         public static Output<GetTablesResult> Invoke(GetTablesInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetTablesResult>("snowflake:index/getTables:getTables", args ?? new GetTablesInvokeArgs(), options.WithDefaults());
@@ -30,7 +30,7 @@ namespace Pulumi.Snowflake
         /// <summary>
         /// &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `PreviewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
         /// 
-        /// Datasource used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW and DESCRIBE (COLUMNS) are encapsulated in one output collection `Tables`.
+        /// Data source used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `Tables`.
         /// </summary>
         public static Output<GetTablesResult> Invoke(GetTablesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetTablesResult>("snowflake:index/getTables:getTables", args ?? new GetTablesInvokeArgs(), options.WithDefaults());
@@ -39,6 +39,12 @@ namespace Pulumi.Snowflake
 
     public sealed class GetTablesArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Includes dropped objects that are still within the Time Travel retention period.
+        /// </summary>
+        [Input("history")]
+        public bool? History { get; set; }
+
         /// <summary>
         /// IN clause to filter the list of objects
         /// </summary>
@@ -64,10 +70,22 @@ namespace Pulumi.Snowflake
         public string? StartsWith { get; set; }
 
         /// <summary>
-        /// (Default: `True`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+        /// Returns only a subset of the output columns.
+        /// </summary>
+        [Input("terse")]
+        public bool? Terse { get; set; }
+
+        /// <summary>
+        /// (Default: `True`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the DescribeOutput field. By default this value is set to true.
         /// </summary>
         [Input("withDescribe")]
         public bool? WithDescribe { get; set; }
+
+        /// <summary>
+        /// (Default: `True`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+        /// </summary>
+        [Input("withParameters")]
+        public bool? WithParameters { get; set; }
 
         public GetTablesArgs()
         {
@@ -77,6 +95,12 @@ namespace Pulumi.Snowflake
 
     public sealed class GetTablesInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Includes dropped objects that are still within the Time Travel retention period.
+        /// </summary>
+        [Input("history")]
+        public Input<bool>? History { get; set; }
+
         /// <summary>
         /// IN clause to filter the list of objects
         /// </summary>
@@ -102,10 +126,22 @@ namespace Pulumi.Snowflake
         public Input<string>? StartsWith { get; set; }
 
         /// <summary>
-        /// (Default: `True`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+        /// Returns only a subset of the output columns.
+        /// </summary>
+        [Input("terse")]
+        public Input<bool>? Terse { get; set; }
+
+        /// <summary>
+        /// (Default: `True`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the DescribeOutput field. By default this value is set to true.
         /// </summary>
         [Input("withDescribe")]
         public Input<bool>? WithDescribe { get; set; }
+
+        /// <summary>
+        /// (Default: `True`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+        /// </summary>
+        [Input("withParameters")]
+        public Input<bool>? WithParameters { get; set; }
 
         public GetTablesInvokeArgs()
         {
@@ -117,6 +153,10 @@ namespace Pulumi.Snowflake
     [OutputType]
     public sealed class GetTablesResult
     {
+        /// <summary>
+        /// Includes dropped objects that are still within the Time Travel retention period.
+        /// </summary>
+        public readonly bool? History;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
@@ -138,16 +178,26 @@ namespace Pulumi.Snowflake
         /// </summary>
         public readonly string? StartsWith;
         /// <summary>
-        /// Holds the aggregated output of all tables details queries.
+        /// Holds the aggregated output of all table details queries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTablesTableResult> Tables;
         /// <summary>
-        /// (Default: `True`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+        /// Returns only a subset of the output columns.
+        /// </summary>
+        public readonly bool? Terse;
+        /// <summary>
+        /// (Default: `True`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the DescribeOutput field. By default this value is set to true.
         /// </summary>
         public readonly bool? WithDescribe;
+        /// <summary>
+        /// (Default: `True`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+        /// </summary>
+        public readonly bool? WithParameters;
 
         [OutputConstructor]
         private GetTablesResult(
+            bool? history,
+
             string id,
 
             Outputs.GetTablesInResult? @in,
@@ -160,15 +210,22 @@ namespace Pulumi.Snowflake
 
             ImmutableArray<Outputs.GetTablesTableResult> tables,
 
-            bool? withDescribe)
+            bool? terse,
+
+            bool? withDescribe,
+
+            bool? withParameters)
         {
+            History = history;
             Id = id;
             In = @in;
             Like = like;
             Limit = limit;
             StartsWith = startsWith;
             Tables = tables;
+            Terse = terse;
             WithDescribe = withDescribe;
+            WithParameters = withParameters;
         }
     }
 }

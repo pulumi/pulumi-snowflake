@@ -44,7 +44,7 @@ type GetSharesResult struct {
 	Like *string `pulumi:"like"`
 	// Limits the number of rows returned. If the `limit.from` is set, then the limit will start from the first element matched by the expression. The expression is only used to match with the first element, later on the elements are not matched by the prefix, but you can enforce a certain pattern with `startsWith` or `like`.
 	Limit *GetSharesLimit `pulumi:"limit"`
-	// Holds the aggregated output of all shares details queries.
+	// Holds the aggregated output of all share details queries.
 	Shares []GetSharesShare `pulumi:"shares"`
 	// Filters the output with **case-sensitive** characters indicating the beginning of the object name.
 	StartsWith *string `pulumi:"startsWith"`
@@ -103,7 +103,7 @@ func (o GetSharesResultOutput) Limit() GetSharesLimitPtrOutput {
 	return o.ApplyT(func(v GetSharesResult) *GetSharesLimit { return v.Limit }).(GetSharesLimitPtrOutput)
 }
 
-// Holds the aggregated output of all shares details queries.
+// Holds the aggregated output of all share details queries.
 func (o GetSharesResultOutput) Shares() GetSharesShareArrayOutput {
 	return o.ApplyT(func(v GetSharesResult) []GetSharesShare { return v.Shares }).(GetSharesShareArrayOutput)
 }

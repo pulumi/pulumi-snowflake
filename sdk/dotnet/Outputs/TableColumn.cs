@@ -14,6 +14,10 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class TableColumn
     {
         /// <summary>
+        /// Makes the column a [virtual column](https://docs.snowflake.com/en/sql-reference/virtual-columns) computed from this SQL expression, sent as `AS (&lt;expression&gt;)`. The expression can use literals, operators, deterministic system-defined functions, and virtual columns defined earlier in the table. The column `Type` must be compatible with the type of the expression. A virtual column cannot have `Default` or `Identity`. Differences in letter case, whitespace, double quotes, and outer parentheses do not plan a change, because Snowflake reports the expression in a normalized form. Changing the expression drops the column and adds it again at the end of the table.
+        /// </summary>
+        public readonly string? As;
+        /// <summary>
         /// (Default: ``) Column collation, e.g. utf8
         /// </summary>
         public readonly string? Collate;
@@ -30,21 +34,21 @@ namespace Pulumi.Snowflake.Outputs
         /// </summary>
         public readonly Outputs.TableColumnIdentity? Identity;
         /// <summary>
-        /// (Default: ``) Masking policy to apply on column. It has to be a fully qualified name.
+        /// Specifies the masking policy to set on a column. For more information about this resource, see docs.
         /// </summary>
-        public readonly string? MaskingPolicy;
+        public readonly Outputs.TableColumnMaskingPolicy? MaskingPolicy;
         /// <summary>
-        /// Column name
+        /// Column name. The provider always double-quotes it, so the name is case-sensitive: `Id` and `ID` are different columns. Use uppercase to get the same column as an unquoted identifier in SQL.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// (Default: `True`) Whether this column can contain null values. **Note**: Depending on your Snowflake version, the default value will not suffice if this column is used in a primary key constraint.
+        /// Whether to restrict the column to NOT NULL values. When it is not set or `False`, the column allows null values, and an external change of the NOT NULL constraint is planned as a change. **Note**: A column used in a primary key constraint is NOT NULL in Snowflake, so set it to `True` for such a column.
         /// </summary>
-        public readonly bool? Nullable;
+        public readonly bool? NotNull;
         /// <summary>
-        /// Record of schema evolution.
+        /// Specifies the projection policy to set on a column.
         /// </summary>
-        public readonly string? SchemaEvolutionRecord;
+        public readonly Outputs.TableColumnProjectionPolicy? ProjectionPolicy;
         /// <summary>
         /// Column type, e.g. VARIANT. For a full list of column types, see [Summary of Data Types](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
         /// </summary>
@@ -52,6 +56,8 @@ namespace Pulumi.Snowflake.Outputs
 
         [OutputConstructor]
         private TableColumn(
+            string? @as,
+
             string? collate,
 
             string? comment,
@@ -60,24 +66,25 @@ namespace Pulumi.Snowflake.Outputs
 
             Outputs.TableColumnIdentity? identity,
 
-            string? maskingPolicy,
+            Outputs.TableColumnMaskingPolicy? maskingPolicy,
 
             string name,
 
-            bool? nullable,
+            bool? notNull,
 
-            string? schemaEvolutionRecord,
+            Outputs.TableColumnProjectionPolicy? projectionPolicy,
 
             string type)
         {
+            As = @as;
             Collate = collate;
             Comment = comment;
             Default = @default;
             Identity = identity;
             MaskingPolicy = maskingPolicy;
             Name = name;
-            Nullable = nullable;
-            SchemaEvolutionRecord = schemaEvolutionRecord;
+            NotNull = notNull;
+            ProjectionPolicy = projectionPolicy;
             Type = type;
         }
     }

@@ -9,17 +9,20 @@ import * as utilities from "./utilities";
 /**
  * > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
  *
- * Datasource used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW and DESCRIBE (COLUMNS) are encapsulated in one output collection `tables`.
+ * Data source used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `tables`.
  */
 export function getTables(args?: GetTablesArgs, opts?: pulumi.InvokeOptions): Promise<GetTablesResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("snowflake:index/getTables:getTables", {
+        "history": args.history,
         "in": args.in,
         "like": args.like,
         "limit": args.limit,
         "startsWith": args.startsWith,
+        "terse": args.terse,
         "withDescribe": args.withDescribe,
+        "withParameters": args.withParameters,
     }, opts);
 }
 
@@ -27,6 +30,10 @@ export function getTables(args?: GetTablesArgs, opts?: pulumi.InvokeOptions): Pr
  * A collection of arguments for invoking getTables.
  */
 export interface GetTablesArgs {
+    /**
+     * Includes dropped objects that are still within the Time Travel retention period.
+     */
+    history?: boolean;
     /**
      * IN clause to filter the list of objects
      */
@@ -44,15 +51,27 @@ export interface GetTablesArgs {
      */
     startsWith?: string;
     /**
-     * (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+     * Returns only a subset of the output columns.
+     */
+    terse?: boolean;
+    /**
+     * (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     withDescribe?: boolean;
+    /**
+     * (Default: `true`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+     */
+    withParameters?: boolean;
 }
 
 /**
  * A collection of values returned by getTables.
  */
 export interface GetTablesResult {
+    /**
+     * Includes dropped objects that are still within the Time Travel retention period.
+     */
+    readonly history?: boolean;
     /**
      * The provider-assigned unique ID for this managed resource.
      */
@@ -74,28 +93,39 @@ export interface GetTablesResult {
      */
     readonly startsWith?: string;
     /**
-     * Holds the aggregated output of all tables details queries.
+     * Holds the aggregated output of all table details queries.
      */
     readonly tables: outputs.GetTablesTable[];
     /**
-     * (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+     * Returns only a subset of the output columns.
+     */
+    readonly terse?: boolean;
+    /**
+     * (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     readonly withDescribe?: boolean;
+    /**
+     * (Default: `true`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+     */
+    readonly withParameters?: boolean;
 }
 /**
  * > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
  *
- * Datasource used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW and DESCRIBE (COLUMNS) are encapsulated in one output collection `tables`.
+ * Data source used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `tables`.
  */
 export function getTablesOutput(args?: GetTablesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetTablesResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("snowflake:index/getTables:getTables", {
+        "history": args.history,
         "in": args.in,
         "like": args.like,
         "limit": args.limit,
         "startsWith": args.startsWith,
+        "terse": args.terse,
         "withDescribe": args.withDescribe,
+        "withParameters": args.withParameters,
     }, opts);
 }
 
@@ -103,6 +133,10 @@ export function getTablesOutput(args?: GetTablesOutputArgs, opts?: pulumi.Invoke
  * A collection of arguments for invoking getTables.
  */
 export interface GetTablesOutputArgs {
+    /**
+     * Includes dropped objects that are still within the Time Travel retention period.
+     */
+    history?: pulumi.Input<boolean | undefined>;
     /**
      * IN clause to filter the list of objects
      */
@@ -120,7 +154,15 @@ export interface GetTablesOutputArgs {
      */
     startsWith?: pulumi.Input<string | undefined>;
     /**
-     * (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+     * Returns only a subset of the output columns.
+     */
+    terse?: pulumi.Input<boolean | undefined>;
+    /**
+     * (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     withDescribe?: pulumi.Input<boolean | undefined>;
+    /**
+     * (Default: `true`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+     */
+    withParameters?: pulumi.Input<boolean | undefined>;
 }

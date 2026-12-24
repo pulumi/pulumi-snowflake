@@ -14,7 +14,7 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class GetReplicationGroupsReplicationGroupResult
     {
         /// <summary>
-        /// Holds the output of SHOW REPLICATION GROUPS.
+        /// Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetReplicationGroupsReplicationGroupShowOutputResult> ShowOutputs;
 

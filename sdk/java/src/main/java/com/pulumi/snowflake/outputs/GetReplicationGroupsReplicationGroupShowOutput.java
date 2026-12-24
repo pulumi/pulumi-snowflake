@@ -17,14 +17,15 @@ public final class GetReplicationGroupsReplicationGroupShowOutput {
     private List<String> allowedAccounts;
     private String comment;
     private String createdOn;
+    private String errorIntegration;
     private Boolean isListingAutoFulfillmentGroup;
     private Boolean isPrimary;
+    private Boolean isPrimaryReadOnly;
     private String name;
     private String nextScheduledRefresh;
     private String organizationName;
     private String owner;
     private String primary;
-    private Boolean readOnly;
     private String regionGroup;
     private String replicationSchedule;
     private String secondaryState;
@@ -47,11 +48,17 @@ public final class GetReplicationGroupsReplicationGroupShowOutput {
     public String createdOn() {
         return this.createdOn;
     }
+    public String errorIntegration() {
+        return this.errorIntegration;
+    }
     public Boolean isListingAutoFulfillmentGroup() {
         return this.isListingAutoFulfillmentGroup;
     }
     public Boolean isPrimary() {
         return this.isPrimary;
+    }
+    public Boolean isPrimaryReadOnly() {
+        return this.isPrimaryReadOnly;
     }
     public String name() {
         return this.name;
@@ -67,9 +74,6 @@ public final class GetReplicationGroupsReplicationGroupShowOutput {
     }
     public String primary() {
         return this.primary;
-    }
-    public Boolean readOnly() {
-        return this.readOnly;
     }
     public String regionGroup() {
         return this.regionGroup;
@@ -101,14 +105,15 @@ public final class GetReplicationGroupsReplicationGroupShowOutput {
         private List<String> allowedAccounts;
         private String comment;
         private String createdOn;
+        private String errorIntegration;
         private Boolean isListingAutoFulfillmentGroup;
         private Boolean isPrimary;
+        private Boolean isPrimaryReadOnly;
         private String name;
         private String nextScheduledRefresh;
         private String organizationName;
         private String owner;
         private String primary;
-        private Boolean readOnly;
         private String regionGroup;
         private String replicationSchedule;
         private String secondaryState;
@@ -122,14 +127,15 @@ public final class GetReplicationGroupsReplicationGroupShowOutput {
     	      this.allowedAccounts = defaults.allowedAccounts;
     	      this.comment = defaults.comment;
     	      this.createdOn = defaults.createdOn;
+    	      this.errorIntegration = defaults.errorIntegration;
     	      this.isListingAutoFulfillmentGroup = defaults.isListingAutoFulfillmentGroup;
     	      this.isPrimary = defaults.isPrimary;
+    	      this.isPrimaryReadOnly = defaults.isPrimaryReadOnly;
     	      this.name = defaults.name;
     	      this.nextScheduledRefresh = defaults.nextScheduledRefresh;
     	      this.organizationName = defaults.organizationName;
     	      this.owner = defaults.owner;
     	      this.primary = defaults.primary;
-    	      this.readOnly = defaults.readOnly;
     	      this.regionGroup = defaults.regionGroup;
     	      this.replicationSchedule = defaults.replicationSchedule;
     	      this.secondaryState = defaults.secondaryState;
@@ -181,6 +187,14 @@ public final class GetReplicationGroupsReplicationGroupShowOutput {
             return this;
         }
         @CustomType.Setter
+        public Builder errorIntegration(String errorIntegration) {
+            if (errorIntegration == null) {
+              throw new MissingRequiredPropertyException("GetReplicationGroupsReplicationGroupShowOutput", "errorIntegration");
+            }
+            this.errorIntegration = errorIntegration;
+            return this;
+        }
+        @CustomType.Setter
         public Builder isListingAutoFulfillmentGroup(Boolean isListingAutoFulfillmentGroup) {
             if (isListingAutoFulfillmentGroup == null) {
               throw new MissingRequiredPropertyException("GetReplicationGroupsReplicationGroupShowOutput", "isListingAutoFulfillmentGroup");
@@ -194,6 +208,14 @@ public final class GetReplicationGroupsReplicationGroupShowOutput {
               throw new MissingRequiredPropertyException("GetReplicationGroupsReplicationGroupShowOutput", "isPrimary");
             }
             this.isPrimary = isPrimary;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder isPrimaryReadOnly(Boolean isPrimaryReadOnly) {
+            if (isPrimaryReadOnly == null) {
+              throw new MissingRequiredPropertyException("GetReplicationGroupsReplicationGroupShowOutput", "isPrimaryReadOnly");
+            }
+            this.isPrimaryReadOnly = isPrimaryReadOnly;
             return this;
         }
         @CustomType.Setter
@@ -234,14 +256,6 @@ public final class GetReplicationGroupsReplicationGroupShowOutput {
               throw new MissingRequiredPropertyException("GetReplicationGroupsReplicationGroupShowOutput", "primary");
             }
             this.primary = primary;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder readOnly(Boolean readOnly) {
-            if (readOnly == null) {
-              throw new MissingRequiredPropertyException("GetReplicationGroupsReplicationGroupShowOutput", "readOnly");
-            }
-            this.readOnly = readOnly;
             return this;
         }
         @CustomType.Setter
@@ -291,14 +305,15 @@ public final class GetReplicationGroupsReplicationGroupShowOutput {
             _resultValue.allowedAccounts = allowedAccounts;
             _resultValue.comment = comment;
             _resultValue.createdOn = createdOn;
+            _resultValue.errorIntegration = errorIntegration;
             _resultValue.isListingAutoFulfillmentGroup = isListingAutoFulfillmentGroup;
             _resultValue.isPrimary = isPrimary;
+            _resultValue.isPrimaryReadOnly = isPrimaryReadOnly;
             _resultValue.name = name;
             _resultValue.nextScheduledRefresh = nextScheduledRefresh;
             _resultValue.organizationName = organizationName;
             _resultValue.owner = owner;
             _resultValue.primary = primary;
-            _resultValue.readOnly = readOnly;
             _resultValue.regionGroup = regionGroup;
             _resultValue.replicationSchedule = replicationSchedule;
             _resultValue.secondaryState = secondaryState;

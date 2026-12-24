@@ -12,11 +12,11 @@ namespace Pulumi.Snowflake
     /// <summary>
     /// &gt; **Note** Temporary stages are not supported because they result in per-session objects.
     /// 
-    /// &gt; **Note** External changes detection on `credentials.azure_sas_token`, `directory.notification_integration`, `UsePrivatelinkEndpoint`, and `Encryption` fields are not supported because Snowflake does not return such settings in DESCRIBE or SHOW STAGE output.
+    /// &gt; **Note** External changes detection on `credentials.azure_sas_token`, `directory.notification_integration`, `UsePrivatelinkEndpoint`, and `Encryption` fields are not supported because Snowflake does not return such settings in DESCRIBE or SHOW STAGE output. SHOW STAGE only reports whether an encryption key is present (`HasEncryptionKey` in `ShowOutput`), which is not enough to determine the encryption variant.
     /// 
     /// &gt; **Note** Due to Snowflake limitations, when `directory.auto_refresh` is set to a new value in the configuration, the resource is recreated. When it is unset, the provider alters the whole `Directory` field with the `Enable` value from the configuration.
     /// 
-    /// &gt; **Note** If you experience persistent diffs after importing this resource, enable the `IMPORT_BOOLEAN_DEFAULT` experimental feature and reimport the resource for the fix to take effect. See the migration guide for details.
+    /// &gt; **Note** If you experience persistent diffs after importing this resource, enable the `IMPORT_PERMISSIVE_MODE` experimental feature and reimport the resource for the fix to take effect. See the migration guide for details.
     /// 
     /// Resource used to manage external Azure stages. For more information, check [external stage documentation](https://docs.snowflake.com/en/sql-reference/sql/create-stage#external-stage-parameters-externalstageparams).
     /// 

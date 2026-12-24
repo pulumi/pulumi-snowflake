@@ -14,38 +14,38 @@ import java.util.Objects;
 @CustomType
 public final class GetWarehousesWarehouse {
     /**
-     * @return Holds the output of DESCRIBE WAREHOUSE.
+     * @return Holds the output of `DESCRIBE WAREHOUSE` for the given warehouse.
      * 
      */
     private List<GetWarehousesWarehouseDescribeOutput> describeOutputs;
     /**
-     * @return Holds the output of SHOW PARAMETERS FOR WAREHOUSE.
+     * @return Holds the output of `SHOW PARAMETERS FOR WAREHOUSE` for the given warehouse.
      * 
      */
     private List<GetWarehousesWarehouseParameter> parameters;
     /**
-     * @return Holds the output of SHOW WAREHOUSES.
+     * @return Holds the output of `SHOW WAREHOUSES` for the given warehouse.
      * 
      */
     private List<GetWarehousesWarehouseShowOutput> showOutputs;
 
     private GetWarehousesWarehouse() {}
     /**
-     * @return Holds the output of DESCRIBE WAREHOUSE.
+     * @return Holds the output of `DESCRIBE WAREHOUSE` for the given warehouse.
      * 
      */
     public List<GetWarehousesWarehouseDescribeOutput> describeOutputs() {
         return this.describeOutputs;
     }
     /**
-     * @return Holds the output of SHOW PARAMETERS FOR WAREHOUSE.
+     * @return Holds the output of `SHOW PARAMETERS FOR WAREHOUSE` for the given warehouse.
      * 
      */
     public List<GetWarehousesWarehouseParameter> parameters() {
         return this.parameters;
     }
     /**
-     * @return Holds the output of SHOW WAREHOUSES.
+     * @return Holds the output of `SHOW WAREHOUSES` for the given warehouse.
      * 
      */
     public List<GetWarehousesWarehouseShowOutput> showOutputs() {

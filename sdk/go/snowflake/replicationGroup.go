@@ -130,7 +130,7 @@ type ReplicationGroup struct {
 	ObjectTypes pulumi.StringArrayOutput `pulumi:"objectTypes"`
 	// Schedule for refreshing secondary replication groups. An interval (`<num> MINUTE`) or `USING CRON <expr> <time_zone>`. NULL when unset.
 	ReplicationSchedule pulumi.StringPtrOutput `pulumi:"replicationSchedule"`
-	// Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+	// Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
 	ShowOutputs ReplicationGroupShowOutputArrayOutput `pulumi:"showOutputs"`
 }
 
@@ -196,7 +196,7 @@ type replicationGroupState struct {
 	ObjectTypes []string `pulumi:"objectTypes"`
 	// Schedule for refreshing secondary replication groups. An interval (`<num> MINUTE`) or `USING CRON <expr> <time_zone>`. NULL when unset.
 	ReplicationSchedule *string `pulumi:"replicationSchedule"`
-	// Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+	// Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
 	ShowOutputs []ReplicationGroupShowOutput `pulumi:"showOutputs"`
 }
 
@@ -227,7 +227,7 @@ type ReplicationGroupState struct {
 	ObjectTypes pulumi.StringArrayInput
 	// Schedule for refreshing secondary replication groups. An interval (`<num> MINUTE`) or `USING CRON <expr> <time_zone>`. NULL when unset.
 	ReplicationSchedule pulumi.StringPtrInput
-	// Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+	// Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
 	ShowOutputs ReplicationGroupShowOutputArrayInput
 }
 
@@ -444,7 +444,7 @@ func (o ReplicationGroupOutput) ReplicationSchedule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ReplicationGroup) pulumi.StringPtrOutput { return v.ReplicationSchedule }).(pulumi.StringPtrOutput)
 }
 
-// Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+// Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
 func (o ReplicationGroupOutput) ShowOutputs() ReplicationGroupShowOutputArrayOutput {
 	return o.ApplyT(func(v *ReplicationGroup) ReplicationGroupShowOutputArrayOutput { return v.ShowOutputs }).(ReplicationGroupShowOutputArrayOutput)
 }

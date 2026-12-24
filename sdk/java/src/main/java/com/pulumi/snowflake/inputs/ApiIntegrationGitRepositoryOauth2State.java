@@ -141,14 +141,14 @@ public final class ApiIntegrationGitRepositoryOauth2State extends com.pulumi.res
     }
 
     /**
-     * Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `readApi` | `readRepository` | `writeRepository`.
+     * Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
      * 
      */
     @Import(name="oauthAllowedScopes")
     private @Nullable Output<List<String>> oauthAllowedScopes;
 
     /**
-     * @return Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `readApi` | `readRepository` | `writeRepository`.
+     * @return Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
      * 
      */
     public Optional<Output<List<String>>> oauthAllowedScopes() {
@@ -498,7 +498,7 @@ public final class ApiIntegrationGitRepositoryOauth2State extends com.pulumi.res
         }
 
         /**
-         * @param oauthAllowedScopes Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `readApi` | `readRepository` | `writeRepository`.
+         * @param oauthAllowedScopes Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
          * 
          * @return builder
          * 
@@ -509,7 +509,7 @@ public final class ApiIntegrationGitRepositoryOauth2State extends com.pulumi.res
         }
 
         /**
-         * @param oauthAllowedScopes Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `readApi` | `readRepository` | `writeRepository`.
+         * @param oauthAllowedScopes Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
          * 
          * @return builder
          * 
@@ -519,7 +519,7 @@ public final class ApiIntegrationGitRepositoryOauth2State extends com.pulumi.res
         }
 
         /**
-         * @param oauthAllowedScopes Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `readApi` | `readRepository` | `writeRepository`.
+         * @param oauthAllowedScopes Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
          * 
          * @return builder
          * 

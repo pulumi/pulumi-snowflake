@@ -113,7 +113,7 @@ export class ComputePool extends pulumi.CustomResource {
      */
     declare public readonly comment: pulumi.Output<string | undefined>;
     /**
-     * Outputs the result of `DESCRIBE COMPUTE POOL` for the given compute pool.
+     * Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
      */
     declare public /*out*/ readonly describeOutputs: pulumi.Output<outputs.ComputePoolDescribeOutput[]>;
     /**
@@ -145,7 +145,7 @@ export class ComputePool extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Outputs the result of `SHOW COMPUTE POOLS` for the given compute pool.
+     * Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
      */
     declare public /*out*/ readonly showOutputs: pulumi.Output<outputs.ComputePoolShowOutput[]>;
 
@@ -226,7 +226,7 @@ export interface ComputePoolState {
      */
     comment?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `DESCRIBE COMPUTE POOL` for the given compute pool.
+     * Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
      */
     describeOutputs?: pulumi.Input<pulumi.Input<inputs.ComputePoolDescribeOutput>[] | undefined>;
     /**
@@ -258,7 +258,7 @@ export interface ComputePoolState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `SHOW COMPUTE POOLS` for the given compute pool.
+     * Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
      */
     showOutputs?: pulumi.Input<pulumi.Input<inputs.ComputePoolShowOutput>[] | undefined>;
 }

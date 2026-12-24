@@ -15,8 +15,10 @@ import com.pulumi.snowflake.outputs.GetDatabasesDatabaseParameterExternalVolume;
 import com.pulumi.snowflake.outputs.GetDatabasesDatabaseParameterLogEventLevel;
 import com.pulumi.snowflake.outputs.GetDatabasesDatabaseParameterLogLevel;
 import com.pulumi.snowflake.outputs.GetDatabasesDatabaseParameterMaxDataExtensionTimeInDay;
+import com.pulumi.snowflake.outputs.GetDatabasesDatabaseParameterMetricLevel;
 import com.pulumi.snowflake.outputs.GetDatabasesDatabaseParameterQuotedIdentifiersIgnoreCase;
 import com.pulumi.snowflake.outputs.GetDatabasesDatabaseParameterReplaceInvalidCharacter;
+import com.pulumi.snowflake.outputs.GetDatabasesDatabaseParameterServiceCallerTokenValiditySec;
 import com.pulumi.snowflake.outputs.GetDatabasesDatabaseParameterStorageSerializationPolicy;
 import com.pulumi.snowflake.outputs.GetDatabasesDatabaseParameterSuspendTaskAfterNumFailure;
 import com.pulumi.snowflake.outputs.GetDatabasesDatabaseParameterTaskAutoRetryAttempt;
@@ -39,8 +41,10 @@ public final class GetDatabasesDatabaseParameter {
     private List<GetDatabasesDatabaseParameterLogEventLevel> logEventLevels;
     private List<GetDatabasesDatabaseParameterLogLevel> logLevels;
     private List<GetDatabasesDatabaseParameterMaxDataExtensionTimeInDay> maxDataExtensionTimeInDays;
+    private List<GetDatabasesDatabaseParameterMetricLevel> metricLevels;
     private List<GetDatabasesDatabaseParameterQuotedIdentifiersIgnoreCase> quotedIdentifiersIgnoreCases;
     private List<GetDatabasesDatabaseParameterReplaceInvalidCharacter> replaceInvalidCharacters;
+    private List<GetDatabasesDatabaseParameterServiceCallerTokenValiditySec> serviceCallerTokenValiditySecs;
     private List<GetDatabasesDatabaseParameterStorageSerializationPolicy> storageSerializationPolicies;
     private List<GetDatabasesDatabaseParameterSuspendTaskAfterNumFailure> suspendTaskAfterNumFailures;
     private List<GetDatabasesDatabaseParameterTaskAutoRetryAttempt> taskAutoRetryAttempts;
@@ -80,11 +84,17 @@ public final class GetDatabasesDatabaseParameter {
     public List<GetDatabasesDatabaseParameterMaxDataExtensionTimeInDay> maxDataExtensionTimeInDays() {
         return this.maxDataExtensionTimeInDays;
     }
+    public List<GetDatabasesDatabaseParameterMetricLevel> metricLevels() {
+        return this.metricLevels;
+    }
     public List<GetDatabasesDatabaseParameterQuotedIdentifiersIgnoreCase> quotedIdentifiersIgnoreCases() {
         return this.quotedIdentifiersIgnoreCases;
     }
     public List<GetDatabasesDatabaseParameterReplaceInvalidCharacter> replaceInvalidCharacters() {
         return this.replaceInvalidCharacters;
+    }
+    public List<GetDatabasesDatabaseParameterServiceCallerTokenValiditySec> serviceCallerTokenValiditySecs() {
+        return this.serviceCallerTokenValiditySecs;
     }
     public List<GetDatabasesDatabaseParameterStorageSerializationPolicy> storageSerializationPolicies() {
         return this.storageSerializationPolicies;
@@ -127,8 +137,10 @@ public final class GetDatabasesDatabaseParameter {
         private List<GetDatabasesDatabaseParameterLogEventLevel> logEventLevels;
         private List<GetDatabasesDatabaseParameterLogLevel> logLevels;
         private List<GetDatabasesDatabaseParameterMaxDataExtensionTimeInDay> maxDataExtensionTimeInDays;
+        private List<GetDatabasesDatabaseParameterMetricLevel> metricLevels;
         private List<GetDatabasesDatabaseParameterQuotedIdentifiersIgnoreCase> quotedIdentifiersIgnoreCases;
         private List<GetDatabasesDatabaseParameterReplaceInvalidCharacter> replaceInvalidCharacters;
+        private List<GetDatabasesDatabaseParameterServiceCallerTokenValiditySec> serviceCallerTokenValiditySecs;
         private List<GetDatabasesDatabaseParameterStorageSerializationPolicy> storageSerializationPolicies;
         private List<GetDatabasesDatabaseParameterSuspendTaskAfterNumFailure> suspendTaskAfterNumFailures;
         private List<GetDatabasesDatabaseParameterTaskAutoRetryAttempt> taskAutoRetryAttempts;
@@ -149,8 +161,10 @@ public final class GetDatabasesDatabaseParameter {
     	      this.logEventLevels = defaults.logEventLevels;
     	      this.logLevels = defaults.logLevels;
     	      this.maxDataExtensionTimeInDays = defaults.maxDataExtensionTimeInDays;
+    	      this.metricLevels = defaults.metricLevels;
     	      this.quotedIdentifiersIgnoreCases = defaults.quotedIdentifiersIgnoreCases;
     	      this.replaceInvalidCharacters = defaults.replaceInvalidCharacters;
+    	      this.serviceCallerTokenValiditySecs = defaults.serviceCallerTokenValiditySecs;
     	      this.storageSerializationPolicies = defaults.storageSerializationPolicies;
     	      this.suspendTaskAfterNumFailures = defaults.suspendTaskAfterNumFailures;
     	      this.taskAutoRetryAttempts = defaults.taskAutoRetryAttempts;
@@ -271,6 +285,17 @@ public final class GetDatabasesDatabaseParameter {
             return maxDataExtensionTimeInDays(List.of(maxDataExtensionTimeInDays));
         }
         @CustomType.Setter
+        public Builder metricLevels(List<GetDatabasesDatabaseParameterMetricLevel> metricLevels) {
+            if (metricLevels == null) {
+              throw new MissingRequiredPropertyException("GetDatabasesDatabaseParameter", "metricLevels");
+            }
+            this.metricLevels = metricLevels;
+            return this;
+        }
+        public Builder metricLevels(GetDatabasesDatabaseParameterMetricLevel... metricLevels) {
+            return metricLevels(List.of(metricLevels));
+        }
+        @CustomType.Setter
         public Builder quotedIdentifiersIgnoreCases(List<GetDatabasesDatabaseParameterQuotedIdentifiersIgnoreCase> quotedIdentifiersIgnoreCases) {
             if (quotedIdentifiersIgnoreCases == null) {
               throw new MissingRequiredPropertyException("GetDatabasesDatabaseParameter", "quotedIdentifiersIgnoreCases");
@@ -291,6 +316,17 @@ public final class GetDatabasesDatabaseParameter {
         }
         public Builder replaceInvalidCharacters(GetDatabasesDatabaseParameterReplaceInvalidCharacter... replaceInvalidCharacters) {
             return replaceInvalidCharacters(List.of(replaceInvalidCharacters));
+        }
+        @CustomType.Setter
+        public Builder serviceCallerTokenValiditySecs(List<GetDatabasesDatabaseParameterServiceCallerTokenValiditySec> serviceCallerTokenValiditySecs) {
+            if (serviceCallerTokenValiditySecs == null) {
+              throw new MissingRequiredPropertyException("GetDatabasesDatabaseParameter", "serviceCallerTokenValiditySecs");
+            }
+            this.serviceCallerTokenValiditySecs = serviceCallerTokenValiditySecs;
+            return this;
+        }
+        public Builder serviceCallerTokenValiditySecs(GetDatabasesDatabaseParameterServiceCallerTokenValiditySec... serviceCallerTokenValiditySecs) {
+            return serviceCallerTokenValiditySecs(List.of(serviceCallerTokenValiditySecs));
         }
         @CustomType.Setter
         public Builder storageSerializationPolicies(List<GetDatabasesDatabaseParameterStorageSerializationPolicy> storageSerializationPolicies) {
@@ -381,8 +417,10 @@ public final class GetDatabasesDatabaseParameter {
             _resultValue.logEventLevels = logEventLevels;
             _resultValue.logLevels = logLevels;
             _resultValue.maxDataExtensionTimeInDays = maxDataExtensionTimeInDays;
+            _resultValue.metricLevels = metricLevels;
             _resultValue.quotedIdentifiersIgnoreCases = quotedIdentifiersIgnoreCases;
             _resultValue.replaceInvalidCharacters = replaceInvalidCharacters;
+            _resultValue.serviceCallerTokenValiditySecs = serviceCallerTokenValiditySecs;
             _resultValue.storageSerializationPolicies = storageSerializationPolicies;
             _resultValue.suspendTaskAfterNumFailures = suspendTaskAfterNumFailures;
             _resultValue.taskAutoRetryAttempts = taskAutoRetryAttempts;

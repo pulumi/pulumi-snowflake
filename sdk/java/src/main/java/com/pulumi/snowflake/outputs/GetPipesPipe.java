@@ -14,38 +14,38 @@ import java.util.Objects;
 @CustomType
 public final class GetPipesPipe {
     /**
-     * @return Holds the output of DESCRIBE PIPE.
+     * @return Holds the output of `DESCRIBE PIPE` for the given pipe.
      * 
      */
     private List<GetPipesPipeDescribeOutput> describeOutputs;
     /**
-     * @return Holds the output of SHOW PARAMETERS FOR PIPE.
+     * @return Holds the output of `SHOW PARAMETERS FOR PIPE` for the given pipe.
      * 
      */
     private List<GetPipesPipeParameter> parameters;
     /**
-     * @return Holds the output of SHOW PIPES.
+     * @return Holds the output of `SHOW PIPES` for the given pipe.
      * 
      */
     private List<GetPipesPipeShowOutput> showOutputs;
 
     private GetPipesPipe() {}
     /**
-     * @return Holds the output of DESCRIBE PIPE.
+     * @return Holds the output of `DESCRIBE PIPE` for the given pipe.
      * 
      */
     public List<GetPipesPipeDescribeOutput> describeOutputs() {
         return this.describeOutputs;
     }
     /**
-     * @return Holds the output of SHOW PARAMETERS FOR PIPE.
+     * @return Holds the output of `SHOW PARAMETERS FOR PIPE` for the given pipe.
      * 
      */
     public List<GetPipesPipeParameter> parameters() {
         return this.parameters;
     }
     /**
-     * @return Holds the output of SHOW PIPES.
+     * @return Holds the output of `SHOW PIPES` for the given pipe.
      * 
      */
     public List<GetPipesPipeShowOutput> showOutputs() {

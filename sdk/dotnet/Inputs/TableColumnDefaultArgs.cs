@@ -13,22 +13,10 @@ namespace Pulumi.Snowflake.Inputs
     public sealed class TableColumnDefaultArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The default constant value for the column
+        /// The default value as a SQL expression, sent unchanged as `DEFAULT &lt;expression&gt;`. Quote string literals, for example `'pending'`. An empty string (`""`) is an empty string default: it is sent as `''`, and Snowflake returns it as `''`, so `""` and `"''"` show no difference. Use `&lt;sequence&gt;.NEXTVAL` for a sequence, for example `"${snowflake_sequence.example.fully_qualified_name}.NEXTVAL"`.
         /// </summary>
-        [Input("constant")]
-        public Input<string>? Constant { get; set; }
-
-        /// <summary>
-        /// The default expression value for the column
-        /// </summary>
-        [Input("expression")]
-        public Input<string>? Expression { get; set; }
-
-        /// <summary>
-        /// The default sequence to use for the column
-        /// </summary>
-        [Input("sequence")]
-        public Input<string>? Sequence { get; set; }
+        [Input("expression", required: true)]
+        public Input<string> Expression { get; set; } = null!;
 
         public TableColumnDefaultArgs()
         {

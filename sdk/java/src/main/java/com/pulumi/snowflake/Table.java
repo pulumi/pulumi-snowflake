@@ -10,9 +10,16 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.snowflake.TableArgs;
 import com.pulumi.snowflake.Utilities;
 import com.pulumi.snowflake.inputs.TableState;
+import com.pulumi.snowflake.outputs.TableAggregationPolicy;
 import com.pulumi.snowflake.outputs.TableColumn;
-import com.pulumi.snowflake.outputs.TablePrimaryKey;
-import com.pulumi.snowflake.outputs.TableTag;
+import com.pulumi.snowflake.outputs.TableDescribeOutput;
+import com.pulumi.snowflake.outputs.TableForeignKeyConstraint;
+import com.pulumi.snowflake.outputs.TableJoinPolicy;
+import com.pulumi.snowflake.outputs.TableParameter;
+import com.pulumi.snowflake.outputs.TablePrimaryKeyConstraint;
+import com.pulumi.snowflake.outputs.TableRowAccessPolicy;
+import com.pulumi.snowflake.outputs.TableShowOutput;
+import com.pulumi.snowflake.outputs.TableUniqueConstraint;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
@@ -22,6 +29,8 @@ import javax.annotation.Nullable;
 
 /**
  * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+ * 
+ * Resource used to manage tables. For more information, check [CREATE TABLE documentation](https://docs.snowflake.com/en/sql-reference/sql/create-table).
  * 
  * ## Example Usage
  * 
@@ -35,15 +44,20 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.snowflake.Schema;
- * import com.pulumi.snowflake.SchemaArgs;
- * import com.pulumi.snowflake.Sequence;
- * import com.pulumi.snowflake.SequenceArgs;
  * import com.pulumi.snowflake.Table;
  * import com.pulumi.snowflake.TableArgs;
  * import com.pulumi.snowflake.inputs.TableColumnArgs;
+ * import com.pulumi.snowflake.inputs.TablePrimaryKeyConstraintArgs;
+ * import com.pulumi.snowflake.inputs.TableUniqueConstraintArgs;
+ * import com.pulumi.snowflake.inputs.TableForeignKeyConstraintArgs;
+ * import com.pulumi.snowflake.Sequence;
+ * import com.pulumi.snowflake.SequenceArgs;
  * import com.pulumi.snowflake.inputs.TableColumnDefaultArgs;
  * import com.pulumi.snowflake.inputs.TableColumnIdentityArgs;
+ * import com.pulumi.snowflake.inputs.TableColumnMaskingPolicyArgs;
+ * import com.pulumi.snowflake.inputs.TableRowAccessPolicyArgs;
+ * import com.pulumi.snowflake.inputs.TableAggregationPolicyArgs;
+ * import com.pulumi.snowflake.inputs.TableJoinPolicyArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -51,45 +65,97 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App {
- *     public static void main(String[] args) {
+ * public class App }{{@code
+ *     public static void main(String[] args) }{{@code
  *         Pulumi.run(App::stack);
- *     }
+ *     }}{@code
  * 
- *     public static void stack(Context ctx) {
- *         var schema = new Schema("schema", SchemaArgs.builder()
- *             .database("database")
- *             .name("schema")
- *             .dataRetentionDays(1)
+ *     public static void stack(Context ctx) }{{@code
+ *         // Basic - only required fields
+ *         var basic = new Table("basic", TableArgs.builder()
+ *             .database("DATABASE")
+ *             .schema("SCHEMA")
+ *             .name("TABLE")
+ *             .columns(TableColumnArgs.builder()
+ *                 .name("id")
+ *                 .type("NUMBER(38,0)")
+ *                 .build())
  *             .build());
  * 
- *         var sequence = new Sequence("sequence", SequenceArgs.builder()
- *             .database(schema.database())
- *             .schema(schema.name())
- *             .name("sequence")
- *             .build());
- * 
- *         var table = new Table("table", TableArgs.builder()
- *             .database(schema.database())
- *             .schema(schema.name())
- *             .name("table")
- *             .comment("A table.")
- *             .clusterBies("to_date(DATE)")
- *             .dataRetentionTimeInDays(schema.dataRetentionTimeInDays())
- *             .changeTracking(false)
+ *         // With constraints - Snowflake makes the primary key columns NOT NULL, so they are set to not_null.
+ *         var constraints = new Table("constraints", TableArgs.builder()
+ *             .database("DATABASE")
+ *             .schema("SCHEMA")
+ *             .name("ORDERS")
  *             .columns(            
  *                 TableColumnArgs.builder()
  *                     .name("id")
- *                     .type("int")
- *                     .nullable(true)
+ *                     .type("NUMBER(38,0)")
+ *                     .notNull(true)
+ *                     .build(),
+ *                 TableColumnArgs.builder()
+ *                     .name("code")
+ *                     .type("VARCHAR(16)")
+ *                     .build(),
+ *                 TableColumnArgs.builder()
+ *                     .name("customer_id")
+ *                     .type("NUMBER(38,0)")
+ *                     .build())
+ *             .primaryKeyConstraint(TablePrimaryKeyConstraintArgs.builder()
+ *                 .name("PK_ORDERS")
+ *                 .columns("id")
+ *                 .rely("true")
+ *                 .comment("The primary key.")
+ *                 .build())
+ *             .uniqueConstraints(TableUniqueConstraintArgs.builder()
+ *                 .columns("code")
+ *                 .build())
+ *             .foreignKeyConstraints(TableForeignKeyConstraintArgs.builder()
+ *                 .name("FK_ORDERS_CUSTOMERS")
+ *                 .columns("customer_id")
+ *                 .tableName("DATABASE.SCHEMA.CUSTOMERS")
+ *                 .refColumns("id")
+ *                 .build())
+ *             .build());
+ * 
+ *         var sequence = new Sequence("sequence", SequenceArgs.builder()
+ *             .database("DATABASE")
+ *             .schema("SCHEMA")
+ *             .name("sequence")
+ *             .build());
+ * 
+ *         // Complete - every configurable field set. column.default and column.identity are
+ *         // mutually exclusive. column.default.expression is a raw SQL expression, so string
+ *         // literals keep their quotes and a sequence is referenced with NEXTVAL. An empty
+ *         // expression ("") is an empty string default, the same as the literal "''".
+ *         var complete = new Table("complete", TableArgs.builder()
+ *             .database("DATABASE")
+ *             .schema("SCHEMA")
+ *             .name("TABLE")
+ *             .comment("A table.")
+ *             .isTransient("true")
+ *             .clusterBies("to_date(DATE)")
+ *             .changeTracking(true)
+ *             .enableSchemaEvolution("true")
+ *             .dataRetentionTimeInDays(1)
+ *             .maxDataExtensionTimeInDays(30)
+ *             .defaultDdlCollation("en-ci")
+ *             .errorLogging("true")
+ *             .rowTimestamp("true")
+ *             .columns(            
+ *                 TableColumnArgs.builder()
+ *                     .name("id")
+ *                     .type("NUMBER(38,0)")
+ *                     .notNull(false)
+ *                     .comment("sequence-backed id")
  *                     .default_(TableColumnDefaultArgs.builder()
- *                         .sequence(sequence.fullyQualifiedName())
+ *                         .expression(sequence.fullyQualifiedName().applyValue(_fullyQualifiedName -> String.format("%s.NEXTVAL", _fullyQualifiedName)))
  *                         .build())
  *                     .build(),
  *                 TableColumnArgs.builder()
  *                     .name("identity")
  *                     .type("NUMBER(38,0)")
- *                     .nullable(true)
+ *                     .notNull(false)
  *                     .identity(TableColumnIdentityArgs.builder()
  *                         .startNum(1)
  *                         .stepNum(3)
@@ -98,22 +164,59 @@ import javax.annotation.Nullable;
  *                 TableColumnArgs.builder()
  *                     .name("data")
  *                     .type("text")
- *                     .nullable(false)
+ *                     .notNull(true)
  *                     .collate("en-ci")
+ *                     .comment("collated text")
+ *                     .default_(TableColumnDefaultArgs.builder()
+ *                         .expression("'pending'")
+ *                         .build())
+ *                     .maskingPolicy(TableColumnMaskingPolicyArgs.builder()
+ *                         .policyName("DATABASE.SCHEMA.MASKING_POLICY")
+ *                         .usings(                        
+ *                             "data",
+ *                             "extra")
+ *                         .build())
  *                     .build(),
  *                 TableColumnArgs.builder()
  *                     .name("DATE")
  *                     .type("TIMESTAMP_NTZ(9)")
+ *                     .default_(TableColumnDefaultArgs.builder()
+ *                         .expression("CURRENT_TIMESTAMP()")
+ *                         .build())
+ *                     .build(),
+ *                 TableColumnArgs.builder()
+ *                     .name("notes")
+ *                     .type("VARCHAR(256)")
+ *                     .default_(TableColumnDefaultArgs.builder()
+ *                         .expression("")
+ *                         .build())
  *                     .build(),
  *                 TableColumnArgs.builder()
  *                     .name("extra")
  *                     .type("VARIANT")
  *                     .comment("extra data")
+ *                     .build(),
+ *                 TableColumnArgs.builder()
+ *                     .name("double_id")
+ *                     .type("NUMBER(38,0)")
+ *                     .as("}&#92;{@code "id}&#92;{@code " * 2")
  *                     .build())
+ *             .rowAccessPolicy(TableRowAccessPolicyArgs.builder()
+ *                 .policyName("DATABASE.SCHEMA.ROW_ACCESS_POLICY")
+ *                 .ons("id")
+ *                 .build())
+ *             .aggregationPolicy(TableAggregationPolicyArgs.builder()
+ *                 .policyName("DATABASE.SCHEMA.AGGREGATION_POLICY")
+ *                 .entityKeys("id")
+ *                 .build())
+ *             .joinPolicy(TableJoinPolicyArgs.builder()
+ *                 .policyName("DATABASE.SCHEMA.JOIN_POLICY")
+ *                 .allowedJoinKeys("id")
+ *                 .build())
  *             .build());
  * 
- *     }
- * }
+ *     }}{@code
+ * }}{@code
  * }
  * </pre>
  * 
@@ -121,24 +224,36 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * format is database name | schema name | table name
- * 
  * ```sh
- * $ pulumi import snowflake:index/table:Table example &#39;databaseName|schemaName|tableName&#39;
+ * $ pulumi import snowflake:index/table:Table example &#39;&#34;&lt;database_name&gt;&#34;.&#34;&lt;schema_name&gt;&#34;.&#34;&lt;table_name&gt;&#34;&#39;
  * ```
  * 
  */
 @ResourceType(type="snowflake:index/table:Table")
 public class Table extends com.pulumi.resources.CustomResource {
     /**
-     * (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+     * Specifies the aggregation policy to set on a table.
+     * 
+     */
+    @Export(name="aggregationPolicy", refs={TableAggregationPolicy.class}, tree="[0]")
+    private Output</* @Nullable */ TableAggregationPolicy> aggregationPolicy;
+
+    /**
+     * @return Specifies the aggregation policy to set on a table.
+     * 
+     */
+    public Output<Optional<TableAggregationPolicy>> aggregationPolicy() {
+        return Codegen.optional(this.aggregationPolicy);
+    }
+    /**
+     * Specifies whether to enable change tracking on the table. Default false.
      * 
      */
     @Export(name="changeTracking", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> changeTracking;
 
     /**
-     * @return (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+     * @return Specifies whether to enable change tracking on the table. Default false.
      * 
      */
     public Output<Optional<Boolean>> changeTracking() {
@@ -187,18 +302,18 @@ public class Table extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.comment);
     }
     /**
-     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+     * Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding &amp; Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
      * 
      */
     @Export(name="dataRetentionTimeInDays", refs={Integer.class}, tree="[0]")
-    private Output</* @Nullable */ Integer> dataRetentionTimeInDays;
+    private Output<Integer> dataRetentionTimeInDays;
 
     /**
-     * @return (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+     * @return Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding &amp; Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
      * 
      */
-    public Output<Optional<Integer>> dataRetentionTimeInDays() {
-        return Codegen.optional(this.dataRetentionTimeInDays);
+    public Output<Integer> dataRetentionTimeInDays() {
+        return this.dataRetentionTimeInDays;
     }
     /**
      * The database in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `&#34;`.
@@ -215,6 +330,76 @@ public class Table extends com.pulumi.resources.CustomResource {
         return this.database;
     }
     /**
+     * Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+     * 
+     */
+    @Export(name="defaultDdlCollation", refs={String.class}, tree="[0]")
+    private Output<String> defaultDdlCollation;
+
+    /**
+     * @return Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+     * 
+     */
+    public Output<String> defaultDdlCollation() {
+        return this.defaultDdlCollation;
+    }
+    /**
+     * Holds the output of `DESCRIBE TABLE` for the given table. The statement is DESCRIBE TABLE ... TYPE = COLUMNS.
+     * 
+     */
+    @Export(name="describeOutputs", refs={List.class,TableDescribeOutput.class}, tree="[0,1]")
+    private Output<List<TableDescribeOutput>> describeOutputs;
+
+    /**
+     * @return Holds the output of `DESCRIBE TABLE` for the given table. The statement is DESCRIBE TABLE ... TYPE = COLUMNS.
+     * 
+     */
+    public Output<List<TableDescribeOutput>> describeOutputs() {
+        return this.describeOutputs;
+    }
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    @Export(name="enableSchemaEvolution", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> enableSchemaEvolution;
+
+    /**
+     * @return (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    public Output<Optional<String>> enableSchemaEvolution() {
+        return Codegen.optional(this.enableSchemaEvolution);
+    }
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    @Export(name="errorLogging", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> errorLogging;
+
+    /**
+     * @return (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    public Output<Optional<String>> errorLogging() {
+        return Codegen.optional(this.errorLogging);
+    }
+    /**
+     * Defines table-level FOREIGN KEY constraints.
+     * 
+     */
+    @Export(name="foreignKeyConstraints", refs={List.class,TableForeignKeyConstraint.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<TableForeignKeyConstraint>> foreignKeyConstraints;
+
+    /**
+     * @return Defines table-level FOREIGN KEY constraints.
+     * 
+     */
+    public Output<Optional<List<TableForeignKeyConstraint>>> foreignKeyConstraints() {
+        return Codegen.optional(this.foreignKeyConstraints);
+    }
+    /**
      * Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
      * 
      */
@@ -227,6 +412,48 @@ public class Table extends com.pulumi.resources.CustomResource {
      */
     public Output<String> fullyQualifiedName() {
         return this.fullyQualifiedName;
+    }
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    @Export(name="isTransient", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> isTransient;
+
+    /**
+     * @return (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    public Output<Optional<String>> isTransient() {
+        return Codegen.optional(this.isTransient);
+    }
+    /**
+     * Specifies the join policy to set on a table.
+     * 
+     */
+    @Export(name="joinPolicy", refs={TableJoinPolicy.class}, tree="[0]")
+    private Output</* @Nullable */ TableJoinPolicy> joinPolicy;
+
+    /**
+     * @return Specifies the join policy to set on a table.
+     * 
+     */
+    public Output<Optional<TableJoinPolicy>> joinPolicy() {
+        return Codegen.optional(this.joinPolicy);
+    }
+    /**
+     * Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+     * 
+     */
+    @Export(name="maxDataExtensionTimeInDays", refs={Integer.class}, tree="[0]")
+    private Output<Integer> maxDataExtensionTimeInDays;
+
+    /**
+     * @return Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+     * 
+     */
+    public Output<Integer> maxDataExtensionTimeInDays() {
+        return this.maxDataExtensionTimeInDays;
     }
     /**
      * Specifies the identifier for the table; must be unique for the schema in which the table is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `&#34;`.
@@ -243,35 +470,60 @@ public class Table extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * Name of the role that owns the table.
+     * Outputs the result of `SHOW PARAMETERS IN TABLE` for the given table.
      * 
      */
-    @Export(name="owner", refs={String.class}, tree="[0]")
-    private Output<String> owner;
+    @Export(name="parameters", refs={List.class,TableParameter.class}, tree="[0,1]")
+    private Output<List<TableParameter>> parameters;
 
     /**
-     * @return Name of the role that owns the table.
+     * @return Outputs the result of `SHOW PARAMETERS IN TABLE` for the given table.
      * 
      */
-    public Output<String> owner() {
-        return this.owner;
+    public Output<List<TableParameter>> parameters() {
+        return this.parameters;
     }
     /**
-     * Definitions of primary key constraint to create on table
-     * 
-     * @deprecated Use snowflake.TableConstraint instead
+     * Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `notNull = true` on them to avoid a diff.
      * 
      */
-    @Deprecated
-    @Export(name="primaryKey", refs={TablePrimaryKey.class}, tree="[0]")
-    private Output</* @Nullable */ TablePrimaryKey> primaryKey;
+    @Export(name="primaryKeyConstraint", refs={TablePrimaryKeyConstraint.class}, tree="[0]")
+    private Output</* @Nullable */ TablePrimaryKeyConstraint> primaryKeyConstraint;
 
     /**
-     * @return Definitions of primary key constraint to create on table
+     * @return Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `notNull = true` on them to avoid a diff.
      * 
      */
-    public Output<Optional<TablePrimaryKey>> primaryKey() {
-        return Codegen.optional(this.primaryKey);
+    public Output<Optional<TablePrimaryKeyConstraint>> primaryKeyConstraint() {
+        return Codegen.optional(this.primaryKeyConstraint);
+    }
+    /**
+     * Specifies the row access policy to set on a table.
+     * 
+     */
+    @Export(name="rowAccessPolicy", refs={TableRowAccessPolicy.class}, tree="[0]")
+    private Output</* @Nullable */ TableRowAccessPolicy> rowAccessPolicy;
+
+    /**
+     * @return Specifies the row access policy to set on a table.
+     * 
+     */
+    public Output<Optional<TableRowAccessPolicy>> rowAccessPolicy() {
+        return Codegen.optional(this.rowAccessPolicy);
+    }
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    @Export(name="rowTimestamp", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> rowTimestamp;
+
+    /**
+     * @return (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    public Output<Optional<String>> rowTimestamp() {
+        return Codegen.optional(this.rowTimestamp);
     }
     /**
      * The schema in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `&#34;`.
@@ -288,21 +540,32 @@ public class Table extends com.pulumi.resources.CustomResource {
         return this.schema;
     }
     /**
-     * Definitions of a tag to associate with the resource.
-     * 
-     * @deprecated Use the &#39;snowflake_tag_association&#39; resource instead.
+     * Holds the output of `SHOW TABLES` for the given table.
      * 
      */
-    @Deprecated
-    @Export(name="tags", refs={List.class,TableTag.class}, tree="[0,1]")
-    private Output</* @Nullable */ List<TableTag>> tags;
+    @Export(name="showOutputs", refs={List.class,TableShowOutput.class}, tree="[0,1]")
+    private Output<List<TableShowOutput>> showOutputs;
 
     /**
-     * @return Definitions of a tag to associate with the resource.
+     * @return Holds the output of `SHOW TABLES` for the given table.
      * 
      */
-    public Output<Optional<List<TableTag>>> tags() {
-        return Codegen.optional(this.tags);
+    public Output<List<TableShowOutput>> showOutputs() {
+        return this.showOutputs;
+    }
+    /**
+     * Defines table-level UNIQUE constraints.
+     * 
+     */
+    @Export(name="uniqueConstraints", refs={List.class,TableUniqueConstraint.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<TableUniqueConstraint>> uniqueConstraints;
+
+    /**
+     * @return Defines table-level UNIQUE constraints.
+     * 
+     */
+    public Output<Optional<List<TableUniqueConstraint>>> uniqueConstraints() {
+        return Codegen.optional(this.uniqueConstraints);
     }
 
     /**

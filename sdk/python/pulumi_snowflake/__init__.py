@@ -12,6 +12,7 @@ from .account_parameter import *
 from .account_password_policy_attachment import *
 from .account_role import *
 from .account_session_policy_attachment import *
+from .aggregation_policy import *
 from .alert import *
 from .api_authentication_integration_with_authorization_code_grant import *
 from .api_authentication_integration_with_client_credentials import *
@@ -28,6 +29,7 @@ from .api_integration_git_repository_token import *
 from .api_integration_google_cloud_api_gateway import *
 from .authentication_policy import *
 from .backup_policy import *
+from .backup_set import *
 from .catalog_integration_aws_glue import *
 from .catalog_integration_iceberg_rest import *
 from .catalog_integration_object_storage import *
@@ -38,8 +40,12 @@ from .cortex_agent import *
 from .cortex_search_service import *
 from .current_account import *
 from .current_organization_account import *
+from .data_movement_policy import *
+from .data_movement_rule import *
 from .database import *
 from .database_role import *
+from .dbt_project import *
+from .dcm_project import *
 from .dynamic_table import *
 from .email_notification_integration import *
 from .execute import *
@@ -49,6 +55,7 @@ from .external_oauth_integration import *
 from .external_table import *
 from .external_volume import *
 from .failover_group import *
+from .failover_group_secondary import *
 from .file_format import *
 from .file_format_avro import *
 from .file_format_csv import *
@@ -63,10 +70,12 @@ from .function_scala import *
 from .function_sql import *
 from .get_account_roles import *
 from .get_accounts import *
+from .get_aggregation_policies import *
 from .get_alerts import *
 from .get_api_integrations import *
 from .get_authentication_policies import *
 from .get_backup_policies import *
+from .get_backup_sets import *
 from .get_catalog_integrations import *
 from .get_code_bundles import *
 from .get_compute_pools import *
@@ -75,10 +84,14 @@ from .get_cortex_agents import *
 from .get_cortex_search_services import *
 from .get_current_account import *
 from .get_current_role import *
+from .get_data_movement_policies import *
+from .get_data_movement_rules import *
 from .get_database import *
 from .get_database_role import *
 from .get_database_roles import *
 from .get_databases import *
+from .get_dbt_projects import *
+from .get_dcm_projects import *
 from .get_dynamic_tables import *
 from .get_external_access_integrations import *
 from .get_external_functions import *
@@ -92,13 +105,16 @@ from .get_grants import *
 from .get_hybrid_tables import *
 from .get_iceberg_tables import *
 from .get_image_repositories import *
+from .get_join_policies import *
 from .get_listings import *
+from .get_maintenance_policies import *
 from .get_masking_policies import *
 from .get_materialized_views import *
 from .get_mcp_servers import *
 from .get_network_policies import *
 from .get_network_rules import *
 from .get_notebooks import *
+from .get_notification_integrations import *
 from .get_openflow_connector_definitions import *
 from .get_openflow_connectors import *
 from .get_openflow_deployments import *
@@ -107,6 +123,7 @@ from .get_parameters import *
 from .get_password_policies import *
 from .get_pipes import *
 from .get_postgres_mirrors import *
+from .get_privacy_policies import *
 from .get_procedures import *
 from .get_projection_policies import *
 from .get_replication_groups import *
@@ -128,6 +145,7 @@ from .get_streams import *
 from .get_system_generate_scim_access_token import *
 from .get_system_get_aws_sns_iam_policy import *
 from .get_system_get_private_link_config import *
+from .get_system_get_snowflake_egress_ip_ranges import *
 from .get_system_get_snowflake_platform_info import *
 from .get_tables import *
 from .get_tags import *
@@ -153,8 +171,10 @@ from .iceberg_table_from_rest import *
 from .image_repository import *
 from .intelligence_cortex_agent_attachment import *
 from .job_service import *
+from .join_policy import *
 from .legacy_service_user import *
 from .listing import *
+from .maintenance_policy import *
 from .managed_account import *
 from .masking_policy import *
 from .materialized_view import *
@@ -164,6 +184,14 @@ from .network_policy_attachment import *
 from .network_rule import *
 from .notebook import *
 from .notification_integration import *
+from .notification_integration_email import *
+from .notification_integration_inbound_azure_storage_queue import *
+from .notification_integration_inbound_gcp_pubsub import *
+from .notification_integration_inbound_multi_queue import *
+from .notification_integration_outbound_aws_sns import *
+from .notification_integration_outbound_azure_event_grid import *
+from .notification_integration_outbound_gcp_pubsub import *
+from .notification_integration_webhook import *
 from .oauth_integration_for_custom_clients import *
 from .oauth_integration_for_partner_applications import *
 from .object_parameter import *
@@ -176,6 +204,7 @@ from .pipe import *
 from .postgres_instance import *
 from .postgres_mirror import *
 from .primary_connection import *
+from .privacy_policy import *
 from .procedure_java import *
 from .procedure_javascript import *
 from .procedure_python import *
@@ -295,6 +324,14 @@ _utilities.register(
   "fqn": "pulumi_snowflake",
   "classes": {
    "snowflake:index/accountSessionPolicyAttachment:AccountSessionPolicyAttachment": "AccountSessionPolicyAttachment"
+  }
+ },
+ {
+  "pkg": "snowflake",
+  "mod": "index/aggregationPolicy",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/aggregationPolicy:AggregationPolicy": "AggregationPolicy"
   }
  },
  {
@@ -427,6 +464,14 @@ _utilities.register(
  },
  {
   "pkg": "snowflake",
+  "mod": "index/backupSet",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/backupSet:BackupSet": "BackupSet"
+  }
+ },
+ {
+  "pkg": "snowflake",
   "mod": "index/catalogIntegrationAwsGlue",
   "fqn": "pulumi_snowflake",
   "classes": {
@@ -507,6 +552,22 @@ _utilities.register(
  },
  {
   "pkg": "snowflake",
+  "mod": "index/dataMovementPolicy",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/dataMovementPolicy:DataMovementPolicy": "DataMovementPolicy"
+  }
+ },
+ {
+  "pkg": "snowflake",
+  "mod": "index/dataMovementRule",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/dataMovementRule:DataMovementRule": "DataMovementRule"
+  }
+ },
+ {
+  "pkg": "snowflake",
   "mod": "index/database",
   "fqn": "pulumi_snowflake",
   "classes": {
@@ -519,6 +580,22 @@ _utilities.register(
   "fqn": "pulumi_snowflake",
   "classes": {
    "snowflake:index/databaseRole:DatabaseRole": "DatabaseRole"
+  }
+ },
+ {
+  "pkg": "snowflake",
+  "mod": "index/dbtProject",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/dbtProject:DbtProject": "DbtProject"
+  }
+ },
+ {
+  "pkg": "snowflake",
+  "mod": "index/dcmProject",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/dcmProject:DcmProject": "DcmProject"
   }
  },
  {
@@ -591,6 +668,14 @@ _utilities.register(
   "fqn": "pulumi_snowflake",
   "classes": {
    "snowflake:index/failoverGroup:FailoverGroup": "FailoverGroup"
+  }
+ },
+ {
+  "pkg": "snowflake",
+  "mod": "index/failoverGroupSecondary",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/failoverGroupSecondary:FailoverGroupSecondary": "FailoverGroupSecondary"
   }
  },
  {
@@ -827,6 +912,14 @@ _utilities.register(
  },
  {
   "pkg": "snowflake",
+  "mod": "index/joinPolicy",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/joinPolicy:JoinPolicy": "JoinPolicy"
+  }
+ },
+ {
+  "pkg": "snowflake",
   "mod": "index/legacyServiceUser",
   "fqn": "pulumi_snowflake",
   "classes": {
@@ -839,6 +932,14 @@ _utilities.register(
   "fqn": "pulumi_snowflake",
   "classes": {
    "snowflake:index/listing:Listing": "Listing"
+  }
+ },
+ {
+  "pkg": "snowflake",
+  "mod": "index/maintenancePolicy",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/maintenancePolicy:MaintenancePolicy": "MaintenancePolicy"
   }
  },
  {
@@ -911,6 +1012,70 @@ _utilities.register(
   "fqn": "pulumi_snowflake",
   "classes": {
    "snowflake:index/notificationIntegration:NotificationIntegration": "NotificationIntegration"
+  }
+ },
+ {
+  "pkg": "snowflake",
+  "mod": "index/notificationIntegrationEmail",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/notificationIntegrationEmail:NotificationIntegrationEmail": "NotificationIntegrationEmail"
+  }
+ },
+ {
+  "pkg": "snowflake",
+  "mod": "index/notificationIntegrationInboundAzureStorageQueue",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/notificationIntegrationInboundAzureStorageQueue:NotificationIntegrationInboundAzureStorageQueue": "NotificationIntegrationInboundAzureStorageQueue"
+  }
+ },
+ {
+  "pkg": "snowflake",
+  "mod": "index/notificationIntegrationInboundGcpPubsub",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/notificationIntegrationInboundGcpPubsub:NotificationIntegrationInboundGcpPubsub": "NotificationIntegrationInboundGcpPubsub"
+  }
+ },
+ {
+  "pkg": "snowflake",
+  "mod": "index/notificationIntegrationInboundMultiQueue",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/notificationIntegrationInboundMultiQueue:NotificationIntegrationInboundMultiQueue": "NotificationIntegrationInboundMultiQueue"
+  }
+ },
+ {
+  "pkg": "snowflake",
+  "mod": "index/notificationIntegrationOutboundAwsSns",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/notificationIntegrationOutboundAwsSns:NotificationIntegrationOutboundAwsSns": "NotificationIntegrationOutboundAwsSns"
+  }
+ },
+ {
+  "pkg": "snowflake",
+  "mod": "index/notificationIntegrationOutboundAzureEventGrid",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/notificationIntegrationOutboundAzureEventGrid:NotificationIntegrationOutboundAzureEventGrid": "NotificationIntegrationOutboundAzureEventGrid"
+  }
+ },
+ {
+  "pkg": "snowflake",
+  "mod": "index/notificationIntegrationOutboundGcpPubsub",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/notificationIntegrationOutboundGcpPubsub:NotificationIntegrationOutboundGcpPubsub": "NotificationIntegrationOutboundGcpPubsub"
+  }
+ },
+ {
+  "pkg": "snowflake",
+  "mod": "index/notificationIntegrationWebhook",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/notificationIntegrationWebhook:NotificationIntegrationWebhook": "NotificationIntegrationWebhook"
   }
  },
  {
@@ -1007,6 +1172,14 @@ _utilities.register(
   "fqn": "pulumi_snowflake",
   "classes": {
    "snowflake:index/primaryConnection:PrimaryConnection": "PrimaryConnection"
+  }
+ },
+ {
+  "pkg": "snowflake",
+  "mod": "index/privacyPolicy",
+  "fqn": "pulumi_snowflake",
+  "classes": {
+   "snowflake:index/privacyPolicy:PrivacyPolicy": "PrivacyPolicy"
   }
  },
  {

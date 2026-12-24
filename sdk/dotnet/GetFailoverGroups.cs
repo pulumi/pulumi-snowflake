@@ -14,6 +14,8 @@ namespace Pulumi.Snowflake
         /// <summary>
         /// &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `PreviewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
         /// 
+        /// Data source used to get details of filtered failover groups. Filtering is aligned with the current possibilities for [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) query. The results of SHOW are encapsulated in one output collection `FailoverGroups`.
+        /// 
         /// &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
         /// </summary>
         public static Task<GetFailoverGroupsResult> InvokeAsync(GetFailoverGroupsArgs? args = null, InvokeOptions? options = null)
@@ -22,6 +24,8 @@ namespace Pulumi.Snowflake
         /// <summary>
         /// &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `PreviewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
         /// 
+        /// Data source used to get details of filtered failover groups. Filtering is aligned with the current possibilities for [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) query. The results of SHOW are encapsulated in one output collection `FailoverGroups`.
+        /// 
         /// &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
         /// </summary>
         public static Output<GetFailoverGroupsResult> Invoke(GetFailoverGroupsInvokeArgs? args = null, InvokeOptions? options = null)
@@ -29,6 +33,8 @@ namespace Pulumi.Snowflake
 
         /// <summary>
         /// &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `PreviewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+        /// 
+        /// Data source used to get details of filtered failover groups. Filtering is aligned with the current possibilities for [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) query. The results of SHOW are encapsulated in one output collection `FailoverGroups`.
         /// 
         /// &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
         /// </summary>
@@ -40,7 +46,7 @@ namespace Pulumi.Snowflake
     public sealed class GetFailoverGroupsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Specifies the identifier for the account
+        /// Limits results to failover groups in this account, as organization and account name. Matches [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) `IN ACCOUNT`.
         /// </summary>
         [Input("inAccount")]
         public string? InAccount { get; set; }
@@ -54,7 +60,7 @@ namespace Pulumi.Snowflake
     public sealed class GetFailoverGroupsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Specifies the identifier for the account
+        /// Limits results to failover groups in this account, as organization and account name. Matches [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) `IN ACCOUNT`.
         /// </summary>
         [Input("inAccount")]
         public Input<string>? InAccount { get; set; }
@@ -70,7 +76,7 @@ namespace Pulumi.Snowflake
     public sealed class GetFailoverGroupsResult
     {
         /// <summary>
-        /// List of all the failover groups available in the system.
+        /// Holds the output of SHOW FAILOVER GROUPS.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetFailoverGroupsFailoverGroupResult> FailoverGroups;
         /// <summary>
@@ -78,7 +84,7 @@ namespace Pulumi.Snowflake
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Specifies the identifier for the account
+        /// Limits results to failover groups in this account, as organization and account name. Matches [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) `IN ACCOUNT`.
         /// </summary>
         public readonly string? InAccount;
 

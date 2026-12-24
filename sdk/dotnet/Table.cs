@@ -12,6 +12,8 @@ namespace Pulumi.Snowflake
     /// <summary>
     /// &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `PreviewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
     /// 
+    /// Resource used to manage tables. For more information, check [CREATE TABLE documentation](https://docs.snowflake.com/en/sql-reference/sql/create-table).
+    /// 
     /// ## Example Usage
     /// 
     /// &gt; **Note** Instead of using fully_qualified_name, you can reference objects managed outside Terraform by constructing a correct ID, consult identifiers guide.
@@ -25,49 +27,132 @@ namespace Pulumi.Snowflake
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var schema = new Snowflake.Schema("schema", new()
+    ///     // Basic - only required fields
+    ///     var basic = new Snowflake.Table("basic", new()
     ///     {
-    ///         Database = "database",
-    ///         Name = "schema",
-    ///         DataRetentionDays = 1,
-    ///     });
-    /// 
-    ///     var sequence = new Snowflake.Sequence("sequence", new()
-    ///     {
-    ///         Database = schema.Database,
-    ///         Schema = schema.Name,
-    ///         Name = "sequence",
-    ///     });
-    /// 
-    ///     var table = new Snowflake.Table("table", new()
-    ///     {
-    ///         Database = schema.Database,
-    ///         Schema = schema.Name,
-    ///         Name = "table",
-    ///         Comment = "A table.",
-    ///         ClusterBies = new[]
-    ///         {
-    ///             "to_date(DATE)",
-    ///         },
-    ///         DataRetentionTimeInDays = schema.DataRetentionTimeInDays,
-    ///         ChangeTracking = false,
+    ///         Database = "DATABASE",
+    ///         Schema = "SCHEMA",
+    ///         Name = "TABLE",
     ///         Columns = new[]
     ///         {
     ///             new Snowflake.Inputs.TableColumnArgs
     ///             {
     ///                 Name = "id",
-    ///                 Type = "int",
-    ///                 Nullable = true,
+    ///                 Type = "NUMBER(38,0)",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     // With constraints - Snowflake makes the primary key columns NOT NULL, so they are set to not_null.
+    ///     var constraints = new Snowflake.Table("constraints", new()
+    ///     {
+    ///         Database = "DATABASE",
+    ///         Schema = "SCHEMA",
+    ///         Name = "ORDERS",
+    ///         Columns = new[]
+    ///         {
+    ///             new Snowflake.Inputs.TableColumnArgs
+    ///             {
+    ///                 Name = "id",
+    ///                 Type = "NUMBER(38,0)",
+    ///                 NotNull = true,
+    ///             },
+    ///             new Snowflake.Inputs.TableColumnArgs
+    ///             {
+    ///                 Name = "code",
+    ///                 Type = "VARCHAR(16)",
+    ///             },
+    ///             new Snowflake.Inputs.TableColumnArgs
+    ///             {
+    ///                 Name = "customer_id",
+    ///                 Type = "NUMBER(38,0)",
+    ///             },
+    ///         },
+    ///         PrimaryKeyConstraint = new Snowflake.Inputs.TablePrimaryKeyConstraintArgs
+    ///         {
+    ///             Name = "PK_ORDERS",
+    ///             Columns = new[]
+    ///             {
+    ///                 "id",
+    ///             },
+    ///             Rely = "true",
+    ///             Comment = "The primary key.",
+    ///         },
+    ///         UniqueConstraints = new[]
+    ///         {
+    ///             new Snowflake.Inputs.TableUniqueConstraintArgs
+    ///             {
+    ///                 Columns = new[]
+    ///                 {
+    ///                     "code",
+    ///                 },
+    ///             },
+    ///         },
+    ///         ForeignKeyConstraints = new[]
+    ///         {
+    ///             new Snowflake.Inputs.TableForeignKeyConstraintArgs
+    ///             {
+    ///                 Name = "FK_ORDERS_CUSTOMERS",
+    ///                 Columns = new[]
+    ///                 {
+    ///                     "customer_id",
+    ///                 },
+    ///                 TableName = "DATABASE.SCHEMA.CUSTOMERS",
+    ///                 RefColumns = new[]
+    ///                 {
+    ///                     "id",
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var sequence = new Snowflake.Sequence("sequence", new()
+    ///     {
+    ///         Database = "DATABASE",
+    ///         Schema = "SCHEMA",
+    ///         Name = "sequence",
+    ///     });
+    /// 
+    ///     // Complete - every configurable field set. column.default and column.identity are
+    ///     // mutually exclusive. column.default.expression is a raw SQL expression, so string
+    ///     // literals keep their quotes and a sequence is referenced with NEXTVAL. An empty
+    ///     // expression ("") is an empty string default, the same as the literal "''".
+    ///     var complete = new Snowflake.Table("complete", new()
+    ///     {
+    ///         Database = "DATABASE",
+    ///         Schema = "SCHEMA",
+    ///         Name = "TABLE",
+    ///         Comment = "A table.",
+    ///         IsTransient = "true",
+    ///         ClusterBies = new[]
+    ///         {
+    ///             "to_date(DATE)",
+    ///         },
+    ///         ChangeTracking = true,
+    ///         EnableSchemaEvolution = "true",
+    ///         DataRetentionTimeInDays = 1,
+    ///         MaxDataExtensionTimeInDays = 30,
+    ///         DefaultDdlCollation = "en-ci",
+    ///         ErrorLogging = "true",
+    ///         RowTimestamp = "true",
+    ///         Columns = new[]
+    ///         {
+    ///             new Snowflake.Inputs.TableColumnArgs
+    ///             {
+    ///                 Name = "id",
+    ///                 Type = "NUMBER(38,0)",
+    ///                 NotNull = false,
+    ///                 Comment = "sequence-backed id",
     ///                 Default = new Snowflake.Inputs.TableColumnDefaultArgs
     ///                 {
-    ///                     Sequence = sequence.FullyQualifiedName,
+    ///                     Expression = sequence.FullyQualifiedName.Apply(fullyQualifiedName =&gt; $"{fullyQualifiedName}.NEXTVAL"),
     ///                 },
     ///             },
     ///             new Snowflake.Inputs.TableColumnArgs
     ///             {
     ///                 Name = "identity",
     ///                 Type = "NUMBER(38,0)",
-    ///                 Nullable = true,
+    ///                 NotNull = false,
     ///                 Identity = new Snowflake.Inputs.TableColumnIdentityArgs
     ///                 {
     ///                     StartNum = 1,
@@ -78,19 +163,76 @@ namespace Pulumi.Snowflake
     ///             {
     ///                 Name = "data",
     ///                 Type = "text",
-    ///                 Nullable = false,
+    ///                 NotNull = true,
     ///                 Collate = "en-ci",
+    ///                 Comment = "collated text",
+    ///                 Default = new Snowflake.Inputs.TableColumnDefaultArgs
+    ///                 {
+    ///                     Expression = "'pending'",
+    ///                 },
+    ///                 MaskingPolicy = new Snowflake.Inputs.TableColumnMaskingPolicyArgs
+    ///                 {
+    ///                     PolicyName = "DATABASE.SCHEMA.MASKING_POLICY",
+    ///                     Usings = new[]
+    ///                     {
+    ///                         "data",
+    ///                         "extra",
+    ///                     },
+    ///                 },
     ///             },
     ///             new Snowflake.Inputs.TableColumnArgs
     ///             {
     ///                 Name = "DATE",
     ///                 Type = "TIMESTAMP_NTZ(9)",
+    ///                 Default = new Snowflake.Inputs.TableColumnDefaultArgs
+    ///                 {
+    ///                     Expression = "CURRENT_TIMESTAMP()",
+    ///                 },
+    ///             },
+    ///             new Snowflake.Inputs.TableColumnArgs
+    ///             {
+    ///                 Name = "notes",
+    ///                 Type = "VARCHAR(256)",
+    ///                 Default = new Snowflake.Inputs.TableColumnDefaultArgs
+    ///                 {
+    ///                     Expression = "",
+    ///                 },
     ///             },
     ///             new Snowflake.Inputs.TableColumnArgs
     ///             {
     ///                 Name = "extra",
     ///                 Type = "VARIANT",
     ///                 Comment = "extra data",
+    ///             },
+    ///             new Snowflake.Inputs.TableColumnArgs
+    ///             {
+    ///                 Name = "double_id",
+    ///                 Type = "NUMBER(38,0)",
+    ///                 As = "\"id\" * 2",
+    ///             },
+    ///         },
+    ///         RowAccessPolicy = new Snowflake.Inputs.TableRowAccessPolicyArgs
+    ///         {
+    ///             PolicyName = "DATABASE.SCHEMA.ROW_ACCESS_POLICY",
+    ///             Ons = new[]
+    ///             {
+    ///                 "id",
+    ///             },
+    ///         },
+    ///         AggregationPolicy = new Snowflake.Inputs.TableAggregationPolicyArgs
+    ///         {
+    ///             PolicyName = "DATABASE.SCHEMA.AGGREGATION_POLICY",
+    ///             EntityKeys = new[]
+    ///             {
+    ///                 "id",
+    ///             },
+    ///         },
+    ///         JoinPolicy = new Snowflake.Inputs.TableJoinPolicyArgs
+    ///         {
+    ///             PolicyName = "DATABASE.SCHEMA.JOIN_POLICY",
+    ///             AllowedJoinKeys = new[]
+    ///             {
+    ///                 "id",
     ///             },
     ///         },
     ///     });
@@ -102,17 +244,21 @@ namespace Pulumi.Snowflake
     /// 
     /// ## Import
     /// 
-    /// format is database name | schema name | table name
-    /// 
     /// ```sh
-    /// $ pulumi import snowflake:index/table:Table example 'databaseName|schemaName|tableName'
+    /// $ pulumi import snowflake:index/table:Table example '"&lt;database_name&gt;"."&lt;schema_name&gt;"."&lt;table_name&gt;"'
     /// ```
     /// </summary>
     [SnowflakeResourceType("snowflake:index/table:Table")]
     public partial class Table : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Default: `False`) Specifies whether to enable change tracking on the table. Default false.
+        /// Specifies the aggregation policy to set on a table.
+        /// </summary>
+        [Output("aggregationPolicy")]
+        public Output<Outputs.TableAggregationPolicy?> AggregationPolicy { get; private set; } = null!;
+
+        /// <summary>
+        /// Specifies whether to enable change tracking on the table. Default false.
         /// </summary>
         [Output("changeTracking")]
         public Output<bool?> ChangeTracking { get; private set; } = null!;
@@ -136,10 +282,10 @@ namespace Pulumi.Snowflake
         public Output<string?> Comment { get; private set; } = null!;
 
         /// <summary>
-        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+        /// Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding &amp; Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
         /// </summary>
         [Output("dataRetentionTimeInDays")]
-        public Output<int?> DataRetentionTimeInDays { get; private set; } = null!;
+        public Output<int> DataRetentionTimeInDays { get; private set; } = null!;
 
         /// <summary>
         /// The database in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
@@ -148,10 +294,58 @@ namespace Pulumi.Snowflake
         public Output<string> Database { get; private set; } = null!;
 
         /// <summary>
+        /// Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+        /// </summary>
+        [Output("defaultDdlCollation")]
+        public Output<string> DefaultDdlCollation { get; private set; } = null!;
+
+        /// <summary>
+        /// Holds the output of `DESCRIBE TABLE` for the given table. The statement is DESCRIBE TABLE ... TYPE = COLUMNS.
+        /// </summary>
+        [Output("describeOutputs")]
+        public Output<ImmutableArray<Outputs.TableDescribeOutput>> DescribeOutputs { get; private set; } = null!;
+
+        /// <summary>
+        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`Default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        /// </summary>
+        [Output("enableSchemaEvolution")]
+        public Output<string?> EnableSchemaEvolution { get; private set; } = null!;
+
+        /// <summary>
+        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`Default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        /// </summary>
+        [Output("errorLogging")]
+        public Output<string?> ErrorLogging { get; private set; } = null!;
+
+        /// <summary>
+        /// Defines table-level FOREIGN KEY constraints.
+        /// </summary>
+        [Output("foreignKeyConstraints")]
+        public Output<ImmutableArray<Outputs.TableForeignKeyConstraint>> ForeignKeyConstraints { get; private set; } = null!;
+
+        /// <summary>
         /// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         /// </summary>
         [Output("fullyQualifiedName")]
         public Output<string> FullyQualifiedName { get; private set; } = null!;
+
+        /// <summary>
+        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`Default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        /// </summary>
+        [Output("isTransient")]
+        public Output<string?> IsTransient { get; private set; } = null!;
+
+        /// <summary>
+        /// Specifies the join policy to set on a table.
+        /// </summary>
+        [Output("joinPolicy")]
+        public Output<Outputs.TableJoinPolicy?> JoinPolicy { get; private set; } = null!;
+
+        /// <summary>
+        /// Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+        /// </summary>
+        [Output("maxDataExtensionTimeInDays")]
+        public Output<int> MaxDataExtensionTimeInDays { get; private set; } = null!;
 
         /// <summary>
         /// Specifies the identifier for the table; must be unique for the schema in which the table is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
@@ -160,17 +354,28 @@ namespace Pulumi.Snowflake
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Name of the role that owns the table.
+        /// Outputs the result of `SHOW PARAMETERS IN TABLE` for the given table.
         /// </summary>
-        [Output("owner")]
-        public Output<string> Owner { get; private set; } = null!;
+        [Output("parameters")]
+        public Output<ImmutableArray<Outputs.TableParameter>> Parameters { get; private set; } = null!;
 
         /// <summary>
-        /// Definitions of primary key constraint to create on table
+        /// Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `NotNull = true` on them to avoid a diff.
         /// </summary>
-        [Output("primaryKey")]
-        [Obsolete(@"Use snowflake.TableConstraint instead")]
-        public Output<Outputs.TablePrimaryKey?> PrimaryKey { get; private set; } = null!;
+        [Output("primaryKeyConstraint")]
+        public Output<Outputs.TablePrimaryKeyConstraint?> PrimaryKeyConstraint { get; private set; } = null!;
+
+        /// <summary>
+        /// Specifies the row access policy to set on a table.
+        /// </summary>
+        [Output("rowAccessPolicy")]
+        public Output<Outputs.TableRowAccessPolicy?> RowAccessPolicy { get; private set; } = null!;
+
+        /// <summary>
+        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`Default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `False` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        /// </summary>
+        [Output("rowTimestamp")]
+        public Output<string?> RowTimestamp { get; private set; } = null!;
 
         /// <summary>
         /// The schema in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
@@ -179,11 +384,16 @@ namespace Pulumi.Snowflake
         public Output<string> Schema { get; private set; } = null!;
 
         /// <summary>
-        /// Definitions of a tag to associate with the resource.
+        /// Holds the output of `SHOW TABLES` for the given table.
         /// </summary>
-        [Output("tags")]
-        [Obsolete(@"Use the 'snowflake_tag_association' resource instead.")]
-        public Output<ImmutableArray<Outputs.TableTag>> Tags { get; private set; } = null!;
+        [Output("showOutputs")]
+        public Output<ImmutableArray<Outputs.TableShowOutput>> ShowOutputs { get; private set; } = null!;
+
+        /// <summary>
+        /// Defines table-level UNIQUE constraints.
+        /// </summary>
+        [Output("uniqueConstraints")]
+        public Output<ImmutableArray<Outputs.TableUniqueConstraint>> UniqueConstraints { get; private set; } = null!;
 
 
         /// <summary>
@@ -232,7 +442,13 @@ namespace Pulumi.Snowflake
     public sealed class TableArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Default: `False`) Specifies whether to enable change tracking on the table. Default false.
+        /// Specifies the aggregation policy to set on a table.
+        /// </summary>
+        [Input("aggregationPolicy")]
+        public Input<Inputs.TableAggregationPolicyArgs>? AggregationPolicy { get; set; }
+
+        /// <summary>
+        /// Specifies whether to enable change tracking on the table. Default false.
         /// </summary>
         [Input("changeTracking")]
         public Input<bool>? ChangeTracking { get; set; }
@@ -268,7 +484,7 @@ namespace Pulumi.Snowflake
         public Input<string>? Comment { get; set; }
 
         /// <summary>
-        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+        /// Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding &amp; Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
         /// </summary>
         [Input("dataRetentionTimeInDays")]
         public Input<int>? DataRetentionTimeInDays { get; set; }
@@ -280,17 +496,76 @@ namespace Pulumi.Snowflake
         public Input<string> Database { get; set; } = null!;
 
         /// <summary>
+        /// Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+        /// </summary>
+        [Input("defaultDdlCollation")]
+        public Input<string>? DefaultDdlCollation { get; set; }
+
+        /// <summary>
+        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`Default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        /// </summary>
+        [Input("enableSchemaEvolution")]
+        public Input<string>? EnableSchemaEvolution { get; set; }
+
+        /// <summary>
+        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`Default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        /// </summary>
+        [Input("errorLogging")]
+        public Input<string>? ErrorLogging { get; set; }
+
+        [Input("foreignKeyConstraints")]
+        private InputList<Inputs.TableForeignKeyConstraintArgs>? _foreignKeyConstraints;
+
+        /// <summary>
+        /// Defines table-level FOREIGN KEY constraints.
+        /// </summary>
+        public InputList<Inputs.TableForeignKeyConstraintArgs> ForeignKeyConstraints
+        {
+            get => _foreignKeyConstraints ?? (_foreignKeyConstraints = new InputList<Inputs.TableForeignKeyConstraintArgs>());
+            set => _foreignKeyConstraints = value;
+        }
+
+        /// <summary>
+        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`Default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        /// </summary>
+        [Input("isTransient")]
+        public Input<string>? IsTransient { get; set; }
+
+        /// <summary>
+        /// Specifies the join policy to set on a table.
+        /// </summary>
+        [Input("joinPolicy")]
+        public Input<Inputs.TableJoinPolicyArgs>? JoinPolicy { get; set; }
+
+        /// <summary>
+        /// Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+        /// </summary>
+        [Input("maxDataExtensionTimeInDays")]
+        public Input<int>? MaxDataExtensionTimeInDays { get; set; }
+
+        /// <summary>
         /// Specifies the identifier for the table; must be unique for the schema in which the table is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Definitions of primary key constraint to create on table
+        /// Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `NotNull = true` on them to avoid a diff.
         /// </summary>
-        [Input("primaryKey")]
-        [Obsolete(@"Use snowflake.TableConstraint instead")]
-        public Input<Inputs.TablePrimaryKeyArgs>? PrimaryKey { get; set; }
+        [Input("primaryKeyConstraint")]
+        public Input<Inputs.TablePrimaryKeyConstraintArgs>? PrimaryKeyConstraint { get; set; }
+
+        /// <summary>
+        /// Specifies the row access policy to set on a table.
+        /// </summary>
+        [Input("rowAccessPolicy")]
+        public Input<Inputs.TableRowAccessPolicyArgs>? RowAccessPolicy { get; set; }
+
+        /// <summary>
+        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`Default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `False` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        /// </summary>
+        [Input("rowTimestamp")]
+        public Input<string>? RowTimestamp { get; set; }
 
         /// <summary>
         /// The schema in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
@@ -298,17 +573,16 @@ namespace Pulumi.Snowflake
         [Input("schema", required: true)]
         public Input<string> Schema { get; set; } = null!;
 
-        [Input("tags")]
-        private InputList<Inputs.TableTagArgs>? _tags;
+        [Input("uniqueConstraints")]
+        private InputList<Inputs.TableUniqueConstraintArgs>? _uniqueConstraints;
 
         /// <summary>
-        /// Definitions of a tag to associate with the resource.
+        /// Defines table-level UNIQUE constraints.
         /// </summary>
-        [Obsolete(@"Use the 'snowflake_tag_association' resource instead.")]
-        public InputList<Inputs.TableTagArgs> Tags
+        public InputList<Inputs.TableUniqueConstraintArgs> UniqueConstraints
         {
-            get => _tags ?? (_tags = new InputList<Inputs.TableTagArgs>());
-            set => _tags = value;
+            get => _uniqueConstraints ?? (_uniqueConstraints = new InputList<Inputs.TableUniqueConstraintArgs>());
+            set => _uniqueConstraints = value;
         }
 
         public TableArgs()
@@ -320,7 +594,13 @@ namespace Pulumi.Snowflake
     public sealed class TableState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Default: `False`) Specifies whether to enable change tracking on the table. Default false.
+        /// Specifies the aggregation policy to set on a table.
+        /// </summary>
+        [Input("aggregationPolicy")]
+        public Input<Inputs.TableAggregationPolicyGetArgs>? AggregationPolicy { get; set; }
+
+        /// <summary>
+        /// Specifies whether to enable change tracking on the table. Default false.
         /// </summary>
         [Input("changeTracking")]
         public Input<bool>? ChangeTracking { get; set; }
@@ -356,7 +636,7 @@ namespace Pulumi.Snowflake
         public Input<string>? Comment { get; set; }
 
         /// <summary>
-        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+        /// Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding &amp; Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
         /// </summary>
         [Input("dataRetentionTimeInDays")]
         public Input<int>? DataRetentionTimeInDays { get; set; }
@@ -368,10 +648,70 @@ namespace Pulumi.Snowflake
         public Input<string>? Database { get; set; }
 
         /// <summary>
+        /// Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+        /// </summary>
+        [Input("defaultDdlCollation")]
+        public Input<string>? DefaultDdlCollation { get; set; }
+
+        [Input("describeOutputs")]
+        private InputList<Inputs.TableDescribeOutputGetArgs>? _describeOutputs;
+
+        /// <summary>
+        /// Holds the output of `DESCRIBE TABLE` for the given table. The statement is DESCRIBE TABLE ... TYPE = COLUMNS.
+        /// </summary>
+        public InputList<Inputs.TableDescribeOutputGetArgs> DescribeOutputs
+        {
+            get => _describeOutputs ?? (_describeOutputs = new InputList<Inputs.TableDescribeOutputGetArgs>());
+            set => _describeOutputs = value;
+        }
+
+        /// <summary>
+        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`Default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        /// </summary>
+        [Input("enableSchemaEvolution")]
+        public Input<string>? EnableSchemaEvolution { get; set; }
+
+        /// <summary>
+        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`Default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        /// </summary>
+        [Input("errorLogging")]
+        public Input<string>? ErrorLogging { get; set; }
+
+        [Input("foreignKeyConstraints")]
+        private InputList<Inputs.TableForeignKeyConstraintGetArgs>? _foreignKeyConstraints;
+
+        /// <summary>
+        /// Defines table-level FOREIGN KEY constraints.
+        /// </summary>
+        public InputList<Inputs.TableForeignKeyConstraintGetArgs> ForeignKeyConstraints
+        {
+            get => _foreignKeyConstraints ?? (_foreignKeyConstraints = new InputList<Inputs.TableForeignKeyConstraintGetArgs>());
+            set => _foreignKeyConstraints = value;
+        }
+
+        /// <summary>
         /// Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         /// </summary>
         [Input("fullyQualifiedName")]
         public Input<string>? FullyQualifiedName { get; set; }
+
+        /// <summary>
+        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`Default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        /// </summary>
+        [Input("isTransient")]
+        public Input<string>? IsTransient { get; set; }
+
+        /// <summary>
+        /// Specifies the join policy to set on a table.
+        /// </summary>
+        [Input("joinPolicy")]
+        public Input<Inputs.TableJoinPolicyGetArgs>? JoinPolicy { get; set; }
+
+        /// <summary>
+        /// Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+        /// </summary>
+        [Input("maxDataExtensionTimeInDays")]
+        public Input<int>? MaxDataExtensionTimeInDays { get; set; }
 
         /// <summary>
         /// Specifies the identifier for the table; must be unique for the schema in which the table is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
@@ -379,18 +719,35 @@ namespace Pulumi.Snowflake
         [Input("name")]
         public Input<string>? Name { get; set; }
 
-        /// <summary>
-        /// Name of the role that owns the table.
-        /// </summary>
-        [Input("owner")]
-        public Input<string>? Owner { get; set; }
+        [Input("parameters")]
+        private InputList<Inputs.TableParameterGetArgs>? _parameters;
 
         /// <summary>
-        /// Definitions of primary key constraint to create on table
+        /// Outputs the result of `SHOW PARAMETERS IN TABLE` for the given table.
         /// </summary>
-        [Input("primaryKey")]
-        [Obsolete(@"Use snowflake.TableConstraint instead")]
-        public Input<Inputs.TablePrimaryKeyGetArgs>? PrimaryKey { get; set; }
+        public InputList<Inputs.TableParameterGetArgs> Parameters
+        {
+            get => _parameters ?? (_parameters = new InputList<Inputs.TableParameterGetArgs>());
+            set => _parameters = value;
+        }
+
+        /// <summary>
+        /// Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `NotNull = true` on them to avoid a diff.
+        /// </summary>
+        [Input("primaryKeyConstraint")]
+        public Input<Inputs.TablePrimaryKeyConstraintGetArgs>? PrimaryKeyConstraint { get; set; }
+
+        /// <summary>
+        /// Specifies the row access policy to set on a table.
+        /// </summary>
+        [Input("rowAccessPolicy")]
+        public Input<Inputs.TableRowAccessPolicyGetArgs>? RowAccessPolicy { get; set; }
+
+        /// <summary>
+        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`Default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `False` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        /// </summary>
+        [Input("rowTimestamp")]
+        public Input<string>? RowTimestamp { get; set; }
 
         /// <summary>
         /// The schema in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
@@ -398,17 +755,28 @@ namespace Pulumi.Snowflake
         [Input("schema")]
         public Input<string>? Schema { get; set; }
 
-        [Input("tags")]
-        private InputList<Inputs.TableTagGetArgs>? _tags;
+        [Input("showOutputs")]
+        private InputList<Inputs.TableShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Definitions of a tag to associate with the resource.
+        /// Holds the output of `SHOW TABLES` for the given table.
         /// </summary>
-        [Obsolete(@"Use the 'snowflake_tag_association' resource instead.")]
-        public InputList<Inputs.TableTagGetArgs> Tags
+        public InputList<Inputs.TableShowOutputGetArgs> ShowOutputs
         {
-            get => _tags ?? (_tags = new InputList<Inputs.TableTagGetArgs>());
-            set => _tags = value;
+            get => _showOutputs ?? (_showOutputs = new InputList<Inputs.TableShowOutputGetArgs>());
+            set => _showOutputs = value;
+        }
+
+        [Input("uniqueConstraints")]
+        private InputList<Inputs.TableUniqueConstraintGetArgs>? _uniqueConstraints;
+
+        /// <summary>
+        /// Defines table-level UNIQUE constraints.
+        /// </summary>
+        public InputList<Inputs.TableUniqueConstraintGetArgs> UniqueConstraints
+        {
+            get => _uniqueConstraints ?? (_uniqueConstraints = new InputList<Inputs.TableUniqueConstraintGetArgs>());
+            set => _uniqueConstraints = value;
         }
 
         public TableState()

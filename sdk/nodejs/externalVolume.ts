@@ -9,7 +9,7 @@ import * as utilities from "./utilities";
 /**
  * > **Note** According to Snowflake [docs](https://docs.snowflake.com/en/sql-reference/sql/alter-external-volume), the `ALTER EXTERNAL VOLUME` statement fails if you attempt to remove the active storage location used by Iceberg tables in your account. This means that Terraform may produce an error during apply. Ensure the active storage location is not being removed, or manually adjust the external volume in Snowflake before applying.
  *
- * Resource used to manage external volume objects. For more information, check [external volume documentation](https://docs.snowflake.com/en/sql-reference/commands-data-loading#external-volume).
+ * Resource used to manage external volumes. For more information, check [external volume documentation](https://docs.snowflake.com/en/sql-reference/sql/create-external-volume).
  *
  * ## Example Usage
  *
@@ -156,7 +156,7 @@ export class ExternalVolume extends pulumi.CustomResource {
      */
     declare public readonly comment: pulumi.Output<string | undefined>;
     /**
-     * Outputs the result of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
+     * Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
      */
     declare public /*out*/ readonly describeOutputs: pulumi.Output<outputs.ExternalVolumeDescribeOutput[]>;
     /**
@@ -168,7 +168,7 @@ export class ExternalVolume extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Outputs the result of `SHOW EXTERNAL VOLUMES` for the given external volume.
+     * Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
      */
     declare public /*out*/ readonly showOutputs: pulumi.Output<outputs.ExternalVolumeShowOutput[]>;
     /**
@@ -227,7 +227,7 @@ export interface ExternalVolumeState {
      */
     comment?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
+     * Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
      */
     describeOutputs?: pulumi.Input<pulumi.Input<inputs.ExternalVolumeDescribeOutput>[] | undefined>;
     /**
@@ -239,7 +239,7 @@ export interface ExternalVolumeState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `SHOW EXTERNAL VOLUMES` for the given external volume.
+     * Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
      */
     showOutputs?: pulumi.Input<pulumi.Input<inputs.ExternalVolumeShowOutput>[] | undefined>;
     /**

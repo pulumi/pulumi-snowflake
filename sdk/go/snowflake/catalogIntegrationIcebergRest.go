@@ -12,8 +12,6 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **Known limitation for SigV4 authentication:** `sigv4_rest_authentication.sigv4_external_id` is not returned by Snowflake, cannot be altered after creation, and is marked as `ForceNew` in the provider. If your configuration specifies this field after import, Terraform may still produce a destroy-before-create plan because the value cannot be populated in state during import and cannot be synced via an in-place update. To avoid recreation after import for `sigv4RestAuthentication` you can omit `sigv4ExternalId` if you don't need to track its changes within the configuration, adjust the state manually for this field, or accept a one-time recreation plan. We plan to address this limitation in a future release; for now, this behavior is expected. See the migration guide for details.
-//
 // > **Note on import behavior** After import, the first `pulumi preview` may show an in-place **update** (not recreation) for write-only authentication secrets that Snowflake does not return: `oauth_rest_authentication.oauth_client_secret` and `bearer_rest_authentication.bearer_token`. Run `pulumi up` once to sync these values into state.
 //
 // Resource used to manage catalog integration objects for Apache Iceberg™ tables managed in a remote catalog that complies with the open source Apache Iceberg™ REST OpenAPI specification. For more information, check [catalog integration documentation](https://docs.snowflake.com/en/sql-reference/sql/create-catalog-integration-rest).
@@ -133,7 +131,7 @@ type CatalogIntegrationIcebergRest struct {
 	CatalogSource pulumi.StringOutput `pulumi:"catalogSource"`
 	// Specifies a comment for the catalog integration.
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
-	// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+	// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
 	DescribeOutputs CatalogIntegrationIcebergRestDescribeOutputArrayOutput `pulumi:"describeOutputs"`
 	// Specifies whether the catalog integration is available for use for Iceberg tables. `true` allows users to create new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration function normally. `false` prevents users from creating new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration cannot access the catalog in the table definition.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
@@ -147,7 +145,7 @@ type CatalogIntegrationIcebergRest struct {
 	RefreshIntervalSeconds pulumi.IntPtrOutput `pulumi:"refreshIntervalSeconds"`
 	// Specifies information about REST configuration.
 	RestConfig CatalogIntegrationIcebergRestRestConfigOutput `pulumi:"restConfig"`
-	// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration iceberg rest.
+	// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
 	ShowOutputs CatalogIntegrationIcebergRestShowOutputArrayOutput `pulumi:"showOutputs"`
 	// Specifies Signature Version 4 as the authentication type for Snowflake to use to connect to the Iceberg REST catalog.
 	Sigv4RestAuthentication CatalogIntegrationIcebergRestSigv4RestAuthenticationPtrOutput `pulumi:"sigv4RestAuthentication"`
@@ -197,7 +195,7 @@ type catalogIntegrationIcebergRestState struct {
 	CatalogSource *string `pulumi:"catalogSource"`
 	// Specifies a comment for the catalog integration.
 	Comment *string `pulumi:"comment"`
-	// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+	// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
 	DescribeOutputs []CatalogIntegrationIcebergRestDescribeOutput `pulumi:"describeOutputs"`
 	// Specifies whether the catalog integration is available for use for Iceberg tables. `true` allows users to create new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration function normally. `false` prevents users from creating new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration cannot access the catalog in the table definition.
 	Enabled *bool `pulumi:"enabled"`
@@ -211,7 +209,7 @@ type catalogIntegrationIcebergRestState struct {
 	RefreshIntervalSeconds *int `pulumi:"refreshIntervalSeconds"`
 	// Specifies information about REST configuration.
 	RestConfig *CatalogIntegrationIcebergRestRestConfig `pulumi:"restConfig"`
-	// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration iceberg rest.
+	// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
 	ShowOutputs []CatalogIntegrationIcebergRestShowOutput `pulumi:"showOutputs"`
 	// Specifies Signature Version 4 as the authentication type for Snowflake to use to connect to the Iceberg REST catalog.
 	Sigv4RestAuthentication *CatalogIntegrationIcebergRestSigv4RestAuthentication `pulumi:"sigv4RestAuthentication"`
@@ -226,7 +224,7 @@ type CatalogIntegrationIcebergRestState struct {
 	CatalogSource pulumi.StringPtrInput
 	// Specifies a comment for the catalog integration.
 	Comment pulumi.StringPtrInput
-	// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+	// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
 	DescribeOutputs CatalogIntegrationIcebergRestDescribeOutputArrayInput
 	// Specifies whether the catalog integration is available for use for Iceberg tables. `true` allows users to create new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration function normally. `false` prevents users from creating new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration cannot access the catalog in the table definition.
 	Enabled pulumi.BoolPtrInput
@@ -240,7 +238,7 @@ type CatalogIntegrationIcebergRestState struct {
 	RefreshIntervalSeconds pulumi.IntPtrInput
 	// Specifies information about REST configuration.
 	RestConfig CatalogIntegrationIcebergRestRestConfigPtrInput
-	// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration iceberg rest.
+	// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
 	ShowOutputs CatalogIntegrationIcebergRestShowOutputArrayInput
 	// Specifies Signature Version 4 as the authentication type for Snowflake to use to connect to the Iceberg REST catalog.
 	Sigv4RestAuthentication CatalogIntegrationIcebergRestSigv4RestAuthenticationPtrInput
@@ -408,7 +406,7 @@ func (o CatalogIntegrationIcebergRestOutput) Comment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CatalogIntegrationIcebergRest) pulumi.StringPtrOutput { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
-// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
 func (o CatalogIntegrationIcebergRestOutput) DescribeOutputs() CatalogIntegrationIcebergRestDescribeOutputArrayOutput {
 	return o.ApplyT(func(v *CatalogIntegrationIcebergRest) CatalogIntegrationIcebergRestDescribeOutputArrayOutput {
 		return v.DescribeOutputs
@@ -449,7 +447,7 @@ func (o CatalogIntegrationIcebergRestOutput) RestConfig() CatalogIntegrationIceb
 	}).(CatalogIntegrationIcebergRestRestConfigOutput)
 }
 
-// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration iceberg rest.
+// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
 func (o CatalogIntegrationIcebergRestOutput) ShowOutputs() CatalogIntegrationIcebergRestShowOutputArrayOutput {
 	return o.ApplyT(func(v *CatalogIntegrationIcebergRest) CatalogIntegrationIcebergRestShowOutputArrayOutput {
 		return v.ShowOutputs

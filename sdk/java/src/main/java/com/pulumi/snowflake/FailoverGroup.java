@@ -10,8 +10,7 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.snowflake.FailoverGroupArgs;
 import com.pulumi.snowflake.Utilities;
 import com.pulumi.snowflake.inputs.FailoverGroupState;
-import com.pulumi.snowflake.outputs.FailoverGroupFromReplica;
-import com.pulumi.snowflake.outputs.FailoverGroupReplicationSchedule;
+import com.pulumi.snowflake.outputs.FailoverGroupShowOutput;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
@@ -20,6 +19,8 @@ import javax.annotation.Nullable;
 
 /**
  * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+ * 
+ * Resource used to manage failover groups in the source account. To manage a failover group in a target account, use `snowflake.FailoverGroupSecondary`. For more information, check [failover group documentation](https://docs.snowflake.com/en/sql-reference/sql/create-failover-group).
  * 
  * ## Example Usage
  * 
@@ -33,13 +34,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.snowflake.Database;
- * import com.pulumi.snowflake.DatabaseArgs;
  * import com.pulumi.snowflake.FailoverGroup;
  * import com.pulumi.snowflake.FailoverGroupArgs;
- * import com.pulumi.snowflake.inputs.FailoverGroupReplicationScheduleArgs;
- * import com.pulumi.snowflake.inputs.FailoverGroupReplicationScheduleCronArgs;
- * import com.pulumi.snowflake.inputs.FailoverGroupFromReplicaArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -47,130 +43,161 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App {
- *     public static void main(String[] args) {
+ * public class App }{{@code
+ *     public static void main(String[] args) }{{@code
  *         Pulumi.run(App::stack);
- *     }
+ *     }}{@code
  * 
- *     public static void stack(Context ctx) {
- *         var db = new Database("db", DatabaseArgs.builder()
- *             .name("db1")
+ *     public static void stack(Context ctx) }{{@code
+ *         //# Minimal
+ *         var basic = new FailoverGroup("basic", FailoverGroupArgs.builder()
+ *             .name("failover_group_name")
+ *             .objectTypes("DATABASES")
+ *             .allowedAccounts("}&#92;{@code "<organization_name>}&#92;{@code ".}&#92;{@code "<account_name>}&#92;{@code "")
+ *             .allowedDatabases(example.get("fullyQualifiedName"))
  *             .build());
  * 
- *         var sourceFailoverGroup = new FailoverGroup("sourceFailoverGroup", FailoverGroupArgs.builder()
- *             .name("FG1")
+ *         //# Complete
+ *         var complete = new FailoverGroup("complete", FailoverGroupArgs.builder()
+ *             .name("failover_group_name")
  *             .objectTypes(            
- *                 "WAREHOUSES",
  *                 "DATABASES",
- *                 "INTEGRATIONS",
- *                 "ROLES")
- *             .allowedAccounts(            
- *                 "<org_name>.<target_account_name1>",
- *                 "<org_name>.<target_account_name2>")
- *             .allowedDatabases(db.name())
- *             .allowedIntegrationTypes("SECURITY INTEGRATIONS")
- *             .replicationSchedule(FailoverGroupReplicationScheduleArgs.builder()
- *                 .cron(FailoverGroupReplicationScheduleCronArgs.builder()
- *                     .expression("0 0 10-20 * TUE,THU")
- *                     .timeZone("UTC")
- *                     .build())
- *                 .build())
+ *                 "ROLES",
+ *                 "EXTERNAL VOLUMES",
+ *                 "SHARES",
+ *                 "INTEGRATIONS")
+ *             .allowedAccounts("}&#92;{@code "<organization_name>}&#92;{@code ".}&#92;{@code "<account_name>}&#92;{@code "")
+ *             .allowedDatabases(example.get("fullyQualifiedName"))
+ *             .allowedExternalVolumes(exampleSnowflakeExternalVolume.get("fullyQualifiedName"))
+ *             .allowedShares(exampleSnowflakeShare.get("fullyQualifiedName"))
+ *             .allowedIntegrationTypes(            
+ *                 "API INTEGRATIONS",
+ *                 "EXTERNAL ACCESS INTEGRATIONS",
+ *                 "NOTIFICATION INTEGRATIONS",
+ *                 "SECURITY INTEGRATIONS",
+ *                 "STORAGE INTEGRATIONS")
+ *             .ignoreEditionCheck(true)
+ *             .replicationSchedule("10 MINUTE")
+ *             .optimizedRefresh(true)
+ *             .errorIntegration(exampleSnowflakeNotificationIntegration.get("fullyQualifiedName"))
+ *             .comment("My failover group")
  *             .build());
  * 
- *         var targetFailoverGroup = new FailoverGroup("targetFailoverGroup", FailoverGroupArgs.builder()
- *             .name("FG1")
- *             .fromReplica(FailoverGroupFromReplicaArgs.builder()
- *                 .organizationName("...")
- *                 .sourceAccountName("...")
- *                 .name(sourceFailoverGroup.name())
- *                 .build())
- *             .build());
- * 
- *     }
- * }
+ *     }}{@code
+ * }}{@code
  * }
  * </pre>
+ * 
+ * &gt; **Note** When this failover group is no longer primary, Terraform recreates it as a primary group. Snowflake adds the source account to every failover group, and this resource leaves it out of `allowedAccounts`: list only the target accounts. A failover group that was created in the target account with `fromReplica` is managed by `snowflake.FailoverGroupSecondary` now. Moving the object is a manual state migration. See resource migration.
  * 
  * &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
  * 
  * ## Import
  * 
  * ```sh
- * $ pulumi import snowflake:index/failoverGroup:FailoverGroup example &#39;fg1&#39;
+ * $ pulumi import snowflake:index/failoverGroup:FailoverGroup example &#39;&#34;&lt;failover_group_name&gt;&#34;&#39;
  * ```
  * 
  */
 @ResourceType(type="snowflake:index/failoverGroup:FailoverGroup")
 public class FailoverGroup extends com.pulumi.resources.CustomResource {
     /**
-     * Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `&lt;org_name&gt;.&lt;target_account_name&gt;`. This value is case-sensitive.
+     * Target accounts, in the form `&lt;organization_name&gt;.&lt;account_name&gt;`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
      * 
      */
     @Export(name="allowedAccounts", refs={List.class,String.class}, tree="[0,1]")
-    private Output</* @Nullable */ List<String>> allowedAccounts;
+    private Output<List<String>> allowedAccounts;
 
     /**
-     * @return Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `&lt;org_name&gt;.&lt;target_account_name&gt;`. This value is case-sensitive.
+     * @return Target accounts, in the form `&lt;organization_name&gt;.&lt;account_name&gt;`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
      * 
      */
-    public Output<Optional<List<String>>> allowedAccounts() {
-        return Codegen.optional(this.allowedAccounts);
+    public Output<List<String>> allowedAccounts() {
+        return this.allowedAccounts;
     }
     /**
-     * Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
+     * Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
      * 
      */
     @Export(name="allowedDatabases", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> allowedDatabases;
 
     /**
-     * @return Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
+     * @return Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
      * 
      */
     public Output<Optional<List<String>>> allowedDatabases() {
         return Codegen.optional(this.allowedDatabases);
     }
     /**
-     * Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: &#34;SECURITY INTEGRATIONS&#34;, &#34;API INTEGRATIONS&#34;, &#34;STORAGE INTEGRATIONS&#34;, &#34;EXTERNAL ACCESS INTEGRATIONS&#34;, &#34;NOTIFICATION INTEGRATIONS&#34;
+     * External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won&#39;t be detected. In case you want to apply external changes, you can re-create the resource manually using &#34;terraform taint&#34;.
+     * 
+     */
+    @Export(name="allowedExternalVolumes", refs={List.class,String.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<String>> allowedExternalVolumes;
+
+    /**
+     * @return External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won&#39;t be detected. In case you want to apply external changes, you can re-create the resource manually using &#34;terraform taint&#34;.
+     * 
+     */
+    public Output<Optional<List<String>>> allowedExternalVolumes() {
+        return Codegen.optional(this.allowedExternalVolumes);
+    }
+    /**
+     * Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
      * 
      */
     @Export(name="allowedIntegrationTypes", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> allowedIntegrationTypes;
 
     /**
-     * @return Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: &#34;SECURITY INTEGRATIONS&#34;, &#34;API INTEGRATIONS&#34;, &#34;STORAGE INTEGRATIONS&#34;, &#34;EXTERNAL ACCESS INTEGRATIONS&#34;, &#34;NOTIFICATION INTEGRATIONS&#34;
+     * @return Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
      * 
      */
     public Output<Optional<List<String>>> allowedIntegrationTypes() {
         return Codegen.optional(this.allowedIntegrationTypes);
     }
     /**
-     * Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
+     * Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
      * 
      */
     @Export(name="allowedShares", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> allowedShares;
 
     /**
-     * @return Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
+     * @return Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
      * 
      */
     public Output<Optional<List<String>>> allowedShares() {
         return Codegen.optional(this.allowedShares);
     }
     /**
-     * Specifies the name of the replica to use as the source for the failover group.
+     * Comment for the failover group.
      * 
      */
-    @Export(name="fromReplica", refs={FailoverGroupFromReplica.class}, tree="[0]")
-    private Output</* @Nullable */ FailoverGroupFromReplica> fromReplica;
+    @Export(name="comment", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> comment;
 
     /**
-     * @return Specifies the name of the replica to use as the source for the failover group.
+     * @return Comment for the failover group.
      * 
      */
-    public Output<Optional<FailoverGroupFromReplica>> fromReplica() {
-        return Codegen.optional(this.fromReplica);
+    public Output<Optional<String>> comment() {
+        return Codegen.optional(this.comment);
+    }
+    /**
+     * Notification integration that receives refresh error notifications.
+     * 
+     */
+    @Export(name="errorIntegration", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> errorIntegration;
+
+    /**
+     * @return Notification integration that receives refresh error notifications.
+     * 
+     */
+    public Output<Optional<String>> errorIntegration() {
+        return Codegen.optional(this.errorIntegration);
     }
     /**
      * Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
@@ -187,88 +214,130 @@ public class FailoverGroup extends com.pulumi.resources.CustomResource {
         return this.fullyQualifiedName;
     }
     /**
-     * (Default: `false`) Allows replicating objects to accounts on lower editions.
+     * Allows replicating objects to accounts on lower editions.
      * 
      */
     @Export(name="ignoreEditionCheck", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> ignoreEditionCheck;
 
     /**
-     * @return (Default: `false`) Allows replicating objects to accounts on lower editions.
+     * @return Allows replicating objects to accounts on lower editions.
      * 
      */
     public Output<Optional<Boolean>> ignoreEditionCheck() {
         return Codegen.optional(this.ignoreEditionCheck);
     }
     /**
-     * Specifies the identifier for the failover group. The identifier must start with an alphabetic character and cannot contain spaces or special characters unless the identifier string is enclosed in double quotes (e.g. &#34;My object&#34;). Identifiers enclosed in double quotes are also case-sensitive.
+     * Indicates if the failover group is primary. When Terraform detects that the primary status changed outside of Terraform, the resource is recreated.
+     * 
+     */
+    @Export(name="isPrimary", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> isPrimary;
+
+    /**
+     * @return Indicates if the failover group is primary. When Terraform detects that the primary status changed outside of Terraform, the resource is recreated.
+     * 
+     */
+    public Output<Boolean> isPrimary() {
+        return this.isPrimary;
+    }
+    /**
+     * Specifies the identifier for the failover group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `&#34;`.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return Specifies the identifier for the failover group. The identifier must start with an alphabetic character and cannot contain spaces or special characters unless the identifier string is enclosed in double quotes (e.g. &#34;My object&#34;). Identifiers enclosed in double quotes are also case-sensitive.
+     * @return Specifies the identifier for the failover group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `&#34;`.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: &#34;ACCOUNT PARAMETERS&#34;, &#34;DATABASES&#34;, &#34;INTEGRATIONS&#34;, &#34;NETWORK POLICIES&#34;, &#34;RESOURCE MONITORS&#34;, &#34;ROLES&#34;, &#34;SHARES&#34;, &#34;USERS&#34;, &#34;WAREHOUSES&#34;
+     * Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
      * 
      */
     @Export(name="objectTypes", refs={List.class,String.class}, tree="[0,1]")
-    private Output</* @Nullable */ List<String>> objectTypes;
+    private Output<List<String>> objectTypes;
 
     /**
-     * @return Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: &#34;ACCOUNT PARAMETERS&#34;, &#34;DATABASES&#34;, &#34;INTEGRATIONS&#34;, &#34;NETWORK POLICIES&#34;, &#34;RESOURCE MONITORS&#34;, &#34;ROLES&#34;, &#34;SHARES&#34;, &#34;USERS&#34;, &#34;WAREHOUSES&#34;
+     * @return Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
      * 
      */
-    public Output<Optional<List<String>>> objectTypes() {
-        return Codegen.optional(this.objectTypes);
+    public Output<List<String>> objectTypes() {
+        return this.objectTypes;
     }
     /**
-     * (Default: `false`) Specifies whether the failover group uses Optimized Refresh. Can be set on the primary failover group only. When true, a replication*schedule with an interval of 6 hours or less is required (Snowflake recommends 10 MINUTE or less). Do not set when rpo*assurance is true. Default: false.
+     * Specifies whether the failover group uses Optimized Refresh. Set on the primary failover group only. When true, a `replicationSchedule` with an interval of 6 hours or less is required (Snowflake recommends `10 MINUTE` or less). Cannot be set together with `rpoAssurance`.
      * 
      */
     @Export(name="optimizedRefresh", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> optimizedRefresh;
 
     /**
-     * @return (Default: `false`) Specifies whether the failover group uses Optimized Refresh. Can be set on the primary failover group only. When true, a replication*schedule with an interval of 6 hours or less is required (Snowflake recommends 10 MINUTE or less). Do not set when rpo*assurance is true. Default: false.
+     * @return Specifies whether the failover group uses Optimized Refresh. Set on the primary failover group only. When true, a `replicationSchedule` with an interval of 6 hours or less is required (Snowflake recommends `10 MINUTE` or less). Cannot be set together with `rpoAssurance`.
      * 
      */
     public Output<Optional<Boolean>> optimizedRefresh() {
         return Codegen.optional(this.optimizedRefresh);
     }
     /**
-     * Specifies the schedule for refreshing secondary failover groups.
+     * Enables the read-only mode of a primary failover group. Snowflake rejects changes to `objectTypes`, `allowedDatabases`, `allowedExternalVolumes`, `allowedShares` and `allowedIntegrationTypes` in this mode, so set it to false (or remove it) before changing them. With the `FAILOVER_GROUP_READ_ONLY_AUTO_SWITCH` experiment listed in `experimentalFeaturesEnabled` in the provider block, the provider leaves the read-only mode and enters it again around these changes.
      * 
      */
-    @Export(name="replicationSchedule", refs={FailoverGroupReplicationSchedule.class}, tree="[0]")
-    private Output</* @Nullable */ FailoverGroupReplicationSchedule> replicationSchedule;
+    @Export(name="readOnly", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> readOnly;
 
     /**
-     * @return Specifies the schedule for refreshing secondary failover groups.
+     * @return Enables the read-only mode of a primary failover group. Snowflake rejects changes to `objectTypes`, `allowedDatabases`, `allowedExternalVolumes`, `allowedShares` and `allowedIntegrationTypes` in this mode, so set it to false (or remove it) before changing them. With the `FAILOVER_GROUP_READ_ONLY_AUTO_SWITCH` experiment listed in `experimentalFeaturesEnabled` in the provider block, the provider leaves the read-only mode and enters it again around these changes.
      * 
      */
-    public Output<Optional<FailoverGroupReplicationSchedule>> replicationSchedule() {
+    public Output<Optional<Boolean>> readOnly() {
+        return Codegen.optional(this.readOnly);
+    }
+    /**
+     * Schedule for refreshing secondary failover groups. An interval (`&lt;num&gt; MINUTE`) or `USING CRON &lt;expr&gt; &lt;time_zone&gt;`. Remove the attribute to unset the schedule.
+     * 
+     */
+    @Export(name="replicationSchedule", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> replicationSchedule;
+
+    /**
+     * @return Schedule for refreshing secondary failover groups. An interval (`&lt;num&gt; MINUTE`) or `USING CRON &lt;expr&gt; &lt;time_zone&gt;`. Remove the attribute to unset the schedule.
+     * 
+     */
+    public Output<Optional<String>> replicationSchedule() {
         return Codegen.optional(this.replicationSchedule);
     }
     /**
-     * (Default: `false`) Specifies whether the failover group uses RPO Assurance. Can be set on the primary failover group only. Cannot be set with replication*schedule (unset the schedule first). Enables Optimized Refresh automatically; do not also set optimized*refresh. Default: false.
+     * Specifies whether the failover group uses RPO Assurance. Set on the primary failover group only. Needs no replication schedule, enables Optimized Refresh automatically, and cannot be set together with `optimizedRefresh`.
      * 
      */
     @Export(name="rpoAssurance", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> rpoAssurance;
 
     /**
-     * @return (Default: `false`) Specifies whether the failover group uses RPO Assurance. Can be set on the primary failover group only. Cannot be set with replication*schedule (unset the schedule first). Enables Optimized Refresh automatically; do not also set optimized*refresh. Default: false.
+     * @return Specifies whether the failover group uses RPO Assurance. Set on the primary failover group only. Needs no replication schedule, enables Optimized Refresh automatically, and cannot be set together with `optimizedRefresh`.
      * 
      */
     public Output<Optional<Boolean>> rpoAssurance() {
         return Codegen.optional(this.rpoAssurance);
+    }
+    /**
+     * Holds the output of `SHOW FAILOVER GROUPS` for the given failover group.
+     * 
+     */
+    @Export(name="showOutputs", refs={List.class,FailoverGroupShowOutput.class}, tree="[0,1]")
+    private Output<List<FailoverGroupShowOutput>> showOutputs;
+
+    /**
+     * @return Holds the output of `SHOW FAILOVER GROUPS` for the given failover group.
+     * 
+     */
+    public Output<List<FailoverGroupShowOutput>> showOutputs() {
+        return this.showOutputs;
     }
 
     /**
@@ -283,7 +352,7 @@ public class FailoverGroup extends com.pulumi.resources.CustomResource {
      * @param name The _unique_ name of the resulting resource.
      * @param args The arguments to use to populate this resource's properties.
      */
-    public FailoverGroup(java.lang.String name, @Nullable FailoverGroupArgs args) {
+    public FailoverGroup(java.lang.String name, FailoverGroupArgs args) {
         this(name, args, null);
     }
     /**
@@ -292,7 +361,7 @@ public class FailoverGroup extends com.pulumi.resources.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param options A bag of options that control this resource's behavior.
      */
-    public FailoverGroup(java.lang.String name, @Nullable FailoverGroupArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    public FailoverGroup(java.lang.String name, FailoverGroupArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         super("snowflake:index/failoverGroup:FailoverGroup", name, makeArgs(args, options), makeResourceOptions(options, Codegen.empty()), false);
     }
 
@@ -300,7 +369,7 @@ public class FailoverGroup extends com.pulumi.resources.CustomResource {
         super("snowflake:index/failoverGroup:FailoverGroup", name, state, makeResourceOptions(options, id), false);
     }
 
-    private static FailoverGroupArgs makeArgs(@Nullable FailoverGroupArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    private static FailoverGroupArgs makeArgs(FailoverGroupArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         if (options != null && options.getUrn().isPresent()) {
             return null;
         }

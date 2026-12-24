@@ -155,13 +155,13 @@ class _BackupPolicyState:
 
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the backup policy.
         :param pulumi.Input[_builtins.str] database: The database in which to create the backup policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input['BackupPolicyDescribeOutputArgs']]] describe_outputs: Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+        :param pulumi.Input[Sequence[pulumi.Input['BackupPolicyDescribeOutputArgs']]] describe_outputs: Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
         :param pulumi.Input[_builtins.int] expire_after_days: Specifies the number of days until a backup expires. The minimum is 1. The maximum is 3653 when SCHEDULE is omitted.
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the backup policy; must be unique for the schema in which the backup policy is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input['BackupPolicyScheduleArgs'] schedule: Specifies how often Snowflake creates a backup. Either an interval of at least 60 minutes (`hours` or `minutes`) or a cron expression (`using_cron`). Exactly one of the sub-fields has to be set.
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the backup policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input['BackupPolicyShowOutputArgs']]] show_outputs: Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+        :param pulumi.Input[Sequence[pulumi.Input['BackupPolicyShowOutputArgs']]] show_outputs: Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
         :param pulumi.Input[_builtins.str] with_retention_lock: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a retention lock. Backups created under the policy cannot be deleted before they expire, including by a privileged user. The lock cannot be changed on an existing backup policy. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
         """
         if comment is not None:
@@ -213,7 +213,7 @@ class _BackupPolicyState:
     @pulumi.getter(name="describeOutputs")
     def describe_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['BackupPolicyDescribeOutputArgs']]]]:
         """
-        Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+        Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
         """
         return pulumi.get(self, "describe_outputs")
 
@@ -285,7 +285,7 @@ class _BackupPolicyState:
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['BackupPolicyShowOutputArgs']]]]:
         """
-        Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+        Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
         """
         return pulumi.get(self, "show_outputs")
 
@@ -516,13 +516,13 @@ class BackupPolicy(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the backup policy.
         :param pulumi.Input[_builtins.str] database: The database in which to create the backup policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['BackupPolicyDescribeOutputArgs', 'BackupPolicyDescribeOutputArgsDict', 'outputs.BackupPolicyDescribeOutput']]]] describe_outputs: Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['BackupPolicyDescribeOutputArgs', 'BackupPolicyDescribeOutputArgsDict', 'outputs.BackupPolicyDescribeOutput']]]] describe_outputs: Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
         :param pulumi.Input[_builtins.int] expire_after_days: Specifies the number of days until a backup expires. The minimum is 1. The maximum is 3653 when SCHEDULE is omitted.
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the backup policy; must be unique for the schema in which the backup policy is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[Union['BackupPolicyScheduleArgs', 'BackupPolicyScheduleArgsDict', 'outputs.BackupPolicySchedule']] schedule: Specifies how often Snowflake creates a backup. Either an interval of at least 60 minutes (`hours` or `minutes`) or a cron expression (`using_cron`). Exactly one of the sub-fields has to be set.
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the backup policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['BackupPolicyShowOutputArgs', 'BackupPolicyShowOutputArgsDict', 'outputs.BackupPolicyShowOutput']]]] show_outputs: Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['BackupPolicyShowOutputArgs', 'BackupPolicyShowOutputArgsDict', 'outputs.BackupPolicyShowOutput']]]] show_outputs: Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
         :param pulumi.Input[_builtins.str] with_retention_lock: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a retention lock. Backups created under the policy cannot be deleted before they expire, including by a privileged user. The lock cannot be changed on an existing backup policy. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -587,7 +587,7 @@ class BackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="describeOutputs")
     def describe_outputs(self) -> pulumi.Output[Sequence['outputs.BackupPolicyDescribeOutput']]:
         """
-        Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+        Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
         """
         return pulumi.get(self, "describe_outputs")
 
@@ -635,7 +635,7 @@ class BackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Output[Sequence['outputs.BackupPolicyShowOutput']]:
         """
-        Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+        Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
         """
         return pulumi.get(self, "show_outputs")
 

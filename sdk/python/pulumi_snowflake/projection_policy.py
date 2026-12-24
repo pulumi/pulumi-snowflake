@@ -121,11 +121,11 @@ class _ProjectionPolicyState:
         :param pulumi.Input[_builtins.str] body: SQL expression that determines whether to project a column. The expression must call PROJECTION_CONSTRAINT.
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the projection policy.
         :param pulumi.Input[_builtins.str] database: The database in which to create the projection policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input['ProjectionPolicyDescribeOutputArgs']]] describe_outputs: Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+        :param pulumi.Input[Sequence[pulumi.Input['ProjectionPolicyDescribeOutputArgs']]] describe_outputs: Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the projection policy; must be unique for the schema in which the projection policy is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the projection policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input['ProjectionPolicyShowOutputArgs']]] show_outputs: Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+        :param pulumi.Input[Sequence[pulumi.Input['ProjectionPolicyShowOutputArgs']]] show_outputs: Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
         """
         if body is not None:
             pulumi.set(__self__, "body", body)
@@ -184,7 +184,7 @@ class _ProjectionPolicyState:
     @pulumi.getter(name="describeOutputs")
     def describe_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ProjectionPolicyDescribeOutputArgs']]]]:
         """
-        Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+        Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
         """
         return pulumi.get(self, "describe_outputs")
 
@@ -232,7 +232,7 @@ class _ProjectionPolicyState:
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ProjectionPolicyShowOutputArgs']]]]:
         """
-        Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+        Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
         """
         return pulumi.get(self, "show_outputs")
 
@@ -414,11 +414,11 @@ class ProjectionPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] body: SQL expression that determines whether to project a column. The expression must call PROJECTION_CONSTRAINT.
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the projection policy.
         :param pulumi.Input[_builtins.str] database: The database in which to create the projection policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ProjectionPolicyDescribeOutputArgs', 'ProjectionPolicyDescribeOutputArgsDict', 'outputs.ProjectionPolicyDescribeOutput']]]] describe_outputs: Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ProjectionPolicyDescribeOutputArgs', 'ProjectionPolicyDescribeOutputArgsDict', 'outputs.ProjectionPolicyDescribeOutput']]]] describe_outputs: Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the projection policy; must be unique for the schema in which the projection policy is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the projection policy. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ProjectionPolicyShowOutputArgs', 'ProjectionPolicyShowOutputArgsDict', 'outputs.ProjectionPolicyShowOutput']]]] show_outputs: Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ProjectionPolicyShowOutputArgs', 'ProjectionPolicyShowOutputArgsDict', 'outputs.ProjectionPolicyShowOutput']]]] show_outputs: Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -484,7 +484,7 @@ class ProjectionPolicy(pulumi.CustomResource):
     @pulumi.getter(name="describeOutputs")
     def describe_outputs(self) -> pulumi.Output[Sequence['outputs.ProjectionPolicyDescribeOutput']]:
         """
-        Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+        Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
         """
         return pulumi.get(self, "describe_outputs")
 
@@ -516,7 +516,7 @@ class ProjectionPolicy(pulumi.CustomResource):
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Output[Sequence['outputs.ProjectionPolicyShowOutput']]:
         """
-        Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+        Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
         """
         return pulumi.get(self, "show_outputs")
 

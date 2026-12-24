@@ -52,7 +52,7 @@ namespace Pulumi.Snowflake
         public string? StartsWith { get; set; }
 
         /// <summary>
-        /// (Default: `True`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+        /// (Default: `True`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the DescribeOutput field. By default this value is set to true.
         /// </summary>
         [Input("withDescribe")]
         public bool? WithDescribe { get; set; }
@@ -84,7 +84,7 @@ namespace Pulumi.Snowflake
         public Input<string>? StartsWith { get; set; }
 
         /// <summary>
-        /// (Default: `True`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+        /// (Default: `True`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the DescribeOutput field. By default this value is set to true.
         /// </summary>
         [Input("withDescribe")]
         public Input<bool>? WithDescribe { get; set; }
@@ -100,7 +100,7 @@ namespace Pulumi.Snowflake
     public sealed class GetComputePoolsResult
     {
         /// <summary>
-        /// Holds the aggregated output of all compute pools details queries.
+        /// Holds the aggregated output of all compute pool details queries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetComputePoolsComputePoolResult> ComputePools;
         /// <summary>
@@ -120,7 +120,7 @@ namespace Pulumi.Snowflake
         /// </summary>
         public readonly string? StartsWith;
         /// <summary>
-        /// (Default: `True`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+        /// (Default: `True`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the DescribeOutput field. By default this value is set to true.
         /// </summary>
         public readonly bool? WithDescribe;
 

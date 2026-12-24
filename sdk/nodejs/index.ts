@@ -35,6 +35,11 @@ export type AccountSessionPolicyAttachment = import("./accountSessionPolicyAttac
 export const AccountSessionPolicyAttachment: typeof import("./accountSessionPolicyAttachment").AccountSessionPolicyAttachment = null as any;
 utilities.lazyLoad(exports, ["AccountSessionPolicyAttachment"], () => require("./accountSessionPolicyAttachment"));
 
+export { AggregationPolicyArgs, AggregationPolicyState } from "./aggregationPolicy";
+export type AggregationPolicy = import("./aggregationPolicy").AggregationPolicy;
+export const AggregationPolicy: typeof import("./aggregationPolicy").AggregationPolicy = null as any;
+utilities.lazyLoad(exports, ["AggregationPolicy"], () => require("./aggregationPolicy"));
+
 export { AlertArgs, AlertState } from "./alert";
 export type Alert = import("./alert").Alert;
 export const Alert: typeof import("./alert").Alert = null as any;
@@ -115,6 +120,11 @@ export type BackupPolicy = import("./backupPolicy").BackupPolicy;
 export const BackupPolicy: typeof import("./backupPolicy").BackupPolicy = null as any;
 utilities.lazyLoad(exports, ["BackupPolicy"], () => require("./backupPolicy"));
 
+export { BackupSetArgs, BackupSetState } from "./backupSet";
+export type BackupSet = import("./backupSet").BackupSet;
+export const BackupSet: typeof import("./backupSet").BackupSet = null as any;
+utilities.lazyLoad(exports, ["BackupSet"], () => require("./backupSet"));
+
 export { CatalogIntegrationAwsGlueArgs, CatalogIntegrationAwsGlueState } from "./catalogIntegrationAwsGlue";
 export type CatalogIntegrationAwsGlue = import("./catalogIntegrationAwsGlue").CatalogIntegrationAwsGlue;
 export const CatalogIntegrationAwsGlue: typeof import("./catalogIntegrationAwsGlue").CatalogIntegrationAwsGlue = null as any;
@@ -165,6 +175,16 @@ export type CurrentOrganizationAccount = import("./currentOrganizationAccount").
 export const CurrentOrganizationAccount: typeof import("./currentOrganizationAccount").CurrentOrganizationAccount = null as any;
 utilities.lazyLoad(exports, ["CurrentOrganizationAccount"], () => require("./currentOrganizationAccount"));
 
+export { DataMovementPolicyArgs, DataMovementPolicyState } from "./dataMovementPolicy";
+export type DataMovementPolicy = import("./dataMovementPolicy").DataMovementPolicy;
+export const DataMovementPolicy: typeof import("./dataMovementPolicy").DataMovementPolicy = null as any;
+utilities.lazyLoad(exports, ["DataMovementPolicy"], () => require("./dataMovementPolicy"));
+
+export { DataMovementRuleArgs, DataMovementRuleState } from "./dataMovementRule";
+export type DataMovementRule = import("./dataMovementRule").DataMovementRule;
+export const DataMovementRule: typeof import("./dataMovementRule").DataMovementRule = null as any;
+utilities.lazyLoad(exports, ["DataMovementRule"], () => require("./dataMovementRule"));
+
 export { DatabaseArgs, DatabaseState } from "./database";
 export type Database = import("./database").Database;
 export const Database: typeof import("./database").Database = null as any;
@@ -174,6 +194,16 @@ export { DatabaseRoleArgs, DatabaseRoleState } from "./databaseRole";
 export type DatabaseRole = import("./databaseRole").DatabaseRole;
 export const DatabaseRole: typeof import("./databaseRole").DatabaseRole = null as any;
 utilities.lazyLoad(exports, ["DatabaseRole"], () => require("./databaseRole"));
+
+export { DbtProjectArgs, DbtProjectState } from "./dbtProject";
+export type DbtProject = import("./dbtProject").DbtProject;
+export const DbtProject: typeof import("./dbtProject").DbtProject = null as any;
+utilities.lazyLoad(exports, ["DbtProject"], () => require("./dbtProject"));
+
+export { DcmProjectArgs, DcmProjectState } from "./dcmProject";
+export type DcmProject = import("./dcmProject").DcmProject;
+export const DcmProject: typeof import("./dcmProject").DcmProject = null as any;
+utilities.lazyLoad(exports, ["DcmProject"], () => require("./dcmProject"));
 
 export { DynamicTableArgs, DynamicTableState } from "./dynamicTable";
 export type DynamicTable = import("./dynamicTable").DynamicTable;
@@ -219,6 +249,11 @@ export { FailoverGroupArgs, FailoverGroupState } from "./failoverGroup";
 export type FailoverGroup = import("./failoverGroup").FailoverGroup;
 export const FailoverGroup: typeof import("./failoverGroup").FailoverGroup = null as any;
 utilities.lazyLoad(exports, ["FailoverGroup"], () => require("./failoverGroup"));
+
+export { FailoverGroupSecondaryArgs, FailoverGroupSecondaryState } from "./failoverGroupSecondary";
+export type FailoverGroupSecondary = import("./failoverGroupSecondary").FailoverGroupSecondary;
+export const FailoverGroupSecondary: typeof import("./failoverGroupSecondary").FailoverGroupSecondary = null as any;
+utilities.lazyLoad(exports, ["FailoverGroupSecondary"], () => require("./failoverGroupSecondary"));
 
 export { FileFormatArgs, FileFormatState } from "./fileFormat";
 export type FileFormat = import("./fileFormat").FileFormat;
@@ -290,6 +325,11 @@ export const getAccounts: typeof import("./getAccounts").getAccounts = null as a
 export const getAccountsOutput: typeof import("./getAccounts").getAccountsOutput = null as any;
 utilities.lazyLoad(exports, ["getAccounts","getAccountsOutput"], () => require("./getAccounts"));
 
+export { GetAggregationPoliciesArgs, GetAggregationPoliciesResult, GetAggregationPoliciesOutputArgs } from "./getAggregationPolicies";
+export const getAggregationPolicies: typeof import("./getAggregationPolicies").getAggregationPolicies = null as any;
+export const getAggregationPoliciesOutput: typeof import("./getAggregationPolicies").getAggregationPoliciesOutput = null as any;
+utilities.lazyLoad(exports, ["getAggregationPolicies","getAggregationPoliciesOutput"], () => require("./getAggregationPolicies"));
+
 export { GetAlertsArgs, GetAlertsResult, GetAlertsOutputArgs } from "./getAlerts";
 export const getAlerts: typeof import("./getAlerts").getAlerts = null as any;
 export const getAlertsOutput: typeof import("./getAlerts").getAlertsOutput = null as any;
@@ -309,6 +349,11 @@ export { GetBackupPoliciesArgs, GetBackupPoliciesResult, GetBackupPoliciesOutput
 export const getBackupPolicies: typeof import("./getBackupPolicies").getBackupPolicies = null as any;
 export const getBackupPoliciesOutput: typeof import("./getBackupPolicies").getBackupPoliciesOutput = null as any;
 utilities.lazyLoad(exports, ["getBackupPolicies","getBackupPoliciesOutput"], () => require("./getBackupPolicies"));
+
+export { GetBackupSetsArgs, GetBackupSetsResult, GetBackupSetsOutputArgs } from "./getBackupSets";
+export const getBackupSets: typeof import("./getBackupSets").getBackupSets = null as any;
+export const getBackupSetsOutput: typeof import("./getBackupSets").getBackupSetsOutput = null as any;
+utilities.lazyLoad(exports, ["getBackupSets","getBackupSetsOutput"], () => require("./getBackupSets"));
 
 export { GetCatalogIntegrationsArgs, GetCatalogIntegrationsResult, GetCatalogIntegrationsOutputArgs } from "./getCatalogIntegrations";
 export const getCatalogIntegrations: typeof import("./getCatalogIntegrations").getCatalogIntegrations = null as any;
@@ -350,6 +395,16 @@ export const getCurrentRole: typeof import("./getCurrentRole").getCurrentRole = 
 export const getCurrentRoleOutput: typeof import("./getCurrentRole").getCurrentRoleOutput = null as any;
 utilities.lazyLoad(exports, ["getCurrentRole","getCurrentRoleOutput"], () => require("./getCurrentRole"));
 
+export { GetDataMovementPoliciesArgs, GetDataMovementPoliciesResult, GetDataMovementPoliciesOutputArgs } from "./getDataMovementPolicies";
+export const getDataMovementPolicies: typeof import("./getDataMovementPolicies").getDataMovementPolicies = null as any;
+export const getDataMovementPoliciesOutput: typeof import("./getDataMovementPolicies").getDataMovementPoliciesOutput = null as any;
+utilities.lazyLoad(exports, ["getDataMovementPolicies","getDataMovementPoliciesOutput"], () => require("./getDataMovementPolicies"));
+
+export { GetDataMovementRulesArgs, GetDataMovementRulesResult, GetDataMovementRulesOutputArgs } from "./getDataMovementRules";
+export const getDataMovementRules: typeof import("./getDataMovementRules").getDataMovementRules = null as any;
+export const getDataMovementRulesOutput: typeof import("./getDataMovementRules").getDataMovementRulesOutput = null as any;
+utilities.lazyLoad(exports, ["getDataMovementRules","getDataMovementRulesOutput"], () => require("./getDataMovementRules"));
+
 export { GetDatabaseArgs, GetDatabaseResult, GetDatabaseOutputArgs } from "./getDatabase";
 export const getDatabase: typeof import("./getDatabase").getDatabase = null as any;
 export const getDatabaseOutput: typeof import("./getDatabase").getDatabaseOutput = null as any;
@@ -369,6 +424,16 @@ export { GetDatabasesArgs, GetDatabasesResult, GetDatabasesOutputArgs } from "./
 export const getDatabases: typeof import("./getDatabases").getDatabases = null as any;
 export const getDatabasesOutput: typeof import("./getDatabases").getDatabasesOutput = null as any;
 utilities.lazyLoad(exports, ["getDatabases","getDatabasesOutput"], () => require("./getDatabases"));
+
+export { GetDbtProjectsArgs, GetDbtProjectsResult, GetDbtProjectsOutputArgs } from "./getDbtProjects";
+export const getDbtProjects: typeof import("./getDbtProjects").getDbtProjects = null as any;
+export const getDbtProjectsOutput: typeof import("./getDbtProjects").getDbtProjectsOutput = null as any;
+utilities.lazyLoad(exports, ["getDbtProjects","getDbtProjectsOutput"], () => require("./getDbtProjects"));
+
+export { GetDcmProjectsArgs, GetDcmProjectsResult, GetDcmProjectsOutputArgs } from "./getDcmProjects";
+export const getDcmProjects: typeof import("./getDcmProjects").getDcmProjects = null as any;
+export const getDcmProjectsOutput: typeof import("./getDcmProjects").getDcmProjectsOutput = null as any;
+utilities.lazyLoad(exports, ["getDcmProjects","getDcmProjectsOutput"], () => require("./getDcmProjects"));
 
 export { GetDynamicTablesArgs, GetDynamicTablesResult, GetDynamicTablesOutputArgs } from "./getDynamicTables";
 export const getDynamicTables: typeof import("./getDynamicTables").getDynamicTables = null as any;
@@ -435,10 +500,20 @@ export const getImageRepositories: typeof import("./getImageRepositories").getIm
 export const getImageRepositoriesOutput: typeof import("./getImageRepositories").getImageRepositoriesOutput = null as any;
 utilities.lazyLoad(exports, ["getImageRepositories","getImageRepositoriesOutput"], () => require("./getImageRepositories"));
 
+export { GetJoinPoliciesArgs, GetJoinPoliciesResult, GetJoinPoliciesOutputArgs } from "./getJoinPolicies";
+export const getJoinPolicies: typeof import("./getJoinPolicies").getJoinPolicies = null as any;
+export const getJoinPoliciesOutput: typeof import("./getJoinPolicies").getJoinPoliciesOutput = null as any;
+utilities.lazyLoad(exports, ["getJoinPolicies","getJoinPoliciesOutput"], () => require("./getJoinPolicies"));
+
 export { GetListingsArgs, GetListingsResult, GetListingsOutputArgs } from "./getListings";
 export const getListings: typeof import("./getListings").getListings = null as any;
 export const getListingsOutput: typeof import("./getListings").getListingsOutput = null as any;
 utilities.lazyLoad(exports, ["getListings","getListingsOutput"], () => require("./getListings"));
+
+export { GetMaintenancePoliciesArgs, GetMaintenancePoliciesResult, GetMaintenancePoliciesOutputArgs } from "./getMaintenancePolicies";
+export const getMaintenancePolicies: typeof import("./getMaintenancePolicies").getMaintenancePolicies = null as any;
+export const getMaintenancePoliciesOutput: typeof import("./getMaintenancePolicies").getMaintenancePoliciesOutput = null as any;
+utilities.lazyLoad(exports, ["getMaintenancePolicies","getMaintenancePoliciesOutput"], () => require("./getMaintenancePolicies"));
 
 export { GetMaskingPoliciesArgs, GetMaskingPoliciesResult, GetMaskingPoliciesOutputArgs } from "./getMaskingPolicies";
 export const getMaskingPolicies: typeof import("./getMaskingPolicies").getMaskingPolicies = null as any;
@@ -469,6 +544,11 @@ export { GetNotebooksArgs, GetNotebooksResult, GetNotebooksOutputArgs } from "./
 export const getNotebooks: typeof import("./getNotebooks").getNotebooks = null as any;
 export const getNotebooksOutput: typeof import("./getNotebooks").getNotebooksOutput = null as any;
 utilities.lazyLoad(exports, ["getNotebooks","getNotebooksOutput"], () => require("./getNotebooks"));
+
+export { GetNotificationIntegrationsArgs, GetNotificationIntegrationsResult, GetNotificationIntegrationsOutputArgs } from "./getNotificationIntegrations";
+export const getNotificationIntegrations: typeof import("./getNotificationIntegrations").getNotificationIntegrations = null as any;
+export const getNotificationIntegrationsOutput: typeof import("./getNotificationIntegrations").getNotificationIntegrationsOutput = null as any;
+utilities.lazyLoad(exports, ["getNotificationIntegrations","getNotificationIntegrationsOutput"], () => require("./getNotificationIntegrations"));
 
 export { GetOpenflowConnectorDefinitionsArgs, GetOpenflowConnectorDefinitionsResult, GetOpenflowConnectorDefinitionsOutputArgs } from "./getOpenflowConnectorDefinitions";
 export const getOpenflowConnectorDefinitions: typeof import("./getOpenflowConnectorDefinitions").getOpenflowConnectorDefinitions = null as any;
@@ -509,6 +589,11 @@ export { GetPostgresMirrorsArgs, GetPostgresMirrorsResult, GetPostgresMirrorsOut
 export const getPostgresMirrors: typeof import("./getPostgresMirrors").getPostgresMirrors = null as any;
 export const getPostgresMirrorsOutput: typeof import("./getPostgresMirrors").getPostgresMirrorsOutput = null as any;
 utilities.lazyLoad(exports, ["getPostgresMirrors","getPostgresMirrorsOutput"], () => require("./getPostgresMirrors"));
+
+export { GetPrivacyPoliciesArgs, GetPrivacyPoliciesResult, GetPrivacyPoliciesOutputArgs } from "./getPrivacyPolicies";
+export const getPrivacyPolicies: typeof import("./getPrivacyPolicies").getPrivacyPolicies = null as any;
+export const getPrivacyPoliciesOutput: typeof import("./getPrivacyPolicies").getPrivacyPoliciesOutput = null as any;
+utilities.lazyLoad(exports, ["getPrivacyPolicies","getPrivacyPoliciesOutput"], () => require("./getPrivacyPolicies"));
 
 export { GetProceduresArgs, GetProceduresResult, GetProceduresOutputArgs } from "./getProcedures";
 export const getProcedures: typeof import("./getProcedures").getProcedures = null as any;
@@ -614,6 +699,11 @@ export { GetSystemGetPrivateLinkConfigResult } from "./getSystemGetPrivateLinkCo
 export const getSystemGetPrivateLinkConfig: typeof import("./getSystemGetPrivateLinkConfig").getSystemGetPrivateLinkConfig = null as any;
 export const getSystemGetPrivateLinkConfigOutput: typeof import("./getSystemGetPrivateLinkConfig").getSystemGetPrivateLinkConfigOutput = null as any;
 utilities.lazyLoad(exports, ["getSystemGetPrivateLinkConfig","getSystemGetPrivateLinkConfigOutput"], () => require("./getSystemGetPrivateLinkConfig"));
+
+export { GetSystemGetSnowflakeEgressIpRangesResult } from "./getSystemGetSnowflakeEgressIpRanges";
+export const getSystemGetSnowflakeEgressIpRanges: typeof import("./getSystemGetSnowflakeEgressIpRanges").getSystemGetSnowflakeEgressIpRanges = null as any;
+export const getSystemGetSnowflakeEgressIpRangesOutput: typeof import("./getSystemGetSnowflakeEgressIpRanges").getSystemGetSnowflakeEgressIpRangesOutput = null as any;
+utilities.lazyLoad(exports, ["getSystemGetSnowflakeEgressIpRanges","getSystemGetSnowflakeEgressIpRangesOutput"], () => require("./getSystemGetSnowflakeEgressIpRanges"));
 
 export { GetSystemGetSnowflakePlatformInfoResult } from "./getSystemGetSnowflakePlatformInfo";
 export const getSystemGetSnowflakePlatformInfo: typeof import("./getSystemGetSnowflakePlatformInfo").getSystemGetSnowflakePlatformInfo = null as any;
@@ -740,6 +830,11 @@ export type JobService = import("./jobService").JobService;
 export const JobService: typeof import("./jobService").JobService = null as any;
 utilities.lazyLoad(exports, ["JobService"], () => require("./jobService"));
 
+export { JoinPolicyArgs, JoinPolicyState } from "./joinPolicy";
+export type JoinPolicy = import("./joinPolicy").JoinPolicy;
+export const JoinPolicy: typeof import("./joinPolicy").JoinPolicy = null as any;
+utilities.lazyLoad(exports, ["JoinPolicy"], () => require("./joinPolicy"));
+
 export { LegacyServiceUserArgs, LegacyServiceUserState } from "./legacyServiceUser";
 export type LegacyServiceUser = import("./legacyServiceUser").LegacyServiceUser;
 export const LegacyServiceUser: typeof import("./legacyServiceUser").LegacyServiceUser = null as any;
@@ -749,6 +844,11 @@ export { ListingArgs, ListingState } from "./listing";
 export type Listing = import("./listing").Listing;
 export const Listing: typeof import("./listing").Listing = null as any;
 utilities.lazyLoad(exports, ["Listing"], () => require("./listing"));
+
+export { MaintenancePolicyArgs, MaintenancePolicyState } from "./maintenancePolicy";
+export type MaintenancePolicy = import("./maintenancePolicy").MaintenancePolicy;
+export const MaintenancePolicy: typeof import("./maintenancePolicy").MaintenancePolicy = null as any;
+utilities.lazyLoad(exports, ["MaintenancePolicy"], () => require("./maintenancePolicy"));
 
 export { ManagedAccountArgs, ManagedAccountState } from "./managedAccount";
 export type ManagedAccount = import("./managedAccount").ManagedAccount;
@@ -794,6 +894,46 @@ export { NotificationIntegrationArgs, NotificationIntegrationState } from "./not
 export type NotificationIntegration = import("./notificationIntegration").NotificationIntegration;
 export const NotificationIntegration: typeof import("./notificationIntegration").NotificationIntegration = null as any;
 utilities.lazyLoad(exports, ["NotificationIntegration"], () => require("./notificationIntegration"));
+
+export { NotificationIntegrationEmailArgs, NotificationIntegrationEmailState } from "./notificationIntegrationEmail";
+export type NotificationIntegrationEmail = import("./notificationIntegrationEmail").NotificationIntegrationEmail;
+export const NotificationIntegrationEmail: typeof import("./notificationIntegrationEmail").NotificationIntegrationEmail = null as any;
+utilities.lazyLoad(exports, ["NotificationIntegrationEmail"], () => require("./notificationIntegrationEmail"));
+
+export { NotificationIntegrationInboundAzureStorageQueueArgs, NotificationIntegrationInboundAzureStorageQueueState } from "./notificationIntegrationInboundAzureStorageQueue";
+export type NotificationIntegrationInboundAzureStorageQueue = import("./notificationIntegrationInboundAzureStorageQueue").NotificationIntegrationInboundAzureStorageQueue;
+export const NotificationIntegrationInboundAzureStorageQueue: typeof import("./notificationIntegrationInboundAzureStorageQueue").NotificationIntegrationInboundAzureStorageQueue = null as any;
+utilities.lazyLoad(exports, ["NotificationIntegrationInboundAzureStorageQueue"], () => require("./notificationIntegrationInboundAzureStorageQueue"));
+
+export { NotificationIntegrationInboundGcpPubsubArgs, NotificationIntegrationInboundGcpPubsubState } from "./notificationIntegrationInboundGcpPubsub";
+export type NotificationIntegrationInboundGcpPubsub = import("./notificationIntegrationInboundGcpPubsub").NotificationIntegrationInboundGcpPubsub;
+export const NotificationIntegrationInboundGcpPubsub: typeof import("./notificationIntegrationInboundGcpPubsub").NotificationIntegrationInboundGcpPubsub = null as any;
+utilities.lazyLoad(exports, ["NotificationIntegrationInboundGcpPubsub"], () => require("./notificationIntegrationInboundGcpPubsub"));
+
+export { NotificationIntegrationInboundMultiQueueArgs, NotificationIntegrationInboundMultiQueueState } from "./notificationIntegrationInboundMultiQueue";
+export type NotificationIntegrationInboundMultiQueue = import("./notificationIntegrationInboundMultiQueue").NotificationIntegrationInboundMultiQueue;
+export const NotificationIntegrationInboundMultiQueue: typeof import("./notificationIntegrationInboundMultiQueue").NotificationIntegrationInboundMultiQueue = null as any;
+utilities.lazyLoad(exports, ["NotificationIntegrationInboundMultiQueue"], () => require("./notificationIntegrationInboundMultiQueue"));
+
+export { NotificationIntegrationOutboundAwsSnsArgs, NotificationIntegrationOutboundAwsSnsState } from "./notificationIntegrationOutboundAwsSns";
+export type NotificationIntegrationOutboundAwsSns = import("./notificationIntegrationOutboundAwsSns").NotificationIntegrationOutboundAwsSns;
+export const NotificationIntegrationOutboundAwsSns: typeof import("./notificationIntegrationOutboundAwsSns").NotificationIntegrationOutboundAwsSns = null as any;
+utilities.lazyLoad(exports, ["NotificationIntegrationOutboundAwsSns"], () => require("./notificationIntegrationOutboundAwsSns"));
+
+export { NotificationIntegrationOutboundAzureEventGridArgs, NotificationIntegrationOutboundAzureEventGridState } from "./notificationIntegrationOutboundAzureEventGrid";
+export type NotificationIntegrationOutboundAzureEventGrid = import("./notificationIntegrationOutboundAzureEventGrid").NotificationIntegrationOutboundAzureEventGrid;
+export const NotificationIntegrationOutboundAzureEventGrid: typeof import("./notificationIntegrationOutboundAzureEventGrid").NotificationIntegrationOutboundAzureEventGrid = null as any;
+utilities.lazyLoad(exports, ["NotificationIntegrationOutboundAzureEventGrid"], () => require("./notificationIntegrationOutboundAzureEventGrid"));
+
+export { NotificationIntegrationOutboundGcpPubsubArgs, NotificationIntegrationOutboundGcpPubsubState } from "./notificationIntegrationOutboundGcpPubsub";
+export type NotificationIntegrationOutboundGcpPubsub = import("./notificationIntegrationOutboundGcpPubsub").NotificationIntegrationOutboundGcpPubsub;
+export const NotificationIntegrationOutboundGcpPubsub: typeof import("./notificationIntegrationOutboundGcpPubsub").NotificationIntegrationOutboundGcpPubsub = null as any;
+utilities.lazyLoad(exports, ["NotificationIntegrationOutboundGcpPubsub"], () => require("./notificationIntegrationOutboundGcpPubsub"));
+
+export { NotificationIntegrationWebhookArgs, NotificationIntegrationWebhookState } from "./notificationIntegrationWebhook";
+export type NotificationIntegrationWebhook = import("./notificationIntegrationWebhook").NotificationIntegrationWebhook;
+export const NotificationIntegrationWebhook: typeof import("./notificationIntegrationWebhook").NotificationIntegrationWebhook = null as any;
+utilities.lazyLoad(exports, ["NotificationIntegrationWebhook"], () => require("./notificationIntegrationWebhook"));
 
 export { OauthIntegrationForCustomClientsArgs, OauthIntegrationForCustomClientsState } from "./oauthIntegrationForCustomClients";
 export type OauthIntegrationForCustomClients = import("./oauthIntegrationForCustomClients").OauthIntegrationForCustomClients;
@@ -854,6 +994,11 @@ export { PrimaryConnectionArgs, PrimaryConnectionState } from "./primaryConnecti
 export type PrimaryConnection = import("./primaryConnection").PrimaryConnection;
 export const PrimaryConnection: typeof import("./primaryConnection").PrimaryConnection = null as any;
 utilities.lazyLoad(exports, ["PrimaryConnection"], () => require("./primaryConnection"));
+
+export { PrivacyPolicyArgs, PrivacyPolicyState } from "./privacyPolicy";
+export type PrivacyPolicy = import("./privacyPolicy").PrivacyPolicy;
+export const PrivacyPolicy: typeof import("./privacyPolicy").PrivacyPolicy = null as any;
+utilities.lazyLoad(exports, ["PrivacyPolicy"], () => require("./privacyPolicy"));
 
 export { ProcedureJavaArgs, ProcedureJavaState } from "./procedureJava";
 export type ProcedureJava = import("./procedureJava").ProcedureJava;
@@ -1179,6 +1324,8 @@ const _module = {
                 return new AccountRole(name, <any>undefined, { urn })
             case "snowflake:index/accountSessionPolicyAttachment:AccountSessionPolicyAttachment":
                 return new AccountSessionPolicyAttachment(name, <any>undefined, { urn })
+            case "snowflake:index/aggregationPolicy:AggregationPolicy":
+                return new AggregationPolicy(name, <any>undefined, { urn })
             case "snowflake:index/alert:Alert":
                 return new Alert(name, <any>undefined, { urn })
             case "snowflake:index/apiAuthenticationIntegrationWithAuthorizationCodeGrant:ApiAuthenticationIntegrationWithAuthorizationCodeGrant":
@@ -1211,6 +1358,8 @@ const _module = {
                 return new AuthenticationPolicy(name, <any>undefined, { urn })
             case "snowflake:index/backupPolicy:BackupPolicy":
                 return new BackupPolicy(name, <any>undefined, { urn })
+            case "snowflake:index/backupSet:BackupSet":
+                return new BackupSet(name, <any>undefined, { urn })
             case "snowflake:index/catalogIntegrationAwsGlue:CatalogIntegrationAwsGlue":
                 return new CatalogIntegrationAwsGlue(name, <any>undefined, { urn })
             case "snowflake:index/catalogIntegrationIcebergRest:CatalogIntegrationIcebergRest":
@@ -1231,10 +1380,18 @@ const _module = {
                 return new CurrentAccount(name, <any>undefined, { urn })
             case "snowflake:index/currentOrganizationAccount:CurrentOrganizationAccount":
                 return new CurrentOrganizationAccount(name, <any>undefined, { urn })
+            case "snowflake:index/dataMovementPolicy:DataMovementPolicy":
+                return new DataMovementPolicy(name, <any>undefined, { urn })
+            case "snowflake:index/dataMovementRule:DataMovementRule":
+                return new DataMovementRule(name, <any>undefined, { urn })
             case "snowflake:index/database:Database":
                 return new Database(name, <any>undefined, { urn })
             case "snowflake:index/databaseRole:DatabaseRole":
                 return new DatabaseRole(name, <any>undefined, { urn })
+            case "snowflake:index/dbtProject:DbtProject":
+                return new DbtProject(name, <any>undefined, { urn })
+            case "snowflake:index/dcmProject:DcmProject":
+                return new DcmProject(name, <any>undefined, { urn })
             case "snowflake:index/dynamicTable:DynamicTable":
                 return new DynamicTable(name, <any>undefined, { urn })
             case "snowflake:index/emailNotificationIntegration:EmailNotificationIntegration":
@@ -1253,6 +1410,8 @@ const _module = {
                 return new ExternalVolume(name, <any>undefined, { urn })
             case "snowflake:index/failoverGroup:FailoverGroup":
                 return new FailoverGroup(name, <any>undefined, { urn })
+            case "snowflake:index/failoverGroupSecondary:FailoverGroupSecondary":
+                return new FailoverGroupSecondary(name, <any>undefined, { urn })
             case "snowflake:index/fileFormat:FileFormat":
                 return new FileFormat(name, <any>undefined, { urn })
             case "snowflake:index/fileFormatAvro:FileFormatAvro":
@@ -1311,10 +1470,14 @@ const _module = {
                 return new IntelligenceCortexAgentAttachment(name, <any>undefined, { urn })
             case "snowflake:index/jobService:JobService":
                 return new JobService(name, <any>undefined, { urn })
+            case "snowflake:index/joinPolicy:JoinPolicy":
+                return new JoinPolicy(name, <any>undefined, { urn })
             case "snowflake:index/legacyServiceUser:LegacyServiceUser":
                 return new LegacyServiceUser(name, <any>undefined, { urn })
             case "snowflake:index/listing:Listing":
                 return new Listing(name, <any>undefined, { urn })
+            case "snowflake:index/maintenancePolicy:MaintenancePolicy":
+                return new MaintenancePolicy(name, <any>undefined, { urn })
             case "snowflake:index/managedAccount:ManagedAccount":
                 return new ManagedAccount(name, <any>undefined, { urn })
             case "snowflake:index/maskingPolicy:MaskingPolicy":
@@ -1333,6 +1496,22 @@ const _module = {
                 return new Notebook(name, <any>undefined, { urn })
             case "snowflake:index/notificationIntegration:NotificationIntegration":
                 return new NotificationIntegration(name, <any>undefined, { urn })
+            case "snowflake:index/notificationIntegrationEmail:NotificationIntegrationEmail":
+                return new NotificationIntegrationEmail(name, <any>undefined, { urn })
+            case "snowflake:index/notificationIntegrationInboundAzureStorageQueue:NotificationIntegrationInboundAzureStorageQueue":
+                return new NotificationIntegrationInboundAzureStorageQueue(name, <any>undefined, { urn })
+            case "snowflake:index/notificationIntegrationInboundGcpPubsub:NotificationIntegrationInboundGcpPubsub":
+                return new NotificationIntegrationInboundGcpPubsub(name, <any>undefined, { urn })
+            case "snowflake:index/notificationIntegrationInboundMultiQueue:NotificationIntegrationInboundMultiQueue":
+                return new NotificationIntegrationInboundMultiQueue(name, <any>undefined, { urn })
+            case "snowflake:index/notificationIntegrationOutboundAwsSns:NotificationIntegrationOutboundAwsSns":
+                return new NotificationIntegrationOutboundAwsSns(name, <any>undefined, { urn })
+            case "snowflake:index/notificationIntegrationOutboundAzureEventGrid:NotificationIntegrationOutboundAzureEventGrid":
+                return new NotificationIntegrationOutboundAzureEventGrid(name, <any>undefined, { urn })
+            case "snowflake:index/notificationIntegrationOutboundGcpPubsub:NotificationIntegrationOutboundGcpPubsub":
+                return new NotificationIntegrationOutboundGcpPubsub(name, <any>undefined, { urn })
+            case "snowflake:index/notificationIntegrationWebhook:NotificationIntegrationWebhook":
+                return new NotificationIntegrationWebhook(name, <any>undefined, { urn })
             case "snowflake:index/oauthIntegrationForCustomClients:OauthIntegrationForCustomClients":
                 return new OauthIntegrationForCustomClients(name, <any>undefined, { urn })
             case "snowflake:index/oauthIntegrationForPartnerApplications:OauthIntegrationForPartnerApplications":
@@ -1357,6 +1536,8 @@ const _module = {
                 return new PostgresMirror(name, <any>undefined, { urn })
             case "snowflake:index/primaryConnection:PrimaryConnection":
                 return new PrimaryConnection(name, <any>undefined, { urn })
+            case "snowflake:index/privacyPolicy:PrivacyPolicy":
+                return new PrivacyPolicy(name, <any>undefined, { urn })
             case "snowflake:index/procedureJava:ProcedureJava":
                 return new ProcedureJava(name, <any>undefined, { urn })
             case "snowflake:index/procedureJavascript:ProcedureJavascript":
@@ -1486,6 +1667,7 @@ pulumi.runtime.registerResourceModule("snowflake", "index/accountParameter", _mo
 pulumi.runtime.registerResourceModule("snowflake", "index/accountPasswordPolicyAttachment", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/accountRole", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/accountSessionPolicyAttachment", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/aggregationPolicy", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/alert", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/apiAuthenticationIntegrationWithAuthorizationCodeGrant", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/apiAuthenticationIntegrationWithClientCredentials", _module)
@@ -1502,6 +1684,7 @@ pulumi.runtime.registerResourceModule("snowflake", "index/apiIntegrationGitRepos
 pulumi.runtime.registerResourceModule("snowflake", "index/apiIntegrationGoogleCloudApiGateway", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/authenticationPolicy", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/backupPolicy", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/backupSet", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/catalogIntegrationAwsGlue", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/catalogIntegrationIcebergRest", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/catalogIntegrationObjectStorage", _module)
@@ -1512,8 +1695,12 @@ pulumi.runtime.registerResourceModule("snowflake", "index/cortexAgent", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/cortexSearchService", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/currentAccount", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/currentOrganizationAccount", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/dataMovementPolicy", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/dataMovementRule", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/database", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/databaseRole", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/dbtProject", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/dcmProject", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/dynamicTable", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/emailNotificationIntegration", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/execute", _module)
@@ -1523,6 +1710,7 @@ pulumi.runtime.registerResourceModule("snowflake", "index/externalOauthIntegrati
 pulumi.runtime.registerResourceModule("snowflake", "index/externalTable", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/externalVolume", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/failoverGroup", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/failoverGroupSecondary", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/fileFormat", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/fileFormatAvro", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/fileFormatCsv", _module)
@@ -1552,8 +1740,10 @@ pulumi.runtime.registerResourceModule("snowflake", "index/icebergTableFromRest",
 pulumi.runtime.registerResourceModule("snowflake", "index/imageRepository", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/intelligenceCortexAgentAttachment", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/jobService", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/joinPolicy", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/legacyServiceUser", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/listing", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/maintenancePolicy", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/managedAccount", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/maskingPolicy", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/materializedView", _module)
@@ -1563,6 +1753,14 @@ pulumi.runtime.registerResourceModule("snowflake", "index/networkPolicyAttachmen
 pulumi.runtime.registerResourceModule("snowflake", "index/networkRule", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/notebook", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/notificationIntegration", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/notificationIntegrationEmail", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/notificationIntegrationInboundAzureStorageQueue", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/notificationIntegrationInboundGcpPubsub", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/notificationIntegrationInboundMultiQueue", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/notificationIntegrationOutboundAwsSns", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/notificationIntegrationOutboundAzureEventGrid", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/notificationIntegrationOutboundGcpPubsub", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/notificationIntegrationWebhook", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/oauthIntegrationForCustomClients", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/oauthIntegrationForPartnerApplications", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/objectParameter", _module)
@@ -1575,6 +1773,7 @@ pulumi.runtime.registerResourceModule("snowflake", "index/pipe", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/postgresInstance", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/postgresMirror", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/primaryConnection", _module)
+pulumi.runtime.registerResourceModule("snowflake", "index/privacyPolicy", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/procedureJava", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/procedureJavascript", _module)
 pulumi.runtime.registerResourceModule("snowflake", "index/procedurePython", _module)

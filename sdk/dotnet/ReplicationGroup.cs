@@ -182,7 +182,7 @@ namespace Pulumi.Snowflake
         public Output<string?> ReplicationSchedule { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+        /// Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
         /// </summary>
         [Output("showOutputs")]
         public Output<ImmutableArray<Outputs.ReplicationGroupShowOutput>> ShowOutputs { get; private set; } = null!;
@@ -461,7 +461,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.ReplicationGroupShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+        /// Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
         /// </summary>
         public InputList<Inputs.ReplicationGroupShowOutputGetArgs> ShowOutputs
         {

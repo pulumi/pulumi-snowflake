@@ -28,7 +28,7 @@ public final class GetSchemasIn {
      */
     private @Nullable String applicationPackage;
     /**
-     * @return Returns records for the current database in use or for a specified database (db_name).
+     * @return Returns records for the current database in use or for a specified database.
      * 
      */
     private @Nullable String database;
@@ -56,7 +56,7 @@ public final class GetSchemasIn {
         return Optional.ofNullable(this.applicationPackage);
     }
     /**
-     * @return Returns records for the current database in use or for a specified database (db_name).
+     * @return Returns records for the current database in use or for a specified database.
      * 
      */
     public Optional<String> database() {

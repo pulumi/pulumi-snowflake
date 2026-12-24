@@ -99,7 +99,7 @@ type CatalogIntegrationOpenCatalog struct {
 	CatalogSource pulumi.StringOutput `pulumi:"catalogSource"`
 	// Specifies a comment for the catalog integration.
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
-	// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+	// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
 	DescribeOutputs CatalogIntegrationOpenCatalogDescribeOutputArrayOutput `pulumi:"describeOutputs"`
 	// Specifies whether the catalog integration is available for use for Iceberg tables. `true` allows users to create new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration function normally. `false` prevents users from creating new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration cannot access the catalog in the table definition.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
@@ -113,7 +113,7 @@ type CatalogIntegrationOpenCatalog struct {
 	RestAuthentication CatalogIntegrationOpenCatalogRestAuthenticationOutput `pulumi:"restAuthentication"`
 	// Specifies information about the Open Catalog account and catalog name.
 	RestConfig CatalogIntegrationOpenCatalogRestConfigOutput `pulumi:"restConfig"`
-	// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration open catalog.
+	// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
 	ShowOutputs CatalogIntegrationOpenCatalogShowOutputArrayOutput `pulumi:"showOutputs"`
 }
 
@@ -162,7 +162,7 @@ type catalogIntegrationOpenCatalogState struct {
 	CatalogSource *string `pulumi:"catalogSource"`
 	// Specifies a comment for the catalog integration.
 	Comment *string `pulumi:"comment"`
-	// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+	// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
 	DescribeOutputs []CatalogIntegrationOpenCatalogDescribeOutput `pulumi:"describeOutputs"`
 	// Specifies whether the catalog integration is available for use for Iceberg tables. `true` allows users to create new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration function normally. `false` prevents users from creating new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration cannot access the catalog in the table definition.
 	Enabled *bool `pulumi:"enabled"`
@@ -176,7 +176,7 @@ type catalogIntegrationOpenCatalogState struct {
 	RestAuthentication *CatalogIntegrationOpenCatalogRestAuthentication `pulumi:"restAuthentication"`
 	// Specifies information about the Open Catalog account and catalog name.
 	RestConfig *CatalogIntegrationOpenCatalogRestConfig `pulumi:"restConfig"`
-	// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration open catalog.
+	// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
 	ShowOutputs []CatalogIntegrationOpenCatalogShowOutput `pulumi:"showOutputs"`
 }
 
@@ -187,7 +187,7 @@ type CatalogIntegrationOpenCatalogState struct {
 	CatalogSource pulumi.StringPtrInput
 	// Specifies a comment for the catalog integration.
 	Comment pulumi.StringPtrInput
-	// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+	// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
 	DescribeOutputs CatalogIntegrationOpenCatalogDescribeOutputArrayInput
 	// Specifies whether the catalog integration is available for use for Iceberg tables. `true` allows users to create new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration function normally. `false` prevents users from creating new Iceberg tables that reference this integration. Existing Iceberg tables that reference this integration cannot access the catalog in the table definition.
 	Enabled pulumi.BoolPtrInput
@@ -201,7 +201,7 @@ type CatalogIntegrationOpenCatalogState struct {
 	RestAuthentication CatalogIntegrationOpenCatalogRestAuthenticationPtrInput
 	// Specifies information about the Open Catalog account and catalog name.
 	RestConfig CatalogIntegrationOpenCatalogRestConfigPtrInput
-	// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration open catalog.
+	// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
 	ShowOutputs CatalogIntegrationOpenCatalogShowOutputArrayInput
 }
 
@@ -352,7 +352,7 @@ func (o CatalogIntegrationOpenCatalogOutput) Comment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CatalogIntegrationOpenCatalog) pulumi.StringPtrOutput { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
-// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
 func (o CatalogIntegrationOpenCatalogOutput) DescribeOutputs() CatalogIntegrationOpenCatalogDescribeOutputArrayOutput {
 	return o.ApplyT(func(v *CatalogIntegrationOpenCatalog) CatalogIntegrationOpenCatalogDescribeOutputArrayOutput {
 		return v.DescribeOutputs
@@ -393,7 +393,7 @@ func (o CatalogIntegrationOpenCatalogOutput) RestConfig() CatalogIntegrationOpen
 	}).(CatalogIntegrationOpenCatalogRestConfigOutput)
 }
 
-// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration open catalog.
+// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
 func (o CatalogIntegrationOpenCatalogOutput) ShowOutputs() CatalogIntegrationOpenCatalogShowOutputArrayOutput {
 	return o.ApplyT(func(v *CatalogIntegrationOpenCatalog) CatalogIntegrationOpenCatalogShowOutputArrayOutput {
 		return v.ShowOutputs

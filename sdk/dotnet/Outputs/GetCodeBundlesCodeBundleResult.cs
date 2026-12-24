@@ -14,11 +14,11 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class GetCodeBundlesCodeBundleResult
     {
         /// <summary>
-        /// Holds the output of DESCRIBE CODE BUNDLE.
+        /// Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCodeBundlesCodeBundleDescribeOutputResult> DescribeOutputs;
         /// <summary>
-        /// Holds the output of SHOW CODE BUNDLES.
+        /// Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCodeBundlesCodeBundleShowOutputResult> ShowOutputs;
 

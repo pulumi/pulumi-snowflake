@@ -18,14 +18,15 @@ public final class ReplicationGroupShowOutput {
     private @Nullable List<String> allowedAccounts;
     private @Nullable String comment;
     private @Nullable String createdOn;
+    private @Nullable String errorIntegration;
     private @Nullable Boolean isListingAutoFulfillmentGroup;
     private @Nullable Boolean isPrimary;
+    private @Nullable Boolean isPrimaryReadOnly;
     private @Nullable String name;
     private @Nullable String nextScheduledRefresh;
     private @Nullable String organizationName;
     private @Nullable String owner;
     private @Nullable String primary;
-    private @Nullable Boolean readOnly;
     private @Nullable String regionGroup;
     private @Nullable String replicationSchedule;
     private @Nullable String secondaryState;
@@ -48,11 +49,17 @@ public final class ReplicationGroupShowOutput {
     public Optional<String> createdOn() {
         return Optional.ofNullable(this.createdOn);
     }
+    public Optional<String> errorIntegration() {
+        return Optional.ofNullable(this.errorIntegration);
+    }
     public Optional<Boolean> isListingAutoFulfillmentGroup() {
         return Optional.ofNullable(this.isListingAutoFulfillmentGroup);
     }
     public Optional<Boolean> isPrimary() {
         return Optional.ofNullable(this.isPrimary);
+    }
+    public Optional<Boolean> isPrimaryReadOnly() {
+        return Optional.ofNullable(this.isPrimaryReadOnly);
     }
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
@@ -68,9 +75,6 @@ public final class ReplicationGroupShowOutput {
     }
     public Optional<String> primary() {
         return Optional.ofNullable(this.primary);
-    }
-    public Optional<Boolean> readOnly() {
-        return Optional.ofNullable(this.readOnly);
     }
     public Optional<String> regionGroup() {
         return Optional.ofNullable(this.regionGroup);
@@ -102,14 +106,15 @@ public final class ReplicationGroupShowOutput {
         private @Nullable List<String> allowedAccounts;
         private @Nullable String comment;
         private @Nullable String createdOn;
+        private @Nullable String errorIntegration;
         private @Nullable Boolean isListingAutoFulfillmentGroup;
         private @Nullable Boolean isPrimary;
+        private @Nullable Boolean isPrimaryReadOnly;
         private @Nullable String name;
         private @Nullable String nextScheduledRefresh;
         private @Nullable String organizationName;
         private @Nullable String owner;
         private @Nullable String primary;
-        private @Nullable Boolean readOnly;
         private @Nullable String regionGroup;
         private @Nullable String replicationSchedule;
         private @Nullable String secondaryState;
@@ -123,14 +128,15 @@ public final class ReplicationGroupShowOutput {
     	      this.allowedAccounts = defaults.allowedAccounts;
     	      this.comment = defaults.comment;
     	      this.createdOn = defaults.createdOn;
+    	      this.errorIntegration = defaults.errorIntegration;
     	      this.isListingAutoFulfillmentGroup = defaults.isListingAutoFulfillmentGroup;
     	      this.isPrimary = defaults.isPrimary;
+    	      this.isPrimaryReadOnly = defaults.isPrimaryReadOnly;
     	      this.name = defaults.name;
     	      this.nextScheduledRefresh = defaults.nextScheduledRefresh;
     	      this.organizationName = defaults.organizationName;
     	      this.owner = defaults.owner;
     	      this.primary = defaults.primary;
-    	      this.readOnly = defaults.readOnly;
     	      this.regionGroup = defaults.regionGroup;
     	      this.replicationSchedule = defaults.replicationSchedule;
     	      this.secondaryState = defaults.secondaryState;
@@ -172,6 +178,12 @@ public final class ReplicationGroupShowOutput {
             return this;
         }
         @CustomType.Setter
+        public Builder errorIntegration(@Nullable String errorIntegration) {
+
+            this.errorIntegration = errorIntegration;
+            return this;
+        }
+        @CustomType.Setter
         public Builder isListingAutoFulfillmentGroup(@Nullable Boolean isListingAutoFulfillmentGroup) {
 
             this.isListingAutoFulfillmentGroup = isListingAutoFulfillmentGroup;
@@ -181,6 +193,12 @@ public final class ReplicationGroupShowOutput {
         public Builder isPrimary(@Nullable Boolean isPrimary) {
 
             this.isPrimary = isPrimary;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder isPrimaryReadOnly(@Nullable Boolean isPrimaryReadOnly) {
+
+            this.isPrimaryReadOnly = isPrimaryReadOnly;
             return this;
         }
         @CustomType.Setter
@@ -211,12 +229,6 @@ public final class ReplicationGroupShowOutput {
         public Builder primary(@Nullable String primary) {
 
             this.primary = primary;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder readOnly(@Nullable Boolean readOnly) {
-
-            this.readOnly = readOnly;
             return this;
         }
         @CustomType.Setter
@@ -256,14 +268,15 @@ public final class ReplicationGroupShowOutput {
             _resultValue.allowedAccounts = allowedAccounts;
             _resultValue.comment = comment;
             _resultValue.createdOn = createdOn;
+            _resultValue.errorIntegration = errorIntegration;
             _resultValue.isListingAutoFulfillmentGroup = isListingAutoFulfillmentGroup;
             _resultValue.isPrimary = isPrimary;
+            _resultValue.isPrimaryReadOnly = isPrimaryReadOnly;
             _resultValue.name = name;
             _resultValue.nextScheduledRefresh = nextScheduledRefresh;
             _resultValue.organizationName = organizationName;
             _resultValue.owner = owner;
             _resultValue.primary = primary;
-            _resultValue.readOnly = readOnly;
             _resultValue.regionGroup = regionGroup;
             _resultValue.replicationSchedule = replicationSchedule;
             _resultValue.secondaryState = secondaryState;

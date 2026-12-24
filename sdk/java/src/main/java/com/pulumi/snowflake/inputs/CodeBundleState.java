@@ -49,14 +49,14 @@ public final class CodeBundleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+     * Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
      * 
      */
     @Import(name="describeOutputs")
     private @Nullable Output<List<CodeBundleDescribeOutputArgs>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+     * @return Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
      * 
      */
     public Optional<Output<List<CodeBundleDescribeOutputArgs>>> describeOutputs() {
@@ -124,14 +124,14 @@ public final class CodeBundleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+     * Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
      * 
      */
     @Import(name="showOutputs")
     private @Nullable Output<List<CodeBundleShowOutputArgs>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+     * @return Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
      * 
      */
     public Optional<Output<List<CodeBundleShowOutputArgs>>> showOutputs() {
@@ -212,7 +212,7 @@ public final class CodeBundleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+         * @param describeOutputs Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class CodeBundleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+         * @param describeOutputs Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class CodeBundleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+         * @param describeOutputs Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class CodeBundleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+         * @param showOutputs Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
          * 
          * @return builder
          * 
@@ -338,7 +338,7 @@ public final class CodeBundleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+         * @param showOutputs Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
          * 
          * @return builder
          * 
@@ -348,7 +348,7 @@ public final class CodeBundleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+         * @param showOutputs Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
          * 
          * @return builder
          * 

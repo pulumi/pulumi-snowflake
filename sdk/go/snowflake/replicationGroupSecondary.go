@@ -7,6 +7,7 @@ import (
 	"context"
 	"reflect"
 
+	"errors"
 	"github.com/pulumi/pulumi-snowflake/sdk/v2/go/snowflake/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
@@ -64,8 +65,8 @@ type ReplicationGroupSecondary struct {
 	// Specifies the identifier for the replication group secondary; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
-	Primary pulumi.StringPtrOutput `pulumi:"primary"`
-	// Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group secondary.
+	Primary pulumi.StringOutput `pulumi:"primary"`
+	// Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
 	ShowOutputs ReplicationGroupSecondaryShowOutputArrayOutput `pulumi:"showOutputs"`
 }
 
@@ -73,9 +74,12 @@ type ReplicationGroupSecondary struct {
 func NewReplicationGroupSecondary(ctx *pulumi.Context,
 	name string, args *ReplicationGroupSecondaryArgs, opts ...pulumi.ResourceOption) (*ReplicationGroupSecondary, error) {
 	if args == nil {
-		args = &ReplicationGroupSecondaryArgs{}
+		return nil, errors.New("missing one or more required arguments")
 	}
 
+	if args.Primary == nil {
+		return nil, errors.New("invalid value for required argument 'Primary'")
+	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource ReplicationGroupSecondary
 	err := ctx.RegisterResource("snowflake:index/replicationGroupSecondary:ReplicationGroupSecondary", name, args, &resource, opts...)
@@ -107,7 +111,7 @@ type replicationGroupSecondaryState struct {
 	Name *string `pulumi:"name"`
 	// Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
 	Primary *string `pulumi:"primary"`
-	// Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group secondary.
+	// Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
 	ShowOutputs []ReplicationGroupSecondaryShowOutput `pulumi:"showOutputs"`
 }
 
@@ -120,7 +124,7 @@ type ReplicationGroupSecondaryState struct {
 	Name pulumi.StringPtrInput
 	// Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
 	Primary pulumi.StringPtrInput
-	// Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group secondary.
+	// Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
 	ShowOutputs ReplicationGroupSecondaryShowOutputArrayInput
 }
 
@@ -138,7 +142,7 @@ type replicationGroupSecondaryArgs struct {
 	// Specifies the identifier for the replication group secondary; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Name *string `pulumi:"name"`
 	// Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
-	Primary *string `pulumi:"primary"`
+	Primary string `pulumi:"primary"`
 }
 
 // The set of arguments for constructing a ReplicationGroupSecondary resource.
@@ -146,7 +150,7 @@ type ReplicationGroupSecondaryArgs struct {
 	// Specifies the identifier for the replication group secondary; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Name pulumi.StringPtrInput
 	// Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
-	Primary pulumi.StringPtrInput
+	Primary pulumi.StringInput
 }
 
 func (ReplicationGroupSecondaryArgs) ElementType() reflect.Type {
@@ -252,11 +256,11 @@ func (o ReplicationGroupSecondaryOutput) Name() pulumi.StringOutput {
 }
 
 // Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
-func (o ReplicationGroupSecondaryOutput) Primary() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ReplicationGroupSecondary) pulumi.StringPtrOutput { return v.Primary }).(pulumi.StringPtrOutput)
+func (o ReplicationGroupSecondaryOutput) Primary() pulumi.StringOutput {
+	return o.ApplyT(func(v *ReplicationGroupSecondary) pulumi.StringOutput { return v.Primary }).(pulumi.StringOutput)
 }
 
-// Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group secondary.
+// Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
 func (o ReplicationGroupSecondaryOutput) ShowOutputs() ReplicationGroupSecondaryShowOutputArrayOutput {
 	return o.ApplyT(func(v *ReplicationGroupSecondary) ReplicationGroupSecondaryShowOutputArrayOutput {
 		return v.ShowOutputs

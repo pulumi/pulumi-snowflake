@@ -24,7 +24,8 @@ class OpenflowDeploymentSnowflakeManagedArgs:
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  event_table: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_private_link: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a OpenflowDeploymentSnowflakeManaged resource.
 
@@ -32,6 +33,7 @@ class OpenflowDeploymentSnowflakeManagedArgs:
         :param pulumi.Input[_builtins.str] display_name: A free-text alias for the deployment. Shown in the Openflow UI in place of the deployment's identifier when set.
         :param pulumi.Input[_builtins.str] event_table: Specifies the name of the event table for logging messages from stored procedures and UDFs contained by the object with which the event table is associated. Associating an event table with a database is available in [Enterprise Edition or higher](https://docs.snowflake.com/en/user-guide/intro-editions). For more information, check [EVENT_TABLE docs](https://docs.snowflake.com/en/sql-reference/parameters#event-table).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the Openflow deployment; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
+        :param pulumi.Input[_builtins.str] use_private_link: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
         """
         if comment is not None:
             pulumi.set(__self__, "comment", comment)
@@ -41,6 +43,8 @@ class OpenflowDeploymentSnowflakeManagedArgs:
             pulumi.set(__self__, "event_table", event_table)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if use_private_link is not None:
+            pulumi.set(__self__, "use_private_link", use_private_link)
 
     @_builtins.property
     @pulumi.getter
@@ -90,6 +94,18 @@ class OpenflowDeploymentSnowflakeManagedArgs:
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
+    @_builtins.property
+    @pulumi.getter(name="usePrivateLink")
+    def use_private_link(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "use_private_link")
+
+    @use_private_link.setter
+    def use_private_link(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "use_private_link", value)
+
 
 @pulumi.input_type
 class _OpenflowDeploymentSnowflakeManagedState:
@@ -102,7 +118,8 @@ class _OpenflowDeploymentSnowflakeManagedState:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parameters: pulumi.Input[Optional[Sequence[pulumi.Input['OpenflowDeploymentSnowflakeManagedParameterArgs']]]] = None,
                  show_outputs: pulumi.Input[Optional[Sequence[pulumi.Input['OpenflowDeploymentSnowflakeManagedShowOutputArgs']]]] = None,
-                 type: pulumi.Input[Optional[_builtins.str]] = None):
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_private_link: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering OpenflowDeploymentSnowflakeManaged resources.
 
@@ -115,6 +132,7 @@ class _OpenflowDeploymentSnowflakeManagedState:
         :param pulumi.Input[Sequence[pulumi.Input['OpenflowDeploymentSnowflakeManagedParameterArgs']]] parameters: Outputs the result of `SHOW PARAMETERS IN OPENFLOW DEPLOYMENT` for the given deployment.
         :param pulumi.Input[Sequence[pulumi.Input['OpenflowDeploymentSnowflakeManagedShowOutputArgs']]] show_outputs: Outputs the result of `SHOW OPENFLOW DEPLOYMENTS` for the given deployment.
         :param pulumi.Input[_builtins.str] type: Specifies the type of the Openflow deployment. This field is used to detect when the deployment type was changed outside of Terraform and to recreate the resource when that happens.
+        :param pulumi.Input[_builtins.str] use_private_link: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
         """
         if comment is not None:
             pulumi.set(__self__, "comment", comment)
@@ -134,6 +152,8 @@ class _OpenflowDeploymentSnowflakeManagedState:
             pulumi.set(__self__, "show_outputs", show_outputs)
         if type is not None:
             pulumi.set(__self__, "type", type)
+        if use_private_link is not None:
+            pulumi.set(__self__, "use_private_link", use_private_link)
 
     @_builtins.property
     @pulumi.getter
@@ -243,6 +263,18 @@ class _OpenflowDeploymentSnowflakeManagedState:
     def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
 
+    @_builtins.property
+    @pulumi.getter(name="usePrivateLink")
+    def use_private_link(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "use_private_link")
+
+    @use_private_link.setter
+    def use_private_link(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "use_private_link", value)
+
 
 @pulumi.type_token("snowflake:index/openflowDeploymentSnowflakeManaged:OpenflowDeploymentSnowflakeManaged")
 class OpenflowDeploymentSnowflakeManaged(pulumi.CustomResource):
@@ -254,6 +286,7 @@ class OpenflowDeploymentSnowflakeManaged(pulumi.CustomResource):
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  event_table: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_private_link: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         > **Note** Every mutating statement is asynchronous and the provider waits for the deployment to settle before returning, so applies take minutes rather than seconds. If you encounter timeout errors, use a `timeouts` block to set higher limits for your environment.
@@ -278,6 +311,7 @@ class OpenflowDeploymentSnowflakeManaged(pulumi.CustomResource):
             name="my_deployment_complete",
             display_name="My deployment",
             event_table="\\"<database_name>\\".\\"<schema_name>\\".\\"<event_table_name>\\"",
+            use_private_link="true",
             comment="Managed by Terraform.")
         ```
 
@@ -296,6 +330,7 @@ class OpenflowDeploymentSnowflakeManaged(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] display_name: A free-text alias for the deployment. Shown in the Openflow UI in place of the deployment's identifier when set.
         :param pulumi.Input[_builtins.str] event_table: Specifies the name of the event table for logging messages from stored procedures and UDFs contained by the object with which the event table is associated. Associating an event table with a database is available in [Enterprise Edition or higher](https://docs.snowflake.com/en/user-guide/intro-editions). For more information, check [EVENT_TABLE docs](https://docs.snowflake.com/en/sql-reference/parameters#event-table).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the Openflow deployment; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
+        :param pulumi.Input[_builtins.str] use_private_link: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
         """
         ...
     @overload
@@ -326,6 +361,7 @@ class OpenflowDeploymentSnowflakeManaged(pulumi.CustomResource):
             name="my_deployment_complete",
             display_name="My deployment",
             event_table="\\"<database_name>\\".\\"<schema_name>\\".\\"<event_table_name>\\"",
+            use_private_link="true",
             comment="Managed by Terraform.")
         ```
 
@@ -357,6 +393,7 @@ class OpenflowDeploymentSnowflakeManaged(pulumi.CustomResource):
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  event_table: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_private_link: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -370,6 +407,7 @@ class OpenflowDeploymentSnowflakeManaged(pulumi.CustomResource):
             __props__.__dict__["display_name"] = display_name
             __props__.__dict__["event_table"] = event_table
             __props__.__dict__["name"] = name
+            __props__.__dict__["use_private_link"] = use_private_link
             __props__.__dict__["describe_outputs"] = None
             __props__.__dict__["fully_qualified_name"] = None
             __props__.__dict__["parameters"] = None
@@ -393,7 +431,8 @@ class OpenflowDeploymentSnowflakeManaged(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OpenflowDeploymentSnowflakeManagedParameterArgs', 'OpenflowDeploymentSnowflakeManagedParameterArgsDict', 'outputs.OpenflowDeploymentSnowflakeManagedParameter']]]]] = None,
             show_outputs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OpenflowDeploymentSnowflakeManagedShowOutputArgs', 'OpenflowDeploymentSnowflakeManagedShowOutputArgsDict', 'outputs.OpenflowDeploymentSnowflakeManagedShowOutput']]]]] = None,
-            type: pulumi.Input[Optional[_builtins.str]] = None) -> 'OpenflowDeploymentSnowflakeManaged':
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            use_private_link: pulumi.Input[Optional[_builtins.str]] = None) -> 'OpenflowDeploymentSnowflakeManaged':
         """
         Get an existing OpenflowDeploymentSnowflakeManaged resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -410,6 +449,7 @@ class OpenflowDeploymentSnowflakeManaged(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['OpenflowDeploymentSnowflakeManagedParameterArgs', 'OpenflowDeploymentSnowflakeManagedParameterArgsDict', 'outputs.OpenflowDeploymentSnowflakeManagedParameter']]]] parameters: Outputs the result of `SHOW PARAMETERS IN OPENFLOW DEPLOYMENT` for the given deployment.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OpenflowDeploymentSnowflakeManagedShowOutputArgs', 'OpenflowDeploymentSnowflakeManagedShowOutputArgsDict', 'outputs.OpenflowDeploymentSnowflakeManagedShowOutput']]]] show_outputs: Outputs the result of `SHOW OPENFLOW DEPLOYMENTS` for the given deployment.
         :param pulumi.Input[_builtins.str] type: Specifies the type of the Openflow deployment. This field is used to detect when the deployment type was changed outside of Terraform and to recreate the resource when that happens.
+        :param pulumi.Input[_builtins.str] use_private_link: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -424,6 +464,7 @@ class OpenflowDeploymentSnowflakeManaged(pulumi.CustomResource):
         __props__.__dict__["parameters"] = parameters
         __props__.__dict__["show_outputs"] = show_outputs
         __props__.__dict__["type"] = type
+        __props__.__dict__["use_private_link"] = use_private_link
         return OpenflowDeploymentSnowflakeManaged(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -437,7 +478,8 @@ class OpenflowDeploymentSnowflakeManaged(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OpenflowDeploymentSnowflakeManagedParameterArgs', 'OpenflowDeploymentSnowflakeManagedParameterArgsDict', 'outputs.OpenflowDeploymentSnowflakeManagedParameter']]]]] = None,
             show_outputs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OpenflowDeploymentSnowflakeManagedShowOutputArgs', 'OpenflowDeploymentSnowflakeManagedShowOutputArgsDict', 'outputs.OpenflowDeploymentSnowflakeManagedShowOutput']]]]] = None,
-            type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            use_private_link: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["comment"] = comment
         __props__["describeOutputs"] = describe_outputs
@@ -448,6 +490,7 @@ class OpenflowDeploymentSnowflakeManaged(pulumi.CustomResource):
         __props__["parameters"] = parameters
         __props__["showOutputs"] = show_outputs
         __props__["type"] = type
+        __props__["usePrivateLink"] = use_private_link
         return pulumi.runtime.exists_resource(None, 'snowflake:index/openflowDeploymentSnowflakeManaged:OpenflowDeploymentSnowflakeManaged', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -521,4 +564,12 @@ class OpenflowDeploymentSnowflakeManaged(pulumi.CustomResource):
         Specifies the type of the Openflow deployment. This field is used to detect when the deployment type was changed outside of Terraform and to recreate the resource when that happens.
         """
         return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="usePrivateLink")
+    def use_private_link(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "use_private_link")
 

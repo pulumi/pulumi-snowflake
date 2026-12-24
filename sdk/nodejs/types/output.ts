@@ -51,6 +51,25 @@ export interface AccountShowOutput {
     snowflakeRegion: string;
 }
 
+export interface AggregationPolicyDescribeOutput {
+    body: string;
+    name: string;
+    returnType: string;
+    signature: string;
+}
+
+export interface AggregationPolicyShowOutput {
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    kind: string;
+    name: string;
+    options: string;
+    owner: string;
+    ownerRoleType: string;
+    schemaName: string;
+}
+
 export interface AlertAlertSchedule {
     /**
      * Specifies the cron expression for the alert. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
@@ -728,6 +747,42 @@ export interface BackupPolicyShowOutput {
     schemaName: string;
 }
 
+export interface BackupSetDescribeOutput {
+    backupPolicyDatabaseName: string;
+    backupPolicyName: string;
+    backupPolicySchemaName: string;
+    backupPolicyState: string;
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    name: string;
+    objectDatabaseName: string;
+    objectKind: string;
+    objectName: string;
+    objectSchemaName: string;
+    ownerRole: string;
+    ownerRoleType: string;
+    schemaName: string;
+}
+
+export interface BackupSetShowOutput {
+    backupPolicyDatabaseName: string;
+    backupPolicyName: string;
+    backupPolicySchemaName: string;
+    backupPolicyState: string;
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    name: string;
+    objectDatabaseName: string;
+    objectKind: string;
+    objectName: string;
+    objectSchemaName: string;
+    ownerRole: string;
+    ownerRoleType: string;
+    schemaName: string;
+}
+
 export interface CatalogIntegrationAwsGlueDescribeOutput {
     catalogNamespace: string;
     catalogSource: string;
@@ -760,6 +815,7 @@ export interface CatalogIntegrationIcebergRestBearerRestAuthentication {
 }
 
 export interface CatalogIntegrationIcebergRestDescribeOutput {
+    apiAwsIamUserArn: string;
     bearerRestAuthentications: outputs.CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthentication[];
     catalogNamespace: string;
     catalogSource: string;
@@ -791,6 +847,7 @@ export interface CatalogIntegrationIcebergRestDescribeOutputRestConfig {
 }
 
 export interface CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthentication {
+    sigv4ExternalId: string;
     sigv4IamRole: string;
     sigv4SigningRegion: string;
 }
@@ -848,7 +905,7 @@ export interface CatalogIntegrationIcebergRestShowOutput {
 
 export interface CatalogIntegrationIcebergRestSigv4RestAuthentication {
     /**
-     * Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+     * Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration.
      */
     sigv4ExternalId?: string;
     /**
@@ -1132,6 +1189,47 @@ export interface CurrentOrganizationAccountShowOutput {
     snowflakeRegion: string;
 }
 
+export interface DataMovementPolicyDescribeOutput {
+    alertRules: string[];
+    comment: string;
+    enforceRules: string[];
+}
+
+export interface DataMovementPolicyShowOutput {
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    kind: string;
+    name: string;
+    options: string;
+    owner: string;
+    ownerRoleType: string;
+    schemaName: string;
+}
+
+export interface DataMovementRuleDescribeOutput {
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    maxRowsBody: string;
+    maxRowsSignature: string;
+    name: string;
+    owner: string;
+    schemaName: string;
+    type: string;
+}
+
+export interface DataMovementRuleShowOutput {
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    name: string;
+    owner: string;
+    ownerRoleType: string;
+    schemaName: string;
+    type: string;
+}
+
 export interface DatabaseParameter {
     catalogs: outputs.DatabaseParameterCatalog[];
     dataRetentionTimeInDays: outputs.DatabaseParameterDataRetentionTimeInDay[];
@@ -1143,8 +1241,10 @@ export interface DatabaseParameter {
     logEventLevels: outputs.DatabaseParameterLogEventLevel[];
     logLevels: outputs.DatabaseParameterLogLevel[];
     maxDataExtensionTimeInDays: outputs.DatabaseParameterMaxDataExtensionTimeInDay[];
+    metricLevels: outputs.DatabaseParameterMetricLevel[];
     quotedIdentifiersIgnoreCases: outputs.DatabaseParameterQuotedIdentifiersIgnoreCase[];
     replaceInvalidCharacters: outputs.DatabaseParameterReplaceInvalidCharacter[];
+    serviceCallerTokenValiditySecs: outputs.DatabaseParameterServiceCallerTokenValiditySec[];
     storageSerializationPolicies: outputs.DatabaseParameterStorageSerializationPolicy[];
     suspendTaskAfterNumFailures: outputs.DatabaseParameterSuspendTaskAfterNumFailure[];
     taskAutoRetryAttempts: outputs.DatabaseParameterTaskAutoRetryAttempt[];
@@ -1234,6 +1334,14 @@ export interface DatabaseParameterMaxDataExtensionTimeInDay {
     value: string;
 }
 
+export interface DatabaseParameterMetricLevel {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
 export interface DatabaseParameterQuotedIdentifiersIgnoreCase {
     default: string;
     description: string;
@@ -1243,6 +1351,14 @@ export interface DatabaseParameterQuotedIdentifiersIgnoreCase {
 }
 
 export interface DatabaseParameterReplaceInvalidCharacter {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface DatabaseParameterServiceCallerTokenValiditySec {
     default: string;
     description: string;
     key: string;
@@ -1341,6 +1457,154 @@ export interface DatabaseRoleShowOutput {
     name: string;
     owner: string;
     ownerRoleType: string;
+}
+
+export interface DbtProjectDescribeOutput {
+    autoCompile: boolean;
+    comment: string;
+    dbtSnowflakeVersion: string;
+    dbtVersion: string;
+    defaultEnvironment: string;
+    defaultTarget: string;
+    defaultVersion: string;
+    defaultVersionAlias: string;
+    defaultVersionLocationUri: string;
+    defaultVersionName: string;
+    defaultVersionSourceLocationUri: string;
+    defaultWriteback: boolean;
+    externalAccessIntegrations: string[];
+    lastDeployedFrom: string;
+    name: string;
+    owner: string;
+}
+
+export interface DbtProjectFrom {
+    /**
+     * Specifies an existing dbt project. (conflicts with `stage`, `gitRepository`, and `workspace`)
+     */
+    dbtProject?: outputs.DbtProjectFromDbtProject;
+    /**
+     * Specifies a Git repository. (conflicts with `stage`, `workspace`, and `dbtProject`)
+     */
+    gitRepository?: outputs.DbtProjectFromGitRepository;
+    /**
+     * Specifies an internal named stage. (conflicts with `gitRepository`, `workspace`, and `dbtProject`)
+     */
+    stage?: outputs.DbtProjectFromStage;
+    /**
+     * Specifies a workspace. (conflicts with `stage`, `gitRepository`, and `dbtProject`)
+     */
+    workspace?: outputs.DbtProjectFromWorkspace;
+}
+
+export interface DbtProjectFromDbtProject {
+    /**
+     * Identifier of the dbt project.
+     */
+    id: string;
+    /**
+     * Specifies the path to the dbt project in the version, without a slash at the beginning or at the end. When it is not set, the project is at the root.
+     */
+    path?: string;
+    /**
+     * Specifies the version of the dbt project: `live`, `last`, `head`, or a committed version like `version$1`. Snowflake replaces `head` with `live` and `last` with the last version at the time of the deployment, and the project does not follow later versions, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way.
+     */
+    version: string;
+}
+
+export interface DbtProjectFromGitRepository {
+    /**
+     * Identifier of the Git repository.
+     */
+    id: string;
+    /**
+     * Specifies the branch and the path to the dbt project in the repository, without a slash at the beginning or at the end, for example `branches/main/dbt`. Snowflake accepts only a branch. A branch name with a slash has to be quoted: `branches/"feat/x"`.
+     */
+    path: string;
+}
+
+export interface DbtProjectFromStage {
+    /**
+     * Identifier of the stage.
+     */
+    id: string;
+    /**
+     * Specifies the path to the dbt project in the stage, without a slash at the beginning or at the end. When it is not set, the project is at the root of the stage.
+     */
+    path?: string;
+}
+
+export interface DbtProjectFromWorkspace {
+    /**
+     * Identifier of the workspace.
+     */
+    id: string;
+    /**
+     * Specifies the path to the dbt project in the workspace, without a slash at the beginning or at the end. When it is not set, the project is at the root of the workspace.
+     */
+    path?: string;
+    /**
+     * Specifies the version of the workspace: `head`, `last`, `live`, or a committed version like `version$2`. `head` is the live version when the workspace has one, and the last committed version otherwise. `last` is the last committed version. Snowflake deploys the project from the version that `head` or `last` resolves to at that moment, and the project does not follow later commits, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way. `live` is the version that is being edited, and it has no number: the project keeps the location `live` after the live version is committed or aborted, so it does not show whether the project matches the live version now.
+     */
+    version: string;
+}
+
+export interface DbtProjectShowOutput {
+    autoCompile: boolean;
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    dbtSnowflakeVersion: string;
+    dbtVersion: string;
+    defaultEnvironment: string;
+    defaultTarget: string;
+    defaultVersion: string;
+    defaultVersionAlias: string;
+    defaultVersionLocationUri: string;
+    defaultVersionName: string;
+    defaultVersionSourceLocationUri: string;
+    defaultWriteback: boolean;
+    externalAccessIntegrations: string[];
+    lastDeployedFrom: string;
+    name: string;
+    owner: string;
+    schemaName: string;
+    updatedOn: string;
+}
+
+export interface DcmProjectDescribeOutput {
+    comment: string;
+    createdOn: string;
+    lastExecutedDeploymentAlias: string;
+    lastExecutedDeploymentName: string;
+    lastExecutedDeploymentPath: string;
+    lastExecutedDeploymentTime: string;
+    lastExecutedSourcePath: string;
+    name: string;
+    owner: string;
+}
+
+export interface DcmProjectParameter {
+    logLevels: outputs.DcmProjectParameterLogLevel[];
+}
+
+export interface DcmProjectParameterLogLevel {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface DcmProjectShowOutput {
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    kind: string;
+    lastExecutedDeploymentTime: string;
+    name: string;
+    owner: string;
+    schemaName: string;
 }
 
 export interface DynamicTableTargetLag {
@@ -1689,41 +1953,56 @@ export interface ExternalVolumeStorageLocation {
     usePrivatelinkEndpoint?: string;
 }
 
-export interface FailoverGroupFromReplica {
-    /**
-     * Identifier for the primary failover group in the source account.
-     */
+export interface FailoverGroupSecondaryShowOutput {
+    accountLocator: string;
+    accountName: string;
+    allowedAccounts: string[];
+    allowedIntegrationTypes: string[];
+    comment: string;
+    createdOn: string;
+    errorIntegration: string;
+    isListingAutoFulfillmentGroup: boolean;
+    isOptimizedRefreshEnabled: boolean;
+    isPrimary: boolean;
+    isPrimaryReadOnly: boolean;
     name: string;
-    /**
-     * Name of your Snowflake organization.
-     */
+    nextScheduledRefresh: string;
+    objectTypes: string[];
     organizationName: string;
-    /**
-     * Source account from which you are enabling replication and failover of the specified objects.
-     */
-    sourceAccountName: string;
+    owner: string;
+    primary: string;
+    regionGroup: string;
+    replicationSchedule: string;
+    rpoAssurance: boolean;
+    secondaryState: string;
+    snowflakeRegion: string;
+    type: string;
 }
 
-export interface FailoverGroupReplicationSchedule {
-    /**
-     * Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-     */
-    cron?: outputs.FailoverGroupReplicationScheduleCron;
-    /**
-     * Specifies the interval in minutes for the replication schedule. The interval must be greater than 0 and less than 1440 (24 hours).
-     */
-    interval?: number;
-}
-
-export interface FailoverGroupReplicationScheduleCron {
-    /**
-     * Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-     */
-    expression: string;
-    /**
-     * Specifies the time zone for secondary group refresh.
-     */
-    timeZone: string;
+export interface FailoverGroupShowOutput {
+    accountLocator: string;
+    accountName: string;
+    allowedAccounts: string[];
+    allowedIntegrationTypes: string[];
+    comment: string;
+    createdOn: string;
+    errorIntegration: string;
+    isListingAutoFulfillmentGroup: boolean;
+    isOptimizedRefreshEnabled: boolean;
+    isPrimary: boolean;
+    isPrimaryReadOnly: boolean;
+    name: string;
+    nextScheduledRefresh: string;
+    objectTypes: string[];
+    organizationName: string;
+    owner: string;
+    primary: string;
+    regionGroup: string;
+    replicationSchedule: string;
+    rpoAssurance: boolean;
+    secondaryState: string;
+    snowflakeRegion: string;
+    type: string;
 }
 
 export interface FileFormatAvroDescribeOutput {
@@ -2552,6 +2831,7 @@ export interface GetAccountsAccountParameter {
     searchPaths: outputs.GetAccountsAccountParameterSearchPath[];
     serverlessTaskMaxStatementSizes: outputs.GetAccountsAccountParameterServerlessTaskMaxStatementSize[];
     serverlessTaskMinStatementSizes: outputs.GetAccountsAccountParameterServerlessTaskMinStatementSize[];
+    serviceCallerTokenValiditySecs: outputs.GetAccountsAccountParameterServiceCallerTokenValiditySec[];
     shareRestrictions: outputs.GetAccountsAccountParameterShareRestriction[];
     simulatedDataSharingConsumers: outputs.GetAccountsAccountParameterSimulatedDataSharingConsumer[];
     sqlTraceQueryTexts: outputs.GetAccountsAccountParameterSqlTraceQueryText[];
@@ -3482,6 +3762,14 @@ export interface GetAccountsAccountParameterServerlessTaskMinStatementSize {
     value: string;
 }
 
+export interface GetAccountsAccountParameterServiceCallerTokenValiditySec {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
 export interface GetAccountsAccountParameterShareRestriction {
     default: string;
     description: string;
@@ -3770,13 +4058,69 @@ export interface GetAccountsAccountShowOutput {
     snowflakeRegion: string;
 }
 
+export interface GetAggregationPoliciesAggregationPolicy {
+    /**
+     * Holds the output of `DESCRIBE AGGREGATION POLICY` for the given aggregation policy.
+     */
+    describeOutputs: outputs.GetAggregationPoliciesAggregationPolicyDescribeOutput[];
+    /**
+     * Holds the output of `SHOW AGGREGATION POLICIES` for the given aggregation policy.
+     */
+    showOutputs: outputs.GetAggregationPoliciesAggregationPolicyShowOutput[];
+}
+
+export interface GetAggregationPoliciesAggregationPolicyDescribeOutput {
+    body: string;
+    name: string;
+    returnType: string;
+    signature: string;
+}
+
+export interface GetAggregationPoliciesAggregationPolicyShowOutput {
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    kind: string;
+    name: string;
+    options: string;
+    owner: string;
+    ownerRoleType: string;
+    schemaName: string;
+}
+
+export interface GetAggregationPoliciesIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetAggregationPoliciesLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
 export interface GetAlertsAlert {
     /**
-     * Holds the output of DESCRIBE ALERT.
+     * Holds the output of `DESCRIBE ALERT` for the given alert.
      */
     describeOutputs: outputs.GetAlertsAlertDescribeOutput[];
     /**
-     * Holds the output of SHOW ALERTS.
+     * Holds the output of `SHOW ALERTS` for the given alert.
      */
     showOutputs: outputs.GetAlertsAlertShowOutput[];
 }
@@ -3899,11 +4243,11 @@ export interface GetApiIntegrationsApiIntegrationShowOutput {
 
 export interface GetAuthenticationPoliciesAuthenticationPolicy {
     /**
-     * Holds the output of DESCRIBE AUTHENTICATION POLICY.
+     * Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
      */
     describeOutputs: outputs.GetAuthenticationPoliciesAuthenticationPolicyDescribeOutput[];
     /**
-     * Holds the output of SHOW AUTHENTICATION POLICIES.
+     * Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
      */
     showOutputs: outputs.GetAuthenticationPoliciesAuthenticationPolicyShowOutput[];
 }
@@ -3982,11 +4326,11 @@ export interface GetAuthenticationPoliciesOn {
 
 export interface GetBackupPoliciesBackupPolicy {
     /**
-     * Holds the output of DESCRIBE BACKUP POLICY.
+     * Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
      */
     describeOutputs: outputs.GetBackupPoliciesBackupPolicyDescribeOutput[];
     /**
-     * Holds the output of SHOW BACKUP POLICIES.
+     * Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
      */
     showOutputs: outputs.GetBackupPoliciesBackupPolicyShowOutput[];
 }
@@ -4043,18 +4387,92 @@ export interface GetBackupPoliciesLimit {
     rows: number;
 }
 
+export interface GetBackupSetsBackupSet {
+    /**
+     * Holds the output of `DESCRIBE BACKUP SET` for the given backup set.
+     */
+    describeOutputs: outputs.GetBackupSetsBackupSetDescribeOutput[];
+    /**
+     * Holds the output of `SHOW BACKUP SETS` for the given backup set.
+     */
+    showOutputs: outputs.GetBackupSetsBackupSetShowOutput[];
+}
+
+export interface GetBackupSetsBackupSetDescribeOutput {
+    backupPolicyDatabaseName: string;
+    backupPolicyName: string;
+    backupPolicySchemaName: string;
+    backupPolicyState: string;
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    name: string;
+    objectDatabaseName: string;
+    objectKind: string;
+    objectName: string;
+    objectSchemaName: string;
+    ownerRole: string;
+    ownerRoleType: string;
+    schemaName: string;
+}
+
+export interface GetBackupSetsBackupSetShowOutput {
+    backupPolicyDatabaseName: string;
+    backupPolicyName: string;
+    backupPolicySchemaName: string;
+    backupPolicyState: string;
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    name: string;
+    objectDatabaseName: string;
+    objectKind: string;
+    objectName: string;
+    objectSchemaName: string;
+    ownerRole: string;
+    ownerRoleType: string;
+    schemaName: string;
+}
+
+export interface GetBackupSetsIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetBackupSetsLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
 export interface GetCatalogIntegrationsCatalogIntegration {
     /**
-     * Holds the output of DESCRIBE CATALOG INTEGRATION.
+     * Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      */
     describeOutputs: outputs.GetCatalogIntegrationsCatalogIntegrationDescribeOutput[];
     /**
-     * Holds the output of SHOW CATALOG INTEGRATIONS.
+     * Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      */
     showOutputs: outputs.GetCatalogIntegrationsCatalogIntegrationShowOutput[];
 }
 
 export interface GetCatalogIntegrationsCatalogIntegrationDescribeOutput {
+    apiAwsIamUserArn: string;
     bearerRestAuthentications: outputs.GetCatalogIntegrationsCatalogIntegrationDescribeOutputBearerRestAuthentication[];
     catalogNamespace: string;
     catalogSource: string;
@@ -4091,6 +4509,7 @@ export interface GetCatalogIntegrationsCatalogIntegrationDescribeOutputRestConfi
 }
 
 export interface GetCatalogIntegrationsCatalogIntegrationDescribeOutputSigv4RestAuthentication {
+    sigv4ExternalId: string;
     sigv4IamRole: string;
     sigv4SigningRegion: string;
 }
@@ -4106,11 +4525,11 @@ export interface GetCatalogIntegrationsCatalogIntegrationShowOutput {
 
 export interface GetCodeBundlesCodeBundle {
     /**
-     * Holds the output of DESCRIBE CODE BUNDLE.
+     * Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
      */
     describeOutputs: outputs.GetCodeBundlesCodeBundleDescribeOutput[];
     /**
-     * Holds the output of SHOW CODE BUNDLES.
+     * Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
      */
     showOutputs: outputs.GetCodeBundlesCodeBundleShowOutput[];
 }
@@ -4173,11 +4592,11 @@ export interface GetCodeBundlesIn {
 
 export interface GetComputePoolsComputePool {
     /**
-     * Holds the output of DESCRIBE COMPUTE POOL.
+     * Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
      */
     describeOutputs: outputs.GetComputePoolsComputePoolDescribeOutput[];
     /**
-     * Holds the output of SHOW COMPUTE POOLS.
+     * Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
      */
     showOutputs: outputs.GetComputePoolsComputePoolShowOutput[];
 }
@@ -4393,6 +4812,121 @@ export interface GetCortexSearchServicesLimit {
     rows: number;
 }
 
+export interface GetDataMovementPoliciesDataMovementPolicy {
+    /**
+     * Holds the output of `DESCRIBE DATA MOVEMENT POLICY` for the given data movement policy.
+     */
+    describeOutputs: outputs.GetDataMovementPoliciesDataMovementPolicyDescribeOutput[];
+    /**
+     * Holds the output of `SHOW DATA MOVEMENT POLICIES` for the given data movement policy.
+     */
+    showOutputs: outputs.GetDataMovementPoliciesDataMovementPolicyShowOutput[];
+}
+
+export interface GetDataMovementPoliciesDataMovementPolicyDescribeOutput {
+    alertRules: string[];
+    comment: string;
+    enforceRules: string[];
+}
+
+export interface GetDataMovementPoliciesDataMovementPolicyShowOutput {
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    kind: string;
+    name: string;
+    options: string;
+    owner: string;
+    ownerRoleType: string;
+    schemaName: string;
+}
+
+export interface GetDataMovementPoliciesIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetDataMovementPoliciesLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
+export interface GetDataMovementRulesDataMovementRule {
+    /**
+     * Holds the output of `DESCRIBE DATA MOVEMENT RULE` for the given data movement rule.
+     */
+    describeOutputs: outputs.GetDataMovementRulesDataMovementRuleDescribeOutput[];
+    /**
+     * Holds the output of `SHOW DATA MOVEMENT RULES` for the given data movement rule.
+     */
+    showOutputs: outputs.GetDataMovementRulesDataMovementRuleShowOutput[];
+}
+
+export interface GetDataMovementRulesDataMovementRuleDescribeOutput {
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    maxRowsBody: string;
+    maxRowsSignature: string;
+    name: string;
+    owner: string;
+    schemaName: string;
+    type: string;
+}
+
+export interface GetDataMovementRulesDataMovementRuleShowOutput {
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    name: string;
+    owner: string;
+    ownerRoleType: string;
+    schemaName: string;
+    type: string;
+}
+
+export interface GetDataMovementRulesIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetDataMovementRulesLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
 export interface GetDatabaseRolesDatabaseRole {
     /**
      * Holds the output of SHOW DATABASE ROLES.
@@ -4458,8 +4992,10 @@ export interface GetDatabasesDatabaseParameter {
     logEventLevels: outputs.GetDatabasesDatabaseParameterLogEventLevel[];
     logLevels: outputs.GetDatabasesDatabaseParameterLogLevel[];
     maxDataExtensionTimeInDays: outputs.GetDatabasesDatabaseParameterMaxDataExtensionTimeInDay[];
+    metricLevels: outputs.GetDatabasesDatabaseParameterMetricLevel[];
     quotedIdentifiersIgnoreCases: outputs.GetDatabasesDatabaseParameterQuotedIdentifiersIgnoreCase[];
     replaceInvalidCharacters: outputs.GetDatabasesDatabaseParameterReplaceInvalidCharacter[];
+    serviceCallerTokenValiditySecs: outputs.GetDatabasesDatabaseParameterServiceCallerTokenValiditySec[];
     storageSerializationPolicies: outputs.GetDatabasesDatabaseParameterStorageSerializationPolicy[];
     suspendTaskAfterNumFailures: outputs.GetDatabasesDatabaseParameterSuspendTaskAfterNumFailure[];
     taskAutoRetryAttempts: outputs.GetDatabasesDatabaseParameterTaskAutoRetryAttempt[];
@@ -4549,6 +5085,14 @@ export interface GetDatabasesDatabaseParameterMaxDataExtensionTimeInDay {
     value: string;
 }
 
+export interface GetDatabasesDatabaseParameterMetricLevel {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
 export interface GetDatabasesDatabaseParameterQuotedIdentifiersIgnoreCase {
     default: string;
     description: string;
@@ -4558,6 +5102,14 @@ export interface GetDatabasesDatabaseParameterQuotedIdentifiersIgnoreCase {
 }
 
 export interface GetDatabasesDatabaseParameterReplaceInvalidCharacter {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface GetDatabasesDatabaseParameterServiceCallerTokenValiditySec {
     default: string;
     description: string;
     key: string;
@@ -4639,6 +5191,161 @@ export interface GetDatabasesDatabaseShowOutput {
 }
 
 export interface GetDatabasesLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
+export interface GetDbtProjectsDbtProject {
+    /**
+     * Holds the output of `DESCRIBE DBT PROJECT` for the given dbt project.
+     */
+    describeOutputs: outputs.GetDbtProjectsDbtProjectDescribeOutput[];
+    /**
+     * Holds the output of `SHOW DBT PROJECTS` for the given dbt project.
+     */
+    showOutputs: outputs.GetDbtProjectsDbtProjectShowOutput[];
+}
+
+export interface GetDbtProjectsDbtProjectDescribeOutput {
+    autoCompile: boolean;
+    comment: string;
+    dbtSnowflakeVersion: string;
+    dbtVersion: string;
+    defaultEnvironment: string;
+    defaultTarget: string;
+    defaultVersion: string;
+    defaultVersionAlias: string;
+    defaultVersionLocationUri: string;
+    defaultVersionName: string;
+    defaultVersionSourceLocationUri: string;
+    defaultWriteback: boolean;
+    externalAccessIntegrations: string[];
+    lastDeployedFrom: string;
+    name: string;
+    owner: string;
+}
+
+export interface GetDbtProjectsDbtProjectShowOutput {
+    autoCompile: boolean;
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    dbtSnowflakeVersion: string;
+    dbtVersion: string;
+    defaultEnvironment: string;
+    defaultTarget: string;
+    defaultVersion: string;
+    defaultVersionAlias: string;
+    defaultVersionLocationUri: string;
+    defaultVersionName: string;
+    defaultVersionSourceLocationUri: string;
+    defaultWriteback: boolean;
+    externalAccessIntegrations: string[];
+    lastDeployedFrom: string;
+    name: string;
+    owner: string;
+    schemaName: string;
+    updatedOn: string;
+}
+
+export interface GetDbtProjectsIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetDbtProjectsLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
+export interface GetDcmProjectsDcmProject {
+    /**
+     * Holds the output of `DESCRIBE DCM PROJECT` for the given dcm project.
+     */
+    describeOutputs: outputs.GetDcmProjectsDcmProjectDescribeOutput[];
+    /**
+     * Holds the output of `SHOW PARAMETERS FOR DCM PROJECT` for the given dcm project.
+     */
+    parameters: outputs.GetDcmProjectsDcmProjectParameter[];
+    /**
+     * Holds the output of `SHOW DCM PROJECTS` for the given dcm project.
+     */
+    showOutputs: outputs.GetDcmProjectsDcmProjectShowOutput[];
+}
+
+export interface GetDcmProjectsDcmProjectDescribeOutput {
+    comment: string;
+    createdOn: string;
+    lastExecutedDeploymentAlias: string;
+    lastExecutedDeploymentName: string;
+    lastExecutedDeploymentPath: string;
+    lastExecutedDeploymentTime: string;
+    lastExecutedSourcePath: string;
+    name: string;
+    owner: string;
+}
+
+export interface GetDcmProjectsDcmProjectParameter {
+    logLevels: outputs.GetDcmProjectsDcmProjectParameterLogLevel[];
+}
+
+export interface GetDcmProjectsDcmProjectParameterLogLevel {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface GetDcmProjectsDcmProjectShowOutput {
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    kind: string;
+    lastExecutedDeploymentTime: string;
+    name: string;
+    owner: string;
+    schemaName: string;
+}
+
+export interface GetDcmProjectsIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetDcmProjectsLimit {
     /**
      * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
      */
@@ -4811,11 +5518,11 @@ export interface GetExternalTablesExternalTable {
 
 export interface GetExternalVolumesExternalVolume {
     /**
-     * Holds the output of DESCRIBE EXTERNAL VOLUME.
+     * Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume.
      */
     describeOutputs: outputs.GetExternalVolumesExternalVolumeDescribeOutput[];
     /**
-     * Holds the output of SHOW EXTERNAL VOLUMES.
+     * Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
      */
     showOutputs: outputs.GetExternalVolumesExternalVolumeShowOutput[];
 }
@@ -4874,72 +5581,34 @@ export interface GetExternalVolumesExternalVolumeShowOutput {
 
 export interface GetFailoverGroupsFailoverGroup {
     /**
-     * Account locator in a region.
+     * Holds the output of `SHOW FAILOVER GROUPS` for the given failover group.
      */
+    showOutputs: outputs.GetFailoverGroupsFailoverGroupShowOutput[];
+}
+
+export interface GetFailoverGroupsFailoverGroupShowOutput {
     accountLocator: string;
-    /**
-     * Name of the account.
-     */
     accountName: string;
-    /**
-     * List of accounts enabled for replication and failover.
-     */
-    allowedAccounts: any[];
-    /**
-     * A list of integration types that are enabled for replication.
-     */
-    allowedIntegrationTypes: any[];
-    /**
-     * Comment string.
-     */
+    allowedAccounts: string[];
+    allowedIntegrationTypes: string[];
     comment: string;
-    /**
-     * Date and time failover group was created.
-     */
     createdOn: string;
-    /**
-     * Indicates whether the failover group is the primary group.
-     */
+    errorIntegration: string;
+    isListingAutoFulfillmentGroup: boolean;
+    isOptimizedRefreshEnabled: boolean;
     isPrimary: boolean;
-    /**
-     * Date and time of the next scheduled refresh.
-     */
+    isPrimaryReadOnly: boolean;
+    name: string;
     nextScheduledRefresh: string;
-    /**
-     * List of specified object types enabled for replication and failover.
-     */
-    objectTypes: any[];
-    /**
-     * Name of your Snowflake organization.
-     */
+    objectTypes: string[];
     organizationName: string;
-    /**
-     * Name of the role with the OWNERSHIP privilege on the failover group. NULL if the failover group is in a different region.
-     */
     owner: string;
-    /**
-     * Name of the primary group.
-     */
     primary: string;
-    /**
-     * Region group where the account is located. Note: this column is only visible to organizations that span multiple Region Groups.
-     */
     regionGroup: string;
-    /**
-     * Scheduled interval for refresh; NULL if no replication schedule is set.
-     */
     replicationSchedule: string;
-    /**
-     * Current state of scheduled refresh. Valid values are started or suspended. NULL if no replication schedule is set.
-     */
+    rpoAssurance: boolean;
     secondaryState: string;
-    /**
-     * Snowflake Region where the account is located. A Snowflake Region is a distinct location within a cloud platform region that is isolated from other Snowflake Regions. A Snowflake Region can be either multi-tenant or single-tenant (for a Virtual Private Snowflake account).
-     */
     snowflakeRegion: string;
-    /**
-     * Type of group. Valid value is FAILOVER.
-     */
     type: string;
 }
 
@@ -5576,6 +6245,62 @@ export interface GetImageRepositoriesIn {
     schema?: string;
 }
 
+export interface GetJoinPoliciesIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetJoinPoliciesJoinPolicy {
+    /**
+     * Holds the output of `DESCRIBE JOIN POLICY` for the given join policy.
+     */
+    describeOutputs: outputs.GetJoinPoliciesJoinPolicyDescribeOutput[];
+    /**
+     * Holds the output of `SHOW JOIN POLICIES` for the given join policy.
+     */
+    showOutputs: outputs.GetJoinPoliciesJoinPolicyShowOutput[];
+}
+
+export interface GetJoinPoliciesJoinPolicyDescribeOutput {
+    body: string;
+    name: string;
+    returnType: string;
+    signature: string;
+}
+
+export interface GetJoinPoliciesJoinPolicyShowOutput {
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    kind: string;
+    name: string;
+    options: string;
+    owner: string;
+    ownerRoleType: string;
+    schemaName: string;
+}
+
+export interface GetJoinPoliciesLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
 export interface GetListingsLimit {
     /**
      * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
@@ -5687,6 +6412,84 @@ export interface GetListingsListingShowOutput {
     title: string;
     uniformListingLocator: string;
     updatedOn: string;
+}
+
+export interface GetMaintenancePoliciesIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the specified application.
+     */
+    application?: string;
+    /**
+     * Returns records for the specified application package.
+     */
+    applicationPackage?: string;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetMaintenancePoliciesLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
+export interface GetMaintenancePoliciesMaintenancePolicy {
+    /**
+     * Holds the output of `DESCRIBE MAINTENANCE POLICY` for the given maintenance policy.
+     */
+    describeOutputs: outputs.GetMaintenancePoliciesMaintenancePolicyDescribeOutput[];
+    /**
+     * Holds the output of `SHOW MAINTENANCE POLICIES` for the given maintenance policy.
+     */
+    showOutputs: outputs.GetMaintenancePoliciesMaintenancePolicyShowOutput[];
+}
+
+export interface GetMaintenancePoliciesMaintenancePolicyDescribeOutput {
+    comment: string;
+    createdOn: string;
+    name: string;
+    owner: string;
+    ownerRoleType: string;
+    schedule: string;
+}
+
+export interface GetMaintenancePoliciesMaintenancePolicyShowOutput {
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    kind: string;
+    name: string;
+    options: string;
+    owner: string;
+    ownerRoleType: string;
+    schemaName: string;
+    setOn: string;
+}
+
+export interface GetMaintenancePoliciesOn {
+    /**
+     * Returns the object attached to the account.
+     */
+    account?: boolean;
+    /**
+     * Returns the object attached to the specified application.
+     */
+    application?: string;
 }
 
 export interface GetMaskingPoliciesIn {
@@ -5965,6 +6768,67 @@ export interface GetNotebooksNotebookShowOutput {
     queryWarehouse: string;
     schemaName: string;
     urlId: string;
+}
+
+export interface GetNotificationIntegrationsNotificationIntegration {
+    /**
+     * Holds the output of `DESCRIBE NOTIFICATION INTEGRATION` for the given notification integration. The output is the union of the DESCRIBE properties of all notification integration types, so a property that a type does not have is empty. `notificationProvider` is empty for Google Cloud Pub/Sub integrations, because Snowflake does not return it. The webhook URL and headers can contain secrets, so they are not in the output.
+     */
+    describeOutputs: outputs.GetNotificationIntegrationsNotificationIntegrationDescribeOutput[];
+    /**
+     * Holds the output of `SHOW NOTIFICATION INTEGRATIONS` for the given notification integration.
+     */
+    showOutputs: outputs.GetNotificationIntegrationsNotificationIntegrationShowOutput[];
+}
+
+export interface GetNotificationIntegrationsNotificationIntegrationDescribeOutput {
+    active: string;
+    allowedRecipients: string[];
+    awsSnsExternalId: string;
+    awsSnsIamUserArn: string;
+    awsSnsRoleArn: string;
+    awsSnsTopicArn: string;
+    azureConsentUrl: string;
+    azureEventGridTopicEndpoint: string;
+    azureMultiTenantAppName: string;
+    azureStorageQueuePrimaryUri: string;
+    comment: string;
+    defaultRecipients: string[];
+    defaultSubject: string;
+    direction: string;
+    enabled: boolean;
+    gcpPubsubServiceAccount: string;
+    gcpPubsubSubscriptionName: string;
+    gcpPubsubTopicName: string;
+    id: string;
+    notificationProvider: string;
+    queues: outputs.GetNotificationIntegrationsNotificationIntegrationDescribeOutputQueue[];
+    usePrivatelinkEndpoint: boolean;
+    webhookBodyTemplate: string;
+    webhookSecret: string;
+}
+
+export interface GetNotificationIntegrationsNotificationIntegrationDescribeOutputQueue {
+    awsSnsTopicArn: string;
+    azureConsentUrl: string;
+    azureMultiTenantAppName: string;
+    azureStorageQueuePrimaryUri: string;
+    azureTenantId: string;
+    gcpPubsubServiceAccount: string;
+    gcpPubsubSubscriptionName: string;
+    name: string;
+    notificationProvider: string;
+    usePrivatelinkEndpoint: boolean;
+}
+
+export interface GetNotificationIntegrationsNotificationIntegrationShowOutput {
+    category: string;
+    comment: string;
+    createdOn: string;
+    direction: string;
+    enabled: boolean;
+    name: string;
+    type: string;
 }
 
 export interface GetOpenflowConnectorDefinitionsLimit {
@@ -6355,15 +7219,15 @@ export interface GetPipesIn {
 
 export interface GetPipesPipe {
     /**
-     * Holds the output of DESCRIBE PIPE.
+     * Holds the output of `DESCRIBE PIPE` for the given pipe.
      */
     describeOutputs: outputs.GetPipesPipeDescribeOutput[];
     /**
-     * Holds the output of SHOW PARAMETERS FOR PIPE.
+     * Holds the output of `SHOW PARAMETERS FOR PIPE` for the given pipe.
      */
     parameters: outputs.GetPipesPipeParameter[];
     /**
-     * Holds the output of SHOW PIPES.
+     * Holds the output of `SHOW PIPES` for the given pipe.
      */
     showOutputs: outputs.GetPipesPipeShowOutput[];
 }
@@ -6475,6 +7339,70 @@ export interface GetPostgresMirrorsPostgresMirrorShowOutput {
     targetDatabase: string;
 }
 
+export interface GetPrivacyPoliciesIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the specified application.
+     */
+    application?: string;
+    /**
+     * Returns records for the specified application package.
+     */
+    applicationPackage?: string;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetPrivacyPoliciesLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
+export interface GetPrivacyPoliciesPrivacyPolicy {
+    /**
+     * Holds the output of `DESCRIBE PRIVACY POLICY` for the given privacy policy.
+     */
+    describeOutputs: outputs.GetPrivacyPoliciesPrivacyPolicyDescribeOutput[];
+    /**
+     * Holds the output of `SHOW PRIVACY POLICIES` for the given privacy policy.
+     */
+    showOutputs: outputs.GetPrivacyPoliciesPrivacyPolicyShowOutput[];
+}
+
+export interface GetPrivacyPoliciesPrivacyPolicyDescribeOutput {
+    body: string;
+    name: string;
+    returnType: string;
+    signature: string;
+}
+
+export interface GetPrivacyPoliciesPrivacyPolicyShowOutput {
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    kind: string;
+    name: string;
+    options: string;
+    owner: string;
+    ownerRoleType: string;
+    schemaName: string;
+}
+
 export interface GetProceduresProcedure {
     argumentTypes: string[];
     comment: string;
@@ -6512,11 +7440,11 @@ export interface GetProjectionPoliciesLimit {
 
 export interface GetProjectionPoliciesProjectionPolicy {
     /**
-     * Holds the output of DESCRIBE PROJECTION POLICY.
+     * Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
      */
     describeOutputs: outputs.GetProjectionPoliciesProjectionPolicyDescribeOutput[];
     /**
-     * Holds the output of SHOW PROJECTION POLICIES.
+     * Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
      */
     showOutputs: outputs.GetProjectionPoliciesProjectionPolicyShowOutput[];
 }
@@ -6542,7 +7470,7 @@ export interface GetProjectionPoliciesProjectionPolicyShowOutput {
 
 export interface GetReplicationGroupsReplicationGroup {
     /**
-     * Holds the output of SHOW REPLICATION GROUPS.
+     * Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
      */
     showOutputs: outputs.GetReplicationGroupsReplicationGroupShowOutput[];
 }
@@ -6553,14 +7481,15 @@ export interface GetReplicationGroupsReplicationGroupShowOutput {
     allowedAccounts: string[];
     comment: string;
     createdOn: string;
+    errorIntegration: string;
     isListingAutoFulfillmentGroup: boolean;
     isPrimary: boolean;
+    isPrimaryReadOnly: boolean;
     name: string;
     nextScheduledRefresh: string;
     organizationName: string;
     owner: string;
     primary: string;
-    readOnly: boolean;
     regionGroup: string;
     replicationSchedule: string;
     secondaryState: string;
@@ -6674,7 +7603,7 @@ export interface GetSchemasIn {
      */
     applicationPackage?: string;
     /**
-     * Returns records for the current database in use or for a specified database (db_name).
+     * Returns records for the current database in use or for a specified database.
      */
     database?: string;
 }
@@ -6692,15 +7621,15 @@ export interface GetSchemasLimit {
 
 export interface GetSchemasSchema {
     /**
-     * Holds the output of DESCRIBE SCHEMA.
+     * Holds the output of `DESCRIBE SCHEMA` for the given schema.
      */
     describeOutputs: outputs.GetSchemasSchemaDescribeOutput[];
     /**
-     * Holds the output of SHOW PARAMETERS FOR SCHEMA.
+     * Holds the output of `SHOW PARAMETERS FOR SCHEMA` for the given schema.
      */
     parameters: outputs.GetSchemasSchemaParameter[];
     /**
-     * Holds the output of SHOW SCHEMAS.
+     * Holds the output of `SHOW SCHEMAS` for the given schema.
      */
     showOutputs: outputs.GetSchemasSchemaShowOutput[];
 }
@@ -7664,11 +8593,11 @@ export interface GetSharesLimit {
 
 export interface GetSharesShare {
     /**
-     * Holds the output of DESCRIBE SHARE: a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. A share that cannot be described (for example because of missing privileges) is reported with a warning and has an empty output.
+     * Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. A share that cannot be described (for example because of missing privileges) is reported with a warning and has an empty output.
      */
     describeOutputs: outputs.GetSharesShareDescribeOutput[];
     /**
-     * Holds the output of SHOW SHARES. SHOW SHARES lists at most three accounts of an outbound share, so for a share with more accounts the full list of `to` is read from `SNOWFLAKE.ACCOUNT_USAGE.SHARES` (it needs `SELECT` on that view and a warehouse in the connection, and the view can be up to 3 hours behind). If that fails, a warning is reported and `to` holds the accounts listed by SHOW SHARES. `toTotal` is the number of accounts reported by SHOW SHARES.
+     * Holds the output of `SHOW SHARES` for the given share. SHOW SHARES lists at most three accounts of an outbound share, so for a share with more accounts the full list of `to` is read from `SNOWFLAKE.ACCOUNT_USAGE.SHARES` (it needs `SELECT` on that view and a warehouse in the connection, and the view can be up to 3 hours behind). If that fails, a warning is reported and `to` holds the accounts listed by SHOW SHARES. `toTotal` is the number of accounts reported by SHOW SHARES.
      */
     showOutputs: outputs.GetSharesShareShowOutput[];
 }
@@ -8101,6 +9030,14 @@ export interface GetStreamsStreamShowOutput {
     type: string;
 }
 
+export interface GetSystemGetSnowflakeEgressIpRangesIpRange {
+    effective: string;
+    expires: string;
+    ipv4Prefix: string;
+    published: string;
+    usages: string[];
+}
+
 export interface GetTablesIn {
     /**
      * Returns records for the entire account.
@@ -8137,11 +9074,15 @@ export interface GetTablesLimit {
 
 export interface GetTablesTable {
     /**
-     * Holds the output of DESCRIBE TABLES.
+     * Holds the output of `DESCRIBE TABLE` for the given table. The statement is DESCRIBE TABLE ... TYPE = COLUMNS. It is empty for a dropped table that `history` returns.
      */
     describeOutputs: outputs.GetTablesTableDescribeOutput[];
     /**
-     * Holds the output of SHOW TABLES.
+     * Holds the output of `SHOW PARAMETERS FOR TABLE` for the given table. It is empty for a dropped table that `history` returns.
+     */
+    parameters: outputs.GetTablesTableParameter[];
+    /**
+     * Holds the output of `SHOW TABLES` for the given table.
      */
     showOutputs: outputs.GetTablesTableShowOutput[];
 }
@@ -8162,6 +9103,108 @@ export interface GetTablesTableDescribeOutput {
     type: string;
 }
 
+export interface GetTablesTableParameter {
+    catalogs: outputs.GetTablesTableParameterCatalog[];
+    dataRetentionTimeInDays: outputs.GetTablesTableParameterDataRetentionTimeInDay[];
+    defaultDdlCollations: outputs.GetTablesTableParameterDefaultDdlCollation[];
+    enableConsoleOutputs: outputs.GetTablesTableParameterEnableConsoleOutput[];
+    externalVolumes: outputs.GetTablesTableParameterExternalVolume[];
+    logEventLevels: outputs.GetTablesTableParameterLogEventLevel[];
+    logLevels: outputs.GetTablesTableParameterLogLevel[];
+    maxDataExtensionTimeInDays: outputs.GetTablesTableParameterMaxDataExtensionTimeInDay[];
+    quotedIdentifiersIgnoreCases: outputs.GetTablesTableParameterQuotedIdentifiersIgnoreCase[];
+    replaceInvalidCharacters: outputs.GetTablesTableParameterReplaceInvalidCharacter[];
+    storageSerializationPolicies: outputs.GetTablesTableParameterStorageSerializationPolicy[];
+}
+
+export interface GetTablesTableParameterCatalog {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface GetTablesTableParameterDataRetentionTimeInDay {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface GetTablesTableParameterDefaultDdlCollation {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface GetTablesTableParameterEnableConsoleOutput {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface GetTablesTableParameterExternalVolume {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface GetTablesTableParameterLogEventLevel {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface GetTablesTableParameterLogLevel {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface GetTablesTableParameterMaxDataExtensionTimeInDay {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface GetTablesTableParameterQuotedIdentifiersIgnoreCase {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface GetTablesTableParameterReplaceInvalidCharacter {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface GetTablesTableParameterStorageSerializationPolicy {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
 export interface GetTablesTableShowOutput {
     automaticClustering: boolean;
     budget: string;
@@ -8173,14 +9216,20 @@ export interface GetTablesTableShowOutput {
     databaseName: string;
     droppedOn: string;
     enableSchemaEvolution: boolean;
+    errorLogging: boolean;
     isDynamic: boolean;
     isEvent: boolean;
     isExternal: boolean;
+    isHybrid: boolean;
+    isIceberg: boolean;
+    isImmutable: boolean;
+    isInteractive: boolean;
     kind: string;
     name: string;
     owner: string;
     ownerRoleType: string;
     retentionTime: number;
+    rowTimestamp: boolean;
     rows: number;
     schemaName: string;
     searchOptimization: boolean;
@@ -9667,15 +10716,15 @@ export interface GetViewsViewShowOutput {
 
 export interface GetWarehousesWarehouse {
     /**
-     * Holds the output of DESCRIBE WAREHOUSE.
+     * Holds the output of `DESCRIBE WAREHOUSE` for the given warehouse.
      */
     describeOutputs: outputs.GetWarehousesWarehouseDescribeOutput[];
     /**
-     * Holds the output of SHOW PARAMETERS FOR WAREHOUSE.
+     * Holds the output of `SHOW PARAMETERS FOR WAREHOUSE` for the given warehouse.
      */
     parameters: outputs.GetWarehousesWarehouseParameter[];
     /**
-     * Holds the output of SHOW WAREHOUSES.
+     * Holds the output of `SHOW WAREHOUSES` for the given warehouse.
      */
     showOutputs: outputs.GetWarehousesWarehouseShowOutput[];
 }
@@ -9839,7 +10888,7 @@ export interface GrantOwnershipOnFuture {
 
 export interface GrantPrivilegesToAccountRoleOnAccountObject {
     /**
-     * Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+     * Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
      */
     inherited?: outputs.GrantPrivilegesToAccountRoleOnAccountObjectInherited;
     /**
@@ -9869,7 +10918,7 @@ export interface GrantPrivilegesToAccountRoleOnSchema {
      */
     futureSchemasInDatabase?: string;
     /**
-     * Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+     * Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
      */
     inherited?: outputs.GrantPrivilegesToAccountRoleOnSchemaInherited;
     /**
@@ -9899,7 +10948,7 @@ export interface GrantPrivilegesToAccountRoleOnSchemaObject {
      */
     future?: outputs.GrantPrivilegesToAccountRoleOnSchemaObjectFuture;
     /**
-     * Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+     * Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
      */
     inherited?: outputs.GrantPrivilegesToAccountRoleOnSchemaObjectInherited;
     /**
@@ -9959,7 +11008,7 @@ export interface GrantPrivilegesToDatabaseRoleOnSchema {
      */
     futureSchemasInDatabase?: string;
     /**
-     * Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+     * Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
      */
     inherited?: string;
     /**
@@ -9978,7 +11027,7 @@ export interface GrantPrivilegesToDatabaseRoleOnSchemaObject {
      */
     future?: outputs.GrantPrivilegesToDatabaseRoleOnSchemaObjectFuture;
     /**
-     * Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+     * Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
      */
     inherited?: outputs.GrantPrivilegesToDatabaseRoleOnSchemaObjectInherited;
     /**
@@ -11130,6 +12179,25 @@ export interface JobServiceShowOutput {
     updatedOn: string;
 }
 
+export interface JoinPolicyDescribeOutput {
+    body: string;
+    name: string;
+    returnType: string;
+    signature: string;
+}
+
+export interface JoinPolicyShowOutput {
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    kind: string;
+    name: string;
+    options: string;
+    owner: string;
+    ownerRoleType: string;
+    schemaName: string;
+}
+
 export interface LegacyServiceUserDefaultWorkloadIdentity {
     /**
      * AWS workload identity configuration.
@@ -11899,13 +12967,35 @@ export interface ListingShowOutput {
     updatedOn: string;
 }
 
+export interface MaintenancePolicyDescribeOutput {
+    comment: string;
+    createdOn: string;
+    name: string;
+    owner: string;
+    ownerRoleType: string;
+    schedule: string;
+}
+
+export interface MaintenancePolicyShowOutput {
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    kind: string;
+    name: string;
+    options: string;
+    owner: string;
+    ownerRoleType: string;
+    schemaName: string;
+    setOn: string;
+}
+
 export interface MaskingPolicyArgument {
     /**
      * The argument name
      */
     name: string;
     /**
-     * The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+     * The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
      */
     type: string;
 }
@@ -12068,6 +13158,216 @@ export interface NotebookShowOutput {
     queryWarehouse: string;
     schemaName: string;
     urlId: string;
+}
+
+export interface NotificationIntegrationEmailDescribeOutput {
+    allowedRecipients: string[];
+    comment: string;
+    defaultRecipients: string[];
+    defaultSubject: string;
+    direction: string;
+    enabled: boolean;
+    id: string;
+}
+
+export interface NotificationIntegrationEmailShowOutput {
+    category: string;
+    comment: string;
+    createdOn: string;
+    direction: string;
+    enabled: boolean;
+    name: string;
+    type: string;
+}
+
+export interface NotificationIntegrationInboundAzureStorageQueueDescribeOutput {
+    azureConsentUrl: string;
+    azureMultiTenantAppName: string;
+    azureStorageQueuePrimaryUri: string;
+    comment: string;
+    direction: string;
+    enabled: boolean;
+    id: string;
+    notificationProvider: string;
+    usePrivatelinkEndpoint: boolean;
+}
+
+export interface NotificationIntegrationInboundAzureStorageQueueShowOutput {
+    category: string;
+    comment: string;
+    createdOn: string;
+    direction: string;
+    enabled: boolean;
+    name: string;
+    type: string;
+}
+
+export interface NotificationIntegrationInboundGcpPubsubDescribeOutput {
+    comment: string;
+    direction: string;
+    enabled: boolean;
+    gcpPubsubServiceAccount: string;
+    gcpPubsubSubscriptionName: string;
+    id: string;
+    notificationProvider: string;
+}
+
+export interface NotificationIntegrationInboundGcpPubsubShowOutput {
+    category: string;
+    comment: string;
+    createdOn: string;
+    direction: string;
+    enabled: boolean;
+    name: string;
+    type: string;
+}
+
+export interface NotificationIntegrationInboundMultiQueueDescribeOutput {
+    active: string;
+    comment: string;
+    direction: string;
+    enabled: boolean;
+    id: string;
+    queues: outputs.NotificationIntegrationInboundMultiQueueDescribeOutputQueue[];
+}
+
+export interface NotificationIntegrationInboundMultiQueueDescribeOutputQueue {
+    awsSnsTopicArn: string;
+    azureConsentUrl: string;
+    azureMultiTenantAppName: string;
+    azureStorageQueuePrimaryUri: string;
+    azureTenantId: string;
+    gcpPubsubServiceAccount: string;
+    gcpPubsubSubscriptionName: string;
+    name: string;
+    notificationProvider: string;
+    usePrivatelinkEndpoint: boolean;
+}
+
+export interface NotificationIntegrationInboundMultiQueueQueue {
+    /**
+     * Specifies the ARN of the Amazon SNS topic that receives the S3 event notifications.
+     */
+    awsSnsTopicArn?: string;
+    /**
+     * Specifies the URL of the Azure Queue Storage queue.
+     */
+    azureStorageQueuePrimaryUri?: string;
+    /**
+     * Specifies the ID of the Microsoft Entra ID tenant.
+     */
+    azureTenantId?: string;
+    /**
+     * Specifies the ID of the Pub/Sub subscription.
+     */
+    gcpPubsubSubscriptionName?: string;
+    /**
+     * Specifies the name of the queue. `active` refers to it.
+     */
+    name: string;
+}
+
+export interface NotificationIntegrationInboundMultiQueueShowOutput {
+    category: string;
+    comment: string;
+    createdOn: string;
+    direction: string;
+    enabled: boolean;
+    name: string;
+    type: string;
+}
+
+export interface NotificationIntegrationOutboundAwsSnsDescribeOutput {
+    awsSnsExternalId: string;
+    awsSnsIamUserArn: string;
+    awsSnsRoleArn: string;
+    awsSnsTopicArn: string;
+    comment: string;
+    direction: string;
+    enabled: boolean;
+    id: string;
+    notificationProvider: string;
+}
+
+export interface NotificationIntegrationOutboundAwsSnsShowOutput {
+    category: string;
+    comment: string;
+    createdOn: string;
+    direction: string;
+    enabled: boolean;
+    name: string;
+    type: string;
+}
+
+export interface NotificationIntegrationOutboundAzureEventGridDescribeOutput {
+    azureConsentUrl: string;
+    azureEventGridTopicEndpoint: string;
+    azureMultiTenantAppName: string;
+    comment: string;
+    direction: string;
+    enabled: boolean;
+    id: string;
+    notificationProvider: string;
+}
+
+export interface NotificationIntegrationOutboundAzureEventGridShowOutput {
+    category: string;
+    comment: string;
+    createdOn: string;
+    direction: string;
+    enabled: boolean;
+    name: string;
+    type: string;
+}
+
+export interface NotificationIntegrationOutboundGcpPubsubDescribeOutput {
+    comment: string;
+    direction: string;
+    enabled: boolean;
+    gcpPubsubServiceAccount: string;
+    gcpPubsubTopicName: string;
+    id: string;
+    notificationProvider: string;
+}
+
+export interface NotificationIntegrationOutboundGcpPubsubShowOutput {
+    category: string;
+    comment: string;
+    createdOn: string;
+    direction: string;
+    enabled: boolean;
+    name: string;
+    type: string;
+}
+
+export interface NotificationIntegrationWebhookDescribeOutput {
+    comment: string;
+    direction: string;
+    enabled: boolean;
+    id: string;
+    webhookBodyTemplate: string;
+    webhookSecret: string;
+}
+
+export interface NotificationIntegrationWebhookShowOutput {
+    category: string;
+    comment: string;
+    createdOn: string;
+    direction: string;
+    enabled: boolean;
+    name: string;
+    type: string;
+}
+
+export interface NotificationIntegrationWebhookWebhookHeader {
+    /**
+     * Specifies the name of the header.
+     */
+    header: string;
+    /**
+     * Specifies the value of the header.
+     */
+    value: string;
 }
 
 export interface OauthIntegrationForCustomClientsDescribeOutput {
@@ -12790,6 +14090,25 @@ export interface PrimaryConnectionShowOutput {
     snowflakeRegion: string;
 }
 
+export interface PrivacyPolicyDescribeOutput {
+    body: string;
+    name: string;
+    returnType: string;
+    signature: string;
+}
+
+export interface PrivacyPolicyShowOutput {
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    kind: string;
+    name: string;
+    options: string;
+    owner: string;
+    ownerRoleType: string;
+    schemaName: string;
+}
+
 export interface ProcedureJavaArgument {
     /**
      * The argument type.
@@ -13313,14 +14632,15 @@ export interface ReplicationGroupSecondaryShowOutput {
     allowedAccounts: string[];
     comment: string;
     createdOn: string;
+    errorIntegration: string;
     isListingAutoFulfillmentGroup: boolean;
     isPrimary: boolean;
+    isPrimaryReadOnly: boolean;
     name: string;
     nextScheduledRefresh: string;
     organizationName: string;
     owner: string;
     primary: string;
-    readOnly: boolean;
     regionGroup: string;
     replicationSchedule: string;
     secondaryState: string;
@@ -13334,14 +14654,15 @@ export interface ReplicationGroupShowOutput {
     allowedAccounts: string[];
     comment: string;
     createdOn: string;
+    errorIntegration: string;
     isListingAutoFulfillmentGroup: boolean;
     isPrimary: boolean;
+    isPrimaryReadOnly: boolean;
     name: string;
     nextScheduledRefresh: string;
     organizationName: string;
     owner: string;
     primary: string;
-    readOnly: boolean;
     regionGroup: string;
     replicationSchedule: string;
     secondaryState: string;
@@ -13371,7 +14692,7 @@ export interface RowAccessPolicyArgument {
      */
     name: string;
     /**
-     * The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+     * The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
      */
     type: string;
 }
@@ -17838,7 +19159,22 @@ export interface StreamlitShowOutput {
     urlId: string;
 }
 
+export interface TableAggregationPolicy {
+    /**
+     * Defines which columns uniquely identify an entity within the table.
+     */
+    entityKeys?: string[];
+    /**
+     * Aggregation policy name.
+     */
+    policyName: string;
+}
+
 export interface TableColumn {
+    /**
+     * Makes the column a [virtual column](https://docs.snowflake.com/en/sql-reference/virtual-columns) computed from this SQL expression, sent as `AS (<expression>)`. The expression can use literals, operators, deterministic system-defined functions, and virtual columns defined earlier in the table. The column `type` must be compatible with the type of the expression. A virtual column cannot have `default` or `identity`. Differences in letter case, whitespace, double quotes, and outer parentheses do not plan a change, because Snowflake reports the expression in a normalized form. Changing the expression drops the column and adds it again at the end of the table.
+     */
+    as?: string;
     /**
      * (Default: ``) Column collation, e.g. utf8
      */
@@ -17856,21 +19192,21 @@ export interface TableColumn {
      */
     identity?: outputs.TableColumnIdentity;
     /**
-     * (Default: ``) Masking policy to apply on column. It has to be a fully qualified name.
+     * Specifies the masking policy to set on a column. For more information about this resource, see docs.
      */
-    maskingPolicy?: string;
+    maskingPolicy?: outputs.TableColumnMaskingPolicy;
     /**
-     * Column name
+     * Column name. The provider always double-quotes it, so the name is case-sensitive: `id` and `ID` are different columns. Use uppercase to get the same column as an unquoted identifier in SQL.
      */
     name: string;
     /**
-     * (Default: `true`) Whether this column can contain null values. **Note**: Depending on your Snowflake version, the default value will not suffice if this column is used in a primary key constraint.
+     * Whether to restrict the column to NOT NULL values. When it is not set or `false`, the column allows null values, and an external change of the NOT NULL constraint is planned as a change. **Note**: A column used in a primary key constraint is NOT NULL in Snowflake, so set it to `true` for such a column.
      */
-    nullable?: boolean;
+    notNull?: boolean;
     /**
-     * Record of schema evolution.
+     * Specifies the projection policy to set on a column.
      */
-    schemaEvolutionRecord: string;
+    projectionPolicy?: outputs.TableColumnProjectionPolicy;
     /**
      * Column type, e.g. VARIANT. For a full list of column types, see [Summary of Data Types](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
      */
@@ -17879,20 +19215,16 @@ export interface TableColumn {
 
 export interface TableColumnDefault {
     /**
-     * The default constant value for the column
+     * The default value as a SQL expression, sent unchanged as `DEFAULT <expression>`. Quote string literals, for example `'pending'`. An empty string (`""`) is an empty string default: it is sent as `''`, and Snowflake returns it as `''`, so `""` and `"''"` show no difference. Use `<sequence>.NEXTVAL` for a sequence, for example `"${snowflake_sequence.example.fully_qualified_name}.NEXTVAL"`.
      */
-    constant?: string;
-    /**
-     * The default expression value for the column
-     */
-    expression?: string;
-    /**
-     * The default sequence to use for the column
-     */
-    sequence?: string;
+    expression: string;
 }
 
 export interface TableColumnIdentity {
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the identity values are generated in increasing order (`ORDER`) or with no order guarantee (`NOORDER`). When not set, Snowflake applies the [NOORDER*SEQUENCE*AS_DEFAULT](https://docs.snowflake.com/en/sql-reference/parameters#noorder-sequence-as-default) parameter. Changing it on an existing column is not applied, the same as `startNum` and `stepNum`. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+     */
+    order?: string;
     /**
      * (Default: `1`) The number to start incrementing at.
      */
@@ -17901,6 +19233,24 @@ export interface TableColumnIdentity {
      * (Default: `1`) Step size to increment by.
      */
     stepNum?: number;
+}
+
+export interface TableColumnMaskingPolicy {
+    /**
+     * Masking policy name. For more information about this resource, see docs.
+     */
+    policyName: string;
+    /**
+     * Specifies the arguments to pass into the conditional masking policy SQL expression, in order. The first column in the list specifies the column for the policy conditions to mask or tokenize the data and must match the column to which the masking policy is set. The additional columns specify the columns to evaluate to determine whether to mask or tokenize the data in each row of the query result when a query is made on the first column. If the USING clause is omitted, Snowflake treats the conditional masking policy as a normal masking policy.
+     */
+    usings?: string[];
+}
+
+export interface TableColumnProjectionPolicy {
+    /**
+     * Projection policy name.
+     */
+    policyName: string;
 }
 
 export interface TableConstraintForeignKeyProperties {
@@ -17933,34 +19283,241 @@ export interface TableConstraintForeignKeyPropertiesReferences {
     tableId: string;
 }
 
-export interface TablePrimaryKey {
-    /**
-     * Columns to use in primary key
-     */
-    keys: string[];
-    /**
-     * Name of constraint
-     */
-    name?: string;
+export interface TableDescribeOutput {
+    check: string;
+    collation: string;
+    comment: string;
+    default: string;
+    expression: string;
+    isNullable: boolean;
+    isPrimary: boolean;
+    isUnique: boolean;
+    kind: string;
+    name: string;
+    policyName: string;
+    schemaEvolutionRecord: string;
+    type: string;
 }
 
-export interface TableTag {
+export interface TableForeignKeyConstraint {
     /**
-     * Name of the database that the tag was created in.
+     * The local column(s) the foreign key is defined on.
      */
-    database?: string;
+    columns: string[];
     /**
-     * Tag name, e.g. department.
+     * Constraint comment.
      */
-    name: string;
+    comment?: string;
     /**
-     * Name of the schema that the tag was created in.
+     * Name of the constraint.
      */
-    schema?: string;
+    name?: string;
     /**
-     * Tag value, e.g. marketing_info.
+     * The column(s) in the referenced table that the foreign key references.
      */
+    refColumns: string[];
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Whether the optimizer relies on the constraint (`RELY`) or not (`NORELY`) during query rewrite. Set it to `true` only if the data complies with the constraint. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+     */
+    rely?: string;
+    /**
+     * The table that the foreign key references.
+     */
+    tableName: string;
+}
+
+export interface TableJoinPolicy {
+    /**
+     * Defines which columns can be used as join keys on the table.
+     */
+    allowedJoinKeys?: string[];
+    /**
+     * Join policy name.
+     */
+    policyName: string;
+}
+
+export interface TableParameter {
+    catalogs: outputs.TableParameterCatalog[];
+    dataRetentionTimeInDays: outputs.TableParameterDataRetentionTimeInDay[];
+    defaultDdlCollations: outputs.TableParameterDefaultDdlCollation[];
+    enableConsoleOutputs: outputs.TableParameterEnableConsoleOutput[];
+    externalVolumes: outputs.TableParameterExternalVolume[];
+    logEventLevels: outputs.TableParameterLogEventLevel[];
+    logLevels: outputs.TableParameterLogLevel[];
+    maxDataExtensionTimeInDays: outputs.TableParameterMaxDataExtensionTimeInDay[];
+    quotedIdentifiersIgnoreCases: outputs.TableParameterQuotedIdentifiersIgnoreCase[];
+    replaceInvalidCharacters: outputs.TableParameterReplaceInvalidCharacter[];
+    storageSerializationPolicies: outputs.TableParameterStorageSerializationPolicy[];
+}
+
+export interface TableParameterCatalog {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
     value: string;
+}
+
+export interface TableParameterDataRetentionTimeInDay {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface TableParameterDefaultDdlCollation {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface TableParameterEnableConsoleOutput {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface TableParameterExternalVolume {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface TableParameterLogEventLevel {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface TableParameterLogLevel {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface TableParameterMaxDataExtensionTimeInDay {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface TableParameterQuotedIdentifiersIgnoreCase {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface TableParameterReplaceInvalidCharacter {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface TableParameterStorageSerializationPolicy {
+    default: string;
+    description: string;
+    key: string;
+    level: string;
+    value: string;
+}
+
+export interface TablePrimaryKeyConstraint {
+    /**
+     * The column(s) the constraint applies to.
+     */
+    columns: string[];
+    /**
+     * Constraint comment.
+     */
+    comment?: string;
+    /**
+     * Name of the constraint.
+     */
+    name?: string;
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Whether the optimizer relies on the constraint (`RELY`) or not (`NORELY`) during query rewrite. Set it to `true` only if the data complies with the constraint. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+     */
+    rely?: string;
+}
+
+export interface TableRowAccessPolicy {
+    /**
+     * Defines which columns are affected by the policy.
+     */
+    ons: string[];
+    /**
+     * Row access policy name. For more information about this resource, see docs.
+     */
+    policyName: string;
+}
+
+export interface TableShowOutput {
+    automaticClustering: boolean;
+    budget: string;
+    bytes: number;
+    changeTracking: boolean;
+    clusterBy: string;
+    comment: string;
+    createdOn: string;
+    databaseName: string;
+    droppedOn: string;
+    enableSchemaEvolution: boolean;
+    errorLogging: boolean;
+    isDynamic: boolean;
+    isEvent: boolean;
+    isExternal: boolean;
+    isHybrid: boolean;
+    isIceberg: boolean;
+    isImmutable: boolean;
+    isInteractive: boolean;
+    kind: string;
+    name: string;
+    owner: string;
+    ownerRoleType: string;
+    retentionTime: number;
+    rowTimestamp: boolean;
+    rows: number;
+    schemaName: string;
+    searchOptimization: boolean;
+    searchOptimizationBytes: number;
+    searchOptimizationProgress: string;
+}
+
+export interface TableUniqueConstraint {
+    /**
+     * The column(s) the constraint applies to.
+     */
+    columns: string[];
+    /**
+     * Constraint comment.
+     */
+    comment?: string;
+    /**
+     * Name of the constraint.
+     */
+    name?: string;
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Whether the optimizer relies on the constraint (`RELY`) or not (`NORELY`) during query rewrite. Set it to `true` only if the data complies with the constraint. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+     */
+    rely?: string;
 }
 
 export interface TagOnConflict {

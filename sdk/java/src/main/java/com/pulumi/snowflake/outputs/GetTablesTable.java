@@ -6,6 +6,7 @@ package com.pulumi.snowflake.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.snowflake.outputs.GetTablesTableDescribeOutput;
+import com.pulumi.snowflake.outputs.GetTablesTableParameter;
 import com.pulumi.snowflake.outputs.GetTablesTableShowOutput;
 import java.util.List;
 import java.util.Objects;
@@ -13,26 +14,38 @@ import java.util.Objects;
 @CustomType
 public final class GetTablesTable {
     /**
-     * @return Holds the output of DESCRIBE TABLES.
+     * @return Holds the output of `DESCRIBE TABLE` for the given table. The statement is DESCRIBE TABLE ... TYPE = COLUMNS. It is empty for a dropped table that `history` returns.
      * 
      */
     private List<GetTablesTableDescribeOutput> describeOutputs;
     /**
-     * @return Holds the output of SHOW TABLES.
+     * @return Holds the output of `SHOW PARAMETERS FOR TABLE` for the given table. It is empty for a dropped table that `history` returns.
+     * 
+     */
+    private List<GetTablesTableParameter> parameters;
+    /**
+     * @return Holds the output of `SHOW TABLES` for the given table.
      * 
      */
     private List<GetTablesTableShowOutput> showOutputs;
 
     private GetTablesTable() {}
     /**
-     * @return Holds the output of DESCRIBE TABLES.
+     * @return Holds the output of `DESCRIBE TABLE` for the given table. The statement is DESCRIBE TABLE ... TYPE = COLUMNS. It is empty for a dropped table that `history` returns.
      * 
      */
     public List<GetTablesTableDescribeOutput> describeOutputs() {
         return this.describeOutputs;
     }
     /**
-     * @return Holds the output of SHOW TABLES.
+     * @return Holds the output of `SHOW PARAMETERS FOR TABLE` for the given table. It is empty for a dropped table that `history` returns.
+     * 
+     */
+    public List<GetTablesTableParameter> parameters() {
+        return this.parameters;
+    }
+    /**
+     * @return Holds the output of `SHOW TABLES` for the given table.
      * 
      */
     public List<GetTablesTableShowOutput> showOutputs() {
@@ -49,11 +62,13 @@ public final class GetTablesTable {
     @CustomType.Builder
     public static final class Builder {
         private List<GetTablesTableDescribeOutput> describeOutputs;
+        private List<GetTablesTableParameter> parameters;
         private List<GetTablesTableShowOutput> showOutputs;
         public Builder() {}
         public Builder(GetTablesTable defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.describeOutputs = defaults.describeOutputs;
+    	      this.parameters = defaults.parameters;
     	      this.showOutputs = defaults.showOutputs;
         }
 
@@ -69,6 +84,17 @@ public final class GetTablesTable {
             return describeOutputs(List.of(describeOutputs));
         }
         @CustomType.Setter
+        public Builder parameters(List<GetTablesTableParameter> parameters) {
+            if (parameters == null) {
+              throw new MissingRequiredPropertyException("GetTablesTable", "parameters");
+            }
+            this.parameters = parameters;
+            return this;
+        }
+        public Builder parameters(GetTablesTableParameter... parameters) {
+            return parameters(List.of(parameters));
+        }
+        @CustomType.Setter
         public Builder showOutputs(List<GetTablesTableShowOutput> showOutputs) {
             if (showOutputs == null) {
               throw new MissingRequiredPropertyException("GetTablesTable", "showOutputs");
@@ -82,6 +108,7 @@ public final class GetTablesTable {
         public GetTablesTable build() {
             final var _resultValue = new GetTablesTable();
             _resultValue.describeOutputs = describeOutputs;
+            _resultValue.parameters = parameters;
             _resultValue.showOutputs = showOutputs;
             return _resultValue;
         }

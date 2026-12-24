@@ -94,6 +94,12 @@ namespace Pulumi.Snowflake
         public Output<string> LogLevel { get; private set; } = null!;
 
         /// <summary>
+        /// Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
+        /// </summary>
+        [Output("metricLevel")]
+        public Output<string> MetricLevel { get; private set; } = null!;
+
+        /// <summary>
         /// Specifies the identifier for the database; must be unique for your account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         /// </summary>
         [Output("name")]
@@ -110,6 +116,12 @@ namespace Pulumi.Snowflake
         /// </summary>
         [Output("replaceInvalidCharacters")]
         public Output<bool> ReplaceInvalidCharacters { get; private set; } = null!;
+
+        /// <summary>
+        /// Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+        /// </summary>
+        [Output("serviceCallerTokenValiditySecs")]
+        public Output<int> ServiceCallerTokenValiditySecs { get; private set; } = null!;
 
         /// <summary>
         /// The storage serialization policy for Iceberg tables that use Snowflake as the catalog. COMPATIBLE: Snowflake performs encoding and compression of data files that ensures interoperability with third-party compute engines. OPTIMIZED: Snowflake performs encoding and compression of data files that ensures the best table performance within Snowflake. Valid values are (case-insensitive): `COMPATIBLE` | `OPTIMIZED`. For more information, check [STORAGE*SERIALIZATION*POLICY docs](https://docs.snowflake.com/en/sql-reference/parameters#storage-serialization-policy).
@@ -260,6 +272,12 @@ namespace Pulumi.Snowflake
         public Input<string>? LogLevel { get; set; }
 
         /// <summary>
+        /// Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
+        /// </summary>
+        [Input("metricLevel")]
+        public Input<string>? MetricLevel { get; set; }
+
+        /// <summary>
         /// Specifies the identifier for the database; must be unique for your account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         /// </summary>
         [Input("name")]
@@ -276,6 +294,12 @@ namespace Pulumi.Snowflake
         /// </summary>
         [Input("replaceInvalidCharacters")]
         public Input<bool>? ReplaceInvalidCharacters { get; set; }
+
+        /// <summary>
+        /// Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+        /// </summary>
+        [Input("serviceCallerTokenValiditySecs")]
+        public Input<int>? ServiceCallerTokenValiditySecs { get; set; }
 
         /// <summary>
         /// The storage serialization policy for Iceberg tables that use Snowflake as the catalog. COMPATIBLE: Snowflake performs encoding and compression of data files that ensures interoperability with third-party compute engines. OPTIMIZED: Snowflake performs encoding and compression of data files that ensures the best table performance within Snowflake. Valid values are (case-insensitive): `COMPATIBLE` | `OPTIMIZED`. For more information, check [STORAGE*SERIALIZATION*POLICY docs](https://docs.snowflake.com/en/sql-reference/parameters#storage-serialization-policy).
@@ -394,6 +418,12 @@ namespace Pulumi.Snowflake
         public Input<string>? LogLevel { get; set; }
 
         /// <summary>
+        /// Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
+        /// </summary>
+        [Input("metricLevel")]
+        public Input<string>? MetricLevel { get; set; }
+
+        /// <summary>
         /// Specifies the identifier for the database; must be unique for your account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         /// </summary>
         [Input("name")]
@@ -410,6 +440,12 @@ namespace Pulumi.Snowflake
         /// </summary>
         [Input("replaceInvalidCharacters")]
         public Input<bool>? ReplaceInvalidCharacters { get; set; }
+
+        /// <summary>
+        /// Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+        /// </summary>
+        [Input("serviceCallerTokenValiditySecs")]
+        public Input<int>? ServiceCallerTokenValiditySecs { get; set; }
 
         /// <summary>
         /// The storage serialization policy for Iceberg tables that use Snowflake as the catalog. COMPATIBLE: Snowflake performs encoding and compression of data files that ensures interoperability with third-party compute engines. OPTIMIZED: Snowflake performs encoding and compression of data files that ensures the best table performance within Snowflake. Valid values are (case-insensitive): `COMPATIBLE` | `OPTIMIZED`. For more information, check [STORAGE*SERIALIZATION*POLICY docs](https://docs.snowflake.com/en/sql-reference/parameters#storage-serialization-policy).

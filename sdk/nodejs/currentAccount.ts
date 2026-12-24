@@ -689,6 +689,10 @@ export class CurrentAccount extends pulumi.CustomResource {
      */
     declare public readonly serverlessTaskMinStatementSize: pulumi.Output<string>;
     /**
+     * Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+     */
+    declare public readonly serviceCallerTokenValiditySecs: pulumi.Output<number>;
+    /**
      * Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.
      */
     declare public readonly sessionPolicy: pulumi.Output<string | undefined>;
@@ -944,6 +948,7 @@ export class CurrentAccount extends pulumi.CustomResource {
             resourceInputs["searchPath"] = state?.searchPath;
             resourceInputs["serverlessTaskMaxStatementSize"] = state?.serverlessTaskMaxStatementSize;
             resourceInputs["serverlessTaskMinStatementSize"] = state?.serverlessTaskMinStatementSize;
+            resourceInputs["serviceCallerTokenValiditySecs"] = state?.serviceCallerTokenValiditySecs;
             resourceInputs["sessionPolicy"] = state?.sessionPolicy;
             resourceInputs["simulatedDataSharingConsumer"] = state?.simulatedDataSharingConsumer;
             resourceInputs["sqlTraceQueryText"] = state?.sqlTraceQueryText;
@@ -1092,6 +1097,7 @@ export class CurrentAccount extends pulumi.CustomResource {
             resourceInputs["searchPath"] = args?.searchPath;
             resourceInputs["serverlessTaskMaxStatementSize"] = args?.serverlessTaskMaxStatementSize;
             resourceInputs["serverlessTaskMinStatementSize"] = args?.serverlessTaskMinStatementSize;
+            resourceInputs["serviceCallerTokenValiditySecs"] = args?.serviceCallerTokenValiditySecs;
             resourceInputs["sessionPolicy"] = args?.sessionPolicy;
             resourceInputs["simulatedDataSharingConsumer"] = args?.simulatedDataSharingConsumer;
             resourceInputs["sqlTraceQueryText"] = args?.sqlTraceQueryText;
@@ -1590,6 +1596,10 @@ export interface CurrentAccountState {
      * Specifies the minimum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MIN*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-min-statement-size).
      */
     serverlessTaskMinStatementSize?: pulumi.Input<string | undefined>;
+    /**
+     * Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+     */
+    serviceCallerTokenValiditySecs?: pulumi.Input<number | undefined>;
     /**
      * Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.
      */
@@ -2180,6 +2190,10 @@ export interface CurrentAccountArgs {
      * Specifies the minimum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MIN*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-min-statement-size).
      */
     serverlessTaskMinStatementSize?: pulumi.Input<string | undefined>;
+    /**
+     * Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+     */
+    serviceCallerTokenValiditySecs?: pulumi.Input<number | undefined>;
     /**
      * Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.
      */

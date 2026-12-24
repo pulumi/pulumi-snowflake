@@ -21,7 +21,7 @@ import javax.annotation.Nullable;
 /**
  * &gt; **Note** According to Snowflake [docs](https://docs.snowflake.com/en/sql-reference/sql/alter-external-volume), the `ALTER EXTERNAL VOLUME` statement fails if you attempt to remove the active storage location used by Iceberg tables in your account. This means that Terraform may produce an error during apply. Ensure the active storage location is not being removed, or manually adjust the external volume in Snowflake before applying.
  * 
- * Resource used to manage external volume objects. For more information, check [external volume documentation](https://docs.snowflake.com/en/sql-reference/commands-data-loading#external-volume).
+ * Resource used to manage external volumes. For more information, check [external volume documentation](https://docs.snowflake.com/en/sql-reference/sql/create-external-volume).
  * 
  * ## Example Usage
  * 
@@ -181,14 +181,14 @@ public class ExternalVolume extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.comment);
     }
     /**
-     * Outputs the result of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
+     * Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
      * 
      */
     @Export(name="describeOutputs", refs={List.class,ExternalVolumeDescribeOutput.class}, tree="[0,1]")
     private Output<List<ExternalVolumeDescribeOutput>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
+     * @return Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
      * 
      */
     public Output<List<ExternalVolumeDescribeOutput>> describeOutputs() {
@@ -223,14 +223,14 @@ public class ExternalVolume extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * Outputs the result of `SHOW EXTERNAL VOLUMES` for the given external volume.
+     * Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
      * 
      */
     @Export(name="showOutputs", refs={List.class,ExternalVolumeShowOutput.class}, tree="[0,1]")
     private Output<List<ExternalVolumeShowOutput>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW EXTERNAL VOLUMES` for the given external volume.
+     * @return Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
      * 
      */
     public Output<List<ExternalVolumeShowOutput>> showOutputs() {

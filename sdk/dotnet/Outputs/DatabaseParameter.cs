@@ -23,8 +23,10 @@ namespace Pulumi.Snowflake.Outputs
         public readonly ImmutableArray<Outputs.DatabaseParameterLogEventLevel> LogEventLevels;
         public readonly ImmutableArray<Outputs.DatabaseParameterLogLevel> LogLevels;
         public readonly ImmutableArray<Outputs.DatabaseParameterMaxDataExtensionTimeInDay> MaxDataExtensionTimeInDays;
+        public readonly ImmutableArray<Outputs.DatabaseParameterMetricLevel> MetricLevels;
         public readonly ImmutableArray<Outputs.DatabaseParameterQuotedIdentifiersIgnoreCase> QuotedIdentifiersIgnoreCases;
         public readonly ImmutableArray<Outputs.DatabaseParameterReplaceInvalidCharacter> ReplaceInvalidCharacters;
+        public readonly ImmutableArray<Outputs.DatabaseParameterServiceCallerTokenValiditySec> ServiceCallerTokenValiditySecs;
         public readonly ImmutableArray<Outputs.DatabaseParameterStorageSerializationPolicy> StorageSerializationPolicies;
         public readonly ImmutableArray<Outputs.DatabaseParameterSuspendTaskAfterNumFailure> SuspendTaskAfterNumFailures;
         public readonly ImmutableArray<Outputs.DatabaseParameterTaskAutoRetryAttempt> TaskAutoRetryAttempts;
@@ -55,9 +57,13 @@ namespace Pulumi.Snowflake.Outputs
 
             ImmutableArray<Outputs.DatabaseParameterMaxDataExtensionTimeInDay> maxDataExtensionTimeInDays,
 
+            ImmutableArray<Outputs.DatabaseParameterMetricLevel> metricLevels,
+
             ImmutableArray<Outputs.DatabaseParameterQuotedIdentifiersIgnoreCase> quotedIdentifiersIgnoreCases,
 
             ImmutableArray<Outputs.DatabaseParameterReplaceInvalidCharacter> replaceInvalidCharacters,
+
+            ImmutableArray<Outputs.DatabaseParameterServiceCallerTokenValiditySec> serviceCallerTokenValiditySecs,
 
             ImmutableArray<Outputs.DatabaseParameterStorageSerializationPolicy> storageSerializationPolicies,
 
@@ -83,8 +89,10 @@ namespace Pulumi.Snowflake.Outputs
             LogEventLevels = logEventLevels;
             LogLevels = logLevels;
             MaxDataExtensionTimeInDays = maxDataExtensionTimeInDays;
+            MetricLevels = metricLevels;
             QuotedIdentifiersIgnoreCases = quotedIdentifiersIgnoreCases;
             ReplaceInvalidCharacters = replaceInvalidCharacters;
+            ServiceCallerTokenValiditySecs = serviceCallerTokenValiditySecs;
             StorageSerializationPolicies = storageSerializationPolicies;
             SuspendTaskAfterNumFailures = suspendTaskAfterNumFailures;
             TaskAutoRetryAttempts = taskAutoRetryAttempts;

@@ -10,7 +10,7 @@ import * as utilities from "./utilities";
  * <!-- TODO(SNOW-1844996): Remove this note.-->
  * > **Note** Field `WITH PRIVILEGES` is currently missing. It will be added in the future.
  *
- * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+ * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `schemas`.
  */
 export function getSchemas(args?: GetSchemasArgs, opts?: pulumi.InvokeOptions): Promise<GetSchemasResult> {
     args = args || {};
@@ -30,7 +30,7 @@ export function getSchemas(args?: GetSchemasArgs, opts?: pulumi.InvokeOptions): 
  */
 export interface GetSchemasArgs {
     /**
-     * IN clause to filter the list of streamlits
+     * IN clause to filter the list of objects
      */
     in?: inputs.GetSchemasIn;
     /**
@@ -46,11 +46,11 @@ export interface GetSchemasArgs {
      */
     startsWith?: string;
     /**
-     * (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     withDescribe?: boolean;
     /**
-     * (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+     * (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
      */
     withParameters?: boolean;
 }
@@ -64,7 +64,7 @@ export interface GetSchemasResult {
      */
     readonly id: string;
     /**
-     * IN clause to filter the list of streamlits
+     * IN clause to filter the list of objects
      */
     readonly in?: outputs.GetSchemasIn;
     /**
@@ -76,7 +76,7 @@ export interface GetSchemasResult {
      */
     readonly limit?: outputs.GetSchemasLimit;
     /**
-     * Holds the aggregated output of all SCHEMA details queries.
+     * Holds the aggregated output of all schema details queries.
      */
     readonly schemas: outputs.GetSchemasSchema[];
     /**
@@ -84,11 +84,11 @@ export interface GetSchemasResult {
      */
     readonly startsWith?: string;
     /**
-     * (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     readonly withDescribe?: boolean;
     /**
-     * (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+     * (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
      */
     readonly withParameters?: boolean;
 }
@@ -96,7 +96,7 @@ export interface GetSchemasResult {
  * <!-- TODO(SNOW-1844996): Remove this note.-->
  * > **Note** Field `WITH PRIVILEGES` is currently missing. It will be added in the future.
  *
- * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+ * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `schemas`.
  */
 export function getSchemasOutput(args?: GetSchemasOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetSchemasResult> {
     args = args || {};
@@ -116,7 +116,7 @@ export function getSchemasOutput(args?: GetSchemasOutputArgs, opts?: pulumi.Invo
  */
 export interface GetSchemasOutputArgs {
     /**
-     * IN clause to filter the list of streamlits
+     * IN clause to filter the list of objects
      */
     in?: pulumi.Input<inputs.GetSchemasInArgs | undefined>;
     /**
@@ -132,11 +132,11 @@ export interface GetSchemasOutputArgs {
      */
     startsWith?: pulumi.Input<string | undefined>;
     /**
-     * (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     withDescribe?: pulumi.Input<boolean | undefined>;
     /**
-     * (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+     * (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
      */
     withParameters?: pulumi.Input<boolean | undefined>;
 }

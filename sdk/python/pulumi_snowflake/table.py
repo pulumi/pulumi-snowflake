@@ -24,30 +24,52 @@ class TableArgs:
                  columns: pulumi.Input[Sequence[pulumi.Input['TableColumnArgs']]],
                  database: pulumi.Input[_builtins.str],
                  schema: pulumi.Input[_builtins.str],
+                 aggregation_policy: pulumi.Input[Optional['TableAggregationPolicyArgs']] = None,
                  change_tracking: pulumi.Input[Optional[_builtins.bool]] = None,
                  cluster_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
                  data_retention_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 default_ddl_collation: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable_schema_evolution: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_logging: pulumi.Input[Optional[_builtins.str]] = None,
+                 foreign_key_constraints: pulumi.Input[Optional[Sequence[pulumi.Input['TableForeignKeyConstraintArgs']]]] = None,
+                 is_transient: pulumi.Input[Optional[_builtins.str]] = None,
+                 join_policy: pulumi.Input[Optional['TableJoinPolicyArgs']] = None,
+                 max_data_extension_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 primary_key: pulumi.Input[Optional['TablePrimaryKeyArgs']] = None,
-                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['TableTagArgs']]]] = None):
+                 primary_key_constraint: pulumi.Input[Optional['TablePrimaryKeyConstraintArgs']] = None,
+                 row_access_policy: pulumi.Input[Optional['TableRowAccessPolicyArgs']] = None,
+                 row_timestamp: pulumi.Input[Optional[_builtins.str]] = None,
+                 unique_constraints: pulumi.Input[Optional[Sequence[pulumi.Input['TableUniqueConstraintArgs']]]] = None):
         """
         The set of arguments for constructing a Table resource.
 
         :param pulumi.Input[Sequence[pulumi.Input['TableColumnArgs']]] columns: Definitions of a column to create in the table. Minimum one required.
         :param pulumi.Input[_builtins.str] database: The database in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[_builtins.bool] change_tracking: (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+        :param pulumi.Input['TableAggregationPolicyArgs'] aggregation_policy: Specifies the aggregation policy to set on a table.
+        :param pulumi.Input[_builtins.bool] change_tracking: Specifies whether to enable change tracking on the table. Default false.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cluster_bies: A list of one or more table columns/expressions to be used as clustering key(s) for the table
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the table.
-        :param pulumi.Input[_builtins.int] data_retention_time_in_days: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+        :param pulumi.Input[_builtins.int] data_retention_time_in_days: Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding & Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
+        :param pulumi.Input[_builtins.str] default_ddl_collation: Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+        :param pulumi.Input[_builtins.str] enable_schema_evolution: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        :param pulumi.Input[_builtins.str] error_logging: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        :param pulumi.Input[Sequence[pulumi.Input['TableForeignKeyConstraintArgs']]] foreign_key_constraints: Defines table-level FOREIGN KEY constraints.
+        :param pulumi.Input[_builtins.str] is_transient: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        :param pulumi.Input['TableJoinPolicyArgs'] join_policy: Specifies the join policy to set on a table.
+        :param pulumi.Input[_builtins.int] max_data_extension_time_in_days: Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the table; must be unique for the schema in which the table is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input['TablePrimaryKeyArgs'] primary_key: Definitions of primary key constraint to create on table
-        :param pulumi.Input[Sequence[pulumi.Input['TableTagArgs']]] tags: Definitions of a tag to associate with the resource.
+        :param pulumi.Input['TablePrimaryKeyConstraintArgs'] primary_key_constraint: Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `not_null = true` on them to avoid a diff.
+        :param pulumi.Input['TableRowAccessPolicyArgs'] row_access_policy: Specifies the row access policy to set on a table.
+        :param pulumi.Input[_builtins.str] row_timestamp: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        :param pulumi.Input[Sequence[pulumi.Input['TableUniqueConstraintArgs']]] unique_constraints: Defines table-level UNIQUE constraints.
         """
         pulumi.set(__self__, "columns", columns)
         pulumi.set(__self__, "database", database)
         pulumi.set(__self__, "schema", schema)
+        if aggregation_policy is not None:
+            pulumi.set(__self__, "aggregation_policy", aggregation_policy)
         if change_tracking is not None:
             pulumi.set(__self__, "change_tracking", change_tracking)
         if cluster_bies is not None:
@@ -56,18 +78,30 @@ class TableArgs:
             pulumi.set(__self__, "comment", comment)
         if data_retention_time_in_days is not None:
             pulumi.set(__self__, "data_retention_time_in_days", data_retention_time_in_days)
+        if default_ddl_collation is not None:
+            pulumi.set(__self__, "default_ddl_collation", default_ddl_collation)
+        if enable_schema_evolution is not None:
+            pulumi.set(__self__, "enable_schema_evolution", enable_schema_evolution)
+        if error_logging is not None:
+            pulumi.set(__self__, "error_logging", error_logging)
+        if foreign_key_constraints is not None:
+            pulumi.set(__self__, "foreign_key_constraints", foreign_key_constraints)
+        if is_transient is not None:
+            pulumi.set(__self__, "is_transient", is_transient)
+        if join_policy is not None:
+            pulumi.set(__self__, "join_policy", join_policy)
+        if max_data_extension_time_in_days is not None:
+            pulumi.set(__self__, "max_data_extension_time_in_days", max_data_extension_time_in_days)
         if name is not None:
             pulumi.set(__self__, "name", name)
-        if primary_key is not None:
-            warnings.warn("""Use TableConstraint instead""", DeprecationWarning)
-            pulumi.log.warn("""primary_key is deprecated: Use TableConstraint instead""")
-        if primary_key is not None:
-            pulumi.set(__self__, "primary_key", primary_key)
-        if tags is not None:
-            warnings.warn("""Use the 'snowflake_tag_association' resource instead.""", DeprecationWarning)
-            pulumi.log.warn("""tags is deprecated: Use the 'snowflake_tag_association' resource instead.""")
-        if tags is not None:
-            pulumi.set(__self__, "tags", tags)
+        if primary_key_constraint is not None:
+            pulumi.set(__self__, "primary_key_constraint", primary_key_constraint)
+        if row_access_policy is not None:
+            pulumi.set(__self__, "row_access_policy", row_access_policy)
+        if row_timestamp is not None:
+            pulumi.set(__self__, "row_timestamp", row_timestamp)
+        if unique_constraints is not None:
+            pulumi.set(__self__, "unique_constraints", unique_constraints)
 
     @_builtins.property
     @pulumi.getter
@@ -106,10 +140,22 @@ class TableArgs:
         pulumi.set(self, "schema", value)
 
     @_builtins.property
+    @pulumi.getter(name="aggregationPolicy")
+    def aggregation_policy(self) -> pulumi.Input[Optional['TableAggregationPolicyArgs']]:
+        """
+        Specifies the aggregation policy to set on a table.
+        """
+        return pulumi.get(self, "aggregation_policy")
+
+    @aggregation_policy.setter
+    def aggregation_policy(self, value: pulumi.Input[Optional['TableAggregationPolicyArgs']]):
+        pulumi.set(self, "aggregation_policy", value)
+
+    @_builtins.property
     @pulumi.getter(name="changeTracking")
     def change_tracking(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+        Specifies whether to enable change tracking on the table. Default false.
         """
         return pulumi.get(self, "change_tracking")
 
@@ -145,13 +191,97 @@ class TableArgs:
     @pulumi.getter(name="dataRetentionTimeInDays")
     def data_retention_time_in_days(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+        Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding & Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
         """
         return pulumi.get(self, "data_retention_time_in_days")
 
     @data_retention_time_in_days.setter
     def data_retention_time_in_days(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "data_retention_time_in_days", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultDdlCollation")
+    def default_ddl_collation(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+        """
+        return pulumi.get(self, "default_ddl_collation")
+
+    @default_ddl_collation.setter
+    def default_ddl_collation(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_ddl_collation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableSchemaEvolution")
+    def enable_schema_evolution(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "enable_schema_evolution")
+
+    @enable_schema_evolution.setter
+    def enable_schema_evolution(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "enable_schema_evolution", value)
+
+    @_builtins.property
+    @pulumi.getter(name="errorLogging")
+    def error_logging(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "error_logging")
+
+    @error_logging.setter
+    def error_logging(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "error_logging", value)
+
+    @_builtins.property
+    @pulumi.getter(name="foreignKeyConstraints")
+    def foreign_key_constraints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableForeignKeyConstraintArgs']]]]:
+        """
+        Defines table-level FOREIGN KEY constraints.
+        """
+        return pulumi.get(self, "foreign_key_constraints")
+
+    @foreign_key_constraints.setter
+    def foreign_key_constraints(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableForeignKeyConstraintArgs']]]]):
+        pulumi.set(self, "foreign_key_constraints", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isTransient")
+    def is_transient(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "is_transient")
+
+    @is_transient.setter
+    def is_transient(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "is_transient", value)
+
+    @_builtins.property
+    @pulumi.getter(name="joinPolicy")
+    def join_policy(self) -> pulumi.Input[Optional['TableJoinPolicyArgs']]:
+        """
+        Specifies the join policy to set on a table.
+        """
+        return pulumi.get(self, "join_policy")
+
+    @join_policy.setter
+    def join_policy(self, value: pulumi.Input[Optional['TableJoinPolicyArgs']]):
+        pulumi.set(self, "join_policy", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxDataExtensionTimeInDays")
+    def max_data_extension_time_in_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+        """
+        return pulumi.get(self, "max_data_extension_time_in_days")
+
+    @max_data_extension_time_in_days.setter
+    def max_data_extension_time_in_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_data_extension_time_in_days", value)
 
     @_builtins.property
     @pulumi.getter
@@ -166,63 +296,111 @@ class TableArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
-    @pulumi.getter(name="primaryKey")
-    @_utilities.deprecated("""Use TableConstraint instead""")
-    def primary_key(self) -> pulumi.Input[Optional['TablePrimaryKeyArgs']]:
+    @pulumi.getter(name="primaryKeyConstraint")
+    def primary_key_constraint(self) -> pulumi.Input[Optional['TablePrimaryKeyConstraintArgs']]:
         """
-        Definitions of primary key constraint to create on table
+        Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `not_null = true` on them to avoid a diff.
         """
-        return pulumi.get(self, "primary_key")
+        return pulumi.get(self, "primary_key_constraint")
 
-    @primary_key.setter
-    def primary_key(self, value: pulumi.Input[Optional['TablePrimaryKeyArgs']]):
-        pulumi.set(self, "primary_key", value)
+    @primary_key_constraint.setter
+    def primary_key_constraint(self, value: pulumi.Input[Optional['TablePrimaryKeyConstraintArgs']]):
+        pulumi.set(self, "primary_key_constraint", value)
 
     @_builtins.property
-    @pulumi.getter
-    @_utilities.deprecated("""Use the 'snowflake_tag_association' resource instead.""")
-    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableTagArgs']]]]:
+    @pulumi.getter(name="rowAccessPolicy")
+    def row_access_policy(self) -> pulumi.Input[Optional['TableRowAccessPolicyArgs']]:
         """
-        Definitions of a tag to associate with the resource.
+        Specifies the row access policy to set on a table.
         """
-        return pulumi.get(self, "tags")
+        return pulumi.get(self, "row_access_policy")
 
-    @tags.setter
-    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableTagArgs']]]]):
-        pulumi.set(self, "tags", value)
+    @row_access_policy.setter
+    def row_access_policy(self, value: pulumi.Input[Optional['TableRowAccessPolicyArgs']]):
+        pulumi.set(self, "row_access_policy", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rowTimestamp")
+    def row_timestamp(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "row_timestamp")
+
+    @row_timestamp.setter
+    def row_timestamp(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "row_timestamp", value)
+
+    @_builtins.property
+    @pulumi.getter(name="uniqueConstraints")
+    def unique_constraints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableUniqueConstraintArgs']]]]:
+        """
+        Defines table-level UNIQUE constraints.
+        """
+        return pulumi.get(self, "unique_constraints")
+
+    @unique_constraints.setter
+    def unique_constraints(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableUniqueConstraintArgs']]]]):
+        pulumi.set(self, "unique_constraints", value)
 
 
 @pulumi.input_type
 class _TableState:
     def __init__(__self__, *,
+                 aggregation_policy: pulumi.Input[Optional['TableAggregationPolicyArgs']] = None,
                  change_tracking: pulumi.Input[Optional[_builtins.bool]] = None,
                  cluster_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  columns: pulumi.Input[Optional[Sequence[pulumi.Input['TableColumnArgs']]]] = None,
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
                  data_retention_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
                  database: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_ddl_collation: pulumi.Input[Optional[_builtins.str]] = None,
+                 describe_outputs: pulumi.Input[Optional[Sequence[pulumi.Input['TableDescribeOutputArgs']]]] = None,
+                 enable_schema_evolution: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_logging: pulumi.Input[Optional[_builtins.str]] = None,
+                 foreign_key_constraints: pulumi.Input[Optional[Sequence[pulumi.Input['TableForeignKeyConstraintArgs']]]] = None,
                  fully_qualified_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_transient: pulumi.Input[Optional[_builtins.str]] = None,
+                 join_policy: pulumi.Input[Optional['TableJoinPolicyArgs']] = None,
+                 max_data_extension_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 owner: pulumi.Input[Optional[_builtins.str]] = None,
-                 primary_key: pulumi.Input[Optional['TablePrimaryKeyArgs']] = None,
+                 parameters: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterArgs']]]] = None,
+                 primary_key_constraint: pulumi.Input[Optional['TablePrimaryKeyConstraintArgs']] = None,
+                 row_access_policy: pulumi.Input[Optional['TableRowAccessPolicyArgs']] = None,
+                 row_timestamp: pulumi.Input[Optional[_builtins.str]] = None,
                  schema: pulumi.Input[Optional[_builtins.str]] = None,
-                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['TableTagArgs']]]] = None):
+                 show_outputs: pulumi.Input[Optional[Sequence[pulumi.Input['TableShowOutputArgs']]]] = None,
+                 unique_constraints: pulumi.Input[Optional[Sequence[pulumi.Input['TableUniqueConstraintArgs']]]] = None):
         """
         Input properties used for looking up and filtering Table resources.
 
-        :param pulumi.Input[_builtins.bool] change_tracking: (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+        :param pulumi.Input['TableAggregationPolicyArgs'] aggregation_policy: Specifies the aggregation policy to set on a table.
+        :param pulumi.Input[_builtins.bool] change_tracking: Specifies whether to enable change tracking on the table. Default false.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cluster_bies: A list of one or more table columns/expressions to be used as clustering key(s) for the table
         :param pulumi.Input[Sequence[pulumi.Input['TableColumnArgs']]] columns: Definitions of a column to create in the table. Minimum one required.
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the table.
-        :param pulumi.Input[_builtins.int] data_retention_time_in_days: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+        :param pulumi.Input[_builtins.int] data_retention_time_in_days: Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding & Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
         :param pulumi.Input[_builtins.str] database: The database in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
+        :param pulumi.Input[_builtins.str] default_ddl_collation: Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+        :param pulumi.Input[Sequence[pulumi.Input['TableDescribeOutputArgs']]] describe_outputs: Holds the output of `DESCRIBE TABLE` for the given table. The statement is DESCRIBE TABLE ... TYPE = COLUMNS.
+        :param pulumi.Input[_builtins.str] enable_schema_evolution: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        :param pulumi.Input[_builtins.str] error_logging: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        :param pulumi.Input[Sequence[pulumi.Input['TableForeignKeyConstraintArgs']]] foreign_key_constraints: Defines table-level FOREIGN KEY constraints.
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
+        :param pulumi.Input[_builtins.str] is_transient: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        :param pulumi.Input['TableJoinPolicyArgs'] join_policy: Specifies the join policy to set on a table.
+        :param pulumi.Input[_builtins.int] max_data_extension_time_in_days: Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the table; must be unique for the schema in which the table is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[_builtins.str] owner: Name of the role that owns the table.
-        :param pulumi.Input['TablePrimaryKeyArgs'] primary_key: Definitions of primary key constraint to create on table
+        :param pulumi.Input[Sequence[pulumi.Input['TableParameterArgs']]] parameters: Outputs the result of `SHOW PARAMETERS IN TABLE` for the given table.
+        :param pulumi.Input['TablePrimaryKeyConstraintArgs'] primary_key_constraint: Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `not_null = true` on them to avoid a diff.
+        :param pulumi.Input['TableRowAccessPolicyArgs'] row_access_policy: Specifies the row access policy to set on a table.
+        :param pulumi.Input[_builtins.str] row_timestamp: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input['TableTagArgs']]] tags: Definitions of a tag to associate with the resource.
+        :param pulumi.Input[Sequence[pulumi.Input['TableShowOutputArgs']]] show_outputs: Holds the output of `SHOW TABLES` for the given table.
+        :param pulumi.Input[Sequence[pulumi.Input['TableUniqueConstraintArgs']]] unique_constraints: Defines table-level UNIQUE constraints.
         """
+        if aggregation_policy is not None:
+            pulumi.set(__self__, "aggregation_policy", aggregation_policy)
         if change_tracking is not None:
             pulumi.set(__self__, "change_tracking", change_tracking)
         if cluster_bies is not None:
@@ -235,30 +413,58 @@ class _TableState:
             pulumi.set(__self__, "data_retention_time_in_days", data_retention_time_in_days)
         if database is not None:
             pulumi.set(__self__, "database", database)
+        if default_ddl_collation is not None:
+            pulumi.set(__self__, "default_ddl_collation", default_ddl_collation)
+        if describe_outputs is not None:
+            pulumi.set(__self__, "describe_outputs", describe_outputs)
+        if enable_schema_evolution is not None:
+            pulumi.set(__self__, "enable_schema_evolution", enable_schema_evolution)
+        if error_logging is not None:
+            pulumi.set(__self__, "error_logging", error_logging)
+        if foreign_key_constraints is not None:
+            pulumi.set(__self__, "foreign_key_constraints", foreign_key_constraints)
         if fully_qualified_name is not None:
             pulumi.set(__self__, "fully_qualified_name", fully_qualified_name)
+        if is_transient is not None:
+            pulumi.set(__self__, "is_transient", is_transient)
+        if join_policy is not None:
+            pulumi.set(__self__, "join_policy", join_policy)
+        if max_data_extension_time_in_days is not None:
+            pulumi.set(__self__, "max_data_extension_time_in_days", max_data_extension_time_in_days)
         if name is not None:
             pulumi.set(__self__, "name", name)
-        if owner is not None:
-            pulumi.set(__self__, "owner", owner)
-        if primary_key is not None:
-            warnings.warn("""Use TableConstraint instead""", DeprecationWarning)
-            pulumi.log.warn("""primary_key is deprecated: Use TableConstraint instead""")
-        if primary_key is not None:
-            pulumi.set(__self__, "primary_key", primary_key)
+        if parameters is not None:
+            pulumi.set(__self__, "parameters", parameters)
+        if primary_key_constraint is not None:
+            pulumi.set(__self__, "primary_key_constraint", primary_key_constraint)
+        if row_access_policy is not None:
+            pulumi.set(__self__, "row_access_policy", row_access_policy)
+        if row_timestamp is not None:
+            pulumi.set(__self__, "row_timestamp", row_timestamp)
         if schema is not None:
             pulumi.set(__self__, "schema", schema)
-        if tags is not None:
-            warnings.warn("""Use the 'snowflake_tag_association' resource instead.""", DeprecationWarning)
-            pulumi.log.warn("""tags is deprecated: Use the 'snowflake_tag_association' resource instead.""")
-        if tags is not None:
-            pulumi.set(__self__, "tags", tags)
+        if show_outputs is not None:
+            pulumi.set(__self__, "show_outputs", show_outputs)
+        if unique_constraints is not None:
+            pulumi.set(__self__, "unique_constraints", unique_constraints)
+
+    @_builtins.property
+    @pulumi.getter(name="aggregationPolicy")
+    def aggregation_policy(self) -> pulumi.Input[Optional['TableAggregationPolicyArgs']]:
+        """
+        Specifies the aggregation policy to set on a table.
+        """
+        return pulumi.get(self, "aggregation_policy")
+
+    @aggregation_policy.setter
+    def aggregation_policy(self, value: pulumi.Input[Optional['TableAggregationPolicyArgs']]):
+        pulumi.set(self, "aggregation_policy", value)
 
     @_builtins.property
     @pulumi.getter(name="changeTracking")
     def change_tracking(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+        Specifies whether to enable change tracking on the table. Default false.
         """
         return pulumi.get(self, "change_tracking")
 
@@ -306,7 +512,7 @@ class _TableState:
     @pulumi.getter(name="dataRetentionTimeInDays")
     def data_retention_time_in_days(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+        Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding & Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
         """
         return pulumi.get(self, "data_retention_time_in_days")
 
@@ -327,6 +533,66 @@ class _TableState:
         pulumi.set(self, "database", value)
 
     @_builtins.property
+    @pulumi.getter(name="defaultDdlCollation")
+    def default_ddl_collation(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+        """
+        return pulumi.get(self, "default_ddl_collation")
+
+    @default_ddl_collation.setter
+    def default_ddl_collation(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_ddl_collation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="describeOutputs")
+    def describe_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableDescribeOutputArgs']]]]:
+        """
+        Holds the output of `DESCRIBE TABLE` for the given table. The statement is DESCRIBE TABLE ... TYPE = COLUMNS.
+        """
+        return pulumi.get(self, "describe_outputs")
+
+    @describe_outputs.setter
+    def describe_outputs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableDescribeOutputArgs']]]]):
+        pulumi.set(self, "describe_outputs", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableSchemaEvolution")
+    def enable_schema_evolution(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "enable_schema_evolution")
+
+    @enable_schema_evolution.setter
+    def enable_schema_evolution(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "enable_schema_evolution", value)
+
+    @_builtins.property
+    @pulumi.getter(name="errorLogging")
+    def error_logging(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "error_logging")
+
+    @error_logging.setter
+    def error_logging(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "error_logging", value)
+
+    @_builtins.property
+    @pulumi.getter(name="foreignKeyConstraints")
+    def foreign_key_constraints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableForeignKeyConstraintArgs']]]]:
+        """
+        Defines table-level FOREIGN KEY constraints.
+        """
+        return pulumi.get(self, "foreign_key_constraints")
+
+    @foreign_key_constraints.setter
+    def foreign_key_constraints(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableForeignKeyConstraintArgs']]]]):
+        pulumi.set(self, "foreign_key_constraints", value)
+
+    @_builtins.property
     @pulumi.getter(name="fullyQualifiedName")
     def fully_qualified_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -337,6 +603,42 @@ class _TableState:
     @fully_qualified_name.setter
     def fully_qualified_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "fully_qualified_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isTransient")
+    def is_transient(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "is_transient")
+
+    @is_transient.setter
+    def is_transient(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "is_transient", value)
+
+    @_builtins.property
+    @pulumi.getter(name="joinPolicy")
+    def join_policy(self) -> pulumi.Input[Optional['TableJoinPolicyArgs']]:
+        """
+        Specifies the join policy to set on a table.
+        """
+        return pulumi.get(self, "join_policy")
+
+    @join_policy.setter
+    def join_policy(self, value: pulumi.Input[Optional['TableJoinPolicyArgs']]):
+        pulumi.set(self, "join_policy", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxDataExtensionTimeInDays")
+    def max_data_extension_time_in_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+        """
+        return pulumi.get(self, "max_data_extension_time_in_days")
+
+    @max_data_extension_time_in_days.setter
+    def max_data_extension_time_in_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_data_extension_time_in_days", value)
 
     @_builtins.property
     @pulumi.getter
@@ -352,28 +654,51 @@ class _TableState:
 
     @_builtins.property
     @pulumi.getter
-    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterArgs']]]]:
         """
-        Name of the role that owns the table.
+        Outputs the result of `SHOW PARAMETERS IN TABLE` for the given table.
         """
-        return pulumi.get(self, "owner")
+        return pulumi.get(self, "parameters")
 
-    @owner.setter
-    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "owner", value)
+    @parameters.setter
+    def parameters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterArgs']]]]):
+        pulumi.set(self, "parameters", value)
 
     @_builtins.property
-    @pulumi.getter(name="primaryKey")
-    @_utilities.deprecated("""Use TableConstraint instead""")
-    def primary_key(self) -> pulumi.Input[Optional['TablePrimaryKeyArgs']]:
+    @pulumi.getter(name="primaryKeyConstraint")
+    def primary_key_constraint(self) -> pulumi.Input[Optional['TablePrimaryKeyConstraintArgs']]:
         """
-        Definitions of primary key constraint to create on table
+        Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `not_null = true` on them to avoid a diff.
         """
-        return pulumi.get(self, "primary_key")
+        return pulumi.get(self, "primary_key_constraint")
 
-    @primary_key.setter
-    def primary_key(self, value: pulumi.Input[Optional['TablePrimaryKeyArgs']]):
-        pulumi.set(self, "primary_key", value)
+    @primary_key_constraint.setter
+    def primary_key_constraint(self, value: pulumi.Input[Optional['TablePrimaryKeyConstraintArgs']]):
+        pulumi.set(self, "primary_key_constraint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rowAccessPolicy")
+    def row_access_policy(self) -> pulumi.Input[Optional['TableRowAccessPolicyArgs']]:
+        """
+        Specifies the row access policy to set on a table.
+        """
+        return pulumi.get(self, "row_access_policy")
+
+    @row_access_policy.setter
+    def row_access_policy(self, value: pulumi.Input[Optional['TableRowAccessPolicyArgs']]):
+        pulumi.set(self, "row_access_policy", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rowTimestamp")
+    def row_timestamp(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "row_timestamp")
+
+    @row_timestamp.setter
+    def row_timestamp(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "row_timestamp", value)
 
     @_builtins.property
     @pulumi.getter
@@ -388,17 +713,28 @@ class _TableState:
         pulumi.set(self, "schema", value)
 
     @_builtins.property
-    @pulumi.getter
-    @_utilities.deprecated("""Use the 'snowflake_tag_association' resource instead.""")
-    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableTagArgs']]]]:
+    @pulumi.getter(name="showOutputs")
+    def show_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableShowOutputArgs']]]]:
         """
-        Definitions of a tag to associate with the resource.
+        Holds the output of `SHOW TABLES` for the given table.
         """
-        return pulumi.get(self, "tags")
+        return pulumi.get(self, "show_outputs")
 
-    @tags.setter
-    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableTagArgs']]]]):
-        pulumi.set(self, "tags", value)
+    @show_outputs.setter
+    def show_outputs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableShowOutputArgs']]]]):
+        pulumi.set(self, "show_outputs", value)
+
+    @_builtins.property
+    @pulumi.getter(name="uniqueConstraints")
+    def unique_constraints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableUniqueConstraintArgs']]]]:
+        """
+        Defines table-level UNIQUE constraints.
+        """
+        return pulumi.get(self, "unique_constraints")
+
+    @unique_constraints.setter
+    def unique_constraints(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableUniqueConstraintArgs']]]]):
+        pulumi.set(self, "unique_constraints", value)
 
 
 @pulumi.type_token("snowflake:index/table:Table")
@@ -407,19 +743,31 @@ class Table(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 aggregation_policy: pulumi.Input[Optional[Union['TableAggregationPolicyArgs', 'TableAggregationPolicyArgsDict', 'outputs.TableAggregationPolicy']]] = None,
                  change_tracking: pulumi.Input[Optional[_builtins.bool]] = None,
                  cluster_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  columns: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableColumnArgs', 'TableColumnArgsDict', 'outputs.TableColumn']]]]] = None,
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
                  data_retention_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
                  database: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_ddl_collation: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable_schema_evolution: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_logging: pulumi.Input[Optional[_builtins.str]] = None,
+                 foreign_key_constraints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableForeignKeyConstraintArgs', 'TableForeignKeyConstraintArgsDict', 'outputs.TableForeignKeyConstraint']]]]] = None,
+                 is_transient: pulumi.Input[Optional[_builtins.str]] = None,
+                 join_policy: pulumi.Input[Optional[Union['TableJoinPolicyArgs', 'TableJoinPolicyArgsDict', 'outputs.TableJoinPolicy']]] = None,
+                 max_data_extension_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 primary_key: pulumi.Input[Optional[Union['TablePrimaryKeyArgs', 'TablePrimaryKeyArgsDict', 'outputs.TablePrimaryKey']]] = None,
+                 primary_key_constraint: pulumi.Input[Optional[Union['TablePrimaryKeyConstraintArgs', 'TablePrimaryKeyConstraintArgsDict', 'outputs.TablePrimaryKeyConstraint']]] = None,
+                 row_access_policy: pulumi.Input[Optional[Union['TableRowAccessPolicyArgs', 'TableRowAccessPolicyArgsDict', 'outputs.TableRowAccessPolicy']]] = None,
+                 row_timestamp: pulumi.Input[Optional[_builtins.str]] = None,
                  schema: pulumi.Input[Optional[_builtins.str]] = None,
-                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableTagArgs', 'TableTagArgsDict', 'outputs.TableTag']]]]] = None,
+                 unique_constraints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableUniqueConstraintArgs', 'TableUniqueConstraintArgsDict', 'outputs.TableUniqueConstraint']]]]] = None,
                  __props__=None):
         """
         > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `preview_features_enabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+
+        Resource used to manage tables. For more information, check [CREATE TABLE documentation](https://docs.snowflake.com/en/sql-reference/sql/create-table).
 
         ## Example Usage
 
@@ -430,35 +778,86 @@ class Table(pulumi.CustomResource):
         import pulumi
         import pulumi_snowflake as snowflake
 
-        schema = snowflake.Schema("schema",
-            database="database",
-            name="schema",
-            data_retention_days=1)
-        sequence = snowflake.Sequence("sequence",
-            database=schema.database,
-            schema=schema.name,
-            name="sequence")
-        table = snowflake.Table("table",
-            database=schema.database,
-            schema=schema.name,
-            name="table",
-            comment="A table.",
-            cluster_bies=["to_date(DATE)"],
-            data_retention_time_in_days=schema.data_retention_time_in_days,
-            change_tracking=False,
+        # Basic - only required fields
+        basic = snowflake.Table("basic",
+            database="DATABASE",
+            schema="SCHEMA",
+            name="TABLE",
+            columns=[{
+                "name": "id",
+                "type": "NUMBER(38,0)",
+            }])
+        # With constraints - Snowflake makes the primary key columns NOT NULL, so they are set to not_null.
+        constraints = snowflake.Table("constraints",
+            database="DATABASE",
+            schema="SCHEMA",
+            name="ORDERS",
             columns=[
                 {
                     "name": "id",
-                    "type": "int",
-                    "nullable": True,
+                    "type": "NUMBER(38,0)",
+                    "not_null": True,
+                },
+                {
+                    "name": "code",
+                    "type": "VARCHAR(16)",
+                },
+                {
+                    "name": "customer_id",
+                    "type": "NUMBER(38,0)",
+                },
+            ],
+            primary_key_constraint={
+                "name": "PK_ORDERS",
+                "columns": ["id"],
+                "rely": "true",
+                "comment": "The primary key.",
+            },
+            unique_constraints=[{
+                "columns": ["code"],
+            }],
+            foreign_key_constraints=[{
+                "name": "FK_ORDERS_CUSTOMERS",
+                "columns": ["customer_id"],
+                "table_name": "DATABASE.SCHEMA.CUSTOMERS",
+                "ref_columns": ["id"],
+            }])
+        sequence = snowflake.Sequence("sequence",
+            database="DATABASE",
+            schema="SCHEMA",
+            name="sequence")
+        # Complete - every configurable field set. column.default and column.identity are
+        # mutually exclusive. column.default.expression is a raw SQL expression, so string
+        # literals keep their quotes and a sequence is referenced with NEXTVAL. An empty
+        # expression ("") is an empty string default, the same as the literal "''".
+        complete = snowflake.Table("complete",
+            database="DATABASE",
+            schema="SCHEMA",
+            name="TABLE",
+            comment="A table.",
+            is_transient="true",
+            cluster_bies=["to_date(DATE)"],
+            change_tracking=True,
+            enable_schema_evolution="true",
+            data_retention_time_in_days=1,
+            max_data_extension_time_in_days=30,
+            default_ddl_collation="en-ci",
+            error_logging="true",
+            row_timestamp="true",
+            columns=[
+                {
+                    "name": "id",
+                    "type": "NUMBER(38,0)",
+                    "not_null": False,
+                    "comment": "sequence-backed id",
                     "default": {
-                        "sequence": sequence.fully_qualified_name,
+                        "expression": sequence.fully_qualified_name.apply(lambda fully_qualified_name: f"{fully_qualified_name}.NEXTVAL"),
                     },
                 },
                 {
                     "name": "identity",
                     "type": "NUMBER(38,0)",
-                    "nullable": True,
+                    "not_null": False,
                     "identity": {
                         "start_num": 1,
                         "step_num": 3,
@@ -467,44 +866,90 @@ class Table(pulumi.CustomResource):
                 {
                     "name": "data",
                     "type": "text",
-                    "nullable": False,
+                    "not_null": True,
                     "collate": "en-ci",
+                    "comment": "collated text",
+                    "default": {
+                        "expression": "'pending'",
+                    },
+                    "masking_policy": {
+                        "policy_name": "DATABASE.SCHEMA.MASKING_POLICY",
+                        "usings": [
+                            "data",
+                            "extra",
+                        ],
+                    },
                 },
                 {
                     "name": "DATE",
                     "type": "TIMESTAMP_NTZ(9)",
+                    "default": {
+                        "expression": "CURRENT_TIMESTAMP()",
+                    },
+                },
+                {
+                    "name": "notes",
+                    "type": "VARCHAR(256)",
+                    "default": {
+                        "expression": "",
+                    },
                 },
                 {
                     "name": "extra",
                     "type": "VARIANT",
                     "comment": "extra data",
                 },
-            ])
+                {
+                    "name": "double_id",
+                    "type": "NUMBER(38,0)",
+                    "as_": "\\"id\\" * 2",
+                },
+            ],
+            row_access_policy={
+                "policy_name": "DATABASE.SCHEMA.ROW_ACCESS_POLICY",
+                "ons": ["id"],
+            },
+            aggregation_policy={
+                "policy_name": "DATABASE.SCHEMA.AGGREGATION_POLICY",
+                "entity_keys": ["id"],
+            },
+            join_policy={
+                "policy_name": "DATABASE.SCHEMA.JOIN_POLICY",
+                "allowed_join_keys": ["id"],
+            })
         ```
 
         > **Note** If a field has a default value, it is shown next to the type in the schema.
 
         ## Import
 
-        format is database name | schema name | table name
-
         ```sh
-        $ pulumi import snowflake:index/table:Table example 'databaseName|schemaName|tableName'
+        $ pulumi import snowflake:index/table:Table example '"<database_name>"."<schema_name>"."<table_name>"'
         ```
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] change_tracking: (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+        :param pulumi.Input[Union['TableAggregationPolicyArgs', 'TableAggregationPolicyArgsDict', 'outputs.TableAggregationPolicy']] aggregation_policy: Specifies the aggregation policy to set on a table.
+        :param pulumi.Input[_builtins.bool] change_tracking: Specifies whether to enable change tracking on the table. Default false.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cluster_bies: A list of one or more table columns/expressions to be used as clustering key(s) for the table
         :param pulumi.Input[Sequence[pulumi.Input[Union['TableColumnArgs', 'TableColumnArgsDict', 'outputs.TableColumn']]]] columns: Definitions of a column to create in the table. Minimum one required.
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the table.
-        :param pulumi.Input[_builtins.int] data_retention_time_in_days: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+        :param pulumi.Input[_builtins.int] data_retention_time_in_days: Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding & Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
         :param pulumi.Input[_builtins.str] database: The database in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
+        :param pulumi.Input[_builtins.str] default_ddl_collation: Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+        :param pulumi.Input[_builtins.str] enable_schema_evolution: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        :param pulumi.Input[_builtins.str] error_logging: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TableForeignKeyConstraintArgs', 'TableForeignKeyConstraintArgsDict', 'outputs.TableForeignKeyConstraint']]]] foreign_key_constraints: Defines table-level FOREIGN KEY constraints.
+        :param pulumi.Input[_builtins.str] is_transient: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        :param pulumi.Input[Union['TableJoinPolicyArgs', 'TableJoinPolicyArgsDict', 'outputs.TableJoinPolicy']] join_policy: Specifies the join policy to set on a table.
+        :param pulumi.Input[_builtins.int] max_data_extension_time_in_days: Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the table; must be unique for the schema in which the table is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Union['TablePrimaryKeyArgs', 'TablePrimaryKeyArgsDict', 'outputs.TablePrimaryKey']] primary_key: Definitions of primary key constraint to create on table
+        :param pulumi.Input[Union['TablePrimaryKeyConstraintArgs', 'TablePrimaryKeyConstraintArgsDict', 'outputs.TablePrimaryKeyConstraint']] primary_key_constraint: Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `not_null = true` on them to avoid a diff.
+        :param pulumi.Input[Union['TableRowAccessPolicyArgs', 'TableRowAccessPolicyArgsDict', 'outputs.TableRowAccessPolicy']] row_access_policy: Specifies the row access policy to set on a table.
+        :param pulumi.Input[_builtins.str] row_timestamp: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TableTagArgs', 'TableTagArgsDict', 'outputs.TableTag']]]] tags: Definitions of a tag to associate with the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TableUniqueConstraintArgs', 'TableUniqueConstraintArgsDict', 'outputs.TableUniqueConstraint']]]] unique_constraints: Defines table-level UNIQUE constraints.
         """
         ...
     @overload
@@ -515,6 +960,8 @@ class Table(pulumi.CustomResource):
         """
         > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `preview_features_enabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
 
+        Resource used to manage tables. For more information, check [CREATE TABLE documentation](https://docs.snowflake.com/en/sql-reference/sql/create-table).
+
         ## Example Usage
 
         > **Note** Instead of using fully_qualified_name, you can reference objects managed outside Terraform by constructing a correct ID, consult identifiers guide.
@@ -524,35 +971,86 @@ class Table(pulumi.CustomResource):
         import pulumi
         import pulumi_snowflake as snowflake
 
-        schema = snowflake.Schema("schema",
-            database="database",
-            name="schema",
-            data_retention_days=1)
-        sequence = snowflake.Sequence("sequence",
-            database=schema.database,
-            schema=schema.name,
-            name="sequence")
-        table = snowflake.Table("table",
-            database=schema.database,
-            schema=schema.name,
-            name="table",
-            comment="A table.",
-            cluster_bies=["to_date(DATE)"],
-            data_retention_time_in_days=schema.data_retention_time_in_days,
-            change_tracking=False,
+        # Basic - only required fields
+        basic = snowflake.Table("basic",
+            database="DATABASE",
+            schema="SCHEMA",
+            name="TABLE",
+            columns=[{
+                "name": "id",
+                "type": "NUMBER(38,0)",
+            }])
+        # With constraints - Snowflake makes the primary key columns NOT NULL, so they are set to not_null.
+        constraints = snowflake.Table("constraints",
+            database="DATABASE",
+            schema="SCHEMA",
+            name="ORDERS",
             columns=[
                 {
                     "name": "id",
-                    "type": "int",
-                    "nullable": True,
+                    "type": "NUMBER(38,0)",
+                    "not_null": True,
+                },
+                {
+                    "name": "code",
+                    "type": "VARCHAR(16)",
+                },
+                {
+                    "name": "customer_id",
+                    "type": "NUMBER(38,0)",
+                },
+            ],
+            primary_key_constraint={
+                "name": "PK_ORDERS",
+                "columns": ["id"],
+                "rely": "true",
+                "comment": "The primary key.",
+            },
+            unique_constraints=[{
+                "columns": ["code"],
+            }],
+            foreign_key_constraints=[{
+                "name": "FK_ORDERS_CUSTOMERS",
+                "columns": ["customer_id"],
+                "table_name": "DATABASE.SCHEMA.CUSTOMERS",
+                "ref_columns": ["id"],
+            }])
+        sequence = snowflake.Sequence("sequence",
+            database="DATABASE",
+            schema="SCHEMA",
+            name="sequence")
+        # Complete - every configurable field set. column.default and column.identity are
+        # mutually exclusive. column.default.expression is a raw SQL expression, so string
+        # literals keep their quotes and a sequence is referenced with NEXTVAL. An empty
+        # expression ("") is an empty string default, the same as the literal "''".
+        complete = snowflake.Table("complete",
+            database="DATABASE",
+            schema="SCHEMA",
+            name="TABLE",
+            comment="A table.",
+            is_transient="true",
+            cluster_bies=["to_date(DATE)"],
+            change_tracking=True,
+            enable_schema_evolution="true",
+            data_retention_time_in_days=1,
+            max_data_extension_time_in_days=30,
+            default_ddl_collation="en-ci",
+            error_logging="true",
+            row_timestamp="true",
+            columns=[
+                {
+                    "name": "id",
+                    "type": "NUMBER(38,0)",
+                    "not_null": False,
+                    "comment": "sequence-backed id",
                     "default": {
-                        "sequence": sequence.fully_qualified_name,
+                        "expression": sequence.fully_qualified_name.apply(lambda fully_qualified_name: f"{fully_qualified_name}.NEXTVAL"),
                     },
                 },
                 {
                     "name": "identity",
                     "type": "NUMBER(38,0)",
-                    "nullable": True,
+                    "not_null": False,
                     "identity": {
                         "start_num": 1,
                         "step_num": 3,
@@ -561,29 +1059,65 @@ class Table(pulumi.CustomResource):
                 {
                     "name": "data",
                     "type": "text",
-                    "nullable": False,
+                    "not_null": True,
                     "collate": "en-ci",
+                    "comment": "collated text",
+                    "default": {
+                        "expression": "'pending'",
+                    },
+                    "masking_policy": {
+                        "policy_name": "DATABASE.SCHEMA.MASKING_POLICY",
+                        "usings": [
+                            "data",
+                            "extra",
+                        ],
+                    },
                 },
                 {
                     "name": "DATE",
                     "type": "TIMESTAMP_NTZ(9)",
+                    "default": {
+                        "expression": "CURRENT_TIMESTAMP()",
+                    },
+                },
+                {
+                    "name": "notes",
+                    "type": "VARCHAR(256)",
+                    "default": {
+                        "expression": "",
+                    },
                 },
                 {
                     "name": "extra",
                     "type": "VARIANT",
                     "comment": "extra data",
                 },
-            ])
+                {
+                    "name": "double_id",
+                    "type": "NUMBER(38,0)",
+                    "as_": "\\"id\\" * 2",
+                },
+            ],
+            row_access_policy={
+                "policy_name": "DATABASE.SCHEMA.ROW_ACCESS_POLICY",
+                "ons": ["id"],
+            },
+            aggregation_policy={
+                "policy_name": "DATABASE.SCHEMA.AGGREGATION_POLICY",
+                "entity_keys": ["id"],
+            },
+            join_policy={
+                "policy_name": "DATABASE.SCHEMA.JOIN_POLICY",
+                "allowed_join_keys": ["id"],
+            })
         ```
 
         > **Note** If a field has a default value, it is shown next to the type in the schema.
 
         ## Import
 
-        format is database name | schema name | table name
-
         ```sh
-        $ pulumi import snowflake:index/table:Table example 'databaseName|schemaName|tableName'
+        $ pulumi import snowflake:index/table:Table example '"<database_name>"."<schema_name>"."<table_name>"'
         ```
 
 
@@ -602,16 +1136,26 @@ class Table(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 aggregation_policy: pulumi.Input[Optional[Union['TableAggregationPolicyArgs', 'TableAggregationPolicyArgsDict', 'outputs.TableAggregationPolicy']]] = None,
                  change_tracking: pulumi.Input[Optional[_builtins.bool]] = None,
                  cluster_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  columns: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableColumnArgs', 'TableColumnArgsDict', 'outputs.TableColumn']]]]] = None,
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
                  data_retention_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
                  database: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_ddl_collation: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable_schema_evolution: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_logging: pulumi.Input[Optional[_builtins.str]] = None,
+                 foreign_key_constraints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableForeignKeyConstraintArgs', 'TableForeignKeyConstraintArgsDict', 'outputs.TableForeignKeyConstraint']]]]] = None,
+                 is_transient: pulumi.Input[Optional[_builtins.str]] = None,
+                 join_policy: pulumi.Input[Optional[Union['TableJoinPolicyArgs', 'TableJoinPolicyArgsDict', 'outputs.TableJoinPolicy']]] = None,
+                 max_data_extension_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 primary_key: pulumi.Input[Optional[Union['TablePrimaryKeyArgs', 'TablePrimaryKeyArgsDict', 'outputs.TablePrimaryKey']]] = None,
+                 primary_key_constraint: pulumi.Input[Optional[Union['TablePrimaryKeyConstraintArgs', 'TablePrimaryKeyConstraintArgsDict', 'outputs.TablePrimaryKeyConstraint']]] = None,
+                 row_access_policy: pulumi.Input[Optional[Union['TableRowAccessPolicyArgs', 'TableRowAccessPolicyArgsDict', 'outputs.TableRowAccessPolicy']]] = None,
+                 row_timestamp: pulumi.Input[Optional[_builtins.str]] = None,
                  schema: pulumi.Input[Optional[_builtins.str]] = None,
-                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableTagArgs', 'TableTagArgsDict', 'outputs.TableTag']]]]] = None,
+                 unique_constraints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableUniqueConstraintArgs', 'TableUniqueConstraintArgsDict', 'outputs.TableUniqueConstraint']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -621,6 +1165,7 @@ class Table(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = TableArgs.__new__(TableArgs)
 
+            __props__.__dict__["aggregation_policy"] = aggregation_policy
             __props__.__dict__["change_tracking"] = change_tracking
             __props__.__dict__["cluster_bies"] = cluster_bies
             if columns is None and not opts.urn:
@@ -631,14 +1176,25 @@ class Table(pulumi.CustomResource):
             if database is None and not opts.urn:
                 raise TypeError("Missing required property 'database'")
             __props__.__dict__["database"] = database
+            __props__.__dict__["default_ddl_collation"] = default_ddl_collation
+            __props__.__dict__["enable_schema_evolution"] = enable_schema_evolution
+            __props__.__dict__["error_logging"] = error_logging
+            __props__.__dict__["foreign_key_constraints"] = foreign_key_constraints
+            __props__.__dict__["is_transient"] = is_transient
+            __props__.__dict__["join_policy"] = join_policy
+            __props__.__dict__["max_data_extension_time_in_days"] = max_data_extension_time_in_days
             __props__.__dict__["name"] = name
-            __props__.__dict__["primary_key"] = primary_key
+            __props__.__dict__["primary_key_constraint"] = primary_key_constraint
+            __props__.__dict__["row_access_policy"] = row_access_policy
+            __props__.__dict__["row_timestamp"] = row_timestamp
             if schema is None and not opts.urn:
                 raise TypeError("Missing required property 'schema'")
             __props__.__dict__["schema"] = schema
-            __props__.__dict__["tags"] = tags
+            __props__.__dict__["unique_constraints"] = unique_constraints
+            __props__.__dict__["describe_outputs"] = None
             __props__.__dict__["fully_qualified_name"] = None
-            __props__.__dict__["owner"] = None
+            __props__.__dict__["parameters"] = None
+            __props__.__dict__["show_outputs"] = None
         super(Table, __self__).__init__(
             'snowflake:index/table:Table',
             resource_name,
@@ -649,18 +1205,30 @@ class Table(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            aggregation_policy: pulumi.Input[Optional[Union['TableAggregationPolicyArgs', 'TableAggregationPolicyArgsDict', 'outputs.TableAggregationPolicy']]] = None,
             change_tracking: pulumi.Input[Optional[_builtins.bool]] = None,
             cluster_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             columns: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableColumnArgs', 'TableColumnArgsDict', 'outputs.TableColumn']]]]] = None,
             comment: pulumi.Input[Optional[_builtins.str]] = None,
             data_retention_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
             database: pulumi.Input[Optional[_builtins.str]] = None,
+            default_ddl_collation: pulumi.Input[Optional[_builtins.str]] = None,
+            describe_outputs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableDescribeOutputArgs', 'TableDescribeOutputArgsDict', 'outputs.TableDescribeOutput']]]]] = None,
+            enable_schema_evolution: pulumi.Input[Optional[_builtins.str]] = None,
+            error_logging: pulumi.Input[Optional[_builtins.str]] = None,
+            foreign_key_constraints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableForeignKeyConstraintArgs', 'TableForeignKeyConstraintArgsDict', 'outputs.TableForeignKeyConstraint']]]]] = None,
             fully_qualified_name: pulumi.Input[Optional[_builtins.str]] = None,
+            is_transient: pulumi.Input[Optional[_builtins.str]] = None,
+            join_policy: pulumi.Input[Optional[Union['TableJoinPolicyArgs', 'TableJoinPolicyArgsDict', 'outputs.TableJoinPolicy']]] = None,
+            max_data_extension_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            owner: pulumi.Input[Optional[_builtins.str]] = None,
-            primary_key: pulumi.Input[Optional[Union['TablePrimaryKeyArgs', 'TablePrimaryKeyArgsDict', 'outputs.TablePrimaryKey']]] = None,
+            parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableParameterArgs', 'TableParameterArgsDict', 'outputs.TableParameter']]]]] = None,
+            primary_key_constraint: pulumi.Input[Optional[Union['TablePrimaryKeyConstraintArgs', 'TablePrimaryKeyConstraintArgsDict', 'outputs.TablePrimaryKeyConstraint']]] = None,
+            row_access_policy: pulumi.Input[Optional[Union['TableRowAccessPolicyArgs', 'TableRowAccessPolicyArgsDict', 'outputs.TableRowAccessPolicy']]] = None,
+            row_timestamp: pulumi.Input[Optional[_builtins.str]] = None,
             schema: pulumi.Input[Optional[_builtins.str]] = None,
-            tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableTagArgs', 'TableTagArgsDict', 'outputs.TableTag']]]]] = None) -> 'Table':
+            show_outputs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableShowOutputArgs', 'TableShowOutputArgsDict', 'outputs.TableShowOutput']]]]] = None,
+            unique_constraints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableUniqueConstraintArgs', 'TableUniqueConstraintArgsDict', 'outputs.TableUniqueConstraint']]]]] = None) -> 'Table':
         """
         Get an existing Table resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -668,72 +1236,128 @@ class Table(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] change_tracking: (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+        :param pulumi.Input[Union['TableAggregationPolicyArgs', 'TableAggregationPolicyArgsDict', 'outputs.TableAggregationPolicy']] aggregation_policy: Specifies the aggregation policy to set on a table.
+        :param pulumi.Input[_builtins.bool] change_tracking: Specifies whether to enable change tracking on the table. Default false.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] cluster_bies: A list of one or more table columns/expressions to be used as clustering key(s) for the table
         :param pulumi.Input[Sequence[pulumi.Input[Union['TableColumnArgs', 'TableColumnArgsDict', 'outputs.TableColumn']]]] columns: Definitions of a column to create in the table. Minimum one required.
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the table.
-        :param pulumi.Input[_builtins.int] data_retention_time_in_days: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+        :param pulumi.Input[_builtins.int] data_retention_time_in_days: Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding & Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
         :param pulumi.Input[_builtins.str] database: The database in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
+        :param pulumi.Input[_builtins.str] default_ddl_collation: Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TableDescribeOutputArgs', 'TableDescribeOutputArgsDict', 'outputs.TableDescribeOutput']]]] describe_outputs: Holds the output of `DESCRIBE TABLE` for the given table. The statement is DESCRIBE TABLE ... TYPE = COLUMNS.
+        :param pulumi.Input[_builtins.str] enable_schema_evolution: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        :param pulumi.Input[_builtins.str] error_logging: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TableForeignKeyConstraintArgs', 'TableForeignKeyConstraintArgsDict', 'outputs.TableForeignKeyConstraint']]]] foreign_key_constraints: Defines table-level FOREIGN KEY constraints.
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
+        :param pulumi.Input[_builtins.str] is_transient: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        :param pulumi.Input[Union['TableJoinPolicyArgs', 'TableJoinPolicyArgsDict', 'outputs.TableJoinPolicy']] join_policy: Specifies the join policy to set on a table.
+        :param pulumi.Input[_builtins.int] max_data_extension_time_in_days: Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the table; must be unique for the schema in which the table is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[_builtins.str] owner: Name of the role that owns the table.
-        :param pulumi.Input[Union['TablePrimaryKeyArgs', 'TablePrimaryKeyArgsDict', 'outputs.TablePrimaryKey']] primary_key: Definitions of primary key constraint to create on table
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TableParameterArgs', 'TableParameterArgsDict', 'outputs.TableParameter']]]] parameters: Outputs the result of `SHOW PARAMETERS IN TABLE` for the given table.
+        :param pulumi.Input[Union['TablePrimaryKeyConstraintArgs', 'TablePrimaryKeyConstraintArgsDict', 'outputs.TablePrimaryKeyConstraint']] primary_key_constraint: Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `not_null = true` on them to avoid a diff.
+        :param pulumi.Input[Union['TableRowAccessPolicyArgs', 'TableRowAccessPolicyArgsDict', 'outputs.TableRowAccessPolicy']] row_access_policy: Specifies the row access policy to set on a table.
+        :param pulumi.Input[_builtins.str] row_timestamp: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the table. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TableTagArgs', 'TableTagArgsDict', 'outputs.TableTag']]]] tags: Definitions of a tag to associate with the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TableShowOutputArgs', 'TableShowOutputArgsDict', 'outputs.TableShowOutput']]]] show_outputs: Holds the output of `SHOW TABLES` for the given table.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TableUniqueConstraintArgs', 'TableUniqueConstraintArgsDict', 'outputs.TableUniqueConstraint']]]] unique_constraints: Defines table-level UNIQUE constraints.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _TableState.__new__(_TableState)
 
+        __props__.__dict__["aggregation_policy"] = aggregation_policy
         __props__.__dict__["change_tracking"] = change_tracking
         __props__.__dict__["cluster_bies"] = cluster_bies
         __props__.__dict__["columns"] = columns
         __props__.__dict__["comment"] = comment
         __props__.__dict__["data_retention_time_in_days"] = data_retention_time_in_days
         __props__.__dict__["database"] = database
+        __props__.__dict__["default_ddl_collation"] = default_ddl_collation
+        __props__.__dict__["describe_outputs"] = describe_outputs
+        __props__.__dict__["enable_schema_evolution"] = enable_schema_evolution
+        __props__.__dict__["error_logging"] = error_logging
+        __props__.__dict__["foreign_key_constraints"] = foreign_key_constraints
         __props__.__dict__["fully_qualified_name"] = fully_qualified_name
+        __props__.__dict__["is_transient"] = is_transient
+        __props__.__dict__["join_policy"] = join_policy
+        __props__.__dict__["max_data_extension_time_in_days"] = max_data_extension_time_in_days
         __props__.__dict__["name"] = name
-        __props__.__dict__["owner"] = owner
-        __props__.__dict__["primary_key"] = primary_key
+        __props__.__dict__["parameters"] = parameters
+        __props__.__dict__["primary_key_constraint"] = primary_key_constraint
+        __props__.__dict__["row_access_policy"] = row_access_policy
+        __props__.__dict__["row_timestamp"] = row_timestamp
         __props__.__dict__["schema"] = schema
-        __props__.__dict__["tags"] = tags
+        __props__.__dict__["show_outputs"] = show_outputs
+        __props__.__dict__["unique_constraints"] = unique_constraints
         return Table(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            aggregation_policy: pulumi.Input[Optional[Union['TableAggregationPolicyArgs', 'TableAggregationPolicyArgsDict', 'outputs.TableAggregationPolicy']]] = None,
             change_tracking: pulumi.Input[Optional[_builtins.bool]] = None,
             cluster_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             columns: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableColumnArgs', 'TableColumnArgsDict', 'outputs.TableColumn']]]]] = None,
             comment: pulumi.Input[Optional[_builtins.str]] = None,
             data_retention_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
             database: pulumi.Input[Optional[_builtins.str]] = None,
+            default_ddl_collation: pulumi.Input[Optional[_builtins.str]] = None,
+            describe_outputs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableDescribeOutputArgs', 'TableDescribeOutputArgsDict', 'outputs.TableDescribeOutput']]]]] = None,
+            enable_schema_evolution: pulumi.Input[Optional[_builtins.str]] = None,
+            error_logging: pulumi.Input[Optional[_builtins.str]] = None,
+            foreign_key_constraints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableForeignKeyConstraintArgs', 'TableForeignKeyConstraintArgsDict', 'outputs.TableForeignKeyConstraint']]]]] = None,
             fully_qualified_name: pulumi.Input[Optional[_builtins.str]] = None,
+            is_transient: pulumi.Input[Optional[_builtins.str]] = None,
+            join_policy: pulumi.Input[Optional[Union['TableJoinPolicyArgs', 'TableJoinPolicyArgsDict', 'outputs.TableJoinPolicy']]] = None,
+            max_data_extension_time_in_days: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
-            owner: pulumi.Input[Optional[_builtins.str]] = None,
-            primary_key: pulumi.Input[Optional[Union['TablePrimaryKeyArgs', 'TablePrimaryKeyArgsDict', 'outputs.TablePrimaryKey']]] = None,
+            parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableParameterArgs', 'TableParameterArgsDict', 'outputs.TableParameter']]]]] = None,
+            primary_key_constraint: pulumi.Input[Optional[Union['TablePrimaryKeyConstraintArgs', 'TablePrimaryKeyConstraintArgsDict', 'outputs.TablePrimaryKeyConstraint']]] = None,
+            row_access_policy: pulumi.Input[Optional[Union['TableRowAccessPolicyArgs', 'TableRowAccessPolicyArgsDict', 'outputs.TableRowAccessPolicy']]] = None,
+            row_timestamp: pulumi.Input[Optional[_builtins.str]] = None,
             schema: pulumi.Input[Optional[_builtins.str]] = None,
-            tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableTagArgs', 'TableTagArgsDict', 'outputs.TableTag']]]]] = None) -> pulumi.Output[bool]:
+            show_outputs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableShowOutputArgs', 'TableShowOutputArgsDict', 'outputs.TableShowOutput']]]]] = None,
+            unique_constraints: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TableUniqueConstraintArgs', 'TableUniqueConstraintArgsDict', 'outputs.TableUniqueConstraint']]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["aggregationPolicy"] = aggregation_policy
         __props__["changeTracking"] = change_tracking
         __props__["clusterBies"] = cluster_bies
         __props__["columns"] = columns
         __props__["comment"] = comment
         __props__["dataRetentionTimeInDays"] = data_retention_time_in_days
         __props__["database"] = database
+        __props__["defaultDdlCollation"] = default_ddl_collation
+        __props__["describeOutputs"] = describe_outputs
+        __props__["enableSchemaEvolution"] = enable_schema_evolution
+        __props__["errorLogging"] = error_logging
+        __props__["foreignKeyConstraints"] = foreign_key_constraints
         __props__["fullyQualifiedName"] = fully_qualified_name
+        __props__["isTransient"] = is_transient
+        __props__["joinPolicy"] = join_policy
+        __props__["maxDataExtensionTimeInDays"] = max_data_extension_time_in_days
         __props__["name"] = name
-        __props__["owner"] = owner
-        __props__["primaryKey"] = primary_key
+        __props__["parameters"] = parameters
+        __props__["primaryKeyConstraint"] = primary_key_constraint
+        __props__["rowAccessPolicy"] = row_access_policy
+        __props__["rowTimestamp"] = row_timestamp
         __props__["schema"] = schema
-        __props__["tags"] = tags
+        __props__["showOutputs"] = show_outputs
+        __props__["uniqueConstraints"] = unique_constraints
         return pulumi.runtime.exists_resource(None, 'snowflake:index/table:Table', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="aggregationPolicy")
+    def aggregation_policy(self) -> pulumi.Output[Optional['outputs.TableAggregationPolicy']]:
+        """
+        Specifies the aggregation policy to set on a table.
+        """
+        return pulumi.get(self, "aggregation_policy")
 
     @_builtins.property
     @pulumi.getter(name="changeTracking")
     def change_tracking(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+        Specifies whether to enable change tracking on the table. Default false.
         """
         return pulumi.get(self, "change_tracking")
 
@@ -763,9 +1387,9 @@ class Table(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="dataRetentionTimeInDays")
-    def data_retention_time_in_days(self) -> pulumi.Output[Optional[_builtins.int]]:
+    def data_retention_time_in_days(self) -> pulumi.Output[_builtins.int]:
         """
-        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+        Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding & Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
         """
         return pulumi.get(self, "data_retention_time_in_days")
 
@@ -778,12 +1402,76 @@ class Table(pulumi.CustomResource):
         return pulumi.get(self, "database")
 
     @_builtins.property
+    @pulumi.getter(name="defaultDdlCollation")
+    def default_ddl_collation(self) -> pulumi.Output[_builtins.str]:
+        """
+        Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+        """
+        return pulumi.get(self, "default_ddl_collation")
+
+    @_builtins.property
+    @pulumi.getter(name="describeOutputs")
+    def describe_outputs(self) -> pulumi.Output[Sequence['outputs.TableDescribeOutput']]:
+        """
+        Holds the output of `DESCRIBE TABLE` for the given table. The statement is DESCRIBE TABLE ... TYPE = COLUMNS.
+        """
+        return pulumi.get(self, "describe_outputs")
+
+    @_builtins.property
+    @pulumi.getter(name="enableSchemaEvolution")
+    def enable_schema_evolution(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "enable_schema_evolution")
+
+    @_builtins.property
+    @pulumi.getter(name="errorLogging")
+    def error_logging(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "error_logging")
+
+    @_builtins.property
+    @pulumi.getter(name="foreignKeyConstraints")
+    def foreign_key_constraints(self) -> pulumi.Output[Optional[Sequence['outputs.TableForeignKeyConstraint']]]:
+        """
+        Defines table-level FOREIGN KEY constraints.
+        """
+        return pulumi.get(self, "foreign_key_constraints")
+
+    @_builtins.property
     @pulumi.getter(name="fullyQualifiedName")
     def fully_qualified_name(self) -> pulumi.Output[_builtins.str]:
         """
         Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         """
         return pulumi.get(self, "fully_qualified_name")
+
+    @_builtins.property
+    @pulumi.getter(name="isTransient")
+    def is_transient(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "is_transient")
+
+    @_builtins.property
+    @pulumi.getter(name="joinPolicy")
+    def join_policy(self) -> pulumi.Output[Optional['outputs.TableJoinPolicy']]:
+        """
+        Specifies the join policy to set on a table.
+        """
+        return pulumi.get(self, "join_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="maxDataExtensionTimeInDays")
+    def max_data_extension_time_in_days(self) -> pulumi.Output[_builtins.int]:
+        """
+        Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+        """
+        return pulumi.get(self, "max_data_extension_time_in_days")
 
     @_builtins.property
     @pulumi.getter
@@ -795,20 +1483,35 @@ class Table(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def owner(self) -> pulumi.Output[_builtins.str]:
+    def parameters(self) -> pulumi.Output[Sequence['outputs.TableParameter']]:
         """
-        Name of the role that owns the table.
+        Outputs the result of `SHOW PARAMETERS IN TABLE` for the given table.
         """
-        return pulumi.get(self, "owner")
+        return pulumi.get(self, "parameters")
 
     @_builtins.property
-    @pulumi.getter(name="primaryKey")
-    @_utilities.deprecated("""Use TableConstraint instead""")
-    def primary_key(self) -> pulumi.Output[Optional['outputs.TablePrimaryKey']]:
+    @pulumi.getter(name="primaryKeyConstraint")
+    def primary_key_constraint(self) -> pulumi.Output[Optional['outputs.TablePrimaryKeyConstraint']]:
         """
-        Definitions of primary key constraint to create on table
+        Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `not_null = true` on them to avoid a diff.
         """
-        return pulumi.get(self, "primary_key")
+        return pulumi.get(self, "primary_key_constraint")
+
+    @_builtins.property
+    @pulumi.getter(name="rowAccessPolicy")
+    def row_access_policy(self) -> pulumi.Output[Optional['outputs.TableRowAccessPolicy']]:
+        """
+        Specifies the row access policy to set on a table.
+        """
+        return pulumi.get(self, "row_access_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="rowTimestamp")
+    def row_timestamp(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "row_timestamp")
 
     @_builtins.property
     @pulumi.getter
@@ -819,11 +1522,18 @@ class Table(pulumi.CustomResource):
         return pulumi.get(self, "schema")
 
     @_builtins.property
-    @pulumi.getter
-    @_utilities.deprecated("""Use the 'snowflake_tag_association' resource instead.""")
-    def tags(self) -> pulumi.Output[Optional[Sequence['outputs.TableTag']]]:
+    @pulumi.getter(name="showOutputs")
+    def show_outputs(self) -> pulumi.Output[Sequence['outputs.TableShowOutput']]:
         """
-        Definitions of a tag to associate with the resource.
+        Holds the output of `SHOW TABLES` for the given table.
         """
-        return pulumi.get(self, "tags")
+        return pulumi.get(self, "show_outputs")
+
+    @_builtins.property
+    @pulumi.getter(name="uniqueConstraints")
+    def unique_constraints(self) -> pulumi.Output[Optional[Sequence['outputs.TableUniqueConstraint']]]:
+        """
+        Defines table-level UNIQUE constraints.
+        """
+        return pulumi.get(self, "unique_constraints")
 

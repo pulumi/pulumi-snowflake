@@ -31,12 +31,12 @@ public final class GetWarehousesResult {
      */
     private List<GetWarehousesWarehouse> warehouses;
     /**
-     * @return (Default: `true`) Runs DESC WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of describe is saved to the description field. By default this value is set to true.
+     * @return (Default: `true`) Runs DESC WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     private @Nullable Boolean withDescribe;
     /**
-     * @return (Default: `true`) Runs SHOW PARAMETERS FOR WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+     * @return (Default: `true`) Runs SHOW PARAMETERS FOR WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
      * 
      */
     private @Nullable Boolean withParameters;
@@ -64,14 +64,14 @@ public final class GetWarehousesResult {
         return this.warehouses;
     }
     /**
-     * @return (Default: `true`) Runs DESC WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of describe is saved to the description field. By default this value is set to true.
+     * @return (Default: `true`) Runs DESC WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     public Optional<Boolean> withDescribe() {
         return Optional.ofNullable(this.withDescribe);
     }
     /**
-     * @return (Default: `true`) Runs SHOW PARAMETERS FOR WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+     * @return (Default: `true`) Runs SHOW PARAMETERS FOR WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
      * 
      */
     public Optional<Boolean> withParameters() {

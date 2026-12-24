@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetComputePoolsResult {
     /**
-     * @return Holds the aggregated output of all compute pools details queries.
+     * @return Holds the aggregated output of all compute pool details queries.
      * 
      */
     private List<GetComputePoolsComputePool> computePools;
@@ -42,14 +42,14 @@ public final class GetComputePoolsResult {
      */
     private @Nullable String startsWith;
     /**
-     * @return (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+     * @return (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     private @Nullable Boolean withDescribe;
 
     private GetComputePoolsResult() {}
     /**
-     * @return Holds the aggregated output of all compute pools details queries.
+     * @return Holds the aggregated output of all compute pool details queries.
      * 
      */
     public List<GetComputePoolsComputePool> computePools() {
@@ -84,7 +84,7 @@ public final class GetComputePoolsResult {
         return Optional.ofNullable(this.startsWith);
     }
     /**
-     * @return (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+     * @return (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     public Optional<Boolean> withDescribe() {

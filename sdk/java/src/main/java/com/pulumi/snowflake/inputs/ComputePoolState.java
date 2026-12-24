@@ -80,14 +80,14 @@ public final class ComputePoolState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Outputs the result of `DESCRIBE COMPUTE POOL` for the given compute pool.
+     * Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
      * 
      */
     @Import(name="describeOutputs")
     private @Nullable Output<List<ComputePoolDescribeOutputArgs>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE COMPUTE POOL` for the given compute pool.
+     * @return Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
      * 
      */
     public Optional<Output<List<ComputePoolDescribeOutputArgs>>> describeOutputs() {
@@ -200,14 +200,14 @@ public final class ComputePoolState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Outputs the result of `SHOW COMPUTE POOLS` for the given compute pool.
+     * Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
      * 
      */
     @Import(name="showOutputs")
     private @Nullable Output<List<ComputePoolShowOutputArgs>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW COMPUTE POOLS` for the given compute pool.
+     * @return Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
      * 
      */
     public Optional<Output<List<ComputePoolShowOutputArgs>>> showOutputs() {
@@ -345,7 +345,7 @@ public final class ComputePoolState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE COMPUTE POOL` for the given compute pool.
+         * @param describeOutputs Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
          * 
          * @return builder
          * 
@@ -356,7 +356,7 @@ public final class ComputePoolState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE COMPUTE POOL` for the given compute pool.
+         * @param describeOutputs Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
          * 
          * @return builder
          * 
@@ -366,7 +366,7 @@ public final class ComputePoolState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE COMPUTE POOL` for the given compute pool.
+         * @param describeOutputs Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
          * 
          * @return builder
          * 
@@ -523,7 +523,7 @@ public final class ComputePoolState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW COMPUTE POOLS` for the given compute pool.
+         * @param showOutputs Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
          * 
          * @return builder
          * 
@@ -534,7 +534,7 @@ public final class ComputePoolState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW COMPUTE POOLS` for the given compute pool.
+         * @param showOutputs Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
          * 
          * @return builder
          * 
@@ -544,7 +544,7 @@ public final class ComputePoolState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW COMPUTE POOLS` for the given compute pool.
+         * @param showOutputs Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
          * 
          * @return builder
          * 

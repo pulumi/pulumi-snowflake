@@ -118,6 +118,10 @@ export class SecondaryDatabase extends pulumi.CustomResource {
      */
     declare public readonly maxDataExtensionTimeInDays: pulumi.Output<number>;
     /**
+     * Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
+     */
+    declare public readonly metricLevel: pulumi.Output<string>;
+    /**
      * Specifies the identifier for the database; must be unique for your account. As a best practice for [Database Replication and Failover](https://docs.snowflake.com/en/user-guide/db-replication-intro), it is recommended to give each secondary database the same name as its primary database. This practice supports referencing fully-qualified objects (i.e. '\n\n.\n\n.\n\n') by other objects in the same database, such as querying a fully-qualified table name in a view. If a secondary database has a different name from the primary database, then these object references would break in the secondary database. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
      */
     declare public readonly name: pulumi.Output<string>;
@@ -129,6 +133,10 @@ export class SecondaryDatabase extends pulumi.CustomResource {
      * Specifies whether to replace invalid UTF-8 characters with the Unicode replacement character in query results for an Iceberg table. You can only set this parameter for tables that use an external Iceberg catalog. For more information, check [REPLACE*INVALID*CHARACTERS docs](https://docs.snowflake.com/en/sql-reference/parameters#replace-invalid-characters).
      */
     declare public readonly replaceInvalidCharacters: pulumi.Output<boolean>;
+    /**
+     * Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+     */
+    declare public readonly serviceCallerTokenValiditySecs: pulumi.Output<number>;
     /**
      * The storage serialization policy for Iceberg tables that use Snowflake as the catalog. COMPATIBLE: Snowflake performs encoding and compression of data files that ensures interoperability with third-party compute engines. OPTIMIZED: Snowflake performs encoding and compression of data files that ensures the best table performance within Snowflake. Valid values are (case-insensitive): `COMPATIBLE` | `OPTIMIZED`. For more information, check [STORAGE*SERIALIZATION*POLICY docs](https://docs.snowflake.com/en/sql-reference/parameters#storage-serialization-policy).
      */
@@ -185,9 +193,11 @@ export class SecondaryDatabase extends pulumi.CustomResource {
             resourceInputs["logEventLevel"] = state?.logEventLevel;
             resourceInputs["logLevel"] = state?.logLevel;
             resourceInputs["maxDataExtensionTimeInDays"] = state?.maxDataExtensionTimeInDays;
+            resourceInputs["metricLevel"] = state?.metricLevel;
             resourceInputs["name"] = state?.name;
             resourceInputs["quotedIdentifiersIgnoreCase"] = state?.quotedIdentifiersIgnoreCase;
             resourceInputs["replaceInvalidCharacters"] = state?.replaceInvalidCharacters;
+            resourceInputs["serviceCallerTokenValiditySecs"] = state?.serviceCallerTokenValiditySecs;
             resourceInputs["storageSerializationPolicy"] = state?.storageSerializationPolicy;
             resourceInputs["suspendTaskAfterNumFailures"] = state?.suspendTaskAfterNumFailures;
             resourceInputs["taskAutoRetryAttempts"] = state?.taskAutoRetryAttempts;
@@ -213,9 +223,11 @@ export class SecondaryDatabase extends pulumi.CustomResource {
             resourceInputs["logEventLevel"] = args?.logEventLevel;
             resourceInputs["logLevel"] = args?.logLevel;
             resourceInputs["maxDataExtensionTimeInDays"] = args?.maxDataExtensionTimeInDays;
+            resourceInputs["metricLevel"] = args?.metricLevel;
             resourceInputs["name"] = args?.name;
             resourceInputs["quotedIdentifiersIgnoreCase"] = args?.quotedIdentifiersIgnoreCase;
             resourceInputs["replaceInvalidCharacters"] = args?.replaceInvalidCharacters;
+            resourceInputs["serviceCallerTokenValiditySecs"] = args?.serviceCallerTokenValiditySecs;
             resourceInputs["storageSerializationPolicy"] = args?.storageSerializationPolicy;
             resourceInputs["suspendTaskAfterNumFailures"] = args?.suspendTaskAfterNumFailures;
             resourceInputs["taskAutoRetryAttempts"] = args?.taskAutoRetryAttempts;
@@ -291,6 +303,10 @@ export interface SecondaryDatabaseState {
      */
     maxDataExtensionTimeInDays?: pulumi.Input<number | undefined>;
     /**
+     * Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
+     */
+    metricLevel?: pulumi.Input<string | undefined>;
+    /**
      * Specifies the identifier for the database; must be unique for your account. As a best practice for [Database Replication and Failover](https://docs.snowflake.com/en/user-guide/db-replication-intro), it is recommended to give each secondary database the same name as its primary database. This practice supports referencing fully-qualified objects (i.e. '\n\n.\n\n.\n\n') by other objects in the same database, such as querying a fully-qualified table name in a view. If a secondary database has a different name from the primary database, then these object references would break in the secondary database. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
      */
     name?: pulumi.Input<string | undefined>;
@@ -302,6 +318,10 @@ export interface SecondaryDatabaseState {
      * Specifies whether to replace invalid UTF-8 characters with the Unicode replacement character in query results for an Iceberg table. You can only set this parameter for tables that use an external Iceberg catalog. For more information, check [REPLACE*INVALID*CHARACTERS docs](https://docs.snowflake.com/en/sql-reference/parameters#replace-invalid-characters).
      */
     replaceInvalidCharacters?: pulumi.Input<boolean | undefined>;
+    /**
+     * Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+     */
+    serviceCallerTokenValiditySecs?: pulumi.Input<number | undefined>;
     /**
      * The storage serialization policy for Iceberg tables that use Snowflake as the catalog. COMPATIBLE: Snowflake performs encoding and compression of data files that ensures interoperability with third-party compute engines. OPTIMIZED: Snowflake performs encoding and compression of data files that ensures the best table performance within Snowflake. Valid values are (case-insensitive): `COMPATIBLE` | `OPTIMIZED`. For more information, check [STORAGE*SERIALIZATION*POLICY docs](https://docs.snowflake.com/en/sql-reference/parameters#storage-serialization-policy).
      */
@@ -389,6 +409,10 @@ export interface SecondaryDatabaseArgs {
      */
     maxDataExtensionTimeInDays?: pulumi.Input<number | undefined>;
     /**
+     * Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
+     */
+    metricLevel?: pulumi.Input<string | undefined>;
+    /**
      * Specifies the identifier for the database; must be unique for your account. As a best practice for [Database Replication and Failover](https://docs.snowflake.com/en/user-guide/db-replication-intro), it is recommended to give each secondary database the same name as its primary database. This practice supports referencing fully-qualified objects (i.e. '\n\n.\n\n.\n\n') by other objects in the same database, such as querying a fully-qualified table name in a view. If a secondary database has a different name from the primary database, then these object references would break in the secondary database. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
      */
     name?: pulumi.Input<string | undefined>;
@@ -400,6 +424,10 @@ export interface SecondaryDatabaseArgs {
      * Specifies whether to replace invalid UTF-8 characters with the Unicode replacement character in query results for an Iceberg table. You can only set this parameter for tables that use an external Iceberg catalog. For more information, check [REPLACE*INVALID*CHARACTERS docs](https://docs.snowflake.com/en/sql-reference/parameters#replace-invalid-characters).
      */
     replaceInvalidCharacters?: pulumi.Input<boolean | undefined>;
+    /**
+     * Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+     */
+    serviceCallerTokenValiditySecs?: pulumi.Input<number | undefined>;
     /**
      * The storage serialization policy for Iceberg tables that use Snowflake as the catalog. COMPATIBLE: Snowflake performs encoding and compression of data files that ensures interoperability with third-party compute engines. OPTIMIZED: Snowflake performs encoding and compression of data files that ensures the best table performance within Snowflake. Valid values are (case-insensitive): `COMPATIBLE` | `OPTIMIZED`. For more information, check [STORAGE*SERIALIZATION*POLICY docs](https://docs.snowflake.com/en/sql-reference/parameters#storage-serialization-policy).
      */

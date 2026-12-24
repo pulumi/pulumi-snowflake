@@ -19,6 +19,21 @@ public final class GetTablesArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetTablesArgs Empty = new GetTablesArgs();
 
     /**
+     * Includes dropped objects that are still within the Time Travel retention period.
+     * 
+     */
+    @Import(name="history")
+    private @Nullable Output<Boolean> history;
+
+    /**
+     * @return Includes dropped objects that are still within the Time Travel retention period.
+     * 
+     */
+    public Optional<Output<Boolean>> history() {
+        return Optional.ofNullable(this.history);
+    }
+
+    /**
      * IN clause to filter the list of objects
      * 
      */
@@ -79,28 +94,61 @@ public final class GetTablesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+     * Returns only a subset of the output columns.
+     * 
+     */
+    @Import(name="terse")
+    private @Nullable Output<Boolean> terse;
+
+    /**
+     * @return Returns only a subset of the output columns.
+     * 
+     */
+    public Optional<Output<Boolean>> terse() {
+        return Optional.ofNullable(this.terse);
+    }
+
+    /**
+     * (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     @Import(name="withDescribe")
     private @Nullable Output<Boolean> withDescribe;
 
     /**
-     * @return (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+     * @return (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     public Optional<Output<Boolean>> withDescribe() {
         return Optional.ofNullable(this.withDescribe);
     }
 
+    /**
+     * (Default: `true`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+     * 
+     */
+    @Import(name="withParameters")
+    private @Nullable Output<Boolean> withParameters;
+
+    /**
+     * @return (Default: `true`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+     * 
+     */
+    public Optional<Output<Boolean>> withParameters() {
+        return Optional.ofNullable(this.withParameters);
+    }
+
     private GetTablesArgs() {}
 
     private GetTablesArgs(GetTablesArgs $) {
+        this.history = $.history;
         this.in = $.in;
         this.like = $.like;
         this.limit = $.limit;
         this.startsWith = $.startsWith;
+        this.terse = $.terse;
         this.withDescribe = $.withDescribe;
+        this.withParameters = $.withParameters;
     }
 
     public static Builder builder() {
@@ -119,6 +167,27 @@ public final class GetTablesArgs extends com.pulumi.resources.InvokeArgs {
 
         public Builder(GetTablesArgs defaults) {
             $ = new GetTablesArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param history Includes dropped objects that are still within the Time Travel retention period.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder history(@Nullable Output<Boolean> history) {
+            $.history = history;
+            return this;
+        }
+
+        /**
+         * @param history Includes dropped objects that are still within the Time Travel retention period.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder history(Boolean history) {
+            return history(Output.of(history));
         }
 
         /**
@@ -206,7 +275,28 @@ public final class GetTablesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param withDescribe (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+         * @param terse Returns only a subset of the output columns.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder terse(@Nullable Output<Boolean> terse) {
+            $.terse = terse;
+            return this;
+        }
+
+        /**
+         * @param terse Returns only a subset of the output columns.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder terse(Boolean terse) {
+            return terse(Output.of(terse));
+        }
+
+        /**
+         * @param withDescribe (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the describeOutput field. By default this value is set to true.
          * 
          * @return builder
          * 
@@ -217,13 +307,34 @@ public final class GetTablesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param withDescribe (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+         * @param withDescribe (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the describeOutput field. By default this value is set to true.
          * 
          * @return builder
          * 
          */
         public Builder withDescribe(Boolean withDescribe) {
             return withDescribe(Output.of(withDescribe));
+        }
+
+        /**
+         * @param withParameters (Default: `true`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder withParameters(@Nullable Output<Boolean> withParameters) {
+            $.withParameters = withParameters;
+            return this;
+        }
+
+        /**
+         * @param withParameters (Default: `true`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder withParameters(Boolean withParameters) {
+            return withParameters(Output.of(withParameters));
         }
 
         public GetTablesArgs build() {

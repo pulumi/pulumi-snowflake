@@ -23,14 +23,20 @@ namespace Pulumi.Snowflake.Outputs
         public readonly string DatabaseName;
         public readonly string DroppedOn;
         public readonly bool EnableSchemaEvolution;
+        public readonly bool ErrorLogging;
         public readonly bool IsDynamic;
         public readonly bool IsEvent;
         public readonly bool IsExternal;
+        public readonly bool IsHybrid;
+        public readonly bool IsIceberg;
+        public readonly bool IsImmutable;
+        public readonly bool IsInteractive;
         public readonly string Kind;
         public readonly string Name;
         public readonly string Owner;
         public readonly string OwnerRoleType;
         public readonly int RetentionTime;
+        public readonly bool RowTimestamp;
         public readonly int Rows;
         public readonly string SchemaName;
         public readonly bool SearchOptimization;
@@ -59,11 +65,21 @@ namespace Pulumi.Snowflake.Outputs
 
             bool enableSchemaEvolution,
 
+            bool errorLogging,
+
             bool isDynamic,
 
             bool isEvent,
 
             bool isExternal,
+
+            bool isHybrid,
+
+            bool isIceberg,
+
+            bool isImmutable,
+
+            bool isInteractive,
 
             string kind,
 
@@ -74,6 +90,8 @@ namespace Pulumi.Snowflake.Outputs
             string ownerRoleType,
 
             int retentionTime,
+
+            bool rowTimestamp,
 
             int rows,
 
@@ -95,14 +113,20 @@ namespace Pulumi.Snowflake.Outputs
             DatabaseName = databaseName;
             DroppedOn = droppedOn;
             EnableSchemaEvolution = enableSchemaEvolution;
+            ErrorLogging = errorLogging;
             IsDynamic = isDynamic;
             IsEvent = isEvent;
             IsExternal = isExternal;
+            IsHybrid = isHybrid;
+            IsIceberg = isIceberg;
+            IsImmutable = isImmutable;
+            IsInteractive = isInteractive;
             Kind = kind;
             Name = name;
             Owner = owner;
             OwnerRoleType = ownerRoleType;
             RetentionTime = retentionTime;
+            RowTimestamp = rowTimestamp;
             Rows = rows;
             SchemaName = schemaName;
             SearchOptimization = searchOptimization;

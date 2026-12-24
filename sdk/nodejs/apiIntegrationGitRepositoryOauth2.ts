@@ -126,7 +126,7 @@ export class ApiIntegrationGitRepositoryOauth2 extends pulumi.CustomResource {
      */
     declare public readonly oauthAccessTokenValidity: pulumi.Output<number | undefined>;
     /**
-     * Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `readApi` | `readRepository` | `writeRepository`.
+     * Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
      */
     declare public readonly oauthAllowedScopes: pulumi.Output<string[] | undefined>;
     /**
@@ -268,7 +268,7 @@ export interface ApiIntegrationGitRepositoryOauth2State {
      */
     oauthAccessTokenValidity?: pulumi.Input<number | undefined>;
     /**
-     * Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `readApi` | `readRepository` | `writeRepository`.
+     * Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
      */
     oauthAllowedScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -330,7 +330,7 @@ export interface ApiIntegrationGitRepositoryOauth2Args {
      */
     oauthAccessTokenValidity?: pulumi.Input<number | undefined>;
     /**
-     * Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `readApi` | `readRepository` | `writeRepository`.
+     * Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
      */
     oauthAllowedScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

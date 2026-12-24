@@ -49,14 +49,14 @@ public final class ShareState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+     * Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
      * 
      */
     @Import(name="describeOutputs")
     private @Nullable Output<List<ShareDescribeOutputArgs>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+     * @return Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
      * 
      */
     public Optional<Output<List<ShareDescribeOutputArgs>>> describeOutputs() {
@@ -109,14 +109,14 @@ public final class ShareState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Outputs the result of `SHOW SHARES` for the given share.
+     * Holds the output of `SHOW SHARES` for the given share.
      * 
      */
     @Import(name="showOutputs")
     private @Nullable Output<List<ShareShowOutputArgs>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW SHARES` for the given share.
+     * @return Holds the output of `SHOW SHARES` for the given share.
      * 
      */
     public Optional<Output<List<ShareShowOutputArgs>>> showOutputs() {
@@ -206,7 +206,7 @@ public final class ShareState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+         * @param describeOutputs Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
          * 
          * @return builder
          * 
@@ -217,7 +217,7 @@ public final class ShareState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+         * @param describeOutputs Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class ShareState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+         * @param describeOutputs Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
          * 
          * @return builder
          * 
@@ -300,7 +300,7 @@ public final class ShareState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW SHARES` for the given share.
+         * @param showOutputs Holds the output of `SHOW SHARES` for the given share.
          * 
          * @return builder
          * 
@@ -311,7 +311,7 @@ public final class ShareState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW SHARES` for the given share.
+         * @param showOutputs Holds the output of `SHOW SHARES` for the given share.
          * 
          * @return builder
          * 
@@ -321,7 +321,7 @@ public final class ShareState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW SHARES` for the given share.
+         * @param showOutputs Holds the output of `SHOW SHARES` for the given share.
          * 
          * @return builder
          * 

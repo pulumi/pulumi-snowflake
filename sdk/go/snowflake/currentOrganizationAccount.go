@@ -441,6 +441,8 @@ type CurrentOrganizationAccount struct {
 	ServerlessTaskMaxStatementSize pulumi.StringOutput `pulumi:"serverlessTaskMaxStatementSize"`
 	// Specifies the minimum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MIN*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-min-statement-size).
 	ServerlessTaskMinStatementSize pulumi.StringOutput `pulumi:"serverlessTaskMinStatementSize"`
+	// Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+	ServiceCallerTokenValiditySecs pulumi.IntOutput `pulumi:"serviceCallerTokenValiditySecs"`
 	// Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.
 	SessionPolicy pulumi.StringPtrOutput `pulumi:"sessionPolicy"`
 	// Saved output for the result of `SHOW ORGANIZATION ACCOUNTS`
@@ -765,6 +767,8 @@ type currentOrganizationAccountState struct {
 	ServerlessTaskMaxStatementSize *string `pulumi:"serverlessTaskMaxStatementSize"`
 	// Specifies the minimum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MIN*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-min-statement-size).
 	ServerlessTaskMinStatementSize *string `pulumi:"serverlessTaskMinStatementSize"`
+	// Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+	ServiceCallerTokenValiditySecs *int `pulumi:"serviceCallerTokenValiditySecs"`
 	// Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.
 	SessionPolicy *string `pulumi:"sessionPolicy"`
 	// Saved output for the result of `SHOW ORGANIZATION ACCOUNTS`
@@ -1060,6 +1064,8 @@ type CurrentOrganizationAccountState struct {
 	ServerlessTaskMaxStatementSize pulumi.StringPtrInput
 	// Specifies the minimum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MIN*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-min-statement-size).
 	ServerlessTaskMinStatementSize pulumi.StringPtrInput
+	// Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+	ServiceCallerTokenValiditySecs pulumi.IntPtrInput
 	// Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.
 	SessionPolicy pulumi.StringPtrInput
 	// Saved output for the result of `SHOW ORGANIZATION ACCOUNTS`
@@ -1365,6 +1371,8 @@ type currentOrganizationAccountArgs struct {
 	ServerlessTaskMaxStatementSize *string `pulumi:"serverlessTaskMaxStatementSize"`
 	// Specifies the minimum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MIN*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-min-statement-size).
 	ServerlessTaskMinStatementSize *string `pulumi:"serverlessTaskMinStatementSize"`
+	// Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+	ServiceCallerTokenValiditySecs *int `pulumi:"serviceCallerTokenValiditySecs"`
 	// Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.
 	SessionPolicy *string `pulumi:"sessionPolicy"`
 	// Specifies the name of a consumer account to simulate for testing/validating shared data, particularly shared secure views. When this parameter is set in a session, shared views return rows as if executed in the specified consumer account rather than the provider account. For more information, check [SIMULATED*DATA*SHARING_CONSUMER docs](https://docs.snowflake.com/en/sql-reference/parameters#simulated-data-sharing-consumer).
@@ -1659,6 +1667,8 @@ type CurrentOrganizationAccountArgs struct {
 	ServerlessTaskMaxStatementSize pulumi.StringPtrInput
 	// Specifies the minimum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MIN*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-min-statement-size).
 	ServerlessTaskMinStatementSize pulumi.StringPtrInput
+	// Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+	ServiceCallerTokenValiditySecs pulumi.IntPtrInput
 	// Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.
 	SessionPolicy pulumi.StringPtrInput
 	// Specifies the name of a consumer account to simulate for testing/validating shared data, particularly shared secure views. When this parameter is set in a session, shared views return rows as if executed in the specified consumer account rather than the provider account. For more information, check [SIMULATED*DATA*SHARING_CONSUMER docs](https://docs.snowflake.com/en/sql-reference/parameters#simulated-data-sharing-consumer).
@@ -2399,6 +2409,11 @@ func (o CurrentOrganizationAccountOutput) ServerlessTaskMaxStatementSize() pulum
 // Specifies the minimum allowed warehouse size for [Serverless tasks](https://docs.snowflake.com/en/user-guide/tasks-intro.html#label-tasks-compute-resources-serverless). Valid values are (case-insensitive): `XSMALL` | `SMALL` | `MEDIUM` | `LARGE` | `XLARGE` | `XXLARGE` | `XXXLARGE` | `X4LARGE` | `X5LARGE` | `X6LARGE`. For more information, check [SERVERLESS*TASK*MIN*STATEMENT*SIZE docs](https://docs.snowflake.com/en/sql-reference/parameters#serverless-task-min-statement-size).
 func (o CurrentOrganizationAccountOutput) ServerlessTaskMinStatementSize() pulumi.StringOutput {
 	return o.ApplyT(func(v *CurrentOrganizationAccount) pulumi.StringOutput { return v.ServerlessTaskMinStatementSize }).(pulumi.StringOutput)
+}
+
+// Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+func (o CurrentOrganizationAccountOutput) ServiceCallerTokenValiditySecs() pulumi.IntOutput {
+	return o.ApplyT(func(v *CurrentOrganizationAccount) pulumi.IntOutput { return v.ServiceCallerTokenValiditySecs }).(pulumi.IntOutput)
 }
 
 // Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.

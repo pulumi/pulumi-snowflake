@@ -14,7 +14,7 @@ namespace Pulumi.Snowflake
     /// 
     /// &gt; **Note** Due to Snowflake limitations, external changes to the external cloud storage type is not detected.
     /// 
-    /// &gt; **Note** External changes to `MetadataFilePath` are not detected. This value is not read back from Snowflake during refresh, so updates to the underlying Iceberg metadata file (for example, refreshing the table to a new metadata file outside of Terraform) will not produce a drift in the pulumi preview. After import, the first `pulumi preview` may show a resource recreation for write-only non-alterable fields that are not reconciled with Snowflake. Run `pulumi up` once to sync these values into state.
+    /// &gt; **Note** `MetadataFilePath` is not returned by `SHOW` or `DESCRIBE`. It is read from [`SYSTEM$GET_ICEBERG_TABLE_INFORMATION`](https://docs.snowflake.com/en/sql-reference/functions/system_get_iceberg_table_information) by removing the active storage location of the external volume from the returned metadata location, so it requires the role to have access to the table and `DESCRIBE` on the external volume. External changes to the metadata file (for example, refreshing the table to a new metadata file outside of Terraform) are detected and recreate the table. When the path cannot be determined, the value is not read back and such changes are not detected.
     /// 
     /// Resource used to manage an Iceberg table whose metadata is created from an existing Apache Iceberg metadata file in an external volume. For more information, check [the official documentation](https://docs.snowflake.com/en/sql-reference/sql/create-iceberg-table-iceberg-files).
     /// 
@@ -105,7 +105,7 @@ namespace Pulumi.Snowflake
         public Output<string> FullyQualifiedName { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the relative path of the Iceberg metadata file in the external volume. Cannot be changed after creation. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+        /// Specifies the relative path of the Iceberg metadata file in the external volume. Cannot be changed after creation, so changing it (also outside Terraform, for example by refreshing the table with another metadata file) recreates the table. The value is read from `SYSTEM$GET_ICEBERG_TABLE_INFORMATION` by removing the storage location of the external volume from the metadata location, so reading it requires the role to be able to describe the external volume (`DESCRIBE EXTERNAL VOLUME`). When that is not possible, the value is not read back and external changes are not detected.
         /// </summary>
         [Output("metadataFilePath")]
         public Output<string> MetadataFilePath { get; private set; } = null!;
@@ -211,7 +211,7 @@ namespace Pulumi.Snowflake
         public Input<string>? ExternalVolume { get; set; }
 
         /// <summary>
-        /// Specifies the relative path of the Iceberg metadata file in the external volume. Cannot be changed after creation. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+        /// Specifies the relative path of the Iceberg metadata file in the external volume. Cannot be changed after creation, so changing it (also outside Terraform, for example by refreshing the table with another metadata file) recreates the table. The value is read from `SYSTEM$GET_ICEBERG_TABLE_INFORMATION` by removing the storage location of the external volume from the metadata location, so reading it requires the role to be able to describe the external volume (`DESCRIBE EXTERNAL VOLUME`). When that is not possible, the value is not read back and external changes are not detected.
         /// </summary>
         [Input("metadataFilePath", required: true)]
         public Input<string> MetadataFilePath { get; set; } = null!;
@@ -285,7 +285,7 @@ namespace Pulumi.Snowflake
         public Input<string>? FullyQualifiedName { get; set; }
 
         /// <summary>
-        /// Specifies the relative path of the Iceberg metadata file in the external volume. Cannot be changed after creation. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+        /// Specifies the relative path of the Iceberg metadata file in the external volume. Cannot be changed after creation, so changing it (also outside Terraform, for example by refreshing the table with another metadata file) recreates the table. The value is read from `SYSTEM$GET_ICEBERG_TABLE_INFORMATION` by removing the storage location of the external volume from the metadata location, so reading it requires the role to be able to describe the external volume (`DESCRIBE EXTERNAL VOLUME`). When that is not possible, the value is not read back and external changes are not detected.
         /// </summary>
         [Input("metadataFilePath")]
         public Input<string>? MetadataFilePath { get; set; }

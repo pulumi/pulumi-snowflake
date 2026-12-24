@@ -23,7 +23,7 @@ public final class GetSchemasResult {
      */
     private String id;
     /**
-     * @return IN clause to filter the list of streamlits
+     * @return IN clause to filter the list of objects
      * 
      */
     private @Nullable GetSchemasIn in;
@@ -38,7 +38,7 @@ public final class GetSchemasResult {
      */
     private @Nullable GetSchemasLimit limit;
     /**
-     * @return Holds the aggregated output of all SCHEMA details queries.
+     * @return Holds the aggregated output of all schema details queries.
      * 
      */
     private List<GetSchemasSchema> schemas;
@@ -48,12 +48,12 @@ public final class GetSchemasResult {
      */
     private @Nullable String startsWith;
     /**
-     * @return (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the description field. By default this value is set to true.
+     * @return (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     private @Nullable Boolean withDescribe;
     /**
-     * @return (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+     * @return (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
      * 
      */
     private @Nullable Boolean withParameters;
@@ -67,7 +67,7 @@ public final class GetSchemasResult {
         return this.id;
     }
     /**
-     * @return IN clause to filter the list of streamlits
+     * @return IN clause to filter the list of objects
      * 
      */
     public Optional<GetSchemasIn> in() {
@@ -88,7 +88,7 @@ public final class GetSchemasResult {
         return Optional.ofNullable(this.limit);
     }
     /**
-     * @return Holds the aggregated output of all SCHEMA details queries.
+     * @return Holds the aggregated output of all schema details queries.
      * 
      */
     public List<GetSchemasSchema> schemas() {
@@ -102,14 +102,14 @@ public final class GetSchemasResult {
         return Optional.ofNullable(this.startsWith);
     }
     /**
-     * @return (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the description field. By default this value is set to true.
+     * @return (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     public Optional<Boolean> withDescribe() {
         return Optional.ofNullable(this.withDescribe);
     }
     /**
-     * @return (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+     * @return (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
      * 
      */
     public Optional<Boolean> withParameters() {

@@ -26,7 +26,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **Note** External changes are not detected for the following fields: `mfaPolicy`, `patPolicy`, `workloadIdentityPolicy`. Also, they cannot be imported and should be manually set to the correct values during the import operation.
  * 
- * Resource used to manage authentication policy objects. For more information, check [authentication policy documentation](https://docs.snowflake.com/en/sql-reference/sql/create-authentication-policy).
+ * Resource used to manage authentication policies. For more information, check [authentication policy documentation](https://docs.snowflake.com/en/sql-reference/sql/create-authentication-policy).
  * 
  * ## Example Usage
  * 
@@ -188,14 +188,14 @@ public class AuthenticationPolicy extends com.pulumi.resources.CustomResource {
         return this.database;
     }
     /**
-     * Outputs the result of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
+     * Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
      * 
      */
     @Export(name="describeOutputs", refs={List.class,AuthenticationPolicyDescribeOutput.class}, tree="[0,1]")
     private Output<List<AuthenticationPolicyDescribeOutput>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
+     * @return Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
      * 
      */
     public Output<List<AuthenticationPolicyDescribeOutput>> describeOutputs() {
@@ -317,14 +317,14 @@ public class AuthenticationPolicy extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.securityIntegrations);
     }
     /**
-     * Outputs the result of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
+     * Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
      * 
      */
     @Export(name="showOutputs", refs={List.class,AuthenticationPolicyShowOutput.class}, tree="[0,1]")
     private Output<List<AuthenticationPolicyShowOutput>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
+     * @return Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
      * 
      */
     public Output<List<AuthenticationPolicyShowOutput>> showOutputs() {

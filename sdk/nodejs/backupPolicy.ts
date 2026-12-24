@@ -109,7 +109,7 @@ export class BackupPolicy extends pulumi.CustomResource {
      */
     declare public readonly database: pulumi.Output<string>;
     /**
-     * Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+     * Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
      */
     declare public /*out*/ readonly describeOutputs: pulumi.Output<outputs.BackupPolicyDescribeOutput[]>;
     /**
@@ -133,7 +133,7 @@ export class BackupPolicy extends pulumi.CustomResource {
      */
     declare public readonly schema: pulumi.Output<string>;
     /**
-     * Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+     * Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
      */
     declare public /*out*/ readonly showOutputs: pulumi.Output<outputs.BackupPolicyShowOutput[]>;
     /**
@@ -201,7 +201,7 @@ export interface BackupPolicyState {
      */
     database?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+     * Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
      */
     describeOutputs?: pulumi.Input<pulumi.Input<inputs.BackupPolicyDescribeOutput>[] | undefined>;
     /**
@@ -225,7 +225,7 @@ export interface BackupPolicyState {
      */
     schema?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+     * Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
      */
     showOutputs?: pulumi.Input<pulumi.Input<inputs.BackupPolicyShowOutput>[] | undefined>;
     /**

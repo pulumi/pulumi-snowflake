@@ -6,9 +6,13 @@ package com.pulumi.snowflake;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.snowflake.inputs.TableAggregationPolicyArgs;
 import com.pulumi.snowflake.inputs.TableColumnArgs;
-import com.pulumi.snowflake.inputs.TablePrimaryKeyArgs;
-import com.pulumi.snowflake.inputs.TableTagArgs;
+import com.pulumi.snowflake.inputs.TableForeignKeyConstraintArgs;
+import com.pulumi.snowflake.inputs.TableJoinPolicyArgs;
+import com.pulumi.snowflake.inputs.TablePrimaryKeyConstraintArgs;
+import com.pulumi.snowflake.inputs.TableRowAccessPolicyArgs;
+import com.pulumi.snowflake.inputs.TableUniqueConstraintArgs;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
@@ -23,14 +27,29 @@ public final class TableArgs extends com.pulumi.resources.ResourceArgs {
     public static final TableArgs Empty = new TableArgs();
 
     /**
-     * (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+     * Specifies the aggregation policy to set on a table.
+     * 
+     */
+    @Import(name="aggregationPolicy")
+    private @Nullable Output<TableAggregationPolicyArgs> aggregationPolicy;
+
+    /**
+     * @return Specifies the aggregation policy to set on a table.
+     * 
+     */
+    public Optional<Output<TableAggregationPolicyArgs>> aggregationPolicy() {
+        return Optional.ofNullable(this.aggregationPolicy);
+    }
+
+    /**
+     * Specifies whether to enable change tracking on the table. Default false.
      * 
      */
     @Import(name="changeTracking")
     private @Nullable Output<Boolean> changeTracking;
 
     /**
-     * @return (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+     * @return Specifies whether to enable change tracking on the table. Default false.
      * 
      */
     public Optional<Output<Boolean>> changeTracking() {
@@ -83,14 +102,14 @@ public final class TableArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+     * Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding &amp; Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
      * 
      */
     @Import(name="dataRetentionTimeInDays")
     private @Nullable Output<Integer> dataRetentionTimeInDays;
 
     /**
-     * @return (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+     * @return Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding &amp; Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
      * 
      */
     public Optional<Output<Integer>> dataRetentionTimeInDays() {
@@ -113,6 +132,111 @@ public final class TableArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+     * 
+     */
+    @Import(name="defaultDdlCollation")
+    private @Nullable Output<String> defaultDdlCollation;
+
+    /**
+     * @return Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+     * 
+     */
+    public Optional<Output<String>> defaultDdlCollation() {
+        return Optional.ofNullable(this.defaultDdlCollation);
+    }
+
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    @Import(name="enableSchemaEvolution")
+    private @Nullable Output<String> enableSchemaEvolution;
+
+    /**
+     * @return (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    public Optional<Output<String>> enableSchemaEvolution() {
+        return Optional.ofNullable(this.enableSchemaEvolution);
+    }
+
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    @Import(name="errorLogging")
+    private @Nullable Output<String> errorLogging;
+
+    /**
+     * @return (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    public Optional<Output<String>> errorLogging() {
+        return Optional.ofNullable(this.errorLogging);
+    }
+
+    /**
+     * Defines table-level FOREIGN KEY constraints.
+     * 
+     */
+    @Import(name="foreignKeyConstraints")
+    private @Nullable Output<List<TableForeignKeyConstraintArgs>> foreignKeyConstraints;
+
+    /**
+     * @return Defines table-level FOREIGN KEY constraints.
+     * 
+     */
+    public Optional<Output<List<TableForeignKeyConstraintArgs>>> foreignKeyConstraints() {
+        return Optional.ofNullable(this.foreignKeyConstraints);
+    }
+
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    @Import(name="isTransient")
+    private @Nullable Output<String> isTransient;
+
+    /**
+     * @return (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    public Optional<Output<String>> isTransient() {
+        return Optional.ofNullable(this.isTransient);
+    }
+
+    /**
+     * Specifies the join policy to set on a table.
+     * 
+     */
+    @Import(name="joinPolicy")
+    private @Nullable Output<TableJoinPolicyArgs> joinPolicy;
+
+    /**
+     * @return Specifies the join policy to set on a table.
+     * 
+     */
+    public Optional<Output<TableJoinPolicyArgs>> joinPolicy() {
+        return Optional.ofNullable(this.joinPolicy);
+    }
+
+    /**
+     * Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+     * 
+     */
+    @Import(name="maxDataExtensionTimeInDays")
+    private @Nullable Output<Integer> maxDataExtensionTimeInDays;
+
+    /**
+     * @return Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+     * 
+     */
+    public Optional<Output<Integer>> maxDataExtensionTimeInDays() {
+        return Optional.ofNullable(this.maxDataExtensionTimeInDays);
+    }
+
+    /**
      * Specifies the identifier for the table; must be unique for the schema in which the table is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `&#34;`.
      * 
      */
@@ -128,24 +252,48 @@ public final class TableArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Definitions of primary key constraint to create on table
-     * 
-     * @deprecated Use snowflake.TableConstraint instead
+     * Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `notNull = true` on them to avoid a diff.
      * 
      */
-    @Deprecated
-    @Import(name="primaryKey")
-    private @Nullable Output<TablePrimaryKeyArgs> primaryKey;
+    @Import(name="primaryKeyConstraint")
+    private @Nullable Output<TablePrimaryKeyConstraintArgs> primaryKeyConstraint;
 
     /**
-     * @return Definitions of primary key constraint to create on table
-     * 
-     * @deprecated Use snowflake.TableConstraint instead
+     * @return Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `notNull = true` on them to avoid a diff.
      * 
      */
-    @Deprecated
-    public Optional<Output<TablePrimaryKeyArgs>> primaryKey() {
-        return Optional.ofNullable(this.primaryKey);
+    public Optional<Output<TablePrimaryKeyConstraintArgs>> primaryKeyConstraint() {
+        return Optional.ofNullable(this.primaryKeyConstraint);
+    }
+
+    /**
+     * Specifies the row access policy to set on a table.
+     * 
+     */
+    @Import(name="rowAccessPolicy")
+    private @Nullable Output<TableRowAccessPolicyArgs> rowAccessPolicy;
+
+    /**
+     * @return Specifies the row access policy to set on a table.
+     * 
+     */
+    public Optional<Output<TableRowAccessPolicyArgs>> rowAccessPolicy() {
+        return Optional.ofNullable(this.rowAccessPolicy);
+    }
+
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    @Import(name="rowTimestamp")
+    private @Nullable Output<String> rowTimestamp;
+
+    /**
+     * @return (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    public Optional<Output<String>> rowTimestamp() {
+        return Optional.ofNullable(this.rowTimestamp);
     }
 
     /**
@@ -164,39 +312,43 @@ public final class TableArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Definitions of a tag to associate with the resource.
-     * 
-     * @deprecated Use the &#39;snowflake_tag_association&#39; resource instead.
+     * Defines table-level UNIQUE constraints.
      * 
      */
-    @Deprecated
-    @Import(name="tags")
-    private @Nullable Output<List<TableTagArgs>> tags;
+    @Import(name="uniqueConstraints")
+    private @Nullable Output<List<TableUniqueConstraintArgs>> uniqueConstraints;
 
     /**
-     * @return Definitions of a tag to associate with the resource.
-     * 
-     * @deprecated Use the &#39;snowflake_tag_association&#39; resource instead.
+     * @return Defines table-level UNIQUE constraints.
      * 
      */
-    @Deprecated
-    public Optional<Output<List<TableTagArgs>>> tags() {
-        return Optional.ofNullable(this.tags);
+    public Optional<Output<List<TableUniqueConstraintArgs>>> uniqueConstraints() {
+        return Optional.ofNullable(this.uniqueConstraints);
     }
 
     private TableArgs() {}
 
     private TableArgs(TableArgs $) {
+        this.aggregationPolicy = $.aggregationPolicy;
         this.changeTracking = $.changeTracking;
         this.clusterBies = $.clusterBies;
         this.columns = $.columns;
         this.comment = $.comment;
         this.dataRetentionTimeInDays = $.dataRetentionTimeInDays;
         this.database = $.database;
+        this.defaultDdlCollation = $.defaultDdlCollation;
+        this.enableSchemaEvolution = $.enableSchemaEvolution;
+        this.errorLogging = $.errorLogging;
+        this.foreignKeyConstraints = $.foreignKeyConstraints;
+        this.isTransient = $.isTransient;
+        this.joinPolicy = $.joinPolicy;
+        this.maxDataExtensionTimeInDays = $.maxDataExtensionTimeInDays;
         this.name = $.name;
-        this.primaryKey = $.primaryKey;
+        this.primaryKeyConstraint = $.primaryKeyConstraint;
+        this.rowAccessPolicy = $.rowAccessPolicy;
+        this.rowTimestamp = $.rowTimestamp;
         this.schema = $.schema;
-        this.tags = $.tags;
+        this.uniqueConstraints = $.uniqueConstraints;
     }
 
     public static Builder builder() {
@@ -218,7 +370,28 @@ public final class TableArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param changeTracking (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+         * @param aggregationPolicy Specifies the aggregation policy to set on a table.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder aggregationPolicy(@Nullable Output<TableAggregationPolicyArgs> aggregationPolicy) {
+            $.aggregationPolicy = aggregationPolicy;
+            return this;
+        }
+
+        /**
+         * @param aggregationPolicy Specifies the aggregation policy to set on a table.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder aggregationPolicy(TableAggregationPolicyArgs aggregationPolicy) {
+            return aggregationPolicy(Output.of(aggregationPolicy));
+        }
+
+        /**
+         * @param changeTracking Specifies whether to enable change tracking on the table. Default false.
          * 
          * @return builder
          * 
@@ -229,7 +402,7 @@ public final class TableArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param changeTracking (Default: `false`) Specifies whether to enable change tracking on the table. Default false.
+         * @param changeTracking Specifies whether to enable change tracking on the table. Default false.
          * 
          * @return builder
          * 
@@ -322,7 +495,7 @@ public final class TableArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataRetentionTimeInDays (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+         * @param dataRetentionTimeInDays Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding &amp; Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
          * 
          * @return builder
          * 
@@ -333,7 +506,7 @@ public final class TableArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataRetentionTimeInDays (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`-1`)) Specifies the retention period for the table so that Time Travel actions (SELECT, CLONE, UNDROP) can be performed on historical data in the table. If you wish to inherit the parent schema setting then pass in the schema attribute to this argument or do not fill this parameter at all; the default value for this field is -1, which is a fallback to use Snowflake default - in this case the schema value
+         * @param dataRetentionTimeInDays Specifies the number of days for which Time Travel actions (CLONE and UNDROP) can be performed on the database, as well as specifying the default Time Travel retention time for all schemas created in the database. For more details, see [Understanding &amp; Using Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel). For more information, check [DATA*RETENTION*TIME*IN*DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#data-retention-time-in-days).
          * 
          * @return builder
          * 
@@ -364,6 +537,163 @@ public final class TableArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param defaultDdlCollation Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder defaultDdlCollation(@Nullable Output<String> defaultDdlCollation) {
+            $.defaultDdlCollation = defaultDdlCollation;
+            return this;
+        }
+
+        /**
+         * @param defaultDdlCollation Specifies a default collation specification for all schemas and tables added to the database. It can be overridden on schema or table level. For more information, see [collation specification](https://docs.snowflake.com/en/sql-reference/collation#label-collation-specification). For more information, check [DEFAULT*DDL*COLLATION docs](https://docs.snowflake.com/en/sql-reference/parameters#default-ddl-collation).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder defaultDdlCollation(String defaultDdlCollation) {
+            return defaultDdlCollation(Output.of(defaultDdlCollation));
+        }
+
+        /**
+         * @param enableSchemaEvolution (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enableSchemaEvolution(@Nullable Output<String> enableSchemaEvolution) {
+            $.enableSchemaEvolution = enableSchemaEvolution;
+            return this;
+        }
+
+        /**
+         * @param enableSchemaEvolution (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable automatic table schema changes from data loaded into the table from source files, including semi-structured files. For more information, see [Table schema evolution](https://docs.snowflake.com/en/user-guide/data-load-schema-evolution). Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enableSchemaEvolution(String enableSchemaEvolution) {
+            return enableSchemaEvolution(Output.of(enableSchemaEvolution));
+        }
+
+        /**
+         * @param errorLogging (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder errorLogging(@Nullable Output<String> errorLogging) {
+            $.errorLogging = errorLogging;
+            return this;
+        }
+
+        /**
+         * @param errorLogging (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to turn on DML error logging for the table. If the `ERROR_LOGGING` session parameter is set to `TRUE`, DML error logging is not turned on, regardless of whether it is turned on for specific tables. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder errorLogging(String errorLogging) {
+            return errorLogging(Output.of(errorLogging));
+        }
+
+        /**
+         * @param foreignKeyConstraints Defines table-level FOREIGN KEY constraints.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder foreignKeyConstraints(@Nullable Output<List<TableForeignKeyConstraintArgs>> foreignKeyConstraints) {
+            $.foreignKeyConstraints = foreignKeyConstraints;
+            return this;
+        }
+
+        /**
+         * @param foreignKeyConstraints Defines table-level FOREIGN KEY constraints.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder foreignKeyConstraints(List<TableForeignKeyConstraintArgs> foreignKeyConstraints) {
+            return foreignKeyConstraints(Output.of(foreignKeyConstraints));
+        }
+
+        /**
+         * @param foreignKeyConstraints Defines table-level FOREIGN KEY constraints.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder foreignKeyConstraints(TableForeignKeyConstraintArgs... foreignKeyConstraints) {
+            return foreignKeyConstraints(List.of(foreignKeyConstraints));
+        }
+
+        /**
+         * @param isTransient (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder isTransient(@Nullable Output<String> isTransient) {
+            $.isTransient = isTransient;
+            return this;
+        }
+
+        /**
+         * @param isTransient (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies a transient table. Transient tables participate in time travel to a limited degree, but they do not have a Fail-safe period, so they do not incur additional storage costs once they leave Time Travel. Changing this value recreates the table. Temporary and volatile tables are not supported by the resource. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder isTransient(String isTransient) {
+            return isTransient(Output.of(isTransient));
+        }
+
+        /**
+         * @param joinPolicy Specifies the join policy to set on a table.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder joinPolicy(@Nullable Output<TableJoinPolicyArgs> joinPolicy) {
+            $.joinPolicy = joinPolicy;
+            return this;
+        }
+
+        /**
+         * @param joinPolicy Specifies the join policy to set on a table.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder joinPolicy(TableJoinPolicyArgs joinPolicy) {
+            return joinPolicy(Output.of(joinPolicy));
+        }
+
+        /**
+         * @param maxDataExtensionTimeInDays Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder maxDataExtensionTimeInDays(@Nullable Output<Integer> maxDataExtensionTimeInDays) {
+            $.maxDataExtensionTimeInDays = maxDataExtensionTimeInDays;
+            return this;
+        }
+
+        /**
+         * @param maxDataExtensionTimeInDays Object parameter that specifies the maximum number of days for which Snowflake can extend the data retention period for tables in the database to prevent streams on the tables from becoming stale. For more information, check [MAX*DATA*EXTENSION*TIME*IN_DAYS docs](https://docs.snowflake.com/en/sql-reference/parameters#max-data-extension-time-in-days).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder maxDataExtensionTimeInDays(Integer maxDataExtensionTimeInDays) {
+            return maxDataExtensionTimeInDays(Output.of(maxDataExtensionTimeInDays));
+        }
+
+        /**
          * @param name Specifies the identifier for the table; must be unique for the schema in which the table is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `&#34;`.
          * 
          * @return builder
@@ -385,30 +715,66 @@ public final class TableArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param primaryKey Definitions of primary key constraint to create on table
+         * @param primaryKeyConstraint Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `notNull = true` on them to avoid a diff.
          * 
          * @return builder
          * 
-         * @deprecated Use snowflake.TableConstraint instead
-         * 
          */
-        @Deprecated
-        public Builder primaryKey(@Nullable Output<TablePrimaryKeyArgs> primaryKey) {
-            $.primaryKey = primaryKey;
+        public Builder primaryKeyConstraint(@Nullable Output<TablePrimaryKeyConstraintArgs> primaryKeyConstraint) {
+            $.primaryKeyConstraint = primaryKeyConstraint;
             return this;
         }
 
         /**
-         * @param primaryKey Definitions of primary key constraint to create on table
+         * @param primaryKeyConstraint Defines a table-level PRIMARY KEY constraint. Snowflake makes the key columns NOT NULL, so set `notNull = true` on them to avoid a diff.
          * 
          * @return builder
          * 
-         * @deprecated Use snowflake.TableConstraint instead
+         */
+        public Builder primaryKeyConstraint(TablePrimaryKeyConstraintArgs primaryKeyConstraint) {
+            return primaryKeyConstraint(Output.of(primaryKeyConstraint));
+        }
+
+        /**
+         * @param rowAccessPolicy Specifies the row access policy to set on a table.
+         * 
+         * @return builder
          * 
          */
-        @Deprecated
-        public Builder primaryKey(TablePrimaryKeyArgs primaryKey) {
-            return primaryKey(Output.of(primaryKey));
+        public Builder rowAccessPolicy(@Nullable Output<TableRowAccessPolicyArgs> rowAccessPolicy) {
+            $.rowAccessPolicy = rowAccessPolicy;
+            return this;
+        }
+
+        /**
+         * @param rowAccessPolicy Specifies the row access policy to set on a table.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder rowAccessPolicy(TableRowAccessPolicyArgs rowAccessPolicy) {
+            return rowAccessPolicy(Output.of(rowAccessPolicy));
+        }
+
+        /**
+         * @param rowTimestamp (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder rowTimestamp(@Nullable Output<String> rowTimestamp) {
+            $.rowTimestamp = rowTimestamp;
+            return this;
+        }
+
+        /**
+         * @param rowTimestamp (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether to enable row timestamps on the table. You must use a role with the OWNERSHIP privilege on the table. **Note:** setting it to `false` permanently deletes all stored `METADATA$ROW_LAST_COMMIT_TIME` values. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder rowTimestamp(String rowTimestamp) {
+            return rowTimestamp(Output.of(rowTimestamp));
         }
 
         /**
@@ -433,43 +799,34 @@ public final class TableArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags Definitions of a tag to associate with the resource.
+         * @param uniqueConstraints Defines table-level UNIQUE constraints.
          * 
          * @return builder
          * 
-         * @deprecated Use the &#39;snowflake_tag_association&#39; resource instead.
-         * 
          */
-        @Deprecated
-        public Builder tags(@Nullable Output<List<TableTagArgs>> tags) {
-            $.tags = tags;
+        public Builder uniqueConstraints(@Nullable Output<List<TableUniqueConstraintArgs>> uniqueConstraints) {
+            $.uniqueConstraints = uniqueConstraints;
             return this;
         }
 
         /**
-         * @param tags Definitions of a tag to associate with the resource.
+         * @param uniqueConstraints Defines table-level UNIQUE constraints.
          * 
          * @return builder
          * 
-         * @deprecated Use the &#39;snowflake_tag_association&#39; resource instead.
-         * 
          */
-        @Deprecated
-        public Builder tags(List<TableTagArgs> tags) {
-            return tags(Output.of(tags));
+        public Builder uniqueConstraints(List<TableUniqueConstraintArgs> uniqueConstraints) {
+            return uniqueConstraints(Output.of(uniqueConstraints));
         }
 
         /**
-         * @param tags Definitions of a tag to associate with the resource.
+         * @param uniqueConstraints Defines table-level UNIQUE constraints.
          * 
          * @return builder
          * 
-         * @deprecated Use the &#39;snowflake_tag_association&#39; resource instead.
-         * 
          */
-        @Deprecated
-        public Builder tags(TableTagArgs... tags) {
-            return tags(List.of(tags));
+        public Builder uniqueConstraints(TableUniqueConstraintArgs... uniqueConstraints) {
+            return uniqueConstraints(List.of(uniqueConstraints));
         }
 
         public TableArgs build() {

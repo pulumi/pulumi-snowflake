@@ -98,7 +98,7 @@ namespace Pulumi.Snowflake
         public Output<string?> Comment { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE COMPUTE POOL` for the given compute pool.
+        /// Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
         /// </summary>
         [Output("describeOutputs")]
         public Output<ImmutableArray<Outputs.ComputePoolDescribeOutput>> DescribeOutputs { get; private set; } = null!;
@@ -146,7 +146,7 @@ namespace Pulumi.Snowflake
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `SHOW COMPUTE POOLS` for the given compute pool.
+        /// Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
         /// </summary>
         [Output("showOutputs")]
         public Output<ImmutableArray<Outputs.ComputePoolShowOutput>> ShowOutputs { get; private set; } = null!;
@@ -305,7 +305,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.ComputePoolDescribeOutputGetArgs>? _describeOutputs;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE COMPUTE POOL` for the given compute pool.
+        /// Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
         /// </summary>
         public InputList<Inputs.ComputePoolDescribeOutputGetArgs> DescribeOutputs
         {
@@ -359,7 +359,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.ComputePoolShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Outputs the result of `SHOW COMPUTE POOLS` for the given compute pool.
+        /// Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
         /// </summary>
         public InputList<Inputs.ComputePoolShowOutputGetArgs> ShowOutputs
         {

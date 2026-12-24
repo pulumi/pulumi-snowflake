@@ -31,7 +31,8 @@ class OpenflowRuntimeArgs:
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  external_access_integrations: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_type_tier: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a OpenflowRuntime resource.
 
@@ -46,6 +47,7 @@ class OpenflowRuntimeArgs:
         :param pulumi.Input[_builtins.str] display_name: A free-text alias for the runtime. Shown in the Openflow UI in place of the runtime's identifier when set.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] external_access_integrations: Specifies the names of the external access integrations that allow the runtime egress to external data sources. Supported for Snowflake-managed deployments only.
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the Openflow runtime; must be unique for the schema in which the runtime is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
+        :param pulumi.Input[_builtins.str] node_type_tier: Specifies the instance tier within `node_type`. Valid values are (case-insensitive): `S1` | `S2` | `S3` | `M4` | `M6` | `L8`. The tier has to belong to `node_type`: `S1`, `S2`, and `S3` require `SMALL`; `M4` and `M6` require `MEDIUM`; `L8` requires `LARGE`. A mismatch is reported during plan. When omitted, Snowflake picks the default tier of the `node_type`. The tier Snowflake reports is available in `describe_output`. Changes made outside of Terraform are detected and reverted to the configured tier, or to the default tier when the field is omitted. Changing it updates the runtime in place with `ALTER OPENFLOW RUNTIME ... SET NODE_TYPE_TIER`, but only within the current `node_type`. Changing `node_type` recreates the runtime, so update this field in the same change or remove it. Snowflake has no `UNSET` for the tier, so removing the field from the configuration sets the default tier of the `node_type`. The tier is read on import. When the configuration omits the field, the first plan after import sets the default tier of the `node_type`, which changes nothing if the runtime already uses it.
         """
         pulumi.set(__self__, "database", database)
         pulumi.set(__self__, "deployment", deployment)
@@ -62,6 +64,8 @@ class OpenflowRuntimeArgs:
             pulumi.set(__self__, "external_access_integrations", external_access_integrations)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if node_type_tier is not None:
+            pulumi.set(__self__, "node_type_tier", node_type_tier)
 
     @_builtins.property
     @pulumi.getter
@@ -195,6 +199,18 @@ class OpenflowRuntimeArgs:
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
+    @_builtins.property
+    @pulumi.getter(name="nodeTypeTier")
+    def node_type_tier(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies the instance tier within `node_type`. Valid values are (case-insensitive): `S1` | `S2` | `S3` | `M4` | `M6` | `L8`. The tier has to belong to `node_type`: `S1`, `S2`, and `S3` require `SMALL`; `M4` and `M6` require `MEDIUM`; `L8` requires `LARGE`. A mismatch is reported during plan. When omitted, Snowflake picks the default tier of the `node_type`. The tier Snowflake reports is available in `describe_output`. Changes made outside of Terraform are detected and reverted to the configured tier, or to the default tier when the field is omitted. Changing it updates the runtime in place with `ALTER OPENFLOW RUNTIME ... SET NODE_TYPE_TIER`, but only within the current `node_type`. Changing `node_type` recreates the runtime, so update this field in the same change or remove it. Snowflake has no `UNSET` for the tier, so removing the field from the configuration sets the default tier of the `node_type`. The tier is read on import. When the configuration omits the field, the first plan after import sets the default tier of the `node_type`, which changes nothing if the runtime already uses it.
+        """
+        return pulumi.get(self, "node_type_tier")
+
+    @node_type_tier.setter
+    def node_type_tier(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "node_type_tier", value)
+
 
 @pulumi.input_type
 class _OpenflowRuntimeState:
@@ -211,6 +227,7 @@ class _OpenflowRuntimeState:
                  min_nodes: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_type_tier: pulumi.Input[Optional[_builtins.str]] = None,
                  schema: pulumi.Input[Optional[_builtins.str]] = None,
                  show_outputs: pulumi.Input[Optional[Sequence[pulumi.Input['OpenflowRuntimeShowOutputArgs']]]] = None):
         """
@@ -228,6 +245,7 @@ class _OpenflowRuntimeState:
         :param pulumi.Input[_builtins.int] min_nodes: Specifies the minimum number of nodes the runtime scales down to. For more information, check [CREATE OPENFLOW RUNTIME documentation](https://docs.snowflake.com/en/sql-reference/sql/create-openflow-runtime).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the Openflow runtime; must be unique for the schema in which the runtime is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.str] node_type: Specifies the size of the runtime's nodes. Snowflake has no ALTER for it, so changing it recreates the runtime. Valid values are (case-insensitive): `SMALL` | `MEDIUM` | `LARGE`.
+        :param pulumi.Input[_builtins.str] node_type_tier: Specifies the instance tier within `node_type`. Valid values are (case-insensitive): `S1` | `S2` | `S3` | `M4` | `M6` | `L8`. The tier has to belong to `node_type`: `S1`, `S2`, and `S3` require `SMALL`; `M4` and `M6` require `MEDIUM`; `L8` requires `LARGE`. A mismatch is reported during plan. When omitted, Snowflake picks the default tier of the `node_type`. The tier Snowflake reports is available in `describe_output`. Changes made outside of Terraform are detected and reverted to the configured tier, or to the default tier when the field is omitted. Changing it updates the runtime in place with `ALTER OPENFLOW RUNTIME ... SET NODE_TYPE_TIER`, but only within the current `node_type`. Changing `node_type` recreates the runtime, so update this field in the same change or remove it. Snowflake has no `UNSET` for the tier, so removing the field from the configuration sets the default tier of the `node_type`. The tier is read on import. When the configuration omits the field, the first plan after import sets the default tier of the `node_type`, which changes nothing if the runtime already uses it.
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the Openflow runtime. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[Sequence[pulumi.Input['OpenflowRuntimeShowOutputArgs']]] show_outputs: Outputs the result of `SHOW OPENFLOW RUNTIMES` for the given runtime.
         """
@@ -255,6 +273,8 @@ class _OpenflowRuntimeState:
             pulumi.set(__self__, "name", name)
         if node_type is not None:
             pulumi.set(__self__, "node_type", node_type)
+        if node_type_tier is not None:
+            pulumi.set(__self__, "node_type_tier", node_type_tier)
         if schema is not None:
             pulumi.set(__self__, "schema", schema)
         if show_outputs is not None:
@@ -405,6 +425,18 @@ class _OpenflowRuntimeState:
         pulumi.set(self, "node_type", value)
 
     @_builtins.property
+    @pulumi.getter(name="nodeTypeTier")
+    def node_type_tier(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies the instance tier within `node_type`. Valid values are (case-insensitive): `S1` | `S2` | `S3` | `M4` | `M6` | `L8`. The tier has to belong to `node_type`: `S1`, `S2`, and `S3` require `SMALL`; `M4` and `M6` require `MEDIUM`; `L8` requires `LARGE`. A mismatch is reported during plan. When omitted, Snowflake picks the default tier of the `node_type`. The tier Snowflake reports is available in `describe_output`. Changes made outside of Terraform are detected and reverted to the configured tier, or to the default tier when the field is omitted. Changing it updates the runtime in place with `ALTER OPENFLOW RUNTIME ... SET NODE_TYPE_TIER`, but only within the current `node_type`. Changing `node_type` recreates the runtime, so update this field in the same change or remove it. Snowflake has no `UNSET` for the tier, so removing the field from the configuration sets the default tier of the `node_type`. The tier is read on import. When the configuration omits the field, the first plan after import sets the default tier of the `node_type`, which changes nothing if the runtime already uses it.
+        """
+        return pulumi.get(self, "node_type_tier")
+
+    @node_type_tier.setter
+    def node_type_tier(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "node_type_tier", value)
+
+    @_builtins.property
     @pulumi.getter
     def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -445,10 +477,13 @@ class OpenflowRuntime(pulumi.CustomResource):
                  min_nodes: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_type_tier: pulumi.Input[Optional[_builtins.str]] = None,
                  schema: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         > **Note** Every mutating statement is asynchronous and the provider waits for the runtime to settle before returning, so applies take minutes rather than seconds. If you encounter timeout errors, use a `timeouts` block to set higher limits for your environment.
+
+        > **Note** `node_type_tier` has to be used together with `node_type`: each tier belongs to one node type. When `node_type_tier` is omitted, Snowflake uses the default tier of the node type and the tier Snowflake reports is in `describe_output`. See the `node_type_tier` field description for the allowed combinations and for how changes, removal, and import behave.
 
         > **Note** A runtime is created inside an Openflow deployment, and connectors are created inside a runtime's schema, so a connector's `database` and `schema` must match its runtime's.
 
@@ -480,6 +515,7 @@ class OpenflowRuntime(pulumi.CustomResource):
             name="my_runtime_complete",
             deployment="my_deployment",
             node_type="MEDIUM",
+            node_type_tier="M6",
             min_nodes=1,
             max_nodes=4,
             execute_as_role="MY_OPENFLOW_ROLE",
@@ -509,6 +545,7 @@ class OpenflowRuntime(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] min_nodes: Specifies the minimum number of nodes the runtime scales down to. For more information, check [CREATE OPENFLOW RUNTIME documentation](https://docs.snowflake.com/en/sql-reference/sql/create-openflow-runtime).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the Openflow runtime; must be unique for the schema in which the runtime is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.str] node_type: Specifies the size of the runtime's nodes. Snowflake has no ALTER for it, so changing it recreates the runtime. Valid values are (case-insensitive): `SMALL` | `MEDIUM` | `LARGE`.
+        :param pulumi.Input[_builtins.str] node_type_tier: Specifies the instance tier within `node_type`. Valid values are (case-insensitive): `S1` | `S2` | `S3` | `M4` | `M6` | `L8`. The tier has to belong to `node_type`: `S1`, `S2`, and `S3` require `SMALL`; `M4` and `M6` require `MEDIUM`; `L8` requires `LARGE`. A mismatch is reported during plan. When omitted, Snowflake picks the default tier of the `node_type`. The tier Snowflake reports is available in `describe_output`. Changes made outside of Terraform are detected and reverted to the configured tier, or to the default tier when the field is omitted. Changing it updates the runtime in place with `ALTER OPENFLOW RUNTIME ... SET NODE_TYPE_TIER`, but only within the current `node_type`. Changing `node_type` recreates the runtime, so update this field in the same change or remove it. Snowflake has no `UNSET` for the tier, so removing the field from the configuration sets the default tier of the `node_type`. The tier is read on import. When the configuration omits the field, the first plan after import sets the default tier of the `node_type`, which changes nothing if the runtime already uses it.
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the Openflow runtime. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         """
         ...
@@ -519,6 +556,8 @@ class OpenflowRuntime(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         > **Note** Every mutating statement is asynchronous and the provider waits for the runtime to settle before returning, so applies take minutes rather than seconds. If you encounter timeout errors, use a `timeouts` block to set higher limits for your environment.
+
+        > **Note** `node_type_tier` has to be used together with `node_type`: each tier belongs to one node type. When `node_type_tier` is omitted, Snowflake uses the default tier of the node type and the tier Snowflake reports is in `describe_output`. See the `node_type_tier` field description for the allowed combinations and for how changes, removal, and import behave.
 
         > **Note** A runtime is created inside an Openflow deployment, and connectors are created inside a runtime's schema, so a connector's `database` and `schema` must match its runtime's.
 
@@ -550,6 +589,7 @@ class OpenflowRuntime(pulumi.CustomResource):
             name="my_runtime_complete",
             deployment="my_deployment",
             node_type="MEDIUM",
+            node_type_tier="M6",
             min_nodes=1,
             max_nodes=4,
             execute_as_role="MY_OPENFLOW_ROLE",
@@ -592,6 +632,7 @@ class OpenflowRuntime(pulumi.CustomResource):
                  min_nodes: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 node_type_tier: pulumi.Input[Optional[_builtins.str]] = None,
                  schema: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -624,6 +665,7 @@ class OpenflowRuntime(pulumi.CustomResource):
             if node_type is None and not opts.urn:
                 raise TypeError("Missing required property 'node_type'")
             __props__.__dict__["node_type"] = node_type
+            __props__.__dict__["node_type_tier"] = node_type_tier
             if schema is None and not opts.urn:
                 raise TypeError("Missing required property 'schema'")
             __props__.__dict__["schema"] = schema
@@ -652,6 +694,7 @@ class OpenflowRuntime(pulumi.CustomResource):
             min_nodes: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             node_type: pulumi.Input[Optional[_builtins.str]] = None,
+            node_type_tier: pulumi.Input[Optional[_builtins.str]] = None,
             schema: pulumi.Input[Optional[_builtins.str]] = None,
             show_outputs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OpenflowRuntimeShowOutputArgs', 'OpenflowRuntimeShowOutputArgsDict', 'outputs.OpenflowRuntimeShowOutput']]]]] = None) -> 'OpenflowRuntime':
         """
@@ -673,6 +716,7 @@ class OpenflowRuntime(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] min_nodes: Specifies the minimum number of nodes the runtime scales down to. For more information, check [CREATE OPENFLOW RUNTIME documentation](https://docs.snowflake.com/en/sql-reference/sql/create-openflow-runtime).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the Openflow runtime; must be unique for the schema in which the runtime is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.str] node_type: Specifies the size of the runtime's nodes. Snowflake has no ALTER for it, so changing it recreates the runtime. Valid values are (case-insensitive): `SMALL` | `MEDIUM` | `LARGE`.
+        :param pulumi.Input[_builtins.str] node_type_tier: Specifies the instance tier within `node_type`. Valid values are (case-insensitive): `S1` | `S2` | `S3` | `M4` | `M6` | `L8`. The tier has to belong to `node_type`: `S1`, `S2`, and `S3` require `SMALL`; `M4` and `M6` require `MEDIUM`; `L8` requires `LARGE`. A mismatch is reported during plan. When omitted, Snowflake picks the default tier of the `node_type`. The tier Snowflake reports is available in `describe_output`. Changes made outside of Terraform are detected and reverted to the configured tier, or to the default tier when the field is omitted. Changing it updates the runtime in place with `ALTER OPENFLOW RUNTIME ... SET NODE_TYPE_TIER`, but only within the current `node_type`. Changing `node_type` recreates the runtime, so update this field in the same change or remove it. Snowflake has no `UNSET` for the tier, so removing the field from the configuration sets the default tier of the `node_type`. The tier is read on import. When the configuration omits the field, the first plan after import sets the default tier of the `node_type`, which changes nothing if the runtime already uses it.
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the Openflow runtime. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OpenflowRuntimeShowOutputArgs', 'OpenflowRuntimeShowOutputArgsDict', 'outputs.OpenflowRuntimeShowOutput']]]] show_outputs: Outputs the result of `SHOW OPENFLOW RUNTIMES` for the given runtime.
         """
@@ -692,6 +736,7 @@ class OpenflowRuntime(pulumi.CustomResource):
         __props__.__dict__["min_nodes"] = min_nodes
         __props__.__dict__["name"] = name
         __props__.__dict__["node_type"] = node_type
+        __props__.__dict__["node_type_tier"] = node_type_tier
         __props__.__dict__["schema"] = schema
         __props__.__dict__["show_outputs"] = show_outputs
         return OpenflowRuntime(resource_name, opts=opts, __props__=__props__)
@@ -711,6 +756,7 @@ class OpenflowRuntime(pulumi.CustomResource):
             min_nodes: pulumi.Input[Optional[_builtins.int]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             node_type: pulumi.Input[Optional[_builtins.str]] = None,
+            node_type_tier: pulumi.Input[Optional[_builtins.str]] = None,
             schema: pulumi.Input[Optional[_builtins.str]] = None,
             show_outputs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OpenflowRuntimeShowOutputArgs', 'OpenflowRuntimeShowOutputArgsDict', 'outputs.OpenflowRuntimeShowOutput']]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -726,6 +772,7 @@ class OpenflowRuntime(pulumi.CustomResource):
         __props__["minNodes"] = min_nodes
         __props__["name"] = name
         __props__["nodeType"] = node_type
+        __props__["nodeTypeTier"] = node_type_tier
         __props__["schema"] = schema
         __props__["showOutputs"] = show_outputs
         return pulumi.runtime.exists_resource(None, 'snowflake:index/openflowRuntime:OpenflowRuntime', id, __props__, opts or pulumi.ResourceOptions())
@@ -825,6 +872,14 @@ class OpenflowRuntime(pulumi.CustomResource):
         Specifies the size of the runtime's nodes. Snowflake has no ALTER for it, so changing it recreates the runtime. Valid values are (case-insensitive): `SMALL` | `MEDIUM` | `LARGE`.
         """
         return pulumi.get(self, "node_type")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeTypeTier")
+    def node_type_tier(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Specifies the instance tier within `node_type`. Valid values are (case-insensitive): `S1` | `S2` | `S3` | `M4` | `M6` | `L8`. The tier has to belong to `node_type`: `S1`, `S2`, and `S3` require `SMALL`; `M4` and `M6` require `MEDIUM`; `L8` requires `LARGE`. A mismatch is reported during plan. When omitted, Snowflake picks the default tier of the `node_type`. The tier Snowflake reports is available in `describe_output`. Changes made outside of Terraform are detected and reverted to the configured tier, or to the default tier when the field is omitted. Changing it updates the runtime in place with `ALTER OPENFLOW RUNTIME ... SET NODE_TYPE_TIER`, but only within the current `node_type`. Changing `node_type` recreates the runtime, so update this field in the same change or remove it. Snowflake has no `UNSET` for the tier, so removing the field from the configuration sets the default tier of the `node_type`. The tier is read on import. When the configuration omits the field, the first plan after import sets the default tier of the `node_type`, which changes nothing if the runtime already uses it.
+        """
+        return pulumi.get(self, "node_type_tier")
 
     @_builtins.property
     @pulumi.getter

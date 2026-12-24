@@ -19,14 +19,14 @@ public final class GetSchemasArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetSchemasArgs Empty = new GetSchemasArgs();
 
     /**
-     * IN clause to filter the list of streamlits
+     * IN clause to filter the list of objects
      * 
      */
     @Import(name="in")
     private @Nullable Output<GetSchemasInArgs> in;
 
     /**
-     * @return IN clause to filter the list of streamlits
+     * @return IN clause to filter the list of objects
      * 
      */
     public Optional<Output<GetSchemasInArgs>> in() {
@@ -79,14 +79,14 @@ public final class GetSchemasArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     @Import(name="withDescribe")
     private @Nullable Output<Boolean> withDescribe;
 
     /**
-     * @return (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the description field. By default this value is set to true.
+     * @return (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     public Optional<Output<Boolean>> withDescribe() {
@@ -94,14 +94,14 @@ public final class GetSchemasArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+     * (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
      * 
      */
     @Import(name="withParameters")
     private @Nullable Output<Boolean> withParameters;
 
     /**
-     * @return (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+     * @return (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
      * 
      */
     public Optional<Output<Boolean>> withParameters() {
@@ -138,7 +138,7 @@ public final class GetSchemasArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param in IN clause to filter the list of streamlits
+         * @param in IN clause to filter the list of objects
          * 
          * @return builder
          * 
@@ -149,7 +149,7 @@ public final class GetSchemasArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param in IN clause to filter the list of streamlits
+         * @param in IN clause to filter the list of objects
          * 
          * @return builder
          * 
@@ -222,7 +222,7 @@ public final class GetSchemasArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param withDescribe (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the description field. By default this value is set to true.
+         * @param withDescribe (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the describeOutput field. By default this value is set to true.
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class GetSchemasArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param withDescribe (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the description field. By default this value is set to true.
+         * @param withDescribe (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the describeOutput field. By default this value is set to true.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class GetSchemasArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param withParameters (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+         * @param withParameters (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class GetSchemasArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param withParameters (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+         * @param withParameters (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
          * 
          * @return builder
          * 

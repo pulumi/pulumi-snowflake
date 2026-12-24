@@ -13,7 +13,7 @@ import (
 
 // > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
 //
-// Datasource used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW and DESCRIBE (COLUMNS) are encapsulated in one output collection `tables`.
+// Data source used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `tables`.
 func GetTables(ctx *pulumi.Context, args *GetTablesArgs, opts ...pulumi.InvokeOption) (*GetTablesResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetTablesResult
@@ -26,6 +26,8 @@ func GetTables(ctx *pulumi.Context, args *GetTablesArgs, opts ...pulumi.InvokeOp
 
 // A collection of arguments for invoking getTables.
 type GetTablesArgs struct {
+	// Includes dropped objects that are still within the Time Travel retention period.
+	History *bool `pulumi:"history"`
 	// IN clause to filter the list of objects
 	In *GetTablesIn `pulumi:"in"`
 	// Filters the output with **case-insensitive** pattern, with support for SQL wildcard characters (`%` and `_`).
@@ -34,12 +36,18 @@ type GetTablesArgs struct {
 	Limit *GetTablesLimit `pulumi:"limit"`
 	// Filters the output with **case-sensitive** characters indicating the beginning of the object name.
 	StartsWith *string `pulumi:"startsWith"`
-	// (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+	// Returns only a subset of the output columns.
+	Terse *bool `pulumi:"terse"`
+	// (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the describeOutput field. By default this value is set to true.
 	WithDescribe *bool `pulumi:"withDescribe"`
+	// (Default: `true`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+	WithParameters *bool `pulumi:"withParameters"`
 }
 
 // A collection of values returned by getTables.
 type GetTablesResult struct {
+	// Includes dropped objects that are still within the Time Travel retention period.
+	History *bool `pulumi:"history"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
 	// IN clause to filter the list of objects
@@ -50,10 +58,14 @@ type GetTablesResult struct {
 	Limit *GetTablesLimit `pulumi:"limit"`
 	// Filters the output with **case-sensitive** characters indicating the beginning of the object name.
 	StartsWith *string `pulumi:"startsWith"`
-	// Holds the aggregated output of all tables details queries.
+	// Holds the aggregated output of all table details queries.
 	Tables []GetTablesTable `pulumi:"tables"`
-	// (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+	// Returns only a subset of the output columns.
+	Terse *bool `pulumi:"terse"`
+	// (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the describeOutput field. By default this value is set to true.
 	WithDescribe *bool `pulumi:"withDescribe"`
+	// (Default: `true`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+	WithParameters *bool `pulumi:"withParameters"`
 }
 
 func GetTablesOutput(ctx *pulumi.Context, args GetTablesOutputArgs, opts ...pulumi.InvokeOption) GetTablesResultOutput {
@@ -63,6 +75,8 @@ func GetTablesOutput(ctx *pulumi.Context, args GetTablesOutputArgs, opts ...pulu
 
 // A collection of arguments for invoking getTables.
 type GetTablesOutputArgs struct {
+	// Includes dropped objects that are still within the Time Travel retention period.
+	History pulumi.BoolPtrInput `pulumi:"history"`
 	// IN clause to filter the list of objects
 	In GetTablesInPtrInput `pulumi:"in"`
 	// Filters the output with **case-insensitive** pattern, with support for SQL wildcard characters (`%` and `_`).
@@ -71,8 +85,12 @@ type GetTablesOutputArgs struct {
 	Limit GetTablesLimitPtrInput `pulumi:"limit"`
 	// Filters the output with **case-sensitive** characters indicating the beginning of the object name.
 	StartsWith pulumi.StringPtrInput `pulumi:"startsWith"`
-	// (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+	// Returns only a subset of the output columns.
+	Terse pulumi.BoolPtrInput `pulumi:"terse"`
+	// (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the describeOutput field. By default this value is set to true.
 	WithDescribe pulumi.BoolPtrInput `pulumi:"withDescribe"`
+	// (Default: `true`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+	WithParameters pulumi.BoolPtrInput `pulumi:"withParameters"`
 }
 
 func (GetTablesOutputArgs) ElementType() reflect.Type {
@@ -92,6 +110,11 @@ func (o GetTablesResultOutput) ToGetTablesResultOutput() GetTablesResultOutput {
 
 func (o GetTablesResultOutput) ToGetTablesResultOutputWithContext(ctx context.Context) GetTablesResultOutput {
 	return o
+}
+
+// Includes dropped objects that are still within the Time Travel retention period.
+func (o GetTablesResultOutput) History() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetTablesResult) *bool { return v.History }).(pulumi.BoolPtrOutput)
 }
 
 // The provider-assigned unique ID for this managed resource.
@@ -119,14 +142,24 @@ func (o GetTablesResultOutput) StartsWith() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTablesResult) *string { return v.StartsWith }).(pulumi.StringPtrOutput)
 }
 
-// Holds the aggregated output of all tables details queries.
+// Holds the aggregated output of all table details queries.
 func (o GetTablesResultOutput) Tables() GetTablesTableArrayOutput {
 	return o.ApplyT(func(v GetTablesResult) []GetTablesTable { return v.Tables }).(GetTablesTableArrayOutput)
 }
 
-// (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+// Returns only a subset of the output columns.
+func (o GetTablesResultOutput) Terse() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetTablesResult) *bool { return v.Terse }).(pulumi.BoolPtrOutput)
+}
+
+// (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the describeOutput field. By default this value is set to true.
 func (o GetTablesResultOutput) WithDescribe() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetTablesResult) *bool { return v.WithDescribe }).(pulumi.BoolPtrOutput)
+}
+
+// (Default: `true`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+func (o GetTablesResultOutput) WithParameters() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetTablesResult) *bool { return v.WithParameters }).(pulumi.BoolPtrOutput)
 }
 
 func init() {

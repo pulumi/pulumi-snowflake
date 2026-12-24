@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetBackupPoliciesBackupPolicy {
     /**
-     * @return Holds the output of DESCRIBE BACKUP POLICY.
+     * @return Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
      * 
      */
     private List<GetBackupPoliciesBackupPolicyDescribeOutput> describeOutputs;
     /**
-     * @return Holds the output of SHOW BACKUP POLICIES.
+     * @return Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
      * 
      */
     private List<GetBackupPoliciesBackupPolicyShowOutput> showOutputs;
 
     private GetBackupPoliciesBackupPolicy() {}
     /**
-     * @return Holds the output of DESCRIBE BACKUP POLICY.
+     * @return Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
      * 
      */
     public List<GetBackupPoliciesBackupPolicyDescribeOutput> describeOutputs() {
         return this.describeOutputs;
     }
     /**
-     * @return Holds the output of SHOW BACKUP POLICIES.
+     * @return Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
      * 
      */
     public List<GetBackupPoliciesBackupPolicyShowOutput> showOutputs() {

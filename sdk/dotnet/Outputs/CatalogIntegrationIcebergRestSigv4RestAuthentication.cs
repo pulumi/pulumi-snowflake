@@ -14,7 +14,7 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class CatalogIntegrationIcebergRestSigv4RestAuthentication
     {
         /// <summary>
-        /// Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+        /// Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration.
         /// </summary>
         public readonly string? Sigv4ExternalId;
         /// <summary>

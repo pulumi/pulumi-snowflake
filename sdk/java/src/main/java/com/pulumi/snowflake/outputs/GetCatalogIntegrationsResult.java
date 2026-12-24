@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCatalogIntegrationsResult {
     /**
-     * @return Holds the aggregated output of all catalog integrations details queries.
+     * @return Holds the aggregated output of all catalog integration details queries.
      * 
      */
     private List<GetCatalogIntegrationsCatalogIntegration> catalogIntegrations;
@@ -31,14 +31,14 @@ public final class GetCatalogIntegrationsResult {
      */
     private @Nullable String like;
     /**
-     * @return (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+     * @return (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     private @Nullable Boolean withDescribe;
 
     private GetCatalogIntegrationsResult() {}
     /**
-     * @return Holds the aggregated output of all catalog integrations details queries.
+     * @return Holds the aggregated output of all catalog integration details queries.
      * 
      */
     public List<GetCatalogIntegrationsCatalogIntegration> catalogIntegrations() {
@@ -59,7 +59,7 @@ public final class GetCatalogIntegrationsResult {
         return Optional.ofNullable(this.like);
     }
     /**
-     * @return (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+     * @return (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     public Optional<Boolean> withDescribe() {

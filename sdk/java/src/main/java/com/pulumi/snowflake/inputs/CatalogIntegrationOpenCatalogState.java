@@ -68,14 +68,14 @@ public final class CatalogIntegrationOpenCatalogState extends com.pulumi.resourc
     }
 
     /**
-     * Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+     * Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      * 
      */
     @Import(name="describeOutputs")
     private @Nullable Output<List<CatalogIntegrationOpenCatalogDescribeOutputArgs>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+     * @return Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      * 
      */
     public Optional<Output<List<CatalogIntegrationOpenCatalogDescribeOutputArgs>>> describeOutputs() {
@@ -173,14 +173,14 @@ public final class CatalogIntegrationOpenCatalogState extends com.pulumi.resourc
     }
 
     /**
-     * Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration open catalog.
+     * Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      * 
      */
     @Import(name="showOutputs")
     private @Nullable Output<List<CatalogIntegrationOpenCatalogShowOutputArgs>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration open catalog.
+     * @return Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      * 
      */
     public Optional<Output<List<CatalogIntegrationOpenCatalogShowOutputArgs>>> showOutputs() {
@@ -285,7 +285,7 @@ public final class CatalogIntegrationOpenCatalogState extends com.pulumi.resourc
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+         * @param describeOutputs Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
          * 
          * @return builder
          * 
@@ -296,7 +296,7 @@ public final class CatalogIntegrationOpenCatalogState extends com.pulumi.resourc
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+         * @param describeOutputs Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class CatalogIntegrationOpenCatalogState extends com.pulumi.resourc
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+         * @param describeOutputs Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
          * 
          * @return builder
          * 
@@ -442,7 +442,7 @@ public final class CatalogIntegrationOpenCatalogState extends com.pulumi.resourc
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration open catalog.
+         * @param showOutputs Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
          * 
          * @return builder
          * 
@@ -453,7 +453,7 @@ public final class CatalogIntegrationOpenCatalogState extends com.pulumi.resourc
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration open catalog.
+         * @param showOutputs Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
          * 
          * @return builder
          * 
@@ -463,7 +463,7 @@ public final class CatalogIntegrationOpenCatalogState extends com.pulumi.resourc
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration open catalog.
+         * @param showOutputs Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
          * 
          * @return builder
          * 

@@ -28,7 +28,10 @@ class GetTablesResult:
     """
     A collection of values returned by getTables.
     """
-    def __init__(__self__, id=None, in_=None, like=None, limit=None, starts_with=None, tables=None, with_describe=None):
+    def __init__(__self__, history=None, id=None, in_=None, like=None, limit=None, starts_with=None, tables=None, terse=None, with_describe=None, with_parameters=None):
+        if history and not isinstance(history, bool):
+            raise TypeError("Expected argument 'history' to be a bool")
+        pulumi.set(__self__, "history", history)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -47,9 +50,23 @@ class GetTablesResult:
         if tables and not isinstance(tables, list):
             raise TypeError("Expected argument 'tables' to be a list")
         pulumi.set(__self__, "tables", tables)
+        if terse and not isinstance(terse, bool):
+            raise TypeError("Expected argument 'terse' to be a bool")
+        pulumi.set(__self__, "terse", terse)
         if with_describe and not isinstance(with_describe, bool):
             raise TypeError("Expected argument 'with_describe' to be a bool")
         pulumi.set(__self__, "with_describe", with_describe)
+        if with_parameters and not isinstance(with_parameters, bool):
+            raise TypeError("Expected argument 'with_parameters' to be a bool")
+        pulumi.set(__self__, "with_parameters", with_parameters)
+
+    @_builtins.property
+    @pulumi.getter
+    def history(self) -> Optional[_builtins.bool]:
+        """
+        Includes dropped objects that are still within the Time Travel retention period.
+        """
+        return pulumi.get(self, "history")
 
     @_builtins.property
     @pulumi.getter
@@ -95,17 +112,33 @@ class GetTablesResult:
     @pulumi.getter
     def tables(self) -> Sequence['outputs.GetTablesTableResult']:
         """
-        Holds the aggregated output of all tables details queries.
+        Holds the aggregated output of all table details queries.
         """
         return pulumi.get(self, "tables")
+
+    @_builtins.property
+    @pulumi.getter
+    def terse(self) -> Optional[_builtins.bool]:
+        """
+        Returns only a subset of the output columns.
+        """
+        return pulumi.get(self, "terse")
 
     @_builtins.property
     @pulumi.getter(name="withDescribe")
     def with_describe(self) -> Optional[_builtins.bool]:
         """
-        (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+        (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the describe_output field. By default this value is set to true.
         """
         return pulumi.get(self, "with_describe")
+
+    @_builtins.property
+    @pulumi.getter(name="withParameters")
+    def with_parameters(self) -> Optional[_builtins.bool]:
+        """
+        (Default: `true`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+        """
+        return pulumi.get(self, "with_parameters")
 
 
 class AwaitableGetTablesResult(GetTablesResult):
@@ -114,81 +147,108 @@ class AwaitableGetTablesResult(GetTablesResult):
         if False:
             yield self
         return GetTablesResult(
+            history=self.history,
             id=self.id,
             in_=self.in_,
             like=self.like,
             limit=self.limit,
             starts_with=self.starts_with,
             tables=self.tables,
-            with_describe=self.with_describe)
+            terse=self.terse,
+            with_describe=self.with_describe,
+            with_parameters=self.with_parameters)
 
 
-def get_tables(in_: Optional[Union['GetTablesInArgs', 'GetTablesInArgsDict', 'outputs.GetTablesInResult']] = None,
+def get_tables(history: Optional[_builtins.bool] = None,
+               in_: Optional[Union['GetTablesInArgs', 'GetTablesInArgsDict', 'outputs.GetTablesInResult']] = None,
                like: Optional[_builtins.str] = None,
                limit: Optional[Union['GetTablesLimitArgs', 'GetTablesLimitArgsDict', 'outputs.GetTablesLimitResult']] = None,
                starts_with: Optional[_builtins.str] = None,
+               terse: Optional[_builtins.bool] = None,
                with_describe: Optional[_builtins.bool] = None,
+               with_parameters: Optional[_builtins.bool] = None,
                opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetTablesResult:
     """
     > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `preview_features_enabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
 
-    Datasource used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW and DESCRIBE (COLUMNS) are encapsulated in one output collection `tables`.
+    Data source used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `tables`.
 
 
+    :param _builtins.bool history: Includes dropped objects that are still within the Time Travel retention period.
     :param Union['GetTablesInArgs', 'GetTablesInArgsDict', 'outputs.GetTablesInResult'] in_: IN clause to filter the list of objects
     :param _builtins.str like: Filters the output with **case-insensitive** pattern, with support for SQL wildcard characters (`%` and `_`).
     :param Union['GetTablesLimitArgs', 'GetTablesLimitArgsDict', 'outputs.GetTablesLimitResult'] limit: Limits the number of rows returned. If the `limit.from` is set, then the limit will start from the first element matched by the expression. The expression is only used to match with the first element, later on the elements are not matched by the prefix, but you can enforce a certain pattern with `starts_with` or `like`.
     :param _builtins.str starts_with: Filters the output with **case-sensitive** characters indicating the beginning of the object name.
-    :param _builtins.bool with_describe: (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+    :param _builtins.bool terse: Returns only a subset of the output columns.
+    :param _builtins.bool with_describe: (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the describe_output field. By default this value is set to true.
+    :param _builtins.bool with_parameters: (Default: `true`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
     """
     __args__ = dict()
+    __args__['history'] = history
     __args__['in'] = in_
     __args__['like'] = like
     __args__['limit'] = limit
     __args__['startsWith'] = starts_with
+    __args__['terse'] = terse
     __args__['withDescribe'] = with_describe
+    __args__['withParameters'] = with_parameters
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('snowflake:index/getTables:getTables', __args__, opts=opts, typ=GetTablesResult).value
 
     return AwaitableGetTablesResult(
+        history=pulumi.get(__ret__, 'history'),
         id=pulumi.get(__ret__, 'id'),
         in_=pulumi.get(__ret__, 'in_'),
         like=pulumi.get(__ret__, 'like'),
         limit=pulumi.get(__ret__, 'limit'),
         starts_with=pulumi.get(__ret__, 'starts_with'),
         tables=pulumi.get(__ret__, 'tables'),
-        with_describe=pulumi.get(__ret__, 'with_describe'))
-def get_tables_output(in_: pulumi.Input[Optional[Union['GetTablesInArgs', 'GetTablesInArgsDict', 'outputs.GetTablesInResult']]] = None,
+        terse=pulumi.get(__ret__, 'terse'),
+        with_describe=pulumi.get(__ret__, 'with_describe'),
+        with_parameters=pulumi.get(__ret__, 'with_parameters'))
+def get_tables_output(history: pulumi.Input[Optional[_builtins.bool]] = None,
+                      in_: pulumi.Input[Optional[Union['GetTablesInArgs', 'GetTablesInArgsDict', 'outputs.GetTablesInResult']]] = None,
                       like: pulumi.Input[Optional[_builtins.str]] = None,
                       limit: pulumi.Input[Optional[Union['GetTablesLimitArgs', 'GetTablesLimitArgsDict', 'outputs.GetTablesLimitResult']]] = None,
                       starts_with: pulumi.Input[Optional[_builtins.str]] = None,
+                      terse: pulumi.Input[Optional[_builtins.bool]] = None,
                       with_describe: pulumi.Input[Optional[_builtins.bool]] = None,
+                      with_parameters: pulumi.Input[Optional[_builtins.bool]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTablesResult]:
     """
     > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `preview_features_enabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
 
-    Datasource used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW and DESCRIBE (COLUMNS) are encapsulated in one output collection `tables`.
+    Data source used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `tables`.
 
 
+    :param _builtins.bool history: Includes dropped objects that are still within the Time Travel retention period.
     :param Union['GetTablesInArgs', 'GetTablesInArgsDict', 'outputs.GetTablesInResult'] in_: IN clause to filter the list of objects
     :param _builtins.str like: Filters the output with **case-insensitive** pattern, with support for SQL wildcard characters (`%` and `_`).
     :param Union['GetTablesLimitArgs', 'GetTablesLimitArgsDict', 'outputs.GetTablesLimitResult'] limit: Limits the number of rows returned. If the `limit.from` is set, then the limit will start from the first element matched by the expression. The expression is only used to match with the first element, later on the elements are not matched by the prefix, but you can enforce a certain pattern with `starts_with` or `like`.
     :param _builtins.str starts_with: Filters the output with **case-sensitive** characters indicating the beginning of the object name.
-    :param _builtins.bool with_describe: (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+    :param _builtins.bool terse: Returns only a subset of the output columns.
+    :param _builtins.bool with_describe: (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the describe_output field. By default this value is set to true.
+    :param _builtins.bool with_parameters: (Default: `true`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
     """
     __args__ = dict()
+    __args__['history'] = history
     __args__['in'] = in_
     __args__['like'] = like
     __args__['limit'] = limit
     __args__['startsWith'] = starts_with
+    __args__['terse'] = terse
     __args__['withDescribe'] = with_describe
+    __args__['withParameters'] = with_parameters
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('snowflake:index/getTables:getTables', __args__, opts=opts, typ=GetTablesResult)
     return __ret__.apply(lambda __response__: GetTablesResult(
+        history=pulumi.get(__response__, 'history'),
         id=pulumi.get(__response__, 'id'),
         in_=pulumi.get(__response__, 'in_'),
         like=pulumi.get(__response__, 'like'),
         limit=pulumi.get(__response__, 'limit'),
         starts_with=pulumi.get(__response__, 'starts_with'),
         tables=pulumi.get(__response__, 'tables'),
-        with_describe=pulumi.get(__response__, 'with_describe')))
+        terse=pulumi.get(__response__, 'terse'),
+        with_describe=pulumi.get(__response__, 'with_describe'),
+        with_parameters=pulumi.get(__response__, 'with_parameters')))

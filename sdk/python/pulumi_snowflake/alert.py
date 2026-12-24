@@ -33,8 +33,8 @@ class AlertArgs:
         """
         The set of arguments for constructing a Alert resource.
 
-        :param pulumi.Input[_builtins.str] action: The SQL statement that should be executed if the condition returns one or more rows.
-        :param pulumi.Input[_builtins.str] condition: The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+        :param pulumi.Input[_builtins.str] action: The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
+        :param pulumi.Input[_builtins.str] condition: The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         :param pulumi.Input[_builtins.str] database: The database in which to create the alert. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the alert. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input['AlertAlertScheduleArgs'] alert_schedule: The schedule for periodically running an alert. Without it, the alert runs when new rows arrive in the tables of the condition. Adding or removing the schedule recreates the alert.
@@ -62,7 +62,7 @@ class AlertArgs:
     @pulumi.getter
     def action(self) -> pulumi.Input[_builtins.str]:
         """
-        The SQL statement that should be executed if the condition returns one or more rows.
+        The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         """
         return pulumi.get(self, "action")
 
@@ -74,7 +74,7 @@ class AlertArgs:
     @pulumi.getter
     def condition(self) -> pulumi.Input[_builtins.str]:
         """
-        The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+        The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         """
         return pulumi.get(self, "condition")
 
@@ -185,17 +185,17 @@ class _AlertState:
         """
         Input properties used for looking up and filtering Alert resources.
 
-        :param pulumi.Input[_builtins.str] action: The SQL statement that should be executed if the condition returns one or more rows.
+        :param pulumi.Input[_builtins.str] action: The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         :param pulumi.Input['AlertAlertScheduleArgs'] alert_schedule: The schedule for periodically running an alert. Without it, the alert runs when new rows arrive in the tables of the condition. Adding or removing the schedule recreates the alert.
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the alert.
-        :param pulumi.Input[_builtins.str] condition: The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+        :param pulumi.Input[_builtins.str] condition: The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         :param pulumi.Input[_builtins.str] database: The database in which to create the alert. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input['AlertDescribeOutputArgs']]] describe_outputs: Outputs the result of `DESCRIBE ALERT` for the given alert.
+        :param pulumi.Input[Sequence[pulumi.Input['AlertDescribeOutputArgs']]] describe_outputs: Holds the output of `DESCRIBE ALERT` for the given alert.
         :param pulumi.Input[_builtins.bool] enabled: Specifies if an alert should be 'started' (enabled) after creation or should remain 'suspended' (default).
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the alert; must be unique for the schema in which the alert is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the alert. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input['AlertShowOutputArgs']]] show_outputs: Outputs the result of `SHOW ALERTS` for the given alert.
+        :param pulumi.Input[Sequence[pulumi.Input['AlertShowOutputArgs']]] show_outputs: Holds the output of `SHOW ALERTS` for the given alert.
         :param pulumi.Input[_builtins.str] warehouse: The warehouse the alert will use. When not set, the alert uses serverless compute resources. Creating, resuming, or switching to a serverless alert requires the EXECUTE MANAGED ALERT privilege; using a named warehouse requires its USAGE privilege.
         """
         if action is not None:
@@ -227,7 +227,7 @@ class _AlertState:
     @pulumi.getter
     def action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The SQL statement that should be executed if the condition returns one or more rows.
+        The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         """
         return pulumi.get(self, "action")
 
@@ -263,7 +263,7 @@ class _AlertState:
     @pulumi.getter
     def condition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+        The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         """
         return pulumi.get(self, "condition")
 
@@ -287,7 +287,7 @@ class _AlertState:
     @pulumi.getter(name="describeOutputs")
     def describe_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlertDescribeOutputArgs']]]]:
         """
-        Outputs the result of `DESCRIBE ALERT` for the given alert.
+        Holds the output of `DESCRIBE ALERT` for the given alert.
         """
         return pulumi.get(self, "describe_outputs")
 
@@ -347,7 +347,7 @@ class _AlertState:
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AlertShowOutputArgs']]]]:
         """
-        Outputs the result of `SHOW ALERTS` for the given alert.
+        Holds the output of `SHOW ALERTS` for the given alert.
         """
         return pulumi.get(self, "show_outputs")
 
@@ -387,7 +387,7 @@ class Alert(pulumi.CustomResource):
         """
         > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `preview_features_enabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
 
-        Resource used to manage alert objects. For more information, check [alert documentation](https://docs.snowflake.com/en/sql-reference/sql/create-alert).
+        Resource used to manage alerts. For more information, check [alert documentation](https://docs.snowflake.com/en/sql-reference/sql/create-alert).
 
         ## Example Usage
 
@@ -445,10 +445,10 @@ class Alert(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] action: The SQL statement that should be executed if the condition returns one or more rows.
+        :param pulumi.Input[_builtins.str] action: The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         :param pulumi.Input[Union['AlertAlertScheduleArgs', 'AlertAlertScheduleArgsDict', 'outputs.AlertAlertSchedule']] alert_schedule: The schedule for periodically running an alert. Without it, the alert runs when new rows arrive in the tables of the condition. Adding or removing the schedule recreates the alert.
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the alert.
-        :param pulumi.Input[_builtins.str] condition: The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+        :param pulumi.Input[_builtins.str] condition: The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         :param pulumi.Input[_builtins.str] database: The database in which to create the alert. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.bool] enabled: Specifies if an alert should be 'started' (enabled) after creation or should remain 'suspended' (default).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the alert; must be unique for the schema in which the alert is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
@@ -464,7 +464,7 @@ class Alert(pulumi.CustomResource):
         """
         > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `preview_features_enabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
 
-        Resource used to manage alert objects. For more information, check [alert documentation](https://docs.snowflake.com/en/sql-reference/sql/create-alert).
+        Resource used to manage alerts. For more information, check [alert documentation](https://docs.snowflake.com/en/sql-reference/sql/create-alert).
 
         ## Example Usage
 
@@ -602,17 +602,17 @@ class Alert(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] action: The SQL statement that should be executed if the condition returns one or more rows.
+        :param pulumi.Input[_builtins.str] action: The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         :param pulumi.Input[Union['AlertAlertScheduleArgs', 'AlertAlertScheduleArgsDict', 'outputs.AlertAlertSchedule']] alert_schedule: The schedule for periodically running an alert. Without it, the alert runs when new rows arrive in the tables of the condition. Adding or removing the schedule recreates the alert.
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the alert.
-        :param pulumi.Input[_builtins.str] condition: The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+        :param pulumi.Input[_builtins.str] condition: The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         :param pulumi.Input[_builtins.str] database: The database in which to create the alert. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertDescribeOutputArgs', 'AlertDescribeOutputArgsDict', 'outputs.AlertDescribeOutput']]]] describe_outputs: Outputs the result of `DESCRIBE ALERT` for the given alert.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertDescribeOutputArgs', 'AlertDescribeOutputArgsDict', 'outputs.AlertDescribeOutput']]]] describe_outputs: Holds the output of `DESCRIBE ALERT` for the given alert.
         :param pulumi.Input[_builtins.bool] enabled: Specifies if an alert should be 'started' (enabled) after creation or should remain 'suspended' (default).
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the alert; must be unique for the schema in which the alert is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the alert. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertShowOutputArgs', 'AlertShowOutputArgsDict', 'outputs.AlertShowOutput']]]] show_outputs: Outputs the result of `SHOW ALERTS` for the given alert.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AlertShowOutputArgs', 'AlertShowOutputArgsDict', 'outputs.AlertShowOutput']]]] show_outputs: Holds the output of `SHOW ALERTS` for the given alert.
         :param pulumi.Input[_builtins.str] warehouse: The warehouse the alert will use. When not set, the alert uses serverless compute resources. Creating, resuming, or switching to a serverless alert requires the EXECUTE MANAGED ALERT privilege; using a named warehouse requires its USAGE privilege.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -667,7 +667,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter
     def action(self) -> pulumi.Output[_builtins.str]:
         """
-        The SQL statement that should be executed if the condition returns one or more rows.
+        The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         """
         return pulumi.get(self, "action")
 
@@ -691,7 +691,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter
     def condition(self) -> pulumi.Output[_builtins.str]:
         """
-        The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+        The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
         """
         return pulumi.get(self, "condition")
 
@@ -707,7 +707,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="describeOutputs")
     def describe_outputs(self) -> pulumi.Output[Sequence['outputs.AlertDescribeOutput']]:
         """
-        Outputs the result of `DESCRIBE ALERT` for the given alert.
+        Holds the output of `DESCRIBE ALERT` for the given alert.
         """
         return pulumi.get(self, "describe_outputs")
 
@@ -747,7 +747,7 @@ class Alert(pulumi.CustomResource):
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Output[Sequence['outputs.AlertShowOutput']]:
         """
-        Outputs the result of `SHOW ALERTS` for the given alert.
+        Holds the output of `SHOW ALERTS` for the given alert.
         """
         return pulumi.get(self, "show_outputs")
 

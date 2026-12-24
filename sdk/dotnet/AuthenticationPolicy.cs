@@ -14,7 +14,7 @@ namespace Pulumi.Snowflake
     /// 
     /// &gt; **Note** External changes are not detected for the following fields: `MfaPolicy`, `PatPolicy`, `WorkloadIdentityPolicy`. Also, they cannot be imported and should be manually set to the correct values during the import operation.
     /// 
-    /// Resource used to manage authentication policy objects. For more information, check [authentication policy documentation](https://docs.snowflake.com/en/sql-reference/sql/create-authentication-policy).
+    /// Resource used to manage authentication policies. For more information, check [authentication policy documentation](https://docs.snowflake.com/en/sql-reference/sql/create-authentication-policy).
     /// 
     /// ## Example Usage
     /// 
@@ -147,7 +147,7 @@ namespace Pulumi.Snowflake
         public Output<string> Database { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
+        /// Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
         /// </summary>
         [Output("describeOutputs")]
         public Output<ImmutableArray<Outputs.AuthenticationPolicyDescribeOutput>> DescribeOutputs { get; private set; } = null!;
@@ -202,7 +202,7 @@ namespace Pulumi.Snowflake
         public Output<ImmutableArray<string>> SecurityIntegrations { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
+        /// Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
         /// </summary>
         [Output("showOutputs")]
         public Output<ImmutableArray<Outputs.AuthenticationPolicyShowOutput>> ShowOutputs { get; private set; } = null!;
@@ -428,7 +428,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.AuthenticationPolicyDescribeOutputGetArgs>? _describeOutputs;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
+        /// Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
         /// </summary>
         public InputList<Inputs.AuthenticationPolicyDescribeOutputGetArgs> DescribeOutputs
         {
@@ -501,7 +501,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.AuthenticationPolicyShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Outputs the result of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
+        /// Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
         /// </summary>
         public InputList<Inputs.AuthenticationPolicyShowOutputGetArgs> ShowOutputs
         {

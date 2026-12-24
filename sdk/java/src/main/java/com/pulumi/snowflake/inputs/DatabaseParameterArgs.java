@@ -15,8 +15,10 @@ import com.pulumi.snowflake.inputs.DatabaseParameterExternalVolumeArgs;
 import com.pulumi.snowflake.inputs.DatabaseParameterLogEventLevelArgs;
 import com.pulumi.snowflake.inputs.DatabaseParameterLogLevelArgs;
 import com.pulumi.snowflake.inputs.DatabaseParameterMaxDataExtensionTimeInDayArgs;
+import com.pulumi.snowflake.inputs.DatabaseParameterMetricLevelArgs;
 import com.pulumi.snowflake.inputs.DatabaseParameterQuotedIdentifiersIgnoreCaseArgs;
 import com.pulumi.snowflake.inputs.DatabaseParameterReplaceInvalidCharacterArgs;
+import com.pulumi.snowflake.inputs.DatabaseParameterServiceCallerTokenValiditySecArgs;
 import com.pulumi.snowflake.inputs.DatabaseParameterStorageSerializationPolicyArgs;
 import com.pulumi.snowflake.inputs.DatabaseParameterSuspendTaskAfterNumFailureArgs;
 import com.pulumi.snowflake.inputs.DatabaseParameterTaskAutoRetryAttemptArgs;
@@ -104,6 +106,13 @@ public final class DatabaseParameterArgs extends com.pulumi.resources.ResourceAr
         return Optional.ofNullable(this.maxDataExtensionTimeInDays);
     }
 
+    @Import(name="metricLevels")
+    private @Nullable Output<List<DatabaseParameterMetricLevelArgs>> metricLevels;
+
+    public Optional<Output<List<DatabaseParameterMetricLevelArgs>>> metricLevels() {
+        return Optional.ofNullable(this.metricLevels);
+    }
+
     @Import(name="quotedIdentifiersIgnoreCases")
     private @Nullable Output<List<DatabaseParameterQuotedIdentifiersIgnoreCaseArgs>> quotedIdentifiersIgnoreCases;
 
@@ -116,6 +125,13 @@ public final class DatabaseParameterArgs extends com.pulumi.resources.ResourceAr
 
     public Optional<Output<List<DatabaseParameterReplaceInvalidCharacterArgs>>> replaceInvalidCharacters() {
         return Optional.ofNullable(this.replaceInvalidCharacters);
+    }
+
+    @Import(name="serviceCallerTokenValiditySecs")
+    private @Nullable Output<List<DatabaseParameterServiceCallerTokenValiditySecArgs>> serviceCallerTokenValiditySecs;
+
+    public Optional<Output<List<DatabaseParameterServiceCallerTokenValiditySecArgs>>> serviceCallerTokenValiditySecs() {
+        return Optional.ofNullable(this.serviceCallerTokenValiditySecs);
     }
 
     @Import(name="storageSerializationPolicies")
@@ -180,8 +196,10 @@ public final class DatabaseParameterArgs extends com.pulumi.resources.ResourceAr
         this.logEventLevels = $.logEventLevels;
         this.logLevels = $.logLevels;
         this.maxDataExtensionTimeInDays = $.maxDataExtensionTimeInDays;
+        this.metricLevels = $.metricLevels;
         this.quotedIdentifiersIgnoreCases = $.quotedIdentifiersIgnoreCases;
         this.replaceInvalidCharacters = $.replaceInvalidCharacters;
+        this.serviceCallerTokenValiditySecs = $.serviceCallerTokenValiditySecs;
         this.storageSerializationPolicies = $.storageSerializationPolicies;
         this.suspendTaskAfterNumFailures = $.suspendTaskAfterNumFailures;
         this.taskAutoRetryAttempts = $.taskAutoRetryAttempts;
@@ -339,6 +357,19 @@ public final class DatabaseParameterArgs extends com.pulumi.resources.ResourceAr
             return maxDataExtensionTimeInDays(List.of(maxDataExtensionTimeInDays));
         }
 
+        public Builder metricLevels(@Nullable Output<List<DatabaseParameterMetricLevelArgs>> metricLevels) {
+            $.metricLevels = metricLevels;
+            return this;
+        }
+
+        public Builder metricLevels(List<DatabaseParameterMetricLevelArgs> metricLevels) {
+            return metricLevels(Output.of(metricLevels));
+        }
+
+        public Builder metricLevels(DatabaseParameterMetricLevelArgs... metricLevels) {
+            return metricLevels(List.of(metricLevels));
+        }
+
         public Builder quotedIdentifiersIgnoreCases(@Nullable Output<List<DatabaseParameterQuotedIdentifiersIgnoreCaseArgs>> quotedIdentifiersIgnoreCases) {
             $.quotedIdentifiersIgnoreCases = quotedIdentifiersIgnoreCases;
             return this;
@@ -363,6 +394,19 @@ public final class DatabaseParameterArgs extends com.pulumi.resources.ResourceAr
 
         public Builder replaceInvalidCharacters(DatabaseParameterReplaceInvalidCharacterArgs... replaceInvalidCharacters) {
             return replaceInvalidCharacters(List.of(replaceInvalidCharacters));
+        }
+
+        public Builder serviceCallerTokenValiditySecs(@Nullable Output<List<DatabaseParameterServiceCallerTokenValiditySecArgs>> serviceCallerTokenValiditySecs) {
+            $.serviceCallerTokenValiditySecs = serviceCallerTokenValiditySecs;
+            return this;
+        }
+
+        public Builder serviceCallerTokenValiditySecs(List<DatabaseParameterServiceCallerTokenValiditySecArgs> serviceCallerTokenValiditySecs) {
+            return serviceCallerTokenValiditySecs(Output.of(serviceCallerTokenValiditySecs));
+        }
+
+        public Builder serviceCallerTokenValiditySecs(DatabaseParameterServiceCallerTokenValiditySecArgs... serviceCallerTokenValiditySecs) {
+            return serviceCallerTokenValiditySecs(List.of(serviceCallerTokenValiditySecs));
         }
 
         public Builder storageSerializationPolicies(@Nullable Output<List<DatabaseParameterStorageSerializationPolicyArgs>> storageSerializationPolicies) {

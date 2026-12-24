@@ -127,14 +127,14 @@ public final class SchemaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Outputs the result of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
+     * Holds the output of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
      * 
      */
     @Import(name="describeOutputs")
     private @Nullable Output<List<SchemaDescribeOutputArgs>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
+     * @return Holds the output of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
      * 
      */
     public Optional<Output<List<SchemaDescribeOutputArgs>>> describeOutputs() {
@@ -322,14 +322,14 @@ public final class SchemaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Outputs the result of `SHOW SCHEMAS` for the given schema.
+     * Holds the output of `SHOW SCHEMAS` for the given schema.
      * 
      */
     @Import(name="showOutputs")
     private @Nullable Output<List<SchemaShowOutputArgs>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW SCHEMAS` for the given schema.
+     * @return Holds the output of `SHOW SCHEMAS` for the given schema.
      * 
      */
     public Optional<Output<List<SchemaShowOutputArgs>>> showOutputs() {
@@ -656,7 +656,7 @@ public final class SchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
+         * @param describeOutputs Holds the output of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
          * 
          * @return builder
          * 
@@ -667,7 +667,7 @@ public final class SchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
+         * @param describeOutputs Holds the output of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
          * 
          * @return builder
          * 
@@ -677,7 +677,7 @@ public final class SchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
+         * @param describeOutputs Holds the output of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
          * 
          * @return builder
          * 
@@ -949,7 +949,7 @@ public final class SchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW SCHEMAS` for the given schema.
+         * @param showOutputs Holds the output of `SHOW SCHEMAS` for the given schema.
          * 
          * @return builder
          * 
@@ -960,7 +960,7 @@ public final class SchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW SCHEMAS` for the given schema.
+         * @param showOutputs Holds the output of `SHOW SCHEMAS` for the given schema.
          * 
          * @return builder
          * 
@@ -970,7 +970,7 @@ public final class SchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW SCHEMAS` for the given schema.
+         * @param showOutputs Holds the output of `SHOW SCHEMAS` for the given schema.
          * 
          * @return builder
          * 

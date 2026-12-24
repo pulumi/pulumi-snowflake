@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertsAlert {
     /**
-     * @return Holds the output of DESCRIBE ALERT.
+     * @return Holds the output of `DESCRIBE ALERT` for the given alert.
      * 
      */
     private List<GetAlertsAlertDescribeOutput> describeOutputs;
     /**
-     * @return Holds the output of SHOW ALERTS.
+     * @return Holds the output of `SHOW ALERTS` for the given alert.
      * 
      */
     private List<GetAlertsAlertShowOutput> showOutputs;
 
     private GetAlertsAlert() {}
     /**
-     * @return Holds the output of DESCRIBE ALERT.
+     * @return Holds the output of `DESCRIBE ALERT` for the given alert.
      * 
      */
     public List<GetAlertsAlertDescribeOutput> describeOutputs() {
         return this.describeOutputs;
     }
     /**
-     * @return Holds the output of SHOW ALERTS.
+     * @return Holds the output of `SHOW ALERTS` for the given alert.
      * 
      */
     public List<GetAlertsAlertShowOutput> showOutputs() {

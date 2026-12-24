@@ -47,7 +47,7 @@ class ApiIntegrationGitRepositoryOauth2Args:
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the integration.
         :param pulumi.Input[_builtins.str] name: Specifies the identifier (i.e. name) for the integration. This value must be unique in your account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.int] oauth_access_token_validity: Specifies the validity period (in seconds) for the OAuth 2.0 access token.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth_allowed_scopes: Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `read_api` | `read_repository` | `write_repository`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth_allowed_scopes: Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
         :param pulumi.Input[_builtins.int] oauth_refresh_token_validity: Specifies the validity period (in seconds) for the OAuth 2.0 refresh token.
         :param pulumi.Input[_builtins.str] oauth_username: Specifies the username to authenticate with the Git repository using OAuth 2.0.
         """
@@ -196,7 +196,7 @@ class ApiIntegrationGitRepositoryOauth2Args:
     @pulumi.getter(name="oauthAllowedScopes")
     def oauth_allowed_scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `read_api` | `read_repository` | `write_repository`.
+        Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
         """
         return pulumi.get(self, "oauth_allowed_scopes")
 
@@ -259,7 +259,7 @@ class _ApiIntegrationGitRepositoryOauth2State:
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier (i.e. name) for the integration. This value must be unique in your account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.int] oauth_access_token_validity: Specifies the validity period (in seconds) for the OAuth 2.0 access token.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth_allowed_scopes: Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `read_api` | `read_repository` | `write_repository`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth_allowed_scopes: Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
         :param pulumi.Input[_builtins.str] oauth_authorization_endpoint: The OAuth 2.0 authorization endpoint for the Git repository.
         :param pulumi.Input[_builtins.str] oauth_client_id: The client ID for the OAuth 2.0 application.
         :param pulumi.Input[_builtins.str] oauth_client_secret: The client secret for the OAuth 2.0 application. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
@@ -401,7 +401,7 @@ class _ApiIntegrationGitRepositoryOauth2State:
     @pulumi.getter(name="oauthAllowedScopes")
     def oauth_allowed_scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `read_api` | `read_repository` | `write_repository`.
+        Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
         """
         return pulumi.get(self, "oauth_allowed_scopes")
 
@@ -569,7 +569,7 @@ class ApiIntegrationGitRepositoryOauth2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enabled: Specifies whether this API integration is enabled or disabled.
         :param pulumi.Input[_builtins.str] name: Specifies the identifier (i.e. name) for the integration. This value must be unique in your account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.int] oauth_access_token_validity: Specifies the validity period (in seconds) for the OAuth 2.0 access token.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth_allowed_scopes: Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `read_api` | `read_repository` | `write_repository`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth_allowed_scopes: Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
         :param pulumi.Input[_builtins.str] oauth_authorization_endpoint: The OAuth 2.0 authorization endpoint for the Git repository.
         :param pulumi.Input[_builtins.str] oauth_client_id: The client ID for the OAuth 2.0 application.
         :param pulumi.Input[_builtins.str] oauth_client_secret: The client secret for the OAuth 2.0 application. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
@@ -738,7 +738,7 @@ class ApiIntegrationGitRepositoryOauth2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier (i.e. name) for the integration. This value must be unique in your account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.int] oauth_access_token_validity: Specifies the validity period (in seconds) for the OAuth 2.0 access token.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth_allowed_scopes: Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `read_api` | `read_repository` | `write_repository`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] oauth_allowed_scopes: Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
         :param pulumi.Input[_builtins.str] oauth_authorization_endpoint: The OAuth 2.0 authorization endpoint for the Git repository.
         :param pulumi.Input[_builtins.str] oauth_client_id: The client ID for the OAuth 2.0 application.
         :param pulumi.Input[_builtins.str] oauth_client_secret: The client secret for the OAuth 2.0 application. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
@@ -875,7 +875,7 @@ class ApiIntegrationGitRepositoryOauth2(pulumi.CustomResource):
     @pulumi.getter(name="oauthAllowedScopes")
     def oauth_allowed_scopes(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `read_api` | `read_repository` | `write_repository`.
+        Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
         """
         return pulumi.get(self, "oauth_allowed_scopes")
 

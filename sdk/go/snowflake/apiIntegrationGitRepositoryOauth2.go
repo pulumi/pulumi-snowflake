@@ -103,7 +103,7 @@ type ApiIntegrationGitRepositoryOauth2 struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Specifies the validity period (in seconds) for the OAuth 2.0 access token.
 	OauthAccessTokenValidity pulumi.IntPtrOutput `pulumi:"oauthAccessTokenValidity"`
-	// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `readApi` | `readRepository` | `writeRepository`.
+	// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
 	OauthAllowedScopes pulumi.StringArrayOutput `pulumi:"oauthAllowedScopes"`
 	// The OAuth 2.0 authorization endpoint for the Git repository.
 	OauthAuthorizationEndpoint pulumi.StringOutput `pulumi:"oauthAuthorizationEndpoint"`
@@ -192,7 +192,7 @@ type apiIntegrationGitRepositoryOauth2State struct {
 	Name *string `pulumi:"name"`
 	// Specifies the validity period (in seconds) for the OAuth 2.0 access token.
 	OauthAccessTokenValidity *int `pulumi:"oauthAccessTokenValidity"`
-	// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `readApi` | `readRepository` | `writeRepository`.
+	// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
 	OauthAllowedScopes []string `pulumi:"oauthAllowedScopes"`
 	// The OAuth 2.0 authorization endpoint for the Git repository.
 	OauthAuthorizationEndpoint *string `pulumi:"oauthAuthorizationEndpoint"`
@@ -227,7 +227,7 @@ type ApiIntegrationGitRepositoryOauth2State struct {
 	Name pulumi.StringPtrInput
 	// Specifies the validity period (in seconds) for the OAuth 2.0 access token.
 	OauthAccessTokenValidity pulumi.IntPtrInput
-	// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `readApi` | `readRepository` | `writeRepository`.
+	// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
 	OauthAllowedScopes pulumi.StringArrayInput
 	// The OAuth 2.0 authorization endpoint for the Git repository.
 	OauthAuthorizationEndpoint pulumi.StringPtrInput
@@ -268,7 +268,7 @@ type apiIntegrationGitRepositoryOauth2Args struct {
 	Name *string `pulumi:"name"`
 	// Specifies the validity period (in seconds) for the OAuth 2.0 access token.
 	OauthAccessTokenValidity *int `pulumi:"oauthAccessTokenValidity"`
-	// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `readApi` | `readRepository` | `writeRepository`.
+	// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
 	OauthAllowedScopes []string `pulumi:"oauthAllowedScopes"`
 	// The OAuth 2.0 authorization endpoint for the Git repository.
 	OauthAuthorizationEndpoint string `pulumi:"oauthAuthorizationEndpoint"`
@@ -298,7 +298,7 @@ type ApiIntegrationGitRepositoryOauth2Args struct {
 	Name pulumi.StringPtrInput
 	// Specifies the validity period (in seconds) for the OAuth 2.0 access token.
 	OauthAccessTokenValidity pulumi.IntPtrInput
-	// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `readApi` | `readRepository` | `writeRepository`.
+	// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
 	OauthAllowedScopes pulumi.StringArrayInput
 	// The OAuth 2.0 authorization endpoint for the Git repository.
 	OauthAuthorizationEndpoint pulumi.StringInput
@@ -443,7 +443,7 @@ func (o ApiIntegrationGitRepositoryOauth2Output) OauthAccessTokenValidity() pulu
 	return o.ApplyT(func(v *ApiIntegrationGitRepositoryOauth2) pulumi.IntPtrOutput { return v.OauthAccessTokenValidity }).(pulumi.IntPtrOutput)
 }
 
-// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `readApi` | `readRepository` | `writeRepository`.
+// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
 func (o ApiIntegrationGitRepositoryOauth2Output) OauthAllowedScopes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ApiIntegrationGitRepositoryOauth2) pulumi.StringArrayOutput { return v.OauthAllowedScopes }).(pulumi.StringArrayOutput)
 }

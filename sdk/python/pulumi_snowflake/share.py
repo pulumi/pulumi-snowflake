@@ -106,11 +106,11 @@ class _ShareState:
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] accounts: A set of accounts the share is available to, in the form `organization_name.account_name` (not the account locator). The provider reads the recipients from Snowflake, so accounts added outside of Terraform are removed on the next apply.
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the share.
-        :param pulumi.Input[Sequence[pulumi.Input['ShareDescribeOutputArgs']]] describe_outputs: Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+        :param pulumi.Input[Sequence[pulumi.Input['ShareDescribeOutputArgs']]] describe_outputs: Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the share; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.str] secure_objects_only: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether only secure objects can be added to the share. Once set to false, it cannot be set back to true. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
-        :param pulumi.Input[Sequence[pulumi.Input['ShareShowOutputArgs']]] show_outputs: Outputs the result of `SHOW SHARES` for the given share.
+        :param pulumi.Input[Sequence[pulumi.Input['ShareShowOutputArgs']]] show_outputs: Holds the output of `SHOW SHARES` for the given share.
         """
         if accounts is not None:
             pulumi.set(__self__, "accounts", accounts)
@@ -155,7 +155,7 @@ class _ShareState:
     @pulumi.getter(name="describeOutputs")
     def describe_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ShareDescribeOutputArgs']]]]:
         """
-        Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+        Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
         """
         return pulumi.get(self, "describe_outputs")
 
@@ -203,7 +203,7 @@ class _ShareState:
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ShareShowOutputArgs']]]]:
         """
-        Outputs the result of `SHOW SHARES` for the given share.
+        Holds the output of `SHOW SHARES` for the given share.
         """
         return pulumi.get(self, "show_outputs")
 
@@ -235,7 +235,7 @@ class Share(pulumi.CustomResource):
 
         > **Shares with more than three accounts** `SHOW SHARES` lists at most three accounts of a share. For a share with more than three accounts, the provider reads the full list from the `SNOWFLAKE.ACCOUNT_USAGE.SHARES` view. This requires a warehouse in the connection (set a `DEFAULT_WAREHOUSE` for the user or specify a warehouse in the provider configuration) and `SELECT` on that view for the role used by the provider (for example through `IMPORTED PRIVILEGES` on the `SNOWFLAKE` database). The view can be up to 3 hours behind, so for up to 3 hours after accounts are added or removed outside the three listed by `SHOW SHARES`, a plan can still show them as changes; applying it does not alter the share. Without the warehouse or the privilege, the provider reports a warning and only the listed accounts are known.
 
-        Resource used to manage share objects. For more information, check [share documentation](https://docs.snowflake.com/en/sql-reference/sql/create-share).
+        Resource used to manage shares. For more information, check [share documentation](https://docs.snowflake.com/en/sql-reference/sql/create-share).
 
         ## Example Usage
 
@@ -294,7 +294,7 @@ class Share(pulumi.CustomResource):
 
         > **Shares with more than three accounts** `SHOW SHARES` lists at most three accounts of a share. For a share with more than three accounts, the provider reads the full list from the `SNOWFLAKE.ACCOUNT_USAGE.SHARES` view. This requires a warehouse in the connection (set a `DEFAULT_WAREHOUSE` for the user or specify a warehouse in the provider configuration) and `SELECT` on that view for the role used by the provider (for example through `IMPORTED PRIVILEGES` on the `SNOWFLAKE` database). The view can be up to 3 hours behind, so for up to 3 hours after accounts are added or removed outside the three listed by `SHOW SHARES`, a plan can still show them as changes; applying it does not alter the share. Without the warehouse or the privilege, the provider reports a warning and only the listed accounts are known.
 
-        Resource used to manage share objects. For more information, check [share documentation](https://docs.snowflake.com/en/sql-reference/sql/create-share).
+        Resource used to manage shares. For more information, check [share documentation](https://docs.snowflake.com/en/sql-reference/sql/create-share).
 
         ## Example Usage
 
@@ -389,11 +389,11 @@ class Share(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] accounts: A set of accounts the share is available to, in the form `organization_name.account_name` (not the account locator). The provider reads the recipients from Snowflake, so accounts added outside of Terraform are removed on the next apply.
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the share.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ShareDescribeOutputArgs', 'ShareDescribeOutputArgsDict', 'outputs.ShareDescribeOutput']]]] describe_outputs: Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ShareDescribeOutputArgs', 'ShareDescribeOutputArgsDict', 'outputs.ShareDescribeOutput']]]] describe_outputs: Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the share; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.str] secure_objects_only: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether only secure objects can be added to the share. Once set to false, it cannot be set back to true. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ShareShowOutputArgs', 'ShareShowOutputArgsDict', 'outputs.ShareShowOutput']]]] show_outputs: Outputs the result of `SHOW SHARES` for the given share.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ShareShowOutputArgs', 'ShareShowOutputArgsDict', 'outputs.ShareShowOutput']]]] show_outputs: Holds the output of `SHOW SHARES` for the given share.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -448,7 +448,7 @@ class Share(pulumi.CustomResource):
     @pulumi.getter(name="describeOutputs")
     def describe_outputs(self) -> pulumi.Output[Sequence['outputs.ShareDescribeOutput']]:
         """
-        Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+        Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
         """
         return pulumi.get(self, "describe_outputs")
 
@@ -480,7 +480,7 @@ class Share(pulumi.CustomResource):
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Output[Sequence['outputs.ShareShowOutput']]:
         """
-        Outputs the result of `SHOW SHARES` for the given share.
+        Holds the output of `SHOW SHARES` for the given share.
         """
         return pulumi.get(self, "show_outputs")
 
