@@ -48,7 +48,7 @@ import (
 //			}
 //			// filtering (limit)
 //			_, err = snowflake.GetOpenflowDeployments(ctx, &snowflake.GetOpenflowDeploymentsArgs{
-//				Limit: snowflake.GetOpenflowDeploymentsLimit{
+//				Limit: &snowflake.GetOpenflowDeploymentsLimit{
 //					Rows: 10,
 //					From: pulumi.StringRef("deployment-name"),
 //				},

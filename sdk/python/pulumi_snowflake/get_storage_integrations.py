@@ -107,8 +107,8 @@ def get_storage_integrations(like: Optional[_builtins.str] = None,
         like=pulumi.get(__ret__, 'like'),
         storage_integrations=pulumi.get(__ret__, 'storage_integrations'),
         with_describe=pulumi.get(__ret__, 'with_describe'))
-def get_storage_integrations_output(like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    with_describe: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_storage_integrations_output(like: pulumi.Input[Optional[_builtins.str]] = None,
+                                    with_describe: pulumi.Input[Optional[_builtins.bool]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStorageIntegrationsResult]:
     """
     Data source used to get details of filtered storage integrations. Filtering is aligned with the current possibilities for [SHOW STORAGE INTEGRATIONS](https://docs.snowflake.com/en/sql-reference/sql/show-integrations) query (only `like` is supported). The results of SHOW and DESCRIBE are encapsulated in one output collection `storage_integrations`.

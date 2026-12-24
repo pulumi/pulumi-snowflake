@@ -172,12 +172,12 @@ def get_session_policies(in_: Optional[Union['GetSessionPoliciesInArgs', 'GetSes
         session_policies=pulumi.get(__ret__, 'session_policies'),
         starts_with=pulumi.get(__ret__, 'starts_with'),
         with_describe=pulumi.get(__ret__, 'with_describe'))
-def get_session_policies_output(in_: pulumi.Input[Optional[Optional[Union['GetSessionPoliciesInArgs', 'GetSessionPoliciesInArgsDict', 'outputs.GetSessionPoliciesInResult']]]] = None,
-                                like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                limit: pulumi.Input[Optional[Optional[Union['GetSessionPoliciesLimitArgs', 'GetSessionPoliciesLimitArgsDict', 'outputs.GetSessionPoliciesLimitResult']]]] = None,
-                                on: pulumi.Input[Optional[Optional[Union['GetSessionPoliciesOnArgs', 'GetSessionPoliciesOnArgsDict', 'outputs.GetSessionPoliciesOnResult']]]] = None,
-                                starts_with: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                with_describe: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_session_policies_output(in_: pulumi.Input[Optional[Union['GetSessionPoliciesInArgs', 'GetSessionPoliciesInArgsDict', 'outputs.GetSessionPoliciesInResult']]] = None,
+                                like: pulumi.Input[Optional[_builtins.str]] = None,
+                                limit: pulumi.Input[Optional[Union['GetSessionPoliciesLimitArgs', 'GetSessionPoliciesLimitArgsDict', 'outputs.GetSessionPoliciesLimitResult']]] = None,
+                                on: pulumi.Input[Optional[Union['GetSessionPoliciesOnArgs', 'GetSessionPoliciesOnArgsDict', 'outputs.GetSessionPoliciesOnResult']]] = None,
+                                starts_with: pulumi.Input[Optional[_builtins.str]] = None,
+                                with_describe: pulumi.Input[Optional[_builtins.bool]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSessionPoliciesResult]:
     """
     Data source used to get details of filtered session policies. Filtering is aligned with the current possibilities for [SHOW SESSION POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-session-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `session_policies`.

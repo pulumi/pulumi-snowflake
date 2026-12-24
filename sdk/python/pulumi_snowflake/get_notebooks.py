@@ -144,10 +144,10 @@ def get_notebooks(like: Optional[_builtins.str] = None,
         notebooks=pulumi.get(__ret__, 'notebooks'),
         starts_with=pulumi.get(__ret__, 'starts_with'),
         with_describe=pulumi.get(__ret__, 'with_describe'))
-def get_notebooks_output(like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         limit: pulumi.Input[Optional[Optional[Union['GetNotebooksLimitArgs', 'GetNotebooksLimitArgsDict', 'outputs.GetNotebooksLimitResult']]]] = None,
-                         starts_with: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         with_describe: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_notebooks_output(like: pulumi.Input[Optional[_builtins.str]] = None,
+                         limit: pulumi.Input[Optional[Union['GetNotebooksLimitArgs', 'GetNotebooksLimitArgsDict', 'outputs.GetNotebooksLimitResult']]] = None,
+                         starts_with: pulumi.Input[Optional[_builtins.str]] = None,
+                         with_describe: pulumi.Input[Optional[_builtins.bool]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNotebooksResult]:
     """
     > **Deprecation** This data source is deprecated and will be removed in a future major version of the provider. It returns [Legacy Notebooks](https://docs.snowflake.com/en/user-guide/ui-snowsight/notebooks), and Snowflake is [disabling the creation of new Legacy Notebooks](https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-disable-legacy-notebooks) in a rollout that started on September 1, 2026. Snowflake plans to stop the execution and editing of existing Legacy Notebooks in November 2026. [Code Bundles replace Legacy Notebook objects](https://docs.snowflake.com/en/user-guide/ui-snowsight/notebooks-in-workspaces/notebooks-in-workspaces-migrate), so migrate to the `get_code_bundles` data source.

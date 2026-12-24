@@ -51,7 +51,7 @@ import (
 //			ctx.Export("startsWithOutput", startsWith.CortexSearchServices)
 //			// Filtering (limit)
 //			limit, err := snowflake.GetCortexSearchServices(ctx, &snowflake.GetCortexSearchServicesArgs{
-//				Limit: snowflake.GetCortexSearchServicesLimit{
+//				Limit: &snowflake.GetCortexSearchServicesLimit{
 //					Rows: 10,
 //					From: pulumi.StringRef("prefix-"),
 //				},

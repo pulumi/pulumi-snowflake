@@ -124,9 +124,9 @@ def get_storage_lifecycle_policies(in_: Optional[Union['GetStorageLifecyclePolic
         like=pulumi.get(__ret__, 'like'),
         storage_lifecycle_policies=pulumi.get(__ret__, 'storage_lifecycle_policies'),
         with_describe=pulumi.get(__ret__, 'with_describe'))
-def get_storage_lifecycle_policies_output(in_: pulumi.Input[Optional[Optional[Union['GetStorageLifecyclePoliciesInArgs', 'GetStorageLifecyclePoliciesInArgsDict', 'outputs.GetStorageLifecyclePoliciesInResult']]]] = None,
-                                          like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          with_describe: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_storage_lifecycle_policies_output(in_: pulumi.Input[Optional[Union['GetStorageLifecyclePoliciesInArgs', 'GetStorageLifecyclePoliciesInArgsDict', 'outputs.GetStorageLifecyclePoliciesInResult']]] = None,
+                                          like: pulumi.Input[Optional[_builtins.str]] = None,
+                                          with_describe: pulumi.Input[Optional[_builtins.bool]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStorageLifecyclePoliciesResult]:
     """
     Data source used to get details of filtered storage lifecycle policies. Filtering is aligned with the current possibilities for [SHOW STORAGE LIFECYCLE POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-storage-lifecycle-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `storage_lifecycle_policies`.

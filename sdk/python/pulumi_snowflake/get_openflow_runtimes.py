@@ -183,11 +183,11 @@ def get_openflow_runtimes(in_: Optional[Union['GetOpenflowRuntimesInArgs', 'GetO
         openflow_runtimes=pulumi.get(__ret__, 'openflow_runtimes'),
         starts_with=pulumi.get(__ret__, 'starts_with'),
         with_describe=pulumi.get(__ret__, 'with_describe'))
-def get_openflow_runtimes_output(in_: pulumi.Input[Optional[Optional[Union['GetOpenflowRuntimesInArgs', 'GetOpenflowRuntimesInArgsDict', 'outputs.GetOpenflowRuntimesInResult']]]] = None,
-                                 like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 limit: pulumi.Input[Optional[Optional[Union['GetOpenflowRuntimesLimitArgs', 'GetOpenflowRuntimesLimitArgsDict', 'outputs.GetOpenflowRuntimesLimitResult']]]] = None,
-                                 starts_with: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 with_describe: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_openflow_runtimes_output(in_: pulumi.Input[Optional[Union['GetOpenflowRuntimesInArgs', 'GetOpenflowRuntimesInArgsDict', 'outputs.GetOpenflowRuntimesInResult']]] = None,
+                                 like: pulumi.Input[Optional[_builtins.str]] = None,
+                                 limit: pulumi.Input[Optional[Union['GetOpenflowRuntimesLimitArgs', 'GetOpenflowRuntimesLimitArgsDict', 'outputs.GetOpenflowRuntimesLimitResult']]] = None,
+                                 starts_with: pulumi.Input[Optional[_builtins.str]] = None,
+                                 with_describe: pulumi.Input[Optional[_builtins.bool]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOpenflowRuntimesResult]:
     """
     Data source used to get details of filtered Openflow runtimes. The results of SHOW and DESCRIBE are encapsulated in one output collection `openflow_runtimes`.

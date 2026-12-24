@@ -41,7 +41,7 @@ import (
 //			}
 //			// filtering (in)
 //			_, err = snowflake.GetOpenflowRuntimes(ctx, &snowflake.GetOpenflowRuntimesArgs{
-//				In: snowflake.GetOpenflowRuntimesIn{
+//				In: &snowflake.GetOpenflowRuntimesIn{
 //					Schema: pulumi.StringRef("<database_name>.<schema_name>"),
 //				},
 //			}, nil)
@@ -57,7 +57,7 @@ import (
 //			}
 //			// filtering (limit)
 //			_, err = snowflake.GetOpenflowRuntimes(ctx, &snowflake.GetOpenflowRuntimesArgs{
-//				Limit: snowflake.GetOpenflowRuntimesLimit{
+//				Limit: &snowflake.GetOpenflowRuntimesLimit{
 //					Rows: 10,
 //					From: pulumi.StringRef("runtime-name"),
 //				},

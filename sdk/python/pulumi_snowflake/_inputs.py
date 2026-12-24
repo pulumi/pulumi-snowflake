@@ -101498,23 +101498,23 @@ class WarehouseShowOutputArgs:
 
 
 class GetAlertsInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application.
     """
-    application_package: NotRequired[_builtins.str]
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application package.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -101522,17 +101522,17 @@ class GetAlertsInArgsDict(TypedDict):
 @pulumi.input_type
 class GetAlertsInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_package: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str application: Returns records for the specified application.
-        :param _builtins.str application_package: Returns records for the specified application package.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -101547,71 +101547,71 @@ class GetAlertsInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationPackage")
-    def application_package(self) -> Optional[_builtins.str]:
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application package.
         """
         return pulumi.get(self, "application_package")
 
     @application_package.setter
-    def application_package(self, value: Optional[_builtins.str]):
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_package", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetAlertsLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -101619,11 +101619,11 @@ class GetAlertsLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetAlertsLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -101631,47 +101631,47 @@ class GetAlertsLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetAuthenticationPoliciesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application.
     """
-    application_package: NotRequired[_builtins.str]
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application package.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -101679,17 +101679,17 @@ class GetAuthenticationPoliciesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetAuthenticationPoliciesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_package: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str application: Returns records for the specified application.
-        :param _builtins.str application_package: Returns records for the specified application package.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -101704,71 +101704,71 @@ class GetAuthenticationPoliciesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationPackage")
-    def application_package(self) -> Optional[_builtins.str]:
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application package.
         """
         return pulumi.get(self, "application_package")
 
     @application_package.setter
-    def application_package(self, value: Optional[_builtins.str]):
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_package", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetAuthenticationPoliciesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -101776,11 +101776,11 @@ class GetAuthenticationPoliciesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetAuthenticationPoliciesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -101788,35 +101788,35 @@ class GetAuthenticationPoliciesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetAuthenticationPoliciesOnArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    user: NotRequired[_builtins.str]
+    user: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified user.
     """
@@ -101824,11 +101824,11 @@ class GetAuthenticationPoliciesOnArgsDict(TypedDict):
 @pulumi.input_type
 class GetAuthenticationPoliciesOnArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 user: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str user: Returns records for the specified user.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] user: Returns records for the specified user.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -101837,39 +101837,39 @@ class GetAuthenticationPoliciesOnArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def user(self) -> Optional[_builtins.str]:
+    def user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified user.
         """
         return pulumi.get(self, "user")
 
     @user.setter
-    def user(self, value: Optional[_builtins.str]):
+    def user(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user", value)
 
 
 class GetBackupPoliciesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -101877,13 +101877,13 @@ class GetBackupPoliciesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetBackupPoliciesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -101894,47 +101894,47 @@ class GetBackupPoliciesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetBackupPoliciesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -101942,11 +101942,11 @@ class GetBackupPoliciesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetBackupPoliciesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -101954,47 +101954,47 @@ class GetBackupPoliciesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetCodeBundlesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application.
     """
-    application_package: NotRequired[_builtins.str]
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application package.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -102002,17 +102002,17 @@ class GetCodeBundlesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetCodeBundlesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_package: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str application: Returns records for the specified application.
-        :param _builtins.str application_package: Returns records for the specified application package.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -102027,71 +102027,71 @@ class GetCodeBundlesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationPackage")
-    def application_package(self) -> Optional[_builtins.str]:
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application package.
         """
         return pulumi.get(self, "application_package")
 
     @application_package.setter
-    def application_package(self, value: Optional[_builtins.str]):
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_package", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetComputePoolsLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -102099,11 +102099,11 @@ class GetComputePoolsLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetComputePoolsLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -102111,47 +102111,47 @@ class GetComputePoolsLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetCortexAgentsInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application.
     """
-    application_package: NotRequired[_builtins.str]
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application package.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -102159,17 +102159,17 @@ class GetCortexAgentsInArgsDict(TypedDict):
 @pulumi.input_type
 class GetCortexAgentsInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_package: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str application: Returns records for the specified application.
-        :param _builtins.str application_package: Returns records for the specified application package.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -102184,71 +102184,71 @@ class GetCortexAgentsInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationPackage")
-    def application_package(self) -> Optional[_builtins.str]:
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application package.
         """
         return pulumi.get(self, "application_package")
 
     @application_package.setter
-    def application_package(self, value: Optional[_builtins.str]):
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_package", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetCortexAgentsLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -102256,11 +102256,11 @@ class GetCortexAgentsLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetCortexAgentsLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -102268,39 +102268,39 @@ class GetCortexAgentsLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetCortexSearchServicesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database (db_name).
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema (schema_name).
     """
@@ -102308,13 +102308,13 @@ class GetCortexSearchServicesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetCortexSearchServicesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database (db_name).
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema (schema_name).
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database (db_name).
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema (schema_name).
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -102325,47 +102325,47 @@ class GetCortexSearchServicesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database (db_name).
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema (schema_name).
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetCortexSearchServicesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -102373,11 +102373,11 @@ class GetCortexSearchServicesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetCortexSearchServicesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -102385,35 +102385,35 @@ class GetCortexSearchServicesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetDatabaseRolesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -102421,11 +102421,11 @@ class GetDatabaseRolesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetDatabaseRolesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -102433,35 +102433,35 @@ class GetDatabaseRolesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetDatabasesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -102469,11 +102469,11 @@ class GetDatabasesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetDatabasesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -102481,39 +102481,39 @@ class GetDatabasesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetDynamicTablesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database (db_name).
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema (schema_name).
     """
@@ -102521,13 +102521,13 @@ class GetDynamicTablesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetDynamicTablesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database (db_name).
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema (schema_name).
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database (db_name).
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema (schema_name).
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -102538,43 +102538,43 @@ class GetDynamicTablesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database (db_name).
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema (schema_name).
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetDynamicTablesLikeArgsDict(TypedDict):
-    pattern: _builtins.str
+    pattern: pulumi.Input[_builtins.str]
     """
     Filters the command output by object name. The filter uses case-insensitive pattern matching with support for SQL wildcard characters (% and _).
     """
@@ -102582,31 +102582,31 @@ class GetDynamicTablesLikeArgsDict(TypedDict):
 @pulumi.input_type
 class GetDynamicTablesLikeArgs:
     def __init__(__self__, *,
-                 pattern: _builtins.str):
+                 pattern: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str pattern: Filters the command output by object name. The filter uses case-insensitive pattern matching with support for SQL wildcard characters (% and _).
+        :param pulumi.Input[_builtins.str] pattern: Filters the command output by object name. The filter uses case-insensitive pattern matching with support for SQL wildcard characters (% and _).
         """
         pulumi.set(__self__, "pattern", pattern)
 
     @_builtins.property
     @pulumi.getter
-    def pattern(self) -> _builtins.str:
+    def pattern(self) -> pulumi.Input[_builtins.str]:
         """
         Filters the command output by object name. The filter uses case-insensitive pattern matching with support for SQL wildcard characters (% and _).
         """
         return pulumi.get(self, "pattern")
 
     @pattern.setter
-    def pattern(self, value: _builtins.str):
+    def pattern(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "pattern", value)
 
 
 class GetDynamicTablesLimitArgsDict(TypedDict):
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The optional FROM 'name_string' subclause effectively serves as a “cursor” for the results. This enables fetching the specified number of rows following the first row whose object name matches the specified string
     """
-    rows: NotRequired[_builtins.int]
+    rows: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Specifies the maximum number of rows to return.
     """
@@ -102614,11 +102614,11 @@ class GetDynamicTablesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetDynamicTablesLimitArgs:
     def __init__(__self__, *,
-                 from_: Optional[_builtins.str] = None,
-                 rows: Optional[_builtins.int] = None):
+                 from_: pulumi.Input[Optional[_builtins.str]] = None,
+                 rows: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param _builtins.str from_: The optional FROM 'name_string' subclause effectively serves as a “cursor” for the results. This enables fetching the specified number of rows following the first row whose object name matches the specified string
-        :param _builtins.int rows: Specifies the maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: The optional FROM 'name_string' subclause effectively serves as a “cursor” for the results. This enables fetching the specified number of rows following the first row whose object name matches the specified string
+        :param pulumi.Input[_builtins.int] rows: Specifies the maximum number of rows to return.
         """
         if from_ is not None:
             pulumi.set(__self__, "from_", from_)
@@ -102627,39 +102627,39 @@ class GetDynamicTablesLimitArgs:
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The optional FROM 'name_string' subclause effectively serves as a “cursor” for the results. This enables fetching the specified number of rows following the first row whose object name matches the specified string
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> Optional[_builtins.int]:
+    def rows(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Specifies the maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: Optional[_builtins.int]):
+    def rows(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "rows", value)
 
 
 class GetFileFormatsInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -102667,13 +102667,13 @@ class GetFileFormatsInArgsDict(TypedDict):
 @pulumi.input_type
 class GetFileFormatsInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -102684,51 +102684,51 @@ class GetFileFormatsInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetGitRepositoriesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -102736,13 +102736,13 @@ class GetGitRepositoriesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetGitRepositoriesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -102753,47 +102753,47 @@ class GetGitRepositoriesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetGitRepositoriesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -102801,11 +102801,11 @@ class GetGitRepositoriesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetGitRepositoriesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -102813,35 +102813,35 @@ class GetGitRepositoriesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetGrantsFutureGrantsInArgsDict(TypedDict):
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Lists all privileges on new (i.e. future) objects of a specified type in the database granted to a role.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Lists all privileges on new (i.e. future) objects of a specified type in the schema granted to a role. Schema must be a fully qualified name ("&lt;db*name&gt;"."&lt;schema*name&gt;").
     """
@@ -102849,11 +102849,11 @@ class GetGrantsFutureGrantsInArgsDict(TypedDict):
 @pulumi.input_type
 class GetGrantsFutureGrantsInArgs:
     def __init__(__self__, *,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str database: Lists all privileges on new (i.e. future) objects of a specified type in the database granted to a role.
-        :param _builtins.str schema: Lists all privileges on new (i.e. future) objects of a specified type in the schema granted to a role. Schema must be a fully qualified name ("&lt;db*name&gt;"."&lt;schema*name&gt;").
+        :param pulumi.Input[_builtins.str] database: Lists all privileges on new (i.e. future) objects of a specified type in the database granted to a role.
+        :param pulumi.Input[_builtins.str] schema: Lists all privileges on new (i.e. future) objects of a specified type in the schema granted to a role. Schema must be a fully qualified name ("&lt;db*name&gt;"."&lt;schema*name&gt;").
         """
         if database is not None:
             pulumi.set(__self__, "database", database)
@@ -102862,35 +102862,35 @@ class GetGrantsFutureGrantsInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Lists all privileges on new (i.e. future) objects of a specified type in the database granted to a role.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Lists all privileges on new (i.e. future) objects of a specified type in the schema granted to a role. Schema must be a fully qualified name ("&lt;db*name&gt;"."&lt;schema*name&gt;").
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetGrantsFutureGrantsToArgsDict(TypedDict):
-    account_role: NotRequired[_builtins.str]
+    account_role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Lists all privileges on new (i.e. future) objects of a specified type in a database or schema granted to the account role.
     """
-    database_role: NotRequired[_builtins.str]
+    database_role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Lists all privileges on new (i.e. future) objects granted to the database role. Must be a fully qualified name ("&lt;db*name&gt;"."&lt;database*role_name&gt;").
     """
@@ -102898,11 +102898,11 @@ class GetGrantsFutureGrantsToArgsDict(TypedDict):
 @pulumi.input_type
 class GetGrantsFutureGrantsToArgs:
     def __init__(__self__, *,
-                 account_role: Optional[_builtins.str] = None,
-                 database_role: Optional[_builtins.str] = None):
+                 account_role: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_role: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str account_role: Lists all privileges on new (i.e. future) objects of a specified type in a database or schema granted to the account role.
-        :param _builtins.str database_role: Lists all privileges on new (i.e. future) objects granted to the database role. Must be a fully qualified name ("&lt;db*name&gt;"."&lt;database*role_name&gt;").
+        :param pulumi.Input[_builtins.str] account_role: Lists all privileges on new (i.e. future) objects of a specified type in a database or schema granted to the account role.
+        :param pulumi.Input[_builtins.str] database_role: Lists all privileges on new (i.e. future) objects granted to the database role. Must be a fully qualified name ("&lt;db*name&gt;"."&lt;database*role_name&gt;").
         """
         if account_role is not None:
             pulumi.set(__self__, "account_role", account_role)
@@ -102911,43 +102911,43 @@ class GetGrantsFutureGrantsToArgs:
 
     @_builtins.property
     @pulumi.getter(name="accountRole")
-    def account_role(self) -> Optional[_builtins.str]:
+    def account_role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Lists all privileges on new (i.e. future) objects of a specified type in a database or schema granted to the account role.
         """
         return pulumi.get(self, "account_role")
 
     @account_role.setter
-    def account_role(self, value: Optional[_builtins.str]):
+    def account_role(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "account_role", value)
 
     @_builtins.property
     @pulumi.getter(name="databaseRole")
-    def database_role(self) -> Optional[_builtins.str]:
+    def database_role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Lists all privileges on new (i.e. future) objects granted to the database role. Must be a fully qualified name ("&lt;db*name&gt;"."&lt;database*role_name&gt;").
         """
         return pulumi.get(self, "database_role")
 
     @database_role.setter
-    def database_role(self, value: Optional[_builtins.str]):
+    def database_role(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database_role", value)
 
 
 class GetGrantsGrantsOfArgsDict(TypedDict):
-    account_role: NotRequired[_builtins.str]
+    account_role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Lists all users and roles to which the account role has been granted.
     """
-    application_role: NotRequired[_builtins.str]
+    application_role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Lists all the users and roles to which the application role has been granted. Must be a fully qualified name ("&lt;db*name&gt;"."&lt;database*role_name&gt;").
     """
-    database_role: NotRequired[_builtins.str]
+    database_role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Lists all users and roles to which the database role has been granted. Must be a fully qualified name ("&lt;db*name&gt;"."&lt;database*role_name&gt;").
     """
-    share: NotRequired[_builtins.str]
+    share: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Lists all the accounts for the share and indicates the accounts that are using the share.
     """
@@ -102955,15 +102955,15 @@ class GetGrantsGrantsOfArgsDict(TypedDict):
 @pulumi.input_type
 class GetGrantsGrantsOfArgs:
     def __init__(__self__, *,
-                 account_role: Optional[_builtins.str] = None,
-                 application_role: Optional[_builtins.str] = None,
-                 database_role: Optional[_builtins.str] = None,
-                 share: Optional[_builtins.str] = None):
+                 account_role: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_role: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_role: pulumi.Input[Optional[_builtins.str]] = None,
+                 share: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str account_role: Lists all users and roles to which the account role has been granted.
-        :param _builtins.str application_role: Lists all the users and roles to which the application role has been granted. Must be a fully qualified name ("&lt;db*name&gt;"."&lt;database*role_name&gt;").
-        :param _builtins.str database_role: Lists all users and roles to which the database role has been granted. Must be a fully qualified name ("&lt;db*name&gt;"."&lt;database*role_name&gt;").
-        :param _builtins.str share: Lists all the accounts for the share and indicates the accounts that are using the share.
+        :param pulumi.Input[_builtins.str] account_role: Lists all users and roles to which the account role has been granted.
+        :param pulumi.Input[_builtins.str] application_role: Lists all the users and roles to which the application role has been granted. Must be a fully qualified name ("&lt;db*name&gt;"."&lt;database*role_name&gt;").
+        :param pulumi.Input[_builtins.str] database_role: Lists all users and roles to which the database role has been granted. Must be a fully qualified name ("&lt;db*name&gt;"."&lt;database*role_name&gt;").
+        :param pulumi.Input[_builtins.str] share: Lists all the accounts for the share and indicates the accounts that are using the share.
         """
         if account_role is not None:
             pulumi.set(__self__, "account_role", account_role)
@@ -102976,63 +102976,63 @@ class GetGrantsGrantsOfArgs:
 
     @_builtins.property
     @pulumi.getter(name="accountRole")
-    def account_role(self) -> Optional[_builtins.str]:
+    def account_role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Lists all users and roles to which the account role has been granted.
         """
         return pulumi.get(self, "account_role")
 
     @account_role.setter
-    def account_role(self, value: Optional[_builtins.str]):
+    def account_role(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "account_role", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationRole")
-    def application_role(self) -> Optional[_builtins.str]:
+    def application_role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Lists all the users and roles to which the application role has been granted. Must be a fully qualified name ("&lt;db*name&gt;"."&lt;database*role_name&gt;").
         """
         return pulumi.get(self, "application_role")
 
     @application_role.setter
-    def application_role(self, value: Optional[_builtins.str]):
+    def application_role(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_role", value)
 
     @_builtins.property
     @pulumi.getter(name="databaseRole")
-    def database_role(self) -> Optional[_builtins.str]:
+    def database_role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Lists all users and roles to which the database role has been granted. Must be a fully qualified name ("&lt;db*name&gt;"."&lt;database*role_name&gt;").
         """
         return pulumi.get(self, "database_role")
 
     @database_role.setter
-    def database_role(self, value: Optional[_builtins.str]):
+    def database_role(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database_role", value)
 
     @_builtins.property
     @pulumi.getter
-    def share(self) -> Optional[_builtins.str]:
+    def share(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Lists all the accounts for the share and indicates the accounts that are using the share.
         """
         return pulumi.get(self, "share")
 
     @share.setter
-    def share(self, value: Optional[_builtins.str]):
+    def share(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "share", value)
 
 
 class GetGrantsGrantsOnArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Object hierarchy to list privileges on. The only valid value is: ACCOUNT. Setting this attribute lists all the account-level (i.e. global) privileges that have been granted to roles.
     """
-    object_name: NotRequired[_builtins.str]
+    object_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Name of object to list privileges on.
     """
-    object_type: NotRequired[_builtins.str]
+    object_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Type of object to list privileges on.
     """
@@ -103040,13 +103040,13 @@ class GetGrantsGrantsOnArgsDict(TypedDict):
 @pulumi.input_type
 class GetGrantsGrantsOnArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 object_name: Optional[_builtins.str] = None,
-                 object_type: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 object_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Object hierarchy to list privileges on. The only valid value is: ACCOUNT. Setting this attribute lists all the account-level (i.e. global) privileges that have been granted to roles.
-        :param _builtins.str object_name: Name of object to list privileges on.
-        :param _builtins.str object_type: Type of object to list privileges on.
+        :param pulumi.Input[_builtins.bool] account: Object hierarchy to list privileges on. The only valid value is: ACCOUNT. Setting this attribute lists all the account-level (i.e. global) privileges that have been granted to roles.
+        :param pulumi.Input[_builtins.str] object_name: Name of object to list privileges on.
+        :param pulumi.Input[_builtins.str] object_type: Type of object to list privileges on.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -103057,63 +103057,63 @@ class GetGrantsGrantsOnArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Object hierarchy to list privileges on. The only valid value is: ACCOUNT. Setting this attribute lists all the account-level (i.e. global) privileges that have been granted to roles.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter(name="objectName")
-    def object_name(self) -> Optional[_builtins.str]:
+    def object_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Name of object to list privileges on.
         """
         return pulumi.get(self, "object_name")
 
     @object_name.setter
-    def object_name(self, value: Optional[_builtins.str]):
+    def object_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "object_name", value)
 
     @_builtins.property
     @pulumi.getter(name="objectType")
-    def object_type(self) -> Optional[_builtins.str]:
+    def object_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Type of object to list privileges on.
         """
         return pulumi.get(self, "object_type")
 
     @object_type.setter
-    def object_type(self, value: Optional[_builtins.str]):
+    def object_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "object_type", value)
 
 
 class GetGrantsGrantsToArgsDict(TypedDict):
-    account_role: NotRequired[_builtins.str]
+    account_role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Lists all privileges and roles granted to the role.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Lists all the privileges and roles granted to the application.
     """
-    application_role: NotRequired[_builtins.str]
+    application_role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Lists all the privileges and roles granted to the application role. Must be a fully qualified name ("&lt;app*name&gt;"."&lt;app*role_name&gt;").
     """
-    database_role: NotRequired[_builtins.str]
+    database_role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Lists all privileges and roles granted to the database role. Must be a fully qualified name ("&lt;db*name&gt;"."&lt;database*role_name&gt;").
     """
-    share: NotRequired['GetGrantsGrantsToShareArgsDict']
+    share: NotRequired[pulumi.Input[Optional['GetGrantsGrantsToShareArgsDict']]]
     """
     Lists all the privileges granted to the share.
     """
-    user: NotRequired[_builtins.str]
+    user: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Lists all the roles granted to the user. Note that the PUBLIC role, which is automatically available to every user, is not listed.
     """
@@ -103121,19 +103121,19 @@ class GetGrantsGrantsToArgsDict(TypedDict):
 @pulumi.input_type
 class GetGrantsGrantsToArgs:
     def __init__(__self__, *,
-                 account_role: Optional[_builtins.str] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_role: Optional[_builtins.str] = None,
-                 database_role: Optional[_builtins.str] = None,
-                 share: Optional['GetGrantsGrantsToShareArgs'] = None,
-                 user: Optional[_builtins.str] = None):
+                 account_role: pulumi.Input[Optional[_builtins.str]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_role: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_role: pulumi.Input[Optional[_builtins.str]] = None,
+                 share: pulumi.Input[Optional['GetGrantsGrantsToShareArgs']] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str account_role: Lists all privileges and roles granted to the role.
-        :param _builtins.str application: Lists all the privileges and roles granted to the application.
-        :param _builtins.str application_role: Lists all the privileges and roles granted to the application role. Must be a fully qualified name ("&lt;app*name&gt;"."&lt;app*role_name&gt;").
-        :param _builtins.str database_role: Lists all privileges and roles granted to the database role. Must be a fully qualified name ("&lt;db*name&gt;"."&lt;database*role_name&gt;").
-        :param 'GetGrantsGrantsToShareArgs' share: Lists all the privileges granted to the share.
-        :param _builtins.str user: Lists all the roles granted to the user. Note that the PUBLIC role, which is automatically available to every user, is not listed.
+        :param pulumi.Input[_builtins.str] account_role: Lists all privileges and roles granted to the role.
+        :param pulumi.Input[_builtins.str] application: Lists all the privileges and roles granted to the application.
+        :param pulumi.Input[_builtins.str] application_role: Lists all the privileges and roles granted to the application role. Must be a fully qualified name ("&lt;app*name&gt;"."&lt;app*role_name&gt;").
+        :param pulumi.Input[_builtins.str] database_role: Lists all privileges and roles granted to the database role. Must be a fully qualified name ("&lt;db*name&gt;"."&lt;database*role_name&gt;").
+        :param pulumi.Input['GetGrantsGrantsToShareArgs'] share: Lists all the privileges granted to the share.
+        :param pulumi.Input[_builtins.str] user: Lists all the roles granted to the user. Note that the PUBLIC role, which is automatically available to every user, is not listed.
         """
         if account_role is not None:
             pulumi.set(__self__, "account_role", account_role)
@@ -103150,79 +103150,79 @@ class GetGrantsGrantsToArgs:
 
     @_builtins.property
     @pulumi.getter(name="accountRole")
-    def account_role(self) -> Optional[_builtins.str]:
+    def account_role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Lists all privileges and roles granted to the role.
         """
         return pulumi.get(self, "account_role")
 
     @account_role.setter
-    def account_role(self, value: Optional[_builtins.str]):
+    def account_role(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "account_role", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Lists all the privileges and roles granted to the application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationRole")
-    def application_role(self) -> Optional[_builtins.str]:
+    def application_role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Lists all the privileges and roles granted to the application role. Must be a fully qualified name ("&lt;app*name&gt;"."&lt;app*role_name&gt;").
         """
         return pulumi.get(self, "application_role")
 
     @application_role.setter
-    def application_role(self, value: Optional[_builtins.str]):
+    def application_role(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_role", value)
 
     @_builtins.property
     @pulumi.getter(name="databaseRole")
-    def database_role(self) -> Optional[_builtins.str]:
+    def database_role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Lists all privileges and roles granted to the database role. Must be a fully qualified name ("&lt;db*name&gt;"."&lt;database*role_name&gt;").
         """
         return pulumi.get(self, "database_role")
 
     @database_role.setter
-    def database_role(self, value: Optional[_builtins.str]):
+    def database_role(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database_role", value)
 
     @_builtins.property
     @pulumi.getter
-    def share(self) -> Optional['GetGrantsGrantsToShareArgs']:
+    def share(self) -> pulumi.Input[Optional['GetGrantsGrantsToShareArgs']]:
         """
         Lists all the privileges granted to the share.
         """
         return pulumi.get(self, "share")
 
     @share.setter
-    def share(self, value: Optional['GetGrantsGrantsToShareArgs']):
+    def share(self, value: pulumi.Input[Optional['GetGrantsGrantsToShareArgs']]):
         pulumi.set(self, "share", value)
 
     @_builtins.property
     @pulumi.getter
-    def user(self) -> Optional[_builtins.str]:
+    def user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Lists all the roles granted to the user. Note that the PUBLIC role, which is automatically available to every user, is not listed.
         """
         return pulumi.get(self, "user")
 
     @user.setter
-    def user(self, value: Optional[_builtins.str]):
+    def user(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user", value)
 
 
 class GetGrantsGrantsToShareArgsDict(TypedDict):
-    share_name: _builtins.str
+    share_name: pulumi.Input[_builtins.str]
     """
     Lists all of the privileges and roles granted to the specified share.
     """
@@ -103230,35 +103230,35 @@ class GetGrantsGrantsToShareArgsDict(TypedDict):
 @pulumi.input_type
 class GetGrantsGrantsToShareArgs:
     def __init__(__self__, *,
-                 share_name: _builtins.str):
+                 share_name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str share_name: Lists all of the privileges and roles granted to the specified share.
+        :param pulumi.Input[_builtins.str] share_name: Lists all of the privileges and roles granted to the specified share.
         """
         pulumi.set(__self__, "share_name", share_name)
 
     @_builtins.property
     @pulumi.getter(name="shareName")
-    def share_name(self) -> _builtins.str:
+    def share_name(self) -> pulumi.Input[_builtins.str]:
         """
         Lists all of the privileges and roles granted to the specified share.
         """
         return pulumi.get(self, "share_name")
 
     @share_name.setter
-    def share_name(self, value: _builtins.str):
+    def share_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "share_name", value)
 
 
 class GetGrantsInheritedGrantsInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Lists all inherited grants defined in the account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Lists all inherited grants defined in the specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Lists all inherited grants defined in the specified schema. Schema must be a fully qualified name ("&lt;db*name&gt;"."&lt;schema*name&gt;").
     """
@@ -103266,13 +103266,13 @@ class GetGrantsInheritedGrantsInArgsDict(TypedDict):
 @pulumi.input_type
 class GetGrantsInheritedGrantsInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Lists all inherited grants defined in the account.
-        :param _builtins.str database: Lists all inherited grants defined in the specified database.
-        :param _builtins.str schema: Lists all inherited grants defined in the specified schema. Schema must be a fully qualified name ("&lt;db*name&gt;"."&lt;schema*name&gt;").
+        :param pulumi.Input[_builtins.bool] account: Lists all inherited grants defined in the account.
+        :param pulumi.Input[_builtins.str] database: Lists all inherited grants defined in the specified database.
+        :param pulumi.Input[_builtins.str] schema: Lists all inherited grants defined in the specified schema. Schema must be a fully qualified name ("&lt;db*name&gt;"."&lt;schema*name&gt;").
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -103283,51 +103283,51 @@ class GetGrantsInheritedGrantsInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Lists all inherited grants defined in the account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Lists all inherited grants defined in the specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Lists all inherited grants defined in the specified schema. Schema must be a fully qualified name ("&lt;db*name&gt;"."&lt;schema*name&gt;").
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetHybridTablesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -103335,13 +103335,13 @@ class GetHybridTablesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetHybridTablesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -103352,47 +103352,47 @@ class GetHybridTablesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetHybridTablesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -103400,11 +103400,11 @@ class GetHybridTablesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetHybridTablesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -103412,39 +103412,39 @@ class GetHybridTablesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetIcebergTablesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -103452,13 +103452,13 @@ class GetIcebergTablesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetIcebergTablesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -103469,47 +103469,47 @@ class GetIcebergTablesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetIcebergTablesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -103517,11 +103517,11 @@ class GetIcebergTablesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetIcebergTablesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -103529,39 +103529,39 @@ class GetIcebergTablesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetImageRepositoriesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -103569,13 +103569,13 @@ class GetImageRepositoriesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetImageRepositoriesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -103586,47 +103586,47 @@ class GetImageRepositoriesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetListingsLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -103634,11 +103634,11 @@ class GetListingsLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetListingsLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -103646,47 +103646,47 @@ class GetListingsLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetMaskingPoliciesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application.
     """
-    application_package: NotRequired[_builtins.str]
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application package.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -103694,17 +103694,17 @@ class GetMaskingPoliciesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetMaskingPoliciesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_package: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str application: Returns records for the specified application.
-        :param _builtins.str application_package: Returns records for the specified application package.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -103719,71 +103719,71 @@ class GetMaskingPoliciesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationPackage")
-    def application_package(self) -> Optional[_builtins.str]:
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application package.
         """
         return pulumi.get(self, "application_package")
 
     @application_package.setter
-    def application_package(self, value: Optional[_builtins.str]):
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_package", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetMaskingPoliciesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -103791,11 +103791,11 @@ class GetMaskingPoliciesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetMaskingPoliciesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -103803,39 +103803,39 @@ class GetMaskingPoliciesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetMcpServersInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -103843,13 +103843,13 @@ class GetMcpServersInArgsDict(TypedDict):
 @pulumi.input_type
 class GetMcpServersInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -103860,51 +103860,51 @@ class GetMcpServersInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetNetworkRulesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -103912,13 +103912,13 @@ class GetNetworkRulesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetNetworkRulesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -103929,47 +103929,47 @@ class GetNetworkRulesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetNetworkRulesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -103977,11 +103977,11 @@ class GetNetworkRulesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetNetworkRulesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -103989,35 +103989,35 @@ class GetNetworkRulesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetNotebooksLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -104025,11 +104025,11 @@ class GetNotebooksLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetNotebooksLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -104037,35 +104037,35 @@ class GetNotebooksLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetOpenflowConnectorDefinitionsLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -104073,11 +104073,11 @@ class GetOpenflowConnectorDefinitionsLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetOpenflowConnectorDefinitionsLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -104085,39 +104085,39 @@ class GetOpenflowConnectorDefinitionsLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetOpenflowConnectorsInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -104125,13 +104125,13 @@ class GetOpenflowConnectorsInArgsDict(TypedDict):
 @pulumi.input_type
 class GetOpenflowConnectorsInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -104142,47 +104142,47 @@ class GetOpenflowConnectorsInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetOpenflowConnectorsLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -104190,11 +104190,11 @@ class GetOpenflowConnectorsLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetOpenflowConnectorsLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -104202,35 +104202,35 @@ class GetOpenflowConnectorsLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetOpenflowDeploymentsLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -104238,11 +104238,11 @@ class GetOpenflowDeploymentsLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetOpenflowDeploymentsLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -104250,39 +104250,39 @@ class GetOpenflowDeploymentsLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetOpenflowRuntimesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -104290,13 +104290,13 @@ class GetOpenflowRuntimesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetOpenflowRuntimesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -104307,47 +104307,47 @@ class GetOpenflowRuntimesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetOpenflowRuntimesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -104355,11 +104355,11 @@ class GetOpenflowRuntimesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetOpenflowRuntimesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -104367,47 +104367,47 @@ class GetOpenflowRuntimesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetPasswordPoliciesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application.
     """
-    application_package: NotRequired[_builtins.str]
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application package.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -104415,17 +104415,17 @@ class GetPasswordPoliciesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetPasswordPoliciesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_package: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str application: Returns records for the specified application.
-        :param _builtins.str application_package: Returns records for the specified application package.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -104440,71 +104440,71 @@ class GetPasswordPoliciesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationPackage")
-    def application_package(self) -> Optional[_builtins.str]:
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application package.
         """
         return pulumi.get(self, "application_package")
 
     @application_package.setter
-    def application_package(self, value: Optional[_builtins.str]):
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_package", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetPasswordPoliciesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -104512,11 +104512,11 @@ class GetPasswordPoliciesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetPasswordPoliciesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -104524,35 +104524,35 @@ class GetPasswordPoliciesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetPasswordPoliciesOnArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    user: NotRequired[_builtins.str]
+    user: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified user.
     """
@@ -104560,11 +104560,11 @@ class GetPasswordPoliciesOnArgsDict(TypedDict):
 @pulumi.input_type
 class GetPasswordPoliciesOnArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 user: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str user: Returns records for the specified user.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] user: Returns records for the specified user.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -104573,47 +104573,47 @@ class GetPasswordPoliciesOnArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def user(self) -> Optional[_builtins.str]:
+    def user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified user.
         """
         return pulumi.get(self, "user")
 
     @user.setter
-    def user(self, value: Optional[_builtins.str]):
+    def user(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user", value)
 
 
 class GetPipesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application.
     """
-    application_package: NotRequired[_builtins.str]
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application package.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -104621,17 +104621,17 @@ class GetPipesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetPipesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_package: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str application: Returns records for the specified application.
-        :param _builtins.str application_package: Returns records for the specified application package.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -104646,75 +104646,75 @@ class GetPipesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationPackage")
-    def application_package(self) -> Optional[_builtins.str]:
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application package.
         """
         return pulumi.get(self, "application_package")
 
     @application_package.setter
-    def application_package(self, value: Optional[_builtins.str]):
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_package", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetProjectionPoliciesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -104722,13 +104722,13 @@ class GetProjectionPoliciesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetProjectionPoliciesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -104739,47 +104739,47 @@ class GetProjectionPoliciesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetProjectionPoliciesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -104787,11 +104787,11 @@ class GetProjectionPoliciesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetProjectionPoliciesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -104799,47 +104799,47 @@ class GetProjectionPoliciesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetRowAccessPoliciesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application.
     """
-    application_package: NotRequired[_builtins.str]
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application package.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -104847,17 +104847,17 @@ class GetRowAccessPoliciesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetRowAccessPoliciesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_package: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str application: Returns records for the specified application.
-        :param _builtins.str application_package: Returns records for the specified application package.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -104872,71 +104872,71 @@ class GetRowAccessPoliciesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationPackage")
-    def application_package(self) -> Optional[_builtins.str]:
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application package.
         """
         return pulumi.get(self, "application_package")
 
     @application_package.setter
-    def application_package(self, value: Optional[_builtins.str]):
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_package", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetRowAccessPoliciesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -104944,11 +104944,11 @@ class GetRowAccessPoliciesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetRowAccessPoliciesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -104956,43 +104956,43 @@ class GetRowAccessPoliciesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetSchemasInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application.
     """
-    application_package: NotRequired[_builtins.str]
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application package.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database (db_name).
     """
@@ -105000,15 +105000,15 @@ class GetSchemasInArgsDict(TypedDict):
 @pulumi.input_type
 class GetSchemasInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_package: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str application: Returns records for the specified application.
-        :param _builtins.str application_package: Returns records for the specified application package.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database (db_name).
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database (db_name).
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -105021,59 +105021,59 @@ class GetSchemasInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationPackage")
-    def application_package(self) -> Optional[_builtins.str]:
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application package.
         """
         return pulumi.get(self, "application_package")
 
     @application_package.setter
-    def application_package(self, value: Optional[_builtins.str]):
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_package", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database (db_name).
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
 
 class GetSchemasLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -105081,11 +105081,11 @@ class GetSchemasLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetSchemasLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -105093,47 +105093,47 @@ class GetSchemasLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetSecretsInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application.
     """
-    application_package: NotRequired[_builtins.str]
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application package.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -105141,17 +105141,17 @@ class GetSecretsInArgsDict(TypedDict):
 @pulumi.input_type
 class GetSecretsInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_package: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str application: Returns records for the specified application.
-        :param _builtins.str application_package: Returns records for the specified application package.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -105166,75 +105166,75 @@ class GetSecretsInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationPackage")
-    def application_package(self) -> Optional[_builtins.str]:
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application package.
         """
         return pulumi.get(self, "application_package")
 
     @application_package.setter
-    def application_package(self, value: Optional[_builtins.str]):
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_package", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetSemanticViewsInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -105242,13 +105242,13 @@ class GetSemanticViewsInArgsDict(TypedDict):
 @pulumi.input_type
 class GetSemanticViewsInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -105259,47 +105259,47 @@ class GetSemanticViewsInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetSemanticViewsLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -105307,11 +105307,11 @@ class GetSemanticViewsLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetSemanticViewsLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -105319,43 +105319,43 @@ class GetSemanticViewsLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetServicesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    compute_pool: NotRequired[_builtins.str]
+    compute_pool: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified compute pool.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -105363,15 +105363,15 @@ class GetServicesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetServicesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 compute_pool: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 compute_pool: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str compute_pool: Returns records for the specified compute pool.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] compute_pool: Returns records for the specified compute pool.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -105384,59 +105384,59 @@ class GetServicesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter(name="computePool")
-    def compute_pool(self) -> Optional[_builtins.str]:
+    def compute_pool(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified compute pool.
         """
         return pulumi.get(self, "compute_pool")
 
     @compute_pool.setter
-    def compute_pool(self, value: Optional[_builtins.str]):
+    def compute_pool(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "compute_pool", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetServicesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -105444,11 +105444,11 @@ class GetServicesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetServicesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -105456,47 +105456,47 @@ class GetServicesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetSessionPoliciesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application.
     """
-    application_package: NotRequired[_builtins.str]
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application package.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -105504,17 +105504,17 @@ class GetSessionPoliciesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetSessionPoliciesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_package: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str application: Returns records for the specified application.
-        :param _builtins.str application_package: Returns records for the specified application package.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -105529,71 +105529,71 @@ class GetSessionPoliciesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationPackage")
-    def application_package(self) -> Optional[_builtins.str]:
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application package.
         """
         return pulumi.get(self, "application_package")
 
     @application_package.setter
-    def application_package(self, value: Optional[_builtins.str]):
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_package", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetSessionPoliciesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -105601,11 +105601,11 @@ class GetSessionPoliciesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetSessionPoliciesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -105613,35 +105613,35 @@ class GetSessionPoliciesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetSessionPoliciesOnArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    user: NotRequired[_builtins.str]
+    user: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified user.
     """
@@ -105649,11 +105649,11 @@ class GetSessionPoliciesOnArgsDict(TypedDict):
 @pulumi.input_type
 class GetSessionPoliciesOnArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 user: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str user: Returns records for the specified user.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] user: Returns records for the specified user.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -105662,35 +105662,35 @@ class GetSessionPoliciesOnArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def user(self) -> Optional[_builtins.str]:
+    def user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified user.
         """
         return pulumi.get(self, "user")
 
     @user.setter
-    def user(self, value: Optional[_builtins.str]):
+    def user(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user", value)
 
 
 class GetSharesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -105698,11 +105698,11 @@ class GetSharesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetSharesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -105710,47 +105710,47 @@ class GetSharesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetStagesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application.
     """
-    application_package: NotRequired[_builtins.str]
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application package.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -105758,17 +105758,17 @@ class GetStagesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetStagesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_package: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str application: Returns records for the specified application.
-        :param _builtins.str application_package: Returns records for the specified application package.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -105783,75 +105783,75 @@ class GetStagesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationPackage")
-    def application_package(self) -> Optional[_builtins.str]:
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application package.
         """
         return pulumi.get(self, "application_package")
 
     @application_package.setter
-    def application_package(self, value: Optional[_builtins.str]):
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_package", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetStorageLifecyclePoliciesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -105859,13 +105859,13 @@ class GetStorageLifecyclePoliciesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetStorageLifecyclePoliciesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -105876,51 +105876,51 @@ class GetStorageLifecyclePoliciesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetStreamlitsInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database (db_name).
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema (schema_name).
     """
@@ -105928,13 +105928,13 @@ class GetStreamlitsInArgsDict(TypedDict):
 @pulumi.input_type
 class GetStreamlitsInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database (db_name).
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema (schema_name).
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database (db_name).
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema (schema_name).
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -105945,47 +105945,47 @@ class GetStreamlitsInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database (db_name).
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema (schema_name).
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetStreamlitsLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -105993,11 +105993,11 @@ class GetStreamlitsLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetStreamlitsLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -106005,47 +106005,47 @@ class GetStreamlitsLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetStreamsInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application.
     """
-    application_package: NotRequired[_builtins.str]
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application package.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -106053,17 +106053,17 @@ class GetStreamsInArgsDict(TypedDict):
 @pulumi.input_type
 class GetStreamsInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_package: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str application: Returns records for the specified application.
-        :param _builtins.str application_package: Returns records for the specified application package.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -106078,71 +106078,71 @@ class GetStreamsInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationPackage")
-    def application_package(self) -> Optional[_builtins.str]:
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application package.
         """
         return pulumi.get(self, "application_package")
 
     @application_package.setter
-    def application_package(self, value: Optional[_builtins.str]):
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_package", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetStreamsLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -106150,11 +106150,11 @@ class GetStreamsLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetStreamsLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -106162,47 +106162,47 @@ class GetStreamsLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetTablesInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application.
     """
-    application_package: NotRequired[_builtins.str]
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application package.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -106210,17 +106210,17 @@ class GetTablesInArgsDict(TypedDict):
 @pulumi.input_type
 class GetTablesInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_package: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str application: Returns records for the specified application.
-        :param _builtins.str application_package: Returns records for the specified application package.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -106235,71 +106235,71 @@ class GetTablesInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationPackage")
-    def application_package(self) -> Optional[_builtins.str]:
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application package.
         """
         return pulumi.get(self, "application_package")
 
     @application_package.setter
-    def application_package(self, value: Optional[_builtins.str]):
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_package", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetTablesLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -106307,11 +106307,11 @@ class GetTablesLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetTablesLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -106319,47 +106319,47 @@ class GetTablesLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetTagsInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application.
     """
-    application_package: NotRequired[_builtins.str]
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application package.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -106367,17 +106367,17 @@ class GetTagsInArgsDict(TypedDict):
 @pulumi.input_type
 class GetTagsInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_package: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str application: Returns records for the specified application.
-        :param _builtins.str application_package: Returns records for the specified application package.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -106392,83 +106392,83 @@ class GetTagsInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationPackage")
-    def application_package(self) -> Optional[_builtins.str]:
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application package.
         """
         return pulumi.get(self, "application_package")
 
     @application_package.setter
-    def application_package(self, value: Optional[_builtins.str]):
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_package", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetTasksInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    application: NotRequired[_builtins.str]
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application.
     """
-    application_package: NotRequired[_builtins.str]
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the specified application package.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -106476,17 +106476,17 @@ class GetTasksInArgsDict(TypedDict):
 @pulumi.input_type
 class GetTasksInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 application: Optional[_builtins.str] = None,
-                 application_package: Optional[_builtins.str] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str application: Returns records for the specified application.
-        :param _builtins.str application_package: Returns records for the specified application package.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -106501,71 +106501,71 @@ class GetTasksInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def application(self) -> Optional[_builtins.str]:
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application.
         """
         return pulumi.get(self, "application")
 
     @application.setter
-    def application(self, value: Optional[_builtins.str]):
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application", value)
 
     @_builtins.property
     @pulumi.getter(name="applicationPackage")
-    def application_package(self) -> Optional[_builtins.str]:
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the specified application package.
         """
         return pulumi.get(self, "application_package")
 
     @application_package.setter
-    def application_package(self, value: Optional[_builtins.str]):
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "application_package", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetTasksLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -106573,11 +106573,11 @@ class GetTasksLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetTasksLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -106585,35 +106585,35 @@ class GetTasksLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetUsersLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -106621,11 +106621,11 @@ class GetUsersLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetUsersLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -106633,39 +106633,39 @@ class GetUsersLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
 class GetViewsInArgsDict(TypedDict):
-    account: NotRequired[_builtins.bool]
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Returns records for the entire account.
     """
-    database: NotRequired[_builtins.str]
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current database in use or for a specified database.
     """
-    schema: NotRequired[_builtins.str]
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Returns records for the current schema in use or a specified schema. Use fully qualified name.
     """
@@ -106673,13 +106673,13 @@ class GetViewsInArgsDict(TypedDict):
 @pulumi.input_type
 class GetViewsInArgs:
     def __init__(__self__, *,
-                 account: Optional[_builtins.bool] = None,
-                 database: Optional[_builtins.str] = None,
-                 schema: Optional[_builtins.str] = None):
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool account: Returns records for the entire account.
-        :param _builtins.str database: Returns records for the current database in use or for a specified database.
-        :param _builtins.str schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -106690,47 +106690,47 @@ class GetViewsInArgs:
 
     @_builtins.property
     @pulumi.getter
-    def account(self) -> Optional[_builtins.bool]:
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Returns records for the entire account.
         """
         return pulumi.get(self, "account")
 
     @account.setter
-    def account(self, value: Optional[_builtins.bool]):
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "account", value)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> Optional[_builtins.str]:
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: Optional[_builtins.str]):
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> Optional[_builtins.str]:
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Returns records for the current schema in use or a specified schema. Use fully qualified name.
         """
         return pulumi.get(self, "schema")
 
     @schema.setter
-    def schema(self, value: Optional[_builtins.str]):
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema", value)
 
 
 class GetViewsLimitArgsDict(TypedDict):
-    rows: _builtins.int
+    rows: pulumi.Input[_builtins.int]
     """
     The maximum number of rows to return.
     """
-    from_: NotRequired[_builtins.str]
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
     """
@@ -106738,11 +106738,11 @@ class GetViewsLimitArgsDict(TypedDict):
 @pulumi.input_type
 class GetViewsLimitArgs:
     def __init__(__self__, *,
-                 rows: _builtins.int,
-                 from_: Optional[_builtins.str] = None):
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int rows: The maximum number of rows to return.
-        :param _builtins.str from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         pulumi.set(__self__, "rows", rows)
         if from_ is not None:
@@ -106750,26 +106750,26 @@ class GetViewsLimitArgs:
 
     @_builtins.property
     @pulumi.getter
-    def rows(self) -> _builtins.int:
+    def rows(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum number of rows to return.
         """
         return pulumi.get(self, "rows")
 
     @rows.setter
-    def rows(self, value: _builtins.int):
+    def rows(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rows", value)
 
     @_builtins.property
     @pulumi.getter(name="from")
-    def from_(self) -> Optional[_builtins.str]:
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
         """
         return pulumi.get(self, "from_")
 
     @from_.setter
-    def from_(self, value: Optional[_builtins.str]):
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
 
 
