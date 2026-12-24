@@ -41,7 +41,7 @@ import (
 //			}
 //			// filtering (in)
 //			_, err = snowflake.GetOpenflowConnectors(ctx, &snowflake.GetOpenflowConnectorsArgs{
-//				In: snowflake.GetOpenflowConnectorsIn{
+//				In: &snowflake.GetOpenflowConnectorsIn{
 //					Schema: pulumi.StringRef("<database_name>.<schema_name>"),
 //				},
 //			}, nil)
@@ -57,7 +57,7 @@ import (
 //			}
 //			// filtering (limit)
 //			_, err = snowflake.GetOpenflowConnectors(ctx, &snowflake.GetOpenflowConnectorsArgs{
-//				Limit: snowflake.GetOpenflowConnectorsLimit{
+//				Limit: &snowflake.GetOpenflowConnectorsLimit{
 //					Rows: 10,
 //					From: pulumi.StringRef("connector-name"),
 //				},

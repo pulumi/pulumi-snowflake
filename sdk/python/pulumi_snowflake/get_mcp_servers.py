@@ -124,9 +124,9 @@ def get_mcp_servers(in_: Optional[Union['GetMcpServersInArgs', 'GetMcpServersInA
         like=pulumi.get(__ret__, 'like'),
         mcp_servers=pulumi.get(__ret__, 'mcp_servers'),
         with_describe=pulumi.get(__ret__, 'with_describe'))
-def get_mcp_servers_output(in_: pulumi.Input[Optional[Optional[Union['GetMcpServersInArgs', 'GetMcpServersInArgsDict', 'outputs.GetMcpServersInResult']]]] = None,
-                           like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           with_describe: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_mcp_servers_output(in_: pulumi.Input[Optional[Union['GetMcpServersInArgs', 'GetMcpServersInArgsDict', 'outputs.GetMcpServersInResult']]] = None,
+                           like: pulumi.Input[Optional[_builtins.str]] = None,
+                           with_describe: pulumi.Input[Optional[_builtins.bool]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMcpServersResult]:
     """
     Data source used to get details of filtered MCP servers. Filtering is aligned with the current possibilities for [SHOW MCP SERVERS](https://docs.snowflake.com/en/sql-reference/sql/show-mcp-servers) query (`like`, `in`). The results of SHOW and DESCRIBE are encapsulated in one output collection `mcp_servers`.

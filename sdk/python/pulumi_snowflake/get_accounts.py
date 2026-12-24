@@ -123,9 +123,9 @@ def get_accounts(like: Optional[_builtins.str] = None,
         like=pulumi.get(__ret__, 'like'),
         with_history=pulumi.get(__ret__, 'with_history'),
         with_parameters=pulumi.get(__ret__, 'with_parameters'))
-def get_accounts_output(like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        with_history: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                        with_parameters: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_accounts_output(like: pulumi.Input[Optional[_builtins.str]] = None,
+                        with_history: pulumi.Input[Optional[_builtins.bool]] = None,
+                        with_parameters: pulumi.Input[Optional[_builtins.bool]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccountsResult]:
     """
     Data source used to get details of filtered accounts. Filtering is aligned with the current possibilities for [SHOW ACCOUNTS](https://docs.snowflake.com/en/sql-reference/sql/show-accounts) query. The results of SHOW and SHOW PARAMETERS IN ACCOUNT (connected account only) are encapsulated in one output collection `accounts`.

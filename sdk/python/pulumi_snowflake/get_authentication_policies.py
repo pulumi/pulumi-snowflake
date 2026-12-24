@@ -174,12 +174,12 @@ def get_authentication_policies(in_: Optional[Union['GetAuthenticationPoliciesIn
         on=pulumi.get(__ret__, 'on'),
         starts_with=pulumi.get(__ret__, 'starts_with'),
         with_describe=pulumi.get(__ret__, 'with_describe'))
-def get_authentication_policies_output(in_: pulumi.Input[Optional[Optional[Union['GetAuthenticationPoliciesInArgs', 'GetAuthenticationPoliciesInArgsDict', 'outputs.GetAuthenticationPoliciesInResult']]]] = None,
-                                       like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       limit: pulumi.Input[Optional[Optional[Union['GetAuthenticationPoliciesLimitArgs', 'GetAuthenticationPoliciesLimitArgsDict', 'outputs.GetAuthenticationPoliciesLimitResult']]]] = None,
-                                       on: pulumi.Input[Optional[Optional[Union['GetAuthenticationPoliciesOnArgs', 'GetAuthenticationPoliciesOnArgsDict', 'outputs.GetAuthenticationPoliciesOnResult']]]] = None,
-                                       starts_with: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       with_describe: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_authentication_policies_output(in_: pulumi.Input[Optional[Union['GetAuthenticationPoliciesInArgs', 'GetAuthenticationPoliciesInArgsDict', 'outputs.GetAuthenticationPoliciesInResult']]] = None,
+                                       like: pulumi.Input[Optional[_builtins.str]] = None,
+                                       limit: pulumi.Input[Optional[Union['GetAuthenticationPoliciesLimitArgs', 'GetAuthenticationPoliciesLimitArgsDict', 'outputs.GetAuthenticationPoliciesLimitResult']]] = None,
+                                       on: pulumi.Input[Optional[Union['GetAuthenticationPoliciesOnArgs', 'GetAuthenticationPoliciesOnArgsDict', 'outputs.GetAuthenticationPoliciesOnResult']]] = None,
+                                       starts_with: pulumi.Input[Optional[_builtins.str]] = None,
+                                       with_describe: pulumi.Input[Optional[_builtins.bool]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAuthenticationPoliciesResult]:
     """
     > **Warning** When using `on.account` or `on.user` filtering option without having any user-defined authentication policy, the data source skips the output of the Snowflake's BUILT-IN authentication policy.

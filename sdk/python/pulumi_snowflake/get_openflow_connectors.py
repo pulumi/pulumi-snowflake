@@ -183,11 +183,11 @@ def get_openflow_connectors(in_: Optional[Union['GetOpenflowConnectorsInArgs', '
         openflow_connectors=pulumi.get(__ret__, 'openflow_connectors'),
         starts_with=pulumi.get(__ret__, 'starts_with'),
         with_describe=pulumi.get(__ret__, 'with_describe'))
-def get_openflow_connectors_output(in_: pulumi.Input[Optional[Optional[Union['GetOpenflowConnectorsInArgs', 'GetOpenflowConnectorsInArgsDict', 'outputs.GetOpenflowConnectorsInResult']]]] = None,
-                                   like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   limit: pulumi.Input[Optional[Optional[Union['GetOpenflowConnectorsLimitArgs', 'GetOpenflowConnectorsLimitArgsDict', 'outputs.GetOpenflowConnectorsLimitResult']]]] = None,
-                                   starts_with: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   with_describe: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_openflow_connectors_output(in_: pulumi.Input[Optional[Union['GetOpenflowConnectorsInArgs', 'GetOpenflowConnectorsInArgsDict', 'outputs.GetOpenflowConnectorsInResult']]] = None,
+                                   like: pulumi.Input[Optional[_builtins.str]] = None,
+                                   limit: pulumi.Input[Optional[Union['GetOpenflowConnectorsLimitArgs', 'GetOpenflowConnectorsLimitArgsDict', 'outputs.GetOpenflowConnectorsLimitResult']]] = None,
+                                   starts_with: pulumi.Input[Optional[_builtins.str]] = None,
+                                   with_describe: pulumi.Input[Optional[_builtins.bool]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOpenflowConnectorsResult]:
     """
     Data source used to get details of filtered Openflow connectors. Filtering is aligned with the current possibilities for [SHOW OPENFLOW CONNECTORS](https://docs.snowflake.com/en/sql-reference/sql/show-openflow-connectors). The results of SHOW and DESCRIBE are encapsulated in one output collection `openflow_connectors`.

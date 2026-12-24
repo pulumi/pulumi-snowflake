@@ -142,10 +142,10 @@ def get_listings(like: Optional[_builtins.str] = None,
         listings=pulumi.get(__ret__, 'listings'),
         starts_with=pulumi.get(__ret__, 'starts_with'),
         with_describe=pulumi.get(__ret__, 'with_describe'))
-def get_listings_output(like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        limit: pulumi.Input[Optional[Optional[Union['GetListingsLimitArgs', 'GetListingsLimitArgsDict', 'outputs.GetListingsLimitResult']]]] = None,
-                        starts_with: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        with_describe: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_listings_output(like: pulumi.Input[Optional[_builtins.str]] = None,
+                        limit: pulumi.Input[Optional[Union['GetListingsLimitArgs', 'GetListingsLimitArgsDict', 'outputs.GetListingsLimitResult']]] = None,
+                        starts_with: pulumi.Input[Optional[_builtins.str]] = None,
+                        with_describe: pulumi.Input[Optional[_builtins.bool]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetListingsResult]:
     """
     > **Note** This data source focuses on base query commands (SHOW LISTINGS and DESCRIBE LISTING). Other query commands like SHOW AVAILABLE LISTINGS, DESCRIBE AVAILABLE LISTING, SHOW LISTING OFFERS, SHOW OFFERS, SHOW PRICING PLANS, and SHOW VERSIONS IN LISTING are not included and will be added depending on demand.

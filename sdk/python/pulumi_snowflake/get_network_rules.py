@@ -156,11 +156,11 @@ def get_network_rules(in_: Optional[Union['GetNetworkRulesInArgs', 'GetNetworkRu
         network_rules=pulumi.get(__ret__, 'network_rules'),
         starts_with=pulumi.get(__ret__, 'starts_with'),
         with_describe=pulumi.get(__ret__, 'with_describe'))
-def get_network_rules_output(in_: pulumi.Input[Optional[Optional[Union['GetNetworkRulesInArgs', 'GetNetworkRulesInArgsDict', 'outputs.GetNetworkRulesInResult']]]] = None,
-                             like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             limit: pulumi.Input[Optional[Optional[Union['GetNetworkRulesLimitArgs', 'GetNetworkRulesLimitArgsDict', 'outputs.GetNetworkRulesLimitResult']]]] = None,
-                             starts_with: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             with_describe: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_network_rules_output(in_: pulumi.Input[Optional[Union['GetNetworkRulesInArgs', 'GetNetworkRulesInArgsDict', 'outputs.GetNetworkRulesInResult']]] = None,
+                             like: pulumi.Input[Optional[_builtins.str]] = None,
+                             limit: pulumi.Input[Optional[Union['GetNetworkRulesLimitArgs', 'GetNetworkRulesLimitArgsDict', 'outputs.GetNetworkRulesLimitResult']]] = None,
+                             starts_with: pulumi.Input[Optional[_builtins.str]] = None,
+                             with_describe: pulumi.Input[Optional[_builtins.bool]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkRulesResult]:
     """
     Data source used to get details of filtered network rules. Filtering is aligned with the current possibilities for [SHOW NETWORK RULES](https://docs.snowflake.com/en/sql-reference/sql/show-network-rules) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `network_rules`.

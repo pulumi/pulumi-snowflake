@@ -272,12 +272,12 @@ def get_grants(future_grants_in: Optional[Union['GetGrantsFutureGrantsInArgs', '
         grants_to=pulumi.get(__ret__, 'grants_to'),
         id=pulumi.get(__ret__, 'id'),
         inherited_grants_in=pulumi.get(__ret__, 'inherited_grants_in'))
-def get_grants_output(future_grants_in: pulumi.Input[Optional[Optional[Union['GetGrantsFutureGrantsInArgs', 'GetGrantsFutureGrantsInArgsDict', 'outputs.GetGrantsFutureGrantsInResult']]]] = None,
-                      future_grants_to: pulumi.Input[Optional[Optional[Union['GetGrantsFutureGrantsToArgs', 'GetGrantsFutureGrantsToArgsDict', 'outputs.GetGrantsFutureGrantsToResult']]]] = None,
-                      grants_of: pulumi.Input[Optional[Optional[Union['GetGrantsGrantsOfArgs', 'GetGrantsGrantsOfArgsDict', 'outputs.GetGrantsGrantsOfResult']]]] = None,
-                      grants_on: pulumi.Input[Optional[Optional[Union['GetGrantsGrantsOnArgs', 'GetGrantsGrantsOnArgsDict', 'outputs.GetGrantsGrantsOnResult']]]] = None,
-                      grants_to: pulumi.Input[Optional[Optional[Union['GetGrantsGrantsToArgs', 'GetGrantsGrantsToArgsDict', 'outputs.GetGrantsGrantsToResult']]]] = None,
-                      inherited_grants_in: pulumi.Input[Optional[Optional[Union['GetGrantsInheritedGrantsInArgs', 'GetGrantsInheritedGrantsInArgsDict', 'outputs.GetGrantsInheritedGrantsInResult']]]] = None,
+def get_grants_output(future_grants_in: pulumi.Input[Optional[Union['GetGrantsFutureGrantsInArgs', 'GetGrantsFutureGrantsInArgsDict', 'outputs.GetGrantsFutureGrantsInResult']]] = None,
+                      future_grants_to: pulumi.Input[Optional[Union['GetGrantsFutureGrantsToArgs', 'GetGrantsFutureGrantsToArgsDict', 'outputs.GetGrantsFutureGrantsToResult']]] = None,
+                      grants_of: pulumi.Input[Optional[Union['GetGrantsGrantsOfArgs', 'GetGrantsGrantsOfArgsDict', 'outputs.GetGrantsGrantsOfResult']]] = None,
+                      grants_on: pulumi.Input[Optional[Union['GetGrantsGrantsOnArgs', 'GetGrantsGrantsOnArgsDict', 'outputs.GetGrantsGrantsOnResult']]] = None,
+                      grants_to: pulumi.Input[Optional[Union['GetGrantsGrantsToArgs', 'GetGrantsGrantsToArgsDict', 'outputs.GetGrantsGrantsToResult']]] = None,
+                      inherited_grants_in: pulumi.Input[Optional[Union['GetGrantsInheritedGrantsInArgs', 'GetGrantsInheritedGrantsInArgsDict', 'outputs.GetGrantsInheritedGrantsInResult']]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGrantsResult]:
     """
     ## Example Usage

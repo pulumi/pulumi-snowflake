@@ -129,8 +129,8 @@ def get_api_integrations(like: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         like=pulumi.get(__ret__, 'like'),
         with_describe=pulumi.get(__ret__, 'with_describe'))
-def get_api_integrations_output(like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                with_describe: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_api_integrations_output(like: pulumi.Input[Optional[_builtins.str]] = None,
+                                with_describe: pulumi.Input[Optional[_builtins.bool]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApiIntegrationsResult]:
     """
     Data source used to get details of filtered API integrations. Filtering is aligned with the current possibilities for [SHOW API INTEGRATIONS](https://docs.snowflake.com/en/sql-reference/sql/show-integrations) query (only `like` is supported). The results of SHOW and DESCRIBE are encapsulated in one output collection `api_integrations`.

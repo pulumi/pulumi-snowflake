@@ -30,7 +30,7 @@ import (
 //			//#################################
 //			// account
 //			_, err := snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				GrantsOn: snowflake.GetGrantsGrantsOn{
+//				GrantsOn: &snowflake.GetGrantsGrantsOn{
 //					Account: pulumi.BoolRef(true),
 //				},
 //			}, nil)
@@ -39,7 +39,7 @@ import (
 //			}
 //			// account object (e.g. database)
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				GrantsOn: snowflake.GetGrantsGrantsOn{
+//				GrantsOn: &snowflake.GetGrantsGrantsOn{
 //					ObjectName: pulumi.StringRef("some_database"),
 //					ObjectType: pulumi.StringRef("DATABASE"),
 //				},
@@ -49,7 +49,7 @@ import (
 //			}
 //			// database object (e.g. schema)
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				GrantsOn: snowflake.GetGrantsGrantsOn{
+//				GrantsOn: &snowflake.GetGrantsGrantsOn{
 //					ObjectName: pulumi.StringRef("\"some_database\".\"some_schema\""),
 //					ObjectType: pulumi.StringRef("SCHEMA"),
 //				},
@@ -59,7 +59,7 @@ import (
 //			}
 //			// schema object (e.g. table)
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				GrantsOn: snowflake.GetGrantsGrantsOn{
+//				GrantsOn: &snowflake.GetGrantsGrantsOn{
 //					ObjectName: pulumi.StringRef("\"some_database\".\"some_schema\".\"some_table\""),
 //					ObjectType: pulumi.StringRef("TABLE"),
 //				},
@@ -69,7 +69,7 @@ import (
 //			}
 //			// application
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				GrantsTo: snowflake.GetGrantsGrantsTo{
+//				GrantsTo: &snowflake.GetGrantsGrantsTo{
 //					Application: pulumi.StringRef("some_application"),
 //				},
 //			}, nil)
@@ -78,7 +78,7 @@ import (
 //			}
 //			// application role
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				GrantsTo: snowflake.GetGrantsGrantsTo{
+//				GrantsTo: &snowflake.GetGrantsGrantsTo{
 //					ApplicationRole: pulumi.StringRef("\"some_application\".\"some_application_role\""),
 //				},
 //			}, nil)
@@ -87,7 +87,7 @@ import (
 //			}
 //			// account role
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				GrantsTo: snowflake.GetGrantsGrantsTo{
+//				GrantsTo: &snowflake.GetGrantsGrantsTo{
 //					AccountRole: pulumi.StringRef("some_role"),
 //				},
 //			}, nil)
@@ -96,7 +96,7 @@ import (
 //			}
 //			// database role
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				GrantsTo: snowflake.GetGrantsGrantsTo{
+//				GrantsTo: &snowflake.GetGrantsGrantsTo{
 //					DatabaseRole: pulumi.StringRef("\"some_database\".\"some_database_role\""),
 //				},
 //			}, nil)
@@ -105,8 +105,8 @@ import (
 //			}
 //			// share
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				GrantsTo: snowflake.GetGrantsGrantsTo{
-//					Share: snowflake.GetGrantsGrantsToShare{
+//				GrantsTo: &snowflake.GetGrantsGrantsTo{
+//					Share: &snowflake.GetGrantsGrantsToShare{
 //						ShareName: "some_share",
 //					},
 //				},
@@ -116,7 +116,7 @@ import (
 //			}
 //			// user
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				GrantsTo: snowflake.GetGrantsGrantsTo{
+//				GrantsTo: &snowflake.GetGrantsGrantsTo{
 //					User: pulumi.StringRef("some_user"),
 //				},
 //			}, nil)
@@ -125,7 +125,7 @@ import (
 //			}
 //			// application role
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				GrantsOf: snowflake.GetGrantsGrantsOf{
+//				GrantsOf: &snowflake.GetGrantsGrantsOf{
 //					ApplicationRole: pulumi.StringRef("\"some_application\".\"some_application_role\""),
 //				},
 //			}, nil)
@@ -134,7 +134,7 @@ import (
 //			}
 //			// database role
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				GrantsOf: snowflake.GetGrantsGrantsOf{
+//				GrantsOf: &snowflake.GetGrantsGrantsOf{
 //					DatabaseRole: pulumi.StringRef("\"some_database\".\"some_database_role\""),
 //				},
 //			}, nil)
@@ -143,7 +143,7 @@ import (
 //			}
 //			// account role
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				GrantsOf: snowflake.GetGrantsGrantsOf{
+//				GrantsOf: &snowflake.GetGrantsGrantsOf{
 //					AccountRole: pulumi.StringRef("some_role"),
 //				},
 //			}, nil)
@@ -152,7 +152,7 @@ import (
 //			}
 //			// share
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				GrantsOf: snowflake.GetGrantsGrantsOf{
+//				GrantsOf: &snowflake.GetGrantsGrantsOf{
 //					Share: pulumi.StringRef("some_share"),
 //				},
 //			}, nil)
@@ -161,7 +161,7 @@ import (
 //			}
 //			// database
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				FutureGrantsIn: snowflake.GetGrantsFutureGrantsIn{
+//				FutureGrantsIn: &snowflake.GetGrantsFutureGrantsIn{
 //					Database: pulumi.StringRef("some_database"),
 //				},
 //			}, nil)
@@ -170,7 +170,7 @@ import (
 //			}
 //			// schema
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				FutureGrantsIn: snowflake.GetGrantsFutureGrantsIn{
+//				FutureGrantsIn: &snowflake.GetGrantsFutureGrantsIn{
 //					Schema: pulumi.StringRef("\"some_database\".\"some_schema\""),
 //				},
 //			}, nil)
@@ -179,7 +179,7 @@ import (
 //			}
 //			// account role
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				FutureGrantsTo: snowflake.GetGrantsFutureGrantsTo{
+//				FutureGrantsTo: &snowflake.GetGrantsFutureGrantsTo{
 //					AccountRole: pulumi.StringRef("some_role"),
 //				},
 //			}, nil)
@@ -188,7 +188,7 @@ import (
 //			}
 //			// database role
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				FutureGrantsTo: snowflake.GetGrantsFutureGrantsTo{
+//				FutureGrantsTo: &snowflake.GetGrantsFutureGrantsTo{
 //					DatabaseRole: pulumi.StringRef("\"some_database\".\"some_database_role\""),
 //				},
 //			}, nil)
@@ -197,7 +197,7 @@ import (
 //			}
 //			// account
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				InheritedGrantsIn: snowflake.GetGrantsInheritedGrantsIn{
+//				InheritedGrantsIn: &snowflake.GetGrantsInheritedGrantsIn{
 //					Account: pulumi.BoolRef(true),
 //				},
 //			}, nil)
@@ -206,7 +206,7 @@ import (
 //			}
 //			// database
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				InheritedGrantsIn: snowflake.GetGrantsInheritedGrantsIn{
+//				InheritedGrantsIn: &snowflake.GetGrantsInheritedGrantsIn{
 //					Database: pulumi.StringRef("some_database"),
 //				},
 //			}, nil)
@@ -215,7 +215,7 @@ import (
 //			}
 //			// schema
 //			_, err = snowflake.GetGrants(ctx, &snowflake.GetGrantsArgs{
-//				InheritedGrantsIn: snowflake.GetGrantsInheritedGrantsIn{
+//				InheritedGrantsIn: &snowflake.GetGrantsInheritedGrantsIn{
 //					Schema: pulumi.StringRef("\"some_database\".\"some_schema\""),
 //				},
 //			}, nil)

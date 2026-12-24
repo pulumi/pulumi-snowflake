@@ -124,9 +124,9 @@ def get_file_formats(in_: Optional[Union['GetFileFormatsInArgs', 'GetFileFormats
         in_=pulumi.get(__ret__, 'in_'),
         like=pulumi.get(__ret__, 'like'),
         with_describe=pulumi.get(__ret__, 'with_describe'))
-def get_file_formats_output(in_: pulumi.Input[Optional[Optional[Union['GetFileFormatsInArgs', 'GetFileFormatsInArgsDict', 'outputs.GetFileFormatsInResult']]]] = None,
-                            like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            with_describe: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_file_formats_output(in_: pulumi.Input[Optional[Union['GetFileFormatsInArgs', 'GetFileFormatsInArgsDict', 'outputs.GetFileFormatsInResult']]] = None,
+                            like: pulumi.Input[Optional[_builtins.str]] = None,
+                            with_describe: pulumi.Input[Optional[_builtins.bool]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFileFormatsResult]:
     """
     Data source used to get details of filtered file formats. Filtering is aligned with the current possibilities for [SHOW FILE FORMATS](https://docs.snowflake.com/en/sql-reference/sql/show-file-formats) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `file_formats`.

@@ -51,7 +51,7 @@ import (
 //			ctx.Export("likePrefixOutput", likePrefix.Secrets)
 //			// Filtering (in)
 //			in, err := snowflake.GetSecrets(ctx, &snowflake.GetSecretsArgs{
-//				In: snowflake.GetSecretsIn{
+//				In: &snowflake.GetSecretsIn{
 //					Schema: pulumi.StringRef(test.FullyQualifiedName),
 //				},
 //			}, nil)

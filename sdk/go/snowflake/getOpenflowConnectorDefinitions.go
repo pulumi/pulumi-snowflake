@@ -41,7 +41,7 @@ import (
 //			}
 //			// filtering (limit)
 //			_, err = snowflake.GetOpenflowConnectorDefinitions(ctx, &snowflake.GetOpenflowConnectorDefinitionsArgs{
-//				Limit: snowflake.GetOpenflowConnectorDefinitionsLimit{
+//				Limit: &snowflake.GetOpenflowConnectorDefinitionsLimit{
 //					Rows: 10,
 //					From: pulumi.StringRef("OPENFLOW_"),
 //				},

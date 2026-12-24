@@ -180,11 +180,11 @@ def get_openflow_deployments(like: Optional[_builtins.str] = None,
         starts_with=pulumi.get(__ret__, 'starts_with'),
         with_describe=pulumi.get(__ret__, 'with_describe'),
         with_parameters=pulumi.get(__ret__, 'with_parameters'))
-def get_openflow_deployments_output(like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    limit: pulumi.Input[Optional[Optional[Union['GetOpenflowDeploymentsLimitArgs', 'GetOpenflowDeploymentsLimitArgsDict', 'outputs.GetOpenflowDeploymentsLimitResult']]]] = None,
-                                    starts_with: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    with_describe: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                    with_parameters: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_openflow_deployments_output(like: pulumi.Input[Optional[_builtins.str]] = None,
+                                    limit: pulumi.Input[Optional[Union['GetOpenflowDeploymentsLimitArgs', 'GetOpenflowDeploymentsLimitArgsDict', 'outputs.GetOpenflowDeploymentsLimitResult']]] = None,
+                                    starts_with: pulumi.Input[Optional[_builtins.str]] = None,
+                                    with_describe: pulumi.Input[Optional[_builtins.bool]] = None,
+                                    with_parameters: pulumi.Input[Optional[_builtins.bool]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOpenflowDeploymentsResult]:
     """
     Data source used to get details of filtered Openflow deployments. Both Snowflake-managed and BYOC deployments are returned; the `type` field in `show_output` distinguishes them. The results of SHOW and DESCRIBE are encapsulated in one output collection `openflow_deployments`.

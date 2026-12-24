@@ -107,8 +107,8 @@ def get_external_volumes(like: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         like=pulumi.get(__ret__, 'like'),
         with_describe=pulumi.get(__ret__, 'with_describe'))
-def get_external_volumes_output(like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                with_describe: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_external_volumes_output(like: pulumi.Input[Optional[_builtins.str]] = None,
+                                with_describe: pulumi.Input[Optional[_builtins.bool]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExternalVolumesResult]:
     """
     Data source used to get details of filtered external volumes. Filtering is aligned with the current possibilities for [SHOW EXTERNAL VOLUMES](https://docs.snowflake.com/en/sql-reference/sql/show-external-volumes) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `external_volumes`.

@@ -127,8 +127,8 @@ def get_openflow_connector_definitions(like: Optional[_builtins.str] = None,
         like=pulumi.get(__ret__, 'like'),
         limit=pulumi.get(__ret__, 'limit'),
         openflow_connector_definitions=pulumi.get(__ret__, 'openflow_connector_definitions'))
-def get_openflow_connector_definitions_output(like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              limit: pulumi.Input[Optional[Optional[Union['GetOpenflowConnectorDefinitionsLimitArgs', 'GetOpenflowConnectorDefinitionsLimitArgsDict', 'outputs.GetOpenflowConnectorDefinitionsLimitResult']]]] = None,
+def get_openflow_connector_definitions_output(like: pulumi.Input[Optional[_builtins.str]] = None,
+                                              limit: pulumi.Input[Optional[Union['GetOpenflowConnectorDefinitionsLimitArgs', 'GetOpenflowConnectorDefinitionsLimitArgsDict', 'outputs.GetOpenflowConnectorDefinitionsLimitResult']]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOpenflowConnectorDefinitionsResult]:
     """
     Data source used to get details of filtered Openflow connector definitions, the Snowflake-managed templates a connector can be created from. Filtering is aligned with the current possibilities for [SHOW OPENFLOW CONNECTOR DEFINITIONS](https://docs.snowflake.com/en/sql-reference/sql/show-openflow-connector-definitions). Definitions are read-only, so there is no describe output and no matching resource.

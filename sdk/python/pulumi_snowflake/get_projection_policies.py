@@ -158,11 +158,11 @@ def get_projection_policies(in_: Optional[Union['GetProjectionPoliciesInArgs', '
         projection_policies=pulumi.get(__ret__, 'projection_policies'),
         starts_with=pulumi.get(__ret__, 'starts_with'),
         with_describe=pulumi.get(__ret__, 'with_describe'))
-def get_projection_policies_output(in_: pulumi.Input[Optional[Optional[Union['GetProjectionPoliciesInArgs', 'GetProjectionPoliciesInArgsDict', 'outputs.GetProjectionPoliciesInResult']]]] = None,
-                                   like: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   limit: pulumi.Input[Optional[Optional[Union['GetProjectionPoliciesLimitArgs', 'GetProjectionPoliciesLimitArgsDict', 'outputs.GetProjectionPoliciesLimitResult']]]] = None,
-                                   starts_with: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   with_describe: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_projection_policies_output(in_: pulumi.Input[Optional[Union['GetProjectionPoliciesInArgs', 'GetProjectionPoliciesInArgsDict', 'outputs.GetProjectionPoliciesInResult']]] = None,
+                                   like: pulumi.Input[Optional[_builtins.str]] = None,
+                                   limit: pulumi.Input[Optional[Union['GetProjectionPoliciesLimitArgs', 'GetProjectionPoliciesLimitArgsDict', 'outputs.GetProjectionPoliciesLimitResult']]] = None,
+                                   starts_with: pulumi.Input[Optional[_builtins.str]] = None,
+                                   with_describe: pulumi.Input[Optional[_builtins.bool]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProjectionPoliciesResult]:
     """
     > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `preview_features_enabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
