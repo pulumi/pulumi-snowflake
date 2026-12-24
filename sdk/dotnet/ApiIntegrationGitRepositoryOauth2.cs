@@ -130,7 +130,7 @@ namespace Pulumi.Snowflake
         public Output<int?> OauthAccessTokenValidity { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `ReadApi` | `ReadRepository` | `WriteRepository`.
+        /// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
         /// </summary>
         [Output("oauthAllowedScopes")]
         public Output<ImmutableArray<string>> OauthAllowedScopes { get; private set; } = null!;
@@ -279,7 +279,7 @@ namespace Pulumi.Snowflake
         private InputList<string>? _oauthAllowedScopes;
 
         /// <summary>
-        /// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `ReadApi` | `ReadRepository` | `WriteRepository`.
+        /// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
         /// </summary>
         public InputList<string> OauthAllowedScopes
         {
@@ -411,7 +411,7 @@ namespace Pulumi.Snowflake
         private InputList<string>? _oauthAllowedScopes;
 
         /// <summary>
-        /// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `ReadApi` | `ReadRepository` | `WriteRepository`.
+        /// Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
         /// </summary>
         public InputList<string> OauthAllowedScopes
         {

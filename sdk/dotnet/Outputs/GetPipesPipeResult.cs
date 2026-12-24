@@ -14,15 +14,15 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class GetPipesPipeResult
     {
         /// <summary>
-        /// Holds the output of DESCRIBE PIPE.
+        /// Holds the output of `DESCRIBE PIPE` for the given pipe.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPipesPipeDescribeOutputResult> DescribeOutputs;
         /// <summary>
-        /// Holds the output of SHOW PARAMETERS FOR PIPE.
+        /// Holds the output of `SHOW PARAMETERS FOR PIPE` for the given pipe.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPipesPipeParameterResult> Parameters;
         /// <summary>
-        /// Holds the output of SHOW PIPES.
+        /// Holds the output of `SHOW PIPES` for the given pipe.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPipesPipeShowOutputResult> ShowOutputs;
 

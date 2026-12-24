@@ -94,14 +94,14 @@ public final class GetAuthenticationPoliciesPlainArgs extends com.pulumi.resourc
     }
 
     /**
-     * (Default: `true`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     @Import(name="withDescribe")
     private @Nullable Boolean withDescribe;
 
     /**
-     * @return (Default: `true`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+     * @return (Default: `true`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     public Optional<Boolean> withDescribe() {
@@ -193,7 +193,7 @@ public final class GetAuthenticationPoliciesPlainArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param withDescribe (Default: `true`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+         * @param withDescribe (Default: `true`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the describeOutput field. By default this value is set to true.
          * 
          * @return builder
          * 

@@ -15,6 +15,13 @@ public final class CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthentic
 
     public static final CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationArgs Empty = new CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationArgs();
 
+    @Import(name="sigv4ExternalId")
+    private @Nullable Output<String> sigv4ExternalId;
+
+    public Optional<Output<String>> sigv4ExternalId() {
+        return Optional.ofNullable(this.sigv4ExternalId);
+    }
+
     @Import(name="sigv4IamRole")
     private @Nullable Output<String> sigv4IamRole;
 
@@ -32,6 +39,7 @@ public final class CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthentic
     private CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationArgs() {}
 
     private CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationArgs(CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationArgs $) {
+        this.sigv4ExternalId = $.sigv4ExternalId;
         this.sigv4IamRole = $.sigv4IamRole;
         this.sigv4SigningRegion = $.sigv4SigningRegion;
     }
@@ -52,6 +60,15 @@ public final class CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthentic
 
         public Builder(CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationArgs defaults) {
             $ = new CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationArgs(Objects.requireNonNull(defaults));
+        }
+
+        public Builder sigv4ExternalId(@Nullable Output<String> sigv4ExternalId) {
+            $.sigv4ExternalId = sigv4ExternalId;
+            return this;
+        }
+
+        public Builder sigv4ExternalId(String sigv4ExternalId) {
+            return sigv4ExternalId(Output.of(sigv4ExternalId));
         }
 
         public Builder sigv4IamRole(@Nullable Output<String> sigv4IamRole) {

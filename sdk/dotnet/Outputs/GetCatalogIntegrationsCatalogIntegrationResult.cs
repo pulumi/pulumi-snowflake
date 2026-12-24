@@ -14,11 +14,11 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class GetCatalogIntegrationsCatalogIntegrationResult
     {
         /// <summary>
-        /// Holds the output of DESCRIBE CATALOG INTEGRATION.
+        /// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCatalogIntegrationsCatalogIntegrationDescribeOutputResult> DescribeOutputs;
         /// <summary>
-        /// Holds the output of SHOW CATALOG INTEGRATIONS.
+        /// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCatalogIntegrationsCatalogIntegrationShowOutputResult> ShowOutputs;
 

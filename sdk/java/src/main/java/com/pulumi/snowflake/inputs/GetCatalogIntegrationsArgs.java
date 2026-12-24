@@ -32,14 +32,14 @@ public final class GetCatalogIntegrationsArgs extends com.pulumi.resources.Invok
     }
 
     /**
-     * (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     @Import(name="withDescribe")
     private @Nullable Output<Boolean> withDescribe;
 
     /**
-     * @return (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+     * @return (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     public Optional<Output<Boolean>> withDescribe() {
@@ -93,7 +93,7 @@ public final class GetCatalogIntegrationsArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param withDescribe (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+         * @param withDescribe (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the describeOutput field. By default this value is set to true.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class GetCatalogIntegrationsArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param withDescribe (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+         * @param withDescribe (Default: `true`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the describeOutput field. By default this value is set to true.
          * 
          * @return builder
          * 

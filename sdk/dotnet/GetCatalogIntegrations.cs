@@ -40,7 +40,7 @@ namespace Pulumi.Snowflake
         public string? Like { get; set; }
 
         /// <summary>
-        /// (Default: `True`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+        /// (Default: `True`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the DescribeOutput field. By default this value is set to true.
         /// </summary>
         [Input("withDescribe")]
         public bool? WithDescribe { get; set; }
@@ -60,7 +60,7 @@ namespace Pulumi.Snowflake
         public Input<string>? Like { get; set; }
 
         /// <summary>
-        /// (Default: `True`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+        /// (Default: `True`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the DescribeOutput field. By default this value is set to true.
         /// </summary>
         [Input("withDescribe")]
         public Input<bool>? WithDescribe { get; set; }
@@ -76,7 +76,7 @@ namespace Pulumi.Snowflake
     public sealed class GetCatalogIntegrationsResult
     {
         /// <summary>
-        /// Holds the aggregated output of all catalog integrations details queries.
+        /// Holds the aggregated output of all catalog integration details queries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCatalogIntegrationsCatalogIntegrationResult> CatalogIntegrations;
         /// <summary>
@@ -88,7 +88,7 @@ namespace Pulumi.Snowflake
         /// </summary>
         public readonly string? Like;
         /// <summary>
-        /// (Default: `True`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the description field. By default this value is set to true.
+        /// (Default: `True`) Runs DESC CATALOG INTEGRATION for each catalog integration returned by SHOW CATALOG INTEGRATIONS. The output of describe is saved to the DescribeOutput field. By default this value is set to true.
         /// </summary>
         public readonly bool? WithDescribe;
 

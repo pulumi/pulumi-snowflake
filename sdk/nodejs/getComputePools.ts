@@ -37,7 +37,7 @@ export interface GetComputePoolsArgs {
      */
     startsWith?: string;
     /**
-     * (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     withDescribe?: boolean;
 }
@@ -47,7 +47,7 @@ export interface GetComputePoolsArgs {
  */
 export interface GetComputePoolsResult {
     /**
-     * Holds the aggregated output of all compute pools details queries.
+     * Holds the aggregated output of all compute pool details queries.
      */
     readonly computePools: outputs.GetComputePoolsComputePool[];
     /**
@@ -67,7 +67,7 @@ export interface GetComputePoolsResult {
      */
     readonly startsWith?: string;
     /**
-     * (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     readonly withDescribe?: boolean;
 }
@@ -102,7 +102,7 @@ export interface GetComputePoolsOutputArgs {
      */
     startsWith?: pulumi.Input<string | undefined>;
     /**
-     * (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     withDescribe?: pulumi.Input<boolean | undefined>;
 }

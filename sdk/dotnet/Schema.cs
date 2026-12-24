@@ -16,7 +16,7 @@ namespace Pulumi.Snowflake
     /// &gt; **Note** A schema cannot be dropped successfully if it contains network rule-network policy associations. The error looks like `098508 (2BP01): Cannot drop schema SCHEMA as it includes network rule - policy associations.
     /// `. Currently, the provider does not unassign such objects automatically. Before dropping the resource, first unassign the network rule from the relevant objects. See guide for more details.
     /// 
-    /// Resource used to manage schema objects. For more information, check [schema documentation](https://docs.snowflake.com/en/sql-reference/sql/create-schema).
+    /// Resource used to manage schemas. For more information, check [schema documentation](https://docs.snowflake.com/en/sql-reference/sql/create-schema).
     /// 
     /// ## Import
     /// 
@@ -73,7 +73,7 @@ namespace Pulumi.Snowflake
         public Output<string> DefaultNotebookComputePoolGpu { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. GrantOwnership on all objects in the schema.
+        /// Holds the output of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. GrantOwnership on all objects in the schema.
         /// </summary>
         [Output("describeOutputs")]
         public Output<ImmutableArray<Outputs.SchemaDescribeOutput>> DescribeOutputs { get; private set; } = null!;
@@ -151,7 +151,7 @@ namespace Pulumi.Snowflake
         public Output<bool> ReplaceInvalidCharacters { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `SHOW SCHEMAS` for the given schema.
+        /// Holds the output of `SHOW SCHEMAS` for the given schema.
         /// </summary>
         [Output("showOutputs")]
         public Output<ImmutableArray<Outputs.SchemaShowOutput>> ShowOutputs { get; private set; } = null!;
@@ -454,7 +454,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.SchemaDescribeOutputGetArgs>? _describeOutputs;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. GrantOwnership on all objects in the schema.
+        /// Holds the output of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. GrantOwnership on all objects in the schema.
         /// </summary>
         public InputList<Inputs.SchemaDescribeOutputGetArgs> DescribeOutputs
         {
@@ -544,7 +544,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.SchemaShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Outputs the result of `SHOW SCHEMAS` for the given schema.
+        /// Holds the output of `SHOW SCHEMAS` for the given schema.
         /// </summary>
         public InputList<Inputs.SchemaShowOutputGetArgs> ShowOutputs
         {

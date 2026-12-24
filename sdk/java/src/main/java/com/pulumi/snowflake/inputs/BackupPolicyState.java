@@ -51,14 +51,14 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+     * Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
      * 
      */
     @Import(name="describeOutputs")
     private @Nullable Output<List<BackupPolicyDescribeOutputArgs>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+     * @return Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
      * 
      */
     public Optional<Output<List<BackupPolicyDescribeOutputArgs>>> describeOutputs() {
@@ -141,14 +141,14 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+     * Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
      * 
      */
     @Import(name="showOutputs")
     private @Nullable Output<List<BackupPolicyShowOutputArgs>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+     * @return Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
      * 
      */
     public Optional<Output<List<BackupPolicyShowOutputArgs>>> showOutputs() {
@@ -246,7 +246,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+         * @param describeOutputs Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+         * @param describeOutputs Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+         * @param describeOutputs Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
          * 
          * @return builder
          * 
@@ -382,7 +382,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+         * @param showOutputs Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
          * 
          * @return builder
          * 
@@ -393,7 +393,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+         * @param showOutputs Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
          * 
          * @return builder
          * 
@@ -403,7 +403,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+         * @param showOutputs Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
          * 
          * @return builder
          * 

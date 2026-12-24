@@ -66,7 +66,7 @@ class GetSchemasResult:
     @pulumi.getter(name="in")
     def in_(self) -> Optional['outputs.GetSchemasInResult']:
         """
-        IN clause to filter the list of streamlits
+        IN clause to filter the list of objects
         """
         return pulumi.get(self, "in_")
 
@@ -90,7 +90,7 @@ class GetSchemasResult:
     @pulumi.getter
     def schemas(self) -> Sequence['outputs.GetSchemasSchemaResult']:
         """
-        Holds the aggregated output of all SCHEMA details queries.
+        Holds the aggregated output of all schema details queries.
         """
         return pulumi.get(self, "schemas")
 
@@ -106,7 +106,7 @@ class GetSchemasResult:
     @pulumi.getter(name="withDescribe")
     def with_describe(self) -> Optional[_builtins.bool]:
         """
-        (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the description field. By default this value is set to true.
+        (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the describe_output field. By default this value is set to true.
         """
         return pulumi.get(self, "with_describe")
 
@@ -114,7 +114,7 @@ class GetSchemasResult:
     @pulumi.getter(name="withParameters")
     def with_parameters(self) -> Optional[_builtins.bool]:
         """
-        (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+        (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
         """
         return pulumi.get(self, "with_parameters")
 
@@ -146,15 +146,15 @@ def get_schemas(in_: Optional[Union['GetSchemasInArgs', 'GetSchemasInArgsDict', 
     <!-- TODO(SNOW-1844996): Remove this note.-->
     > **Note** Field `WITH PRIVILEGES` is currently missing. It will be added in the future.
 
-    Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+    Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `schemas`.
 
 
-    :param Union['GetSchemasInArgs', 'GetSchemasInArgsDict', 'outputs.GetSchemasInResult'] in_: IN clause to filter the list of streamlits
+    :param Union['GetSchemasInArgs', 'GetSchemasInArgsDict', 'outputs.GetSchemasInResult'] in_: IN clause to filter the list of objects
     :param _builtins.str like: Filters the output with **case-insensitive** pattern, with support for SQL wildcard characters (`%` and `_`).
     :param Union['GetSchemasLimitArgs', 'GetSchemasLimitArgsDict', 'outputs.GetSchemasLimitResult'] limit: Limits the number of rows returned. If the `limit.from` is set, then the limit will start from the first element matched by the expression. The expression is only used to match with the first element, later on the elements are not matched by the prefix, but you can enforce a certain pattern with `starts_with` or `like`.
     :param _builtins.str starts_with: Filters the output with **case-sensitive** characters indicating the beginning of the object name.
-    :param _builtins.bool with_describe: (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the description field. By default this value is set to true.
-    :param _builtins.bool with_parameters: (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+    :param _builtins.bool with_describe: (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the describe_output field. By default this value is set to true.
+    :param _builtins.bool with_parameters: (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
     """
     __args__ = dict()
     __args__['in'] = in_
@@ -186,15 +186,15 @@ def get_schemas_output(in_: pulumi.Input[Optional[Union['GetSchemasInArgs', 'Get
     <!-- TODO(SNOW-1844996): Remove this note.-->
     > **Note** Field `WITH PRIVILEGES` is currently missing. It will be added in the future.
 
-    Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+    Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `schemas`.
 
 
-    :param Union['GetSchemasInArgs', 'GetSchemasInArgsDict', 'outputs.GetSchemasInResult'] in_: IN clause to filter the list of streamlits
+    :param Union['GetSchemasInArgs', 'GetSchemasInArgsDict', 'outputs.GetSchemasInResult'] in_: IN clause to filter the list of objects
     :param _builtins.str like: Filters the output with **case-insensitive** pattern, with support for SQL wildcard characters (`%` and `_`).
     :param Union['GetSchemasLimitArgs', 'GetSchemasLimitArgsDict', 'outputs.GetSchemasLimitResult'] limit: Limits the number of rows returned. If the `limit.from` is set, then the limit will start from the first element matched by the expression. The expression is only used to match with the first element, later on the elements are not matched by the prefix, but you can enforce a certain pattern with `starts_with` or `like`.
     :param _builtins.str starts_with: Filters the output with **case-sensitive** characters indicating the beginning of the object name.
-    :param _builtins.bool with_describe: (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the description field. By default this value is set to true.
-    :param _builtins.bool with_parameters: (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+    :param _builtins.bool with_describe: (Default: `true`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the describe_output field. By default this value is set to true.
+    :param _builtins.bool with_parameters: (Default: `true`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
     """
     __args__ = dict()
     __args__['in'] = in_

@@ -128,14 +128,14 @@ public class CatalogIntegrationAwsGlue extends com.pulumi.resources.CustomResour
         return Codegen.optional(this.comment);
     }
     /**
-     * Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+     * Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      * 
      */
     @Export(name="describeOutputs", refs={List.class,CatalogIntegrationAwsGlueDescribeOutput.class}, tree="[0,1]")
     private Output<List<CatalogIntegrationAwsGlueDescribeOutput>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+     * @return Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      * 
      */
     public Output<List<CatalogIntegrationAwsGlueDescribeOutput>> describeOutputs() {
@@ -240,14 +240,14 @@ public class CatalogIntegrationAwsGlue extends com.pulumi.resources.CustomResour
         return Codegen.optional(this.refreshIntervalSeconds);
     }
     /**
-     * Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration aws glue.
+     * Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      * 
      */
     @Export(name="showOutputs", refs={List.class,CatalogIntegrationAwsGlueShowOutput.class}, tree="[0,1]")
     private Output<List<CatalogIntegrationAwsGlueShowOutput>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration aws glue.
+     * @return Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      * 
      */
     public Output<List<CatalogIntegrationAwsGlueShowOutput>> showOutputs() {

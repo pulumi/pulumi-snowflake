@@ -79,7 +79,7 @@ namespace Pulumi.Snowflake
         public Output<string> Database { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+        /// Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
         /// </summary>
         [Output("describeOutputs")]
         public Output<ImmutableArray<Outputs.ProjectionPolicyDescribeOutput>> DescribeOutputs { get; private set; } = null!;
@@ -103,7 +103,7 @@ namespace Pulumi.Snowflake
         public Output<string> Schema { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+        /// Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
         /// </summary>
         [Output("showOutputs")]
         public Output<ImmutableArray<Outputs.ProjectionPolicyShowOutput>> ShowOutputs { get; private set; } = null!;
@@ -214,7 +214,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.ProjectionPolicyDescribeOutputGetArgs>? _describeOutputs;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+        /// Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
         /// </summary>
         public InputList<Inputs.ProjectionPolicyDescribeOutputGetArgs> DescribeOutputs
         {
@@ -244,7 +244,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.ProjectionPolicyShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+        /// Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
         /// </summary>
         public InputList<Inputs.ProjectionPolicyShowOutputGetArgs> ShowOutputs
         {

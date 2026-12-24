@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAuthenticationPoliciesAuthenticationPolicy {
     /**
-     * @return Holds the output of DESCRIBE AUTHENTICATION POLICY.
+     * @return Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
      * 
      */
     private List<GetAuthenticationPoliciesAuthenticationPolicyDescribeOutput> describeOutputs;
     /**
-     * @return Holds the output of SHOW AUTHENTICATION POLICIES.
+     * @return Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
      * 
      */
     private List<GetAuthenticationPoliciesAuthenticationPolicyShowOutput> showOutputs;
 
     private GetAuthenticationPoliciesAuthenticationPolicy() {}
     /**
-     * @return Holds the output of DESCRIBE AUTHENTICATION POLICY.
+     * @return Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
      * 
      */
     public List<GetAuthenticationPoliciesAuthenticationPolicyDescribeOutput> describeOutputs() {
         return this.describeOutputs;
     }
     /**
-     * @return Holds the output of SHOW AUTHENTICATION POLICIES.
+     * @return Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
      * 
      */
     public List<GetAuthenticationPoliciesAuthenticationPolicyShowOutput> showOutputs() {

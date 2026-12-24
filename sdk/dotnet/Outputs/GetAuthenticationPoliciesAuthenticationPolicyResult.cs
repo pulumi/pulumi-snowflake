@@ -14,11 +14,11 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class GetAuthenticationPoliciesAuthenticationPolicyResult
     {
         /// <summary>
-        /// Holds the output of DESCRIBE AUTHENTICATION POLICY.
+        /// Holds the output of `DESCRIBE AUTHENTICATION POLICY` for the given authentication policy.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAuthenticationPoliciesAuthenticationPolicyDescribeOutputResult> DescribeOutputs;
         /// <summary>
-        /// Holds the output of SHOW AUTHENTICATION POLICIES.
+        /// Holds the output of `SHOW AUTHENTICATION POLICIES` for the given authentication policy.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAuthenticationPoliciesAuthenticationPolicyShowOutputResult> ShowOutputs;
 

@@ -19,6 +19,10 @@ __all__ = [
     'AccountRoleShowOutputArgsDict',
     'AccountShowOutputArgs',
     'AccountShowOutputArgsDict',
+    'AggregationPolicyDescribeOutputArgs',
+    'AggregationPolicyDescribeOutputArgsDict',
+    'AggregationPolicyShowOutputArgs',
+    'AggregationPolicyShowOutputArgsDict',
     'AlertAlertScheduleArgs',
     'AlertAlertScheduleArgsDict',
     'AlertAlertScheduleCronArgs',
@@ -159,6 +163,10 @@ __all__ = [
     'BackupPolicyScheduleArgsDict',
     'BackupPolicyShowOutputArgs',
     'BackupPolicyShowOutputArgsDict',
+    'BackupSetDescribeOutputArgs',
+    'BackupSetDescribeOutputArgsDict',
+    'BackupSetShowOutputArgs',
+    'BackupSetShowOutputArgsDict',
     'CatalogIntegrationAwsGlueDescribeOutputArgs',
     'CatalogIntegrationAwsGlueDescribeOutputArgsDict',
     'CatalogIntegrationAwsGlueShowOutputArgs',
@@ -221,6 +229,14 @@ __all__ = [
     'CortexSearchServiceDescribeOutputArgsDict',
     'CurrentOrganizationAccountShowOutputArgs',
     'CurrentOrganizationAccountShowOutputArgsDict',
+    'DataMovementPolicyDescribeOutputArgs',
+    'DataMovementPolicyDescribeOutputArgsDict',
+    'DataMovementPolicyShowOutputArgs',
+    'DataMovementPolicyShowOutputArgsDict',
+    'DataMovementRuleDescribeOutputArgs',
+    'DataMovementRuleDescribeOutputArgsDict',
+    'DataMovementRuleShowOutputArgs',
+    'DataMovementRuleShowOutputArgsDict',
     'DatabaseParameterArgs',
     'DatabaseParameterArgsDict',
     'DatabaseParameterCatalogArgs',
@@ -243,10 +259,14 @@ __all__ = [
     'DatabaseParameterLogLevelArgsDict',
     'DatabaseParameterMaxDataExtensionTimeInDayArgs',
     'DatabaseParameterMaxDataExtensionTimeInDayArgsDict',
+    'DatabaseParameterMetricLevelArgs',
+    'DatabaseParameterMetricLevelArgsDict',
     'DatabaseParameterQuotedIdentifiersIgnoreCaseArgs',
     'DatabaseParameterQuotedIdentifiersIgnoreCaseArgsDict',
     'DatabaseParameterReplaceInvalidCharacterArgs',
     'DatabaseParameterReplaceInvalidCharacterArgsDict',
+    'DatabaseParameterServiceCallerTokenValiditySecArgs',
+    'DatabaseParameterServiceCallerTokenValiditySecArgsDict',
     'DatabaseParameterStorageSerializationPolicyArgs',
     'DatabaseParameterStorageSerializationPolicyArgsDict',
     'DatabaseParameterSuspendTaskAfterNumFailureArgs',
@@ -267,6 +287,28 @@ __all__ = [
     'DatabaseReplicationEnableToAccountArgsDict',
     'DatabaseRoleShowOutputArgs',
     'DatabaseRoleShowOutputArgsDict',
+    'DbtProjectDescribeOutputArgs',
+    'DbtProjectDescribeOutputArgsDict',
+    'DbtProjectFromArgs',
+    'DbtProjectFromArgsDict',
+    'DbtProjectFromDbtProjectArgs',
+    'DbtProjectFromDbtProjectArgsDict',
+    'DbtProjectFromGitRepositoryArgs',
+    'DbtProjectFromGitRepositoryArgsDict',
+    'DbtProjectFromStageArgs',
+    'DbtProjectFromStageArgsDict',
+    'DbtProjectFromWorkspaceArgs',
+    'DbtProjectFromWorkspaceArgsDict',
+    'DbtProjectShowOutputArgs',
+    'DbtProjectShowOutputArgsDict',
+    'DcmProjectDescribeOutputArgs',
+    'DcmProjectDescribeOutputArgsDict',
+    'DcmProjectParameterArgs',
+    'DcmProjectParameterArgsDict',
+    'DcmProjectParameterLogLevelArgs',
+    'DcmProjectParameterLogLevelArgsDict',
+    'DcmProjectShowOutputArgs',
+    'DcmProjectShowOutputArgsDict',
     'DynamicTableTargetLagArgs',
     'DynamicTableTargetLagArgsDict',
     'ExternalAccessIntegrationAllowedApiAuthenticationIntegrationsArgs',
@@ -335,12 +377,10 @@ __all__ = [
     'ExternalVolumeShowOutputArgsDict',
     'ExternalVolumeStorageLocationArgs',
     'ExternalVolumeStorageLocationArgsDict',
-    'FailoverGroupFromReplicaArgs',
-    'FailoverGroupFromReplicaArgsDict',
-    'FailoverGroupReplicationScheduleArgs',
-    'FailoverGroupReplicationScheduleArgsDict',
-    'FailoverGroupReplicationScheduleCronArgs',
-    'FailoverGroupReplicationScheduleCronArgsDict',
+    'FailoverGroupSecondaryShowOutputArgs',
+    'FailoverGroupSecondaryShowOutputArgsDict',
+    'FailoverGroupShowOutputArgs',
+    'FailoverGroupShowOutputArgsDict',
     'FileFormatAvroDescribeOutputArgs',
     'FileFormatAvroDescribeOutputArgsDict',
     'FileFormatAvroShowOutputArgs',
@@ -663,6 +703,10 @@ __all__ = [
     'JobServiceFromSpecificationTemplateUsingArgsDict',
     'JobServiceShowOutputArgs',
     'JobServiceShowOutputArgsDict',
+    'JoinPolicyDescribeOutputArgs',
+    'JoinPolicyDescribeOutputArgsDict',
+    'JoinPolicyShowOutputArgs',
+    'JoinPolicyShowOutputArgsDict',
     'LegacyServiceUserDefaultWorkloadIdentityArgs',
     'LegacyServiceUserDefaultWorkloadIdentityArgsDict',
     'LegacyServiceUserDefaultWorkloadIdentityAwsArgs',
@@ -819,6 +863,10 @@ __all__ = [
     'ListingManifestFromStageArgsDict',
     'ListingShowOutputArgs',
     'ListingShowOutputArgsDict',
+    'MaintenancePolicyDescribeOutputArgs',
+    'MaintenancePolicyDescribeOutputArgsDict',
+    'MaintenancePolicyShowOutputArgs',
+    'MaintenancePolicyShowOutputArgsDict',
     'MaskingPolicyArgumentArgs',
     'MaskingPolicyArgumentArgsDict',
     'MaskingPolicyDescribeOutputArgs',
@@ -847,6 +895,44 @@ __all__ = [
     'NotebookFromArgsDict',
     'NotebookShowOutputArgs',
     'NotebookShowOutputArgsDict',
+    'NotificationIntegrationEmailDescribeOutputArgs',
+    'NotificationIntegrationEmailDescribeOutputArgsDict',
+    'NotificationIntegrationEmailShowOutputArgs',
+    'NotificationIntegrationEmailShowOutputArgsDict',
+    'NotificationIntegrationInboundAzureStorageQueueDescribeOutputArgs',
+    'NotificationIntegrationInboundAzureStorageQueueDescribeOutputArgsDict',
+    'NotificationIntegrationInboundAzureStorageQueueShowOutputArgs',
+    'NotificationIntegrationInboundAzureStorageQueueShowOutputArgsDict',
+    'NotificationIntegrationInboundGcpPubsubDescribeOutputArgs',
+    'NotificationIntegrationInboundGcpPubsubDescribeOutputArgsDict',
+    'NotificationIntegrationInboundGcpPubsubShowOutputArgs',
+    'NotificationIntegrationInboundGcpPubsubShowOutputArgsDict',
+    'NotificationIntegrationInboundMultiQueueDescribeOutputArgs',
+    'NotificationIntegrationInboundMultiQueueDescribeOutputArgsDict',
+    'NotificationIntegrationInboundMultiQueueDescribeOutputQueueArgs',
+    'NotificationIntegrationInboundMultiQueueDescribeOutputQueueArgsDict',
+    'NotificationIntegrationInboundMultiQueueQueueArgs',
+    'NotificationIntegrationInboundMultiQueueQueueArgsDict',
+    'NotificationIntegrationInboundMultiQueueShowOutputArgs',
+    'NotificationIntegrationInboundMultiQueueShowOutputArgsDict',
+    'NotificationIntegrationOutboundAwsSnsDescribeOutputArgs',
+    'NotificationIntegrationOutboundAwsSnsDescribeOutputArgsDict',
+    'NotificationIntegrationOutboundAwsSnsShowOutputArgs',
+    'NotificationIntegrationOutboundAwsSnsShowOutputArgsDict',
+    'NotificationIntegrationOutboundAzureEventGridDescribeOutputArgs',
+    'NotificationIntegrationOutboundAzureEventGridDescribeOutputArgsDict',
+    'NotificationIntegrationOutboundAzureEventGridShowOutputArgs',
+    'NotificationIntegrationOutboundAzureEventGridShowOutputArgsDict',
+    'NotificationIntegrationOutboundGcpPubsubDescribeOutputArgs',
+    'NotificationIntegrationOutboundGcpPubsubDescribeOutputArgsDict',
+    'NotificationIntegrationOutboundGcpPubsubShowOutputArgs',
+    'NotificationIntegrationOutboundGcpPubsubShowOutputArgsDict',
+    'NotificationIntegrationWebhookDescribeOutputArgs',
+    'NotificationIntegrationWebhookDescribeOutputArgsDict',
+    'NotificationIntegrationWebhookShowOutputArgs',
+    'NotificationIntegrationWebhookShowOutputArgsDict',
+    'NotificationIntegrationWebhookWebhookHeaderArgs',
+    'NotificationIntegrationWebhookWebhookHeaderArgsDict',
     'OauthIntegrationForCustomClientsDescribeOutputArgs',
     'OauthIntegrationForCustomClientsDescribeOutputArgsDict',
     'OauthIntegrationForCustomClientsDescribeOutputAllowedRolesListArgs',
@@ -987,6 +1073,10 @@ __all__ = [
     'PostgresMirrorRefreshIntervalArgsDict',
     'PrimaryConnectionShowOutputArgs',
     'PrimaryConnectionShowOutputArgsDict',
+    'PrivacyPolicyDescribeOutputArgs',
+    'PrivacyPolicyDescribeOutputArgsDict',
+    'PrivacyPolicyShowOutputArgs',
+    'PrivacyPolicyShowOutputArgsDict',
     'ProcedureJavaArgumentArgs',
     'ProcedureJavaArgumentArgsDict',
     'ProcedureJavaImportArgs',
@@ -1721,20 +1811,60 @@ __all__ = [
     'StreamlitDescribeOutputArgsDict',
     'StreamlitShowOutputArgs',
     'StreamlitShowOutputArgsDict',
+    'TableAggregationPolicyArgs',
+    'TableAggregationPolicyArgsDict',
     'TableColumnArgs',
     'TableColumnArgsDict',
     'TableColumnDefaultArgs',
     'TableColumnDefaultArgsDict',
     'TableColumnIdentityArgs',
     'TableColumnIdentityArgsDict',
+    'TableColumnMaskingPolicyArgs',
+    'TableColumnMaskingPolicyArgsDict',
+    'TableColumnProjectionPolicyArgs',
+    'TableColumnProjectionPolicyArgsDict',
     'TableConstraintForeignKeyPropertiesArgs',
     'TableConstraintForeignKeyPropertiesArgsDict',
     'TableConstraintForeignKeyPropertiesReferencesArgs',
     'TableConstraintForeignKeyPropertiesReferencesArgsDict',
-    'TablePrimaryKeyArgs',
-    'TablePrimaryKeyArgsDict',
-    'TableTagArgs',
-    'TableTagArgsDict',
+    'TableDescribeOutputArgs',
+    'TableDescribeOutputArgsDict',
+    'TableForeignKeyConstraintArgs',
+    'TableForeignKeyConstraintArgsDict',
+    'TableJoinPolicyArgs',
+    'TableJoinPolicyArgsDict',
+    'TableParameterArgs',
+    'TableParameterArgsDict',
+    'TableParameterCatalogArgs',
+    'TableParameterCatalogArgsDict',
+    'TableParameterDataRetentionTimeInDayArgs',
+    'TableParameterDataRetentionTimeInDayArgsDict',
+    'TableParameterDefaultDdlCollationArgs',
+    'TableParameterDefaultDdlCollationArgsDict',
+    'TableParameterEnableConsoleOutputArgs',
+    'TableParameterEnableConsoleOutputArgsDict',
+    'TableParameterExternalVolumeArgs',
+    'TableParameterExternalVolumeArgsDict',
+    'TableParameterLogEventLevelArgs',
+    'TableParameterLogEventLevelArgsDict',
+    'TableParameterLogLevelArgs',
+    'TableParameterLogLevelArgsDict',
+    'TableParameterMaxDataExtensionTimeInDayArgs',
+    'TableParameterMaxDataExtensionTimeInDayArgsDict',
+    'TableParameterQuotedIdentifiersIgnoreCaseArgs',
+    'TableParameterQuotedIdentifiersIgnoreCaseArgsDict',
+    'TableParameterReplaceInvalidCharacterArgs',
+    'TableParameterReplaceInvalidCharacterArgsDict',
+    'TableParameterStorageSerializationPolicyArgs',
+    'TableParameterStorageSerializationPolicyArgsDict',
+    'TablePrimaryKeyConstraintArgs',
+    'TablePrimaryKeyConstraintArgsDict',
+    'TableRowAccessPolicyArgs',
+    'TableRowAccessPolicyArgsDict',
+    'TableShowOutputArgs',
+    'TableShowOutputArgsDict',
+    'TableUniqueConstraintArgs',
+    'TableUniqueConstraintArgsDict',
     'TagOnConflictArgs',
     'TagOnConflictArgsDict',
     'TagShowOutputArgs',
@@ -2063,6 +2193,10 @@ __all__ = [
     'WarehouseParameterStatementTimeoutInSecondArgsDict',
     'WarehouseShowOutputArgs',
     'WarehouseShowOutputArgsDict',
+    'GetAggregationPoliciesInArgs',
+    'GetAggregationPoliciesInArgsDict',
+    'GetAggregationPoliciesLimitArgs',
+    'GetAggregationPoliciesLimitArgsDict',
     'GetAlertsInArgs',
     'GetAlertsInArgsDict',
     'GetAlertsLimitArgs',
@@ -2077,6 +2211,10 @@ __all__ = [
     'GetBackupPoliciesInArgsDict',
     'GetBackupPoliciesLimitArgs',
     'GetBackupPoliciesLimitArgsDict',
+    'GetBackupSetsInArgs',
+    'GetBackupSetsInArgsDict',
+    'GetBackupSetsLimitArgs',
+    'GetBackupSetsLimitArgsDict',
     'GetCodeBundlesInArgs',
     'GetCodeBundlesInArgsDict',
     'GetComputePoolsLimitArgs',
@@ -2089,10 +2227,26 @@ __all__ = [
     'GetCortexSearchServicesInArgsDict',
     'GetCortexSearchServicesLimitArgs',
     'GetCortexSearchServicesLimitArgsDict',
+    'GetDataMovementPoliciesInArgs',
+    'GetDataMovementPoliciesInArgsDict',
+    'GetDataMovementPoliciesLimitArgs',
+    'GetDataMovementPoliciesLimitArgsDict',
+    'GetDataMovementRulesInArgs',
+    'GetDataMovementRulesInArgsDict',
+    'GetDataMovementRulesLimitArgs',
+    'GetDataMovementRulesLimitArgsDict',
     'GetDatabaseRolesLimitArgs',
     'GetDatabaseRolesLimitArgsDict',
     'GetDatabasesLimitArgs',
     'GetDatabasesLimitArgsDict',
+    'GetDbtProjectsInArgs',
+    'GetDbtProjectsInArgsDict',
+    'GetDbtProjectsLimitArgs',
+    'GetDbtProjectsLimitArgsDict',
+    'GetDcmProjectsInArgs',
+    'GetDcmProjectsInArgsDict',
+    'GetDcmProjectsLimitArgs',
+    'GetDcmProjectsLimitArgsDict',
     'GetDynamicTablesInArgs',
     'GetDynamicTablesInArgsDict',
     'GetDynamicTablesLikeArgs',
@@ -2129,8 +2283,18 @@ __all__ = [
     'GetIcebergTablesLimitArgsDict',
     'GetImageRepositoriesInArgs',
     'GetImageRepositoriesInArgsDict',
+    'GetJoinPoliciesInArgs',
+    'GetJoinPoliciesInArgsDict',
+    'GetJoinPoliciesLimitArgs',
+    'GetJoinPoliciesLimitArgsDict',
     'GetListingsLimitArgs',
     'GetListingsLimitArgsDict',
+    'GetMaintenancePoliciesInArgs',
+    'GetMaintenancePoliciesInArgsDict',
+    'GetMaintenancePoliciesLimitArgs',
+    'GetMaintenancePoliciesLimitArgsDict',
+    'GetMaintenancePoliciesOnArgs',
+    'GetMaintenancePoliciesOnArgsDict',
     'GetMaskingPoliciesInArgs',
     'GetMaskingPoliciesInArgsDict',
     'GetMaskingPoliciesLimitArgs',
@@ -2163,6 +2327,10 @@ __all__ = [
     'GetPasswordPoliciesOnArgsDict',
     'GetPipesInArgs',
     'GetPipesInArgsDict',
+    'GetPrivacyPoliciesInArgs',
+    'GetPrivacyPoliciesInArgsDict',
+    'GetPrivacyPoliciesLimitArgs',
+    'GetPrivacyPoliciesLimitArgsDict',
     'GetProjectionPoliciesInArgs',
     'GetProjectionPoliciesInArgsDict',
     'GetProjectionPoliciesLimitArgs',
@@ -2755,6 +2923,189 @@ class AccountShowOutputArgs:
     @snowflake_region.setter
     def snowflake_region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "snowflake_region", value)
+
+
+class AggregationPolicyDescribeOutputArgsDict(TypedDict):
+    body: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    return_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    signature: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class AggregationPolicyDescribeOutputArgs:
+    def __init__(__self__, *,
+                 body: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 return_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 signature: pulumi.Input[Optional[_builtins.str]] = None):
+        if body is not None:
+            pulumi.set(__self__, "body", body)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if return_type is not None:
+            pulumi.set(__self__, "return_type", return_type)
+        if signature is not None:
+            pulumi.set(__self__, "signature", signature)
+
+    @_builtins.property
+    @pulumi.getter
+    def body(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "body")
+
+    @body.setter
+    def body(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "body", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="returnType")
+    def return_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "return_type")
+
+    @return_type.setter
+    def return_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "return_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def signature(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "signature")
+
+    @signature.setter
+    def signature(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "signature", value)
+
+
+class AggregationPolicyShowOutputArgsDict(TypedDict):
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    options: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner_role_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class AggregationPolicyShowOutputArgs:
+    def __init__(__self__, *,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 options: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_role_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema_name: pulumi.Input[Optional[_builtins.str]] = None):
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if database_name is not None:
+            pulumi.set(__self__, "database_name", database_name)
+        if kind is not None:
+            pulumi.set(__self__, "kind", kind)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if options is not None:
+            pulumi.set(__self__, "options", options)
+        if owner is not None:
+            pulumi.set(__self__, "owner", owner)
+        if owner_role_type is not None:
+            pulumi.set(__self__, "owner_role_type", owner_role_type)
+        if schema_name is not None:
+            pulumi.set(__self__, "schema_name", schema_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter(name="databaseName")
+    def database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "database_name")
+
+    @database_name.setter
+    def database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def kind(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "kind")
+
+    @kind.setter
+    def kind(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kind", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def options(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "options")
+
+    @options.setter
+    def options(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "options", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner")
+
+    @owner.setter
+    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ownerRoleType")
+    def owner_role_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner_role_type")
+
+    @owner_role_type.setter
+    def owner_role_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner_role_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schemaName")
+    def schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "schema_name")
+
+    @schema_name.setter
+    def schema_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema_name", value)
 
 
 class AlertAlertScheduleArgsDict(TypedDict):
@@ -8656,6 +9007,410 @@ class BackupPolicyShowOutputArgs:
         pulumi.set(self, "schema_name", value)
 
 
+class BackupSetDescribeOutputArgsDict(TypedDict):
+    backup_policy_database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    backup_policy_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    backup_policy_schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    backup_policy_state: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    object_database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    object_kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    object_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    object_schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner_role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner_role_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class BackupSetDescribeOutputArgs:
+    def __init__(__self__, *,
+                 backup_policy_database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 backup_policy_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 backup_policy_schema_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 backup_policy_state: pulumi.Input[Optional[_builtins.str]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_schema_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_role: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_role_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema_name: pulumi.Input[Optional[_builtins.str]] = None):
+        if backup_policy_database_name is not None:
+            pulumi.set(__self__, "backup_policy_database_name", backup_policy_database_name)
+        if backup_policy_name is not None:
+            pulumi.set(__self__, "backup_policy_name", backup_policy_name)
+        if backup_policy_schema_name is not None:
+            pulumi.set(__self__, "backup_policy_schema_name", backup_policy_schema_name)
+        if backup_policy_state is not None:
+            pulumi.set(__self__, "backup_policy_state", backup_policy_state)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if database_name is not None:
+            pulumi.set(__self__, "database_name", database_name)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if object_database_name is not None:
+            pulumi.set(__self__, "object_database_name", object_database_name)
+        if object_kind is not None:
+            pulumi.set(__self__, "object_kind", object_kind)
+        if object_name is not None:
+            pulumi.set(__self__, "object_name", object_name)
+        if object_schema_name is not None:
+            pulumi.set(__self__, "object_schema_name", object_schema_name)
+        if owner_role is not None:
+            pulumi.set(__self__, "owner_role", owner_role)
+        if owner_role_type is not None:
+            pulumi.set(__self__, "owner_role_type", owner_role_type)
+        if schema_name is not None:
+            pulumi.set(__self__, "schema_name", schema_name)
+
+    @_builtins.property
+    @pulumi.getter(name="backupPolicyDatabaseName")
+    def backup_policy_database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "backup_policy_database_name")
+
+    @backup_policy_database_name.setter
+    def backup_policy_database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "backup_policy_database_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="backupPolicyName")
+    def backup_policy_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "backup_policy_name")
+
+    @backup_policy_name.setter
+    def backup_policy_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "backup_policy_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="backupPolicySchemaName")
+    def backup_policy_schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "backup_policy_schema_name")
+
+    @backup_policy_schema_name.setter
+    def backup_policy_schema_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "backup_policy_schema_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="backupPolicyState")
+    def backup_policy_state(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "backup_policy_state")
+
+    @backup_policy_state.setter
+    def backup_policy_state(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "backup_policy_state", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter(name="databaseName")
+    def database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "database_name")
+
+    @database_name.setter
+    def database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectDatabaseName")
+    def object_database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "object_database_name")
+
+    @object_database_name.setter
+    def object_database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "object_database_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectKind")
+    def object_kind(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "object_kind")
+
+    @object_kind.setter
+    def object_kind(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "object_kind", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectName")
+    def object_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "object_name")
+
+    @object_name.setter
+    def object_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "object_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectSchemaName")
+    def object_schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "object_schema_name")
+
+    @object_schema_name.setter
+    def object_schema_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "object_schema_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ownerRole")
+    def owner_role(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner_role")
+
+    @owner_role.setter
+    def owner_role(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner_role", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ownerRoleType")
+    def owner_role_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner_role_type")
+
+    @owner_role_type.setter
+    def owner_role_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner_role_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schemaName")
+    def schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "schema_name")
+
+    @schema_name.setter
+    def schema_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema_name", value)
+
+
+class BackupSetShowOutputArgsDict(TypedDict):
+    backup_policy_database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    backup_policy_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    backup_policy_schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    backup_policy_state: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    object_database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    object_kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    object_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    object_schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner_role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner_role_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class BackupSetShowOutputArgs:
+    def __init__(__self__, *,
+                 backup_policy_database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 backup_policy_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 backup_policy_schema_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 backup_policy_state: pulumi.Input[Optional[_builtins.str]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_schema_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_role: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_role_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema_name: pulumi.Input[Optional[_builtins.str]] = None):
+        if backup_policy_database_name is not None:
+            pulumi.set(__self__, "backup_policy_database_name", backup_policy_database_name)
+        if backup_policy_name is not None:
+            pulumi.set(__self__, "backup_policy_name", backup_policy_name)
+        if backup_policy_schema_name is not None:
+            pulumi.set(__self__, "backup_policy_schema_name", backup_policy_schema_name)
+        if backup_policy_state is not None:
+            pulumi.set(__self__, "backup_policy_state", backup_policy_state)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if database_name is not None:
+            pulumi.set(__self__, "database_name", database_name)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if object_database_name is not None:
+            pulumi.set(__self__, "object_database_name", object_database_name)
+        if object_kind is not None:
+            pulumi.set(__self__, "object_kind", object_kind)
+        if object_name is not None:
+            pulumi.set(__self__, "object_name", object_name)
+        if object_schema_name is not None:
+            pulumi.set(__self__, "object_schema_name", object_schema_name)
+        if owner_role is not None:
+            pulumi.set(__self__, "owner_role", owner_role)
+        if owner_role_type is not None:
+            pulumi.set(__self__, "owner_role_type", owner_role_type)
+        if schema_name is not None:
+            pulumi.set(__self__, "schema_name", schema_name)
+
+    @_builtins.property
+    @pulumi.getter(name="backupPolicyDatabaseName")
+    def backup_policy_database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "backup_policy_database_name")
+
+    @backup_policy_database_name.setter
+    def backup_policy_database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "backup_policy_database_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="backupPolicyName")
+    def backup_policy_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "backup_policy_name")
+
+    @backup_policy_name.setter
+    def backup_policy_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "backup_policy_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="backupPolicySchemaName")
+    def backup_policy_schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "backup_policy_schema_name")
+
+    @backup_policy_schema_name.setter
+    def backup_policy_schema_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "backup_policy_schema_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="backupPolicyState")
+    def backup_policy_state(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "backup_policy_state")
+
+    @backup_policy_state.setter
+    def backup_policy_state(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "backup_policy_state", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter(name="databaseName")
+    def database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "database_name")
+
+    @database_name.setter
+    def database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectDatabaseName")
+    def object_database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "object_database_name")
+
+    @object_database_name.setter
+    def object_database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "object_database_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectKind")
+    def object_kind(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "object_kind")
+
+    @object_kind.setter
+    def object_kind(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "object_kind", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectName")
+    def object_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "object_name")
+
+    @object_name.setter
+    def object_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "object_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectSchemaName")
+    def object_schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "object_schema_name")
+
+    @object_schema_name.setter
+    def object_schema_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "object_schema_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ownerRole")
+    def owner_role(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner_role")
+
+    @owner_role.setter
+    def owner_role(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner_role", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ownerRoleType")
+    def owner_role_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner_role_type")
+
+    @owner_role_type.setter
+    def owner_role_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner_role_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schemaName")
+    def schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "schema_name")
+
+    @schema_name.setter
+    def schema_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema_name", value)
+
+
 class CatalogIntegrationAwsGlueDescribeOutputArgsDict(TypedDict):
     catalog_namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     catalog_source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -8933,6 +9688,7 @@ class CatalogIntegrationIcebergRestBearerRestAuthenticationArgs:
 
 
 class CatalogIntegrationIcebergRestDescribeOutputArgsDict(TypedDict):
+    api_aws_iam_user_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     bearer_rest_authentications: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthenticationArgsDict']]]]]
     catalog_namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     catalog_source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -8948,6 +9704,7 @@ class CatalogIntegrationIcebergRestDescribeOutputArgsDict(TypedDict):
 @pulumi.input_type
 class CatalogIntegrationIcebergRestDescribeOutputArgs:
     def __init__(__self__, *,
+                 api_aws_iam_user_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  bearer_rest_authentications: pulumi.Input[Optional[Sequence[pulumi.Input['CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthenticationArgs']]]] = None,
                  catalog_namespace: pulumi.Input[Optional[_builtins.str]] = None,
                  catalog_source: pulumi.Input[Optional[_builtins.str]] = None,
@@ -8959,6 +9716,8 @@ class CatalogIntegrationIcebergRestDescribeOutputArgs:
                  rest_configs: pulumi.Input[Optional[Sequence[pulumi.Input['CatalogIntegrationIcebergRestDescribeOutputRestConfigArgs']]]] = None,
                  sigv4_rest_authentications: pulumi.Input[Optional[Sequence[pulumi.Input['CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationArgs']]]] = None,
                  table_format: pulumi.Input[Optional[_builtins.str]] = None):
+        if api_aws_iam_user_arn is not None:
+            pulumi.set(__self__, "api_aws_iam_user_arn", api_aws_iam_user_arn)
         if bearer_rest_authentications is not None:
             pulumi.set(__self__, "bearer_rest_authentications", bearer_rest_authentications)
         if catalog_namespace is not None:
@@ -8981,6 +9740,15 @@ class CatalogIntegrationIcebergRestDescribeOutputArgs:
             pulumi.set(__self__, "sigv4_rest_authentications", sigv4_rest_authentications)
         if table_format is not None:
             pulumi.set(__self__, "table_format", table_format)
+
+    @_builtins.property
+    @pulumi.getter(name="apiAwsIamUserArn")
+    def api_aws_iam_user_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "api_aws_iam_user_arn")
+
+    @api_aws_iam_user_arn.setter
+    def api_aws_iam_user_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "api_aws_iam_user_arn", value)
 
     @_builtins.property
     @pulumi.getter(name="bearerRestAuthentications")
@@ -9210,18 +9978,31 @@ class CatalogIntegrationIcebergRestDescribeOutputRestConfigArgs:
 
 
 class CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationArgsDict(TypedDict):
+    sigv4_external_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     sigv4_iam_role: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     sigv4_signing_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationArgs:
     def __init__(__self__, *,
+                 sigv4_external_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sigv4_iam_role: pulumi.Input[Optional[_builtins.str]] = None,
                  sigv4_signing_region: pulumi.Input[Optional[_builtins.str]] = None):
+        if sigv4_external_id is not None:
+            pulumi.set(__self__, "sigv4_external_id", sigv4_external_id)
         if sigv4_iam_role is not None:
             pulumi.set(__self__, "sigv4_iam_role", sigv4_iam_role)
         if sigv4_signing_region is not None:
             pulumi.set(__self__, "sigv4_signing_region", sigv4_signing_region)
+
+    @_builtins.property
+    @pulumi.getter(name="sigv4ExternalId")
+    def sigv4_external_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "sigv4_external_id")
+
+    @sigv4_external_id.setter
+    def sigv4_external_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "sigv4_external_id", value)
 
     @_builtins.property
     @pulumi.getter(name="sigv4IamRole")
@@ -9528,7 +10309,7 @@ class CatalogIntegrationIcebergRestSigv4RestAuthenticationArgsDict(TypedDict):
     """
     sigv4_external_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+    Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration.
     """
     sigv4_signing_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -9543,7 +10324,7 @@ class CatalogIntegrationIcebergRestSigv4RestAuthenticationArgs:
                  sigv4_signing_region: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] sigv4_iam_role: Specifies the Amazon Resource Name (ARN) for an IAM role that has permission to access your REST API in API Gateway.
-        :param pulumi.Input[_builtins.str] sigv4_external_id: Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+        :param pulumi.Input[_builtins.str] sigv4_external_id: Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration.
         :param pulumi.Input[_builtins.str] sigv4_signing_region: Specifies the AWS Region associated with your API in API Gateway. If you don’t specify this parameter, Snowflake uses the region in which your Snowflake account is deployed.
         """
         pulumi.set(__self__, "sigv4_iam_role", sigv4_iam_role)
@@ -9568,7 +10349,7 @@ class CatalogIntegrationIcebergRestSigv4RestAuthenticationArgs:
     @pulumi.getter(name="sigv4ExternalId")
     def sigv4_external_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+        Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration.
         """
         return pulumi.get(self, "sigv4_external_id")
 
@@ -12153,6 +12934,411 @@ class CurrentOrganizationAccountShowOutputArgs:
         pulumi.set(self, "snowflake_region", value)
 
 
+class DataMovementPolicyDescribeOutputArgsDict(TypedDict):
+    alert_rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enforce_rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+
+@pulumi.input_type
+class DataMovementPolicyDescribeOutputArgs:
+    def __init__(__self__, *,
+                 alert_rules: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 enforce_rules: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        if alert_rules is not None:
+            pulumi.set(__self__, "alert_rules", alert_rules)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if enforce_rules is not None:
+            pulumi.set(__self__, "enforce_rules", enforce_rules)
+
+    @_builtins.property
+    @pulumi.getter(name="alertRules")
+    def alert_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "alert_rules")
+
+    @alert_rules.setter
+    def alert_rules(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "alert_rules", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enforceRules")
+    def enforce_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "enforce_rules")
+
+    @enforce_rules.setter
+    def enforce_rules(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "enforce_rules", value)
+
+
+class DataMovementPolicyShowOutputArgsDict(TypedDict):
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    options: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner_role_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class DataMovementPolicyShowOutputArgs:
+    def __init__(__self__, *,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 options: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_role_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema_name: pulumi.Input[Optional[_builtins.str]] = None):
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if database_name is not None:
+            pulumi.set(__self__, "database_name", database_name)
+        if kind is not None:
+            pulumi.set(__self__, "kind", kind)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if options is not None:
+            pulumi.set(__self__, "options", options)
+        if owner is not None:
+            pulumi.set(__self__, "owner", owner)
+        if owner_role_type is not None:
+            pulumi.set(__self__, "owner_role_type", owner_role_type)
+        if schema_name is not None:
+            pulumi.set(__self__, "schema_name", schema_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter(name="databaseName")
+    def database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "database_name")
+
+    @database_name.setter
+    def database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def kind(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "kind")
+
+    @kind.setter
+    def kind(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kind", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def options(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "options")
+
+    @options.setter
+    def options(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "options", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner")
+
+    @owner.setter
+    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ownerRoleType")
+    def owner_role_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner_role_type")
+
+    @owner_role_type.setter
+    def owner_role_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner_role_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schemaName")
+    def schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "schema_name")
+
+    @schema_name.setter
+    def schema_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema_name", value)
+
+
+class DataMovementRuleDescribeOutputArgsDict(TypedDict):
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    max_rows_body: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    max_rows_signature: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class DataMovementRuleDescribeOutputArgs:
+    def __init__(__self__, *,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_rows_body: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_rows_signature: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if database_name is not None:
+            pulumi.set(__self__, "database_name", database_name)
+        if max_rows_body is not None:
+            pulumi.set(__self__, "max_rows_body", max_rows_body)
+        if max_rows_signature is not None:
+            pulumi.set(__self__, "max_rows_signature", max_rows_signature)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if owner is not None:
+            pulumi.set(__self__, "owner", owner)
+        if schema_name is not None:
+            pulumi.set(__self__, "schema_name", schema_name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter(name="databaseName")
+    def database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "database_name")
+
+    @database_name.setter
+    def database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxRowsBody")
+    def max_rows_body(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "max_rows_body")
+
+    @max_rows_body.setter
+    def max_rows_body(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "max_rows_body", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxRowsSignature")
+    def max_rows_signature(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "max_rows_signature")
+
+    @max_rows_signature.setter
+    def max_rows_signature(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "max_rows_signature", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner")
+
+    @owner.setter
+    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schemaName")
+    def schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "schema_name")
+
+    @schema_name.setter
+    def schema_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class DataMovementRuleShowOutputArgsDict(TypedDict):
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner_role_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class DataMovementRuleShowOutputArgs:
+    def __init__(__self__, *,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_role_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if database_name is not None:
+            pulumi.set(__self__, "database_name", database_name)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if owner is not None:
+            pulumi.set(__self__, "owner", owner)
+        if owner_role_type is not None:
+            pulumi.set(__self__, "owner_role_type", owner_role_type)
+        if schema_name is not None:
+            pulumi.set(__self__, "schema_name", schema_name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter(name="databaseName")
+    def database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "database_name")
+
+    @database_name.setter
+    def database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner")
+
+    @owner.setter
+    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ownerRoleType")
+    def owner_role_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner_role_type")
+
+    @owner_role_type.setter
+    def owner_role_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner_role_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schemaName")
+    def schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "schema_name")
+
+    @schema_name.setter
+    def schema_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
 class DatabaseParameterArgsDict(TypedDict):
     catalogs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterCatalogArgsDict']]]]]
     data_retention_time_in_days: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterDataRetentionTimeInDayArgsDict']]]]]
@@ -12164,8 +13350,10 @@ class DatabaseParameterArgsDict(TypedDict):
     log_event_levels: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterLogEventLevelArgsDict']]]]]
     log_levels: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterLogLevelArgsDict']]]]]
     max_data_extension_time_in_days: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterMaxDataExtensionTimeInDayArgsDict']]]]]
+    metric_levels: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterMetricLevelArgsDict']]]]]
     quoted_identifiers_ignore_cases: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterQuotedIdentifiersIgnoreCaseArgsDict']]]]]
     replace_invalid_characters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterReplaceInvalidCharacterArgsDict']]]]]
+    service_caller_token_validity_secs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterServiceCallerTokenValiditySecArgsDict']]]]]
     storage_serialization_policies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterStorageSerializationPolicyArgsDict']]]]]
     suspend_task_after_num_failures: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterSuspendTaskAfterNumFailureArgsDict']]]]]
     task_auto_retry_attempts: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterTaskAutoRetryAttemptArgsDict']]]]]
@@ -12187,8 +13375,10 @@ class DatabaseParameterArgs:
                  log_event_levels: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterLogEventLevelArgs']]]] = None,
                  log_levels: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterLogLevelArgs']]]] = None,
                  max_data_extension_time_in_days: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterMaxDataExtensionTimeInDayArgs']]]] = None,
+                 metric_levels: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterMetricLevelArgs']]]] = None,
                  quoted_identifiers_ignore_cases: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterQuotedIdentifiersIgnoreCaseArgs']]]] = None,
                  replace_invalid_characters: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterReplaceInvalidCharacterArgs']]]] = None,
+                 service_caller_token_validity_secs: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterServiceCallerTokenValiditySecArgs']]]] = None,
                  storage_serialization_policies: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterStorageSerializationPolicyArgs']]]] = None,
                  suspend_task_after_num_failures: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterSuspendTaskAfterNumFailureArgs']]]] = None,
                  task_auto_retry_attempts: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterTaskAutoRetryAttemptArgs']]]] = None,
@@ -12216,10 +13406,14 @@ class DatabaseParameterArgs:
             pulumi.set(__self__, "log_levels", log_levels)
         if max_data_extension_time_in_days is not None:
             pulumi.set(__self__, "max_data_extension_time_in_days", max_data_extension_time_in_days)
+        if metric_levels is not None:
+            pulumi.set(__self__, "metric_levels", metric_levels)
         if quoted_identifiers_ignore_cases is not None:
             pulumi.set(__self__, "quoted_identifiers_ignore_cases", quoted_identifiers_ignore_cases)
         if replace_invalid_characters is not None:
             pulumi.set(__self__, "replace_invalid_characters", replace_invalid_characters)
+        if service_caller_token_validity_secs is not None:
+            pulumi.set(__self__, "service_caller_token_validity_secs", service_caller_token_validity_secs)
         if storage_serialization_policies is not None:
             pulumi.set(__self__, "storage_serialization_policies", storage_serialization_policies)
         if suspend_task_after_num_failures is not None:
@@ -12326,6 +13520,15 @@ class DatabaseParameterArgs:
         pulumi.set(self, "max_data_extension_time_in_days", value)
 
     @_builtins.property
+    @pulumi.getter(name="metricLevels")
+    def metric_levels(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterMetricLevelArgs']]]]:
+        return pulumi.get(self, "metric_levels")
+
+    @metric_levels.setter
+    def metric_levels(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterMetricLevelArgs']]]]):
+        pulumi.set(self, "metric_levels", value)
+
+    @_builtins.property
     @pulumi.getter(name="quotedIdentifiersIgnoreCases")
     def quoted_identifiers_ignore_cases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterQuotedIdentifiersIgnoreCaseArgs']]]]:
         return pulumi.get(self, "quoted_identifiers_ignore_cases")
@@ -12342,6 +13545,15 @@ class DatabaseParameterArgs:
     @replace_invalid_characters.setter
     def replace_invalid_characters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterReplaceInvalidCharacterArgs']]]]):
         pulumi.set(self, "replace_invalid_characters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceCallerTokenValiditySecs")
+    def service_caller_token_validity_secs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterServiceCallerTokenValiditySecArgs']]]]:
+        return pulumi.get(self, "service_caller_token_validity_secs")
+
+    @service_caller_token_validity_secs.setter
+    def service_caller_token_validity_secs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DatabaseParameterServiceCallerTokenValiditySecArgs']]]]):
+        pulumi.set(self, "service_caller_token_validity_secs", value)
 
     @_builtins.property
     @pulumi.getter(name="storageSerializationPolicies")
@@ -13127,6 +14339,78 @@ class DatabaseParameterMaxDataExtensionTimeInDayArgs:
         pulumi.set(self, "value", value)
 
 
+class DatabaseParameterMetricLevelArgsDict(TypedDict):
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class DatabaseParameterMetricLevelArgs:
+    def __init__(__self__, *,
+                 default: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level")
+
+    @level.setter
+    def level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
 class DatabaseParameterQuotedIdentifiersIgnoreCaseArgsDict(TypedDict):
     default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -13208,6 +14492,78 @@ class DatabaseParameterReplaceInvalidCharacterArgsDict(TypedDict):
 
 @pulumi.input_type
 class DatabaseParameterReplaceInvalidCharacterArgs:
+    def __init__(__self__, *,
+                 default: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level")
+
+    @level.setter
+    def level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class DatabaseParameterServiceCallerTokenValiditySecArgsDict(TypedDict):
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class DatabaseParameterServiceCallerTokenValiditySecArgs:
     def __init__(__self__, *,
                  default: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -14032,6 +15388,1133 @@ class DatabaseRoleShowOutputArgs:
     @owner_role_type.setter
     def owner_role_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "owner_role_type", value)
+
+
+class DbtProjectDescribeOutputArgsDict(TypedDict):
+    auto_compile: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    dbt_snowflake_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    dbt_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_environment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_target: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_version_alias: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_version_location_uri: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_version_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_version_source_location_uri: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_writeback: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    external_access_integrations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    last_deployed_from: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class DbtProjectDescribeOutputArgs:
+    def __init__(__self__, *,
+                 auto_compile: pulumi.Input[Optional[_builtins.bool]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 dbt_snowflake_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 dbt_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_environment: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_target: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_version_alias: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_version_location_uri: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_version_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_version_source_location_uri: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_writeback: pulumi.Input[Optional[_builtins.bool]] = None,
+                 external_access_integrations: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 last_deployed_from: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner: pulumi.Input[Optional[_builtins.str]] = None):
+        if auto_compile is not None:
+            pulumi.set(__self__, "auto_compile", auto_compile)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if dbt_snowflake_version is not None:
+            pulumi.set(__self__, "dbt_snowflake_version", dbt_snowflake_version)
+        if dbt_version is not None:
+            pulumi.set(__self__, "dbt_version", dbt_version)
+        if default_environment is not None:
+            pulumi.set(__self__, "default_environment", default_environment)
+        if default_target is not None:
+            pulumi.set(__self__, "default_target", default_target)
+        if default_version is not None:
+            pulumi.set(__self__, "default_version", default_version)
+        if default_version_alias is not None:
+            pulumi.set(__self__, "default_version_alias", default_version_alias)
+        if default_version_location_uri is not None:
+            pulumi.set(__self__, "default_version_location_uri", default_version_location_uri)
+        if default_version_name is not None:
+            pulumi.set(__self__, "default_version_name", default_version_name)
+        if default_version_source_location_uri is not None:
+            pulumi.set(__self__, "default_version_source_location_uri", default_version_source_location_uri)
+        if default_writeback is not None:
+            pulumi.set(__self__, "default_writeback", default_writeback)
+        if external_access_integrations is not None:
+            pulumi.set(__self__, "external_access_integrations", external_access_integrations)
+        if last_deployed_from is not None:
+            pulumi.set(__self__, "last_deployed_from", last_deployed_from)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if owner is not None:
+            pulumi.set(__self__, "owner", owner)
+
+    @_builtins.property
+    @pulumi.getter(name="autoCompile")
+    def auto_compile(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "auto_compile")
+
+    @auto_compile.setter
+    def auto_compile(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "auto_compile", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dbtSnowflakeVersion")
+    def dbt_snowflake_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "dbt_snowflake_version")
+
+    @dbt_snowflake_version.setter
+    def dbt_snowflake_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "dbt_snowflake_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dbtVersion")
+    def dbt_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "dbt_version")
+
+    @dbt_version.setter
+    def dbt_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "dbt_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultEnvironment")
+    def default_environment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_environment")
+
+    @default_environment.setter
+    def default_environment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_environment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultTarget")
+    def default_target(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_target")
+
+    @default_target.setter
+    def default_target(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_target", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultVersion")
+    def default_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_version")
+
+    @default_version.setter
+    def default_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultVersionAlias")
+    def default_version_alias(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_version_alias")
+
+    @default_version_alias.setter
+    def default_version_alias(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_version_alias", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultVersionLocationUri")
+    def default_version_location_uri(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_version_location_uri")
+
+    @default_version_location_uri.setter
+    def default_version_location_uri(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_version_location_uri", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultVersionName")
+    def default_version_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_version_name")
+
+    @default_version_name.setter
+    def default_version_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_version_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultVersionSourceLocationUri")
+    def default_version_source_location_uri(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_version_source_location_uri")
+
+    @default_version_source_location_uri.setter
+    def default_version_source_location_uri(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_version_source_location_uri", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultWriteback")
+    def default_writeback(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "default_writeback")
+
+    @default_writeback.setter
+    def default_writeback(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "default_writeback", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalAccessIntegrations")
+    def external_access_integrations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "external_access_integrations")
+
+    @external_access_integrations.setter
+    def external_access_integrations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "external_access_integrations", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastDeployedFrom")
+    def last_deployed_from(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "last_deployed_from")
+
+    @last_deployed_from.setter
+    def last_deployed_from(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_deployed_from", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner")
+
+    @owner.setter
+    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner", value)
+
+
+class DbtProjectFromArgsDict(TypedDict):
+    dbt_project: NotRequired[pulumi.Input[Optional['DbtProjectFromDbtProjectArgsDict']]]
+    """
+    Specifies an existing dbt project. (conflicts with `stage`, `git_repository`, and `workspace`)
+    """
+    git_repository: NotRequired[pulumi.Input[Optional['DbtProjectFromGitRepositoryArgsDict']]]
+    """
+    Specifies a Git repository. (conflicts with `stage`, `workspace`, and `dbt_project`)
+    """
+    stage: NotRequired[pulumi.Input[Optional['DbtProjectFromStageArgsDict']]]
+    """
+    Specifies an internal named stage. (conflicts with `git_repository`, `workspace`, and `dbt_project`)
+    """
+    workspace: NotRequired[pulumi.Input[Optional['DbtProjectFromWorkspaceArgsDict']]]
+    """
+    Specifies a workspace. (conflicts with `stage`, `git_repository`, and `dbt_project`)
+    """
+
+@pulumi.input_type
+class DbtProjectFromArgs:
+    def __init__(__self__, *,
+                 dbt_project: pulumi.Input[Optional['DbtProjectFromDbtProjectArgs']] = None,
+                 git_repository: pulumi.Input[Optional['DbtProjectFromGitRepositoryArgs']] = None,
+                 stage: pulumi.Input[Optional['DbtProjectFromStageArgs']] = None,
+                 workspace: pulumi.Input[Optional['DbtProjectFromWorkspaceArgs']] = None):
+        """
+        :param pulumi.Input['DbtProjectFromDbtProjectArgs'] dbt_project: Specifies an existing dbt project. (conflicts with `stage`, `git_repository`, and `workspace`)
+        :param pulumi.Input['DbtProjectFromGitRepositoryArgs'] git_repository: Specifies a Git repository. (conflicts with `stage`, `workspace`, and `dbt_project`)
+        :param pulumi.Input['DbtProjectFromStageArgs'] stage: Specifies an internal named stage. (conflicts with `git_repository`, `workspace`, and `dbt_project`)
+        :param pulumi.Input['DbtProjectFromWorkspaceArgs'] workspace: Specifies a workspace. (conflicts with `stage`, `git_repository`, and `dbt_project`)
+        """
+        if dbt_project is not None:
+            pulumi.set(__self__, "dbt_project", dbt_project)
+        if git_repository is not None:
+            pulumi.set(__self__, "git_repository", git_repository)
+        if stage is not None:
+            pulumi.set(__self__, "stage", stage)
+        if workspace is not None:
+            pulumi.set(__self__, "workspace", workspace)
+
+    @_builtins.property
+    @pulumi.getter(name="dbtProject")
+    def dbt_project(self) -> pulumi.Input[Optional['DbtProjectFromDbtProjectArgs']]:
+        """
+        Specifies an existing dbt project. (conflicts with `stage`, `git_repository`, and `workspace`)
+        """
+        return pulumi.get(self, "dbt_project")
+
+    @dbt_project.setter
+    def dbt_project(self, value: pulumi.Input[Optional['DbtProjectFromDbtProjectArgs']]):
+        pulumi.set(self, "dbt_project", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gitRepository")
+    def git_repository(self) -> pulumi.Input[Optional['DbtProjectFromGitRepositoryArgs']]:
+        """
+        Specifies a Git repository. (conflicts with `stage`, `workspace`, and `dbt_project`)
+        """
+        return pulumi.get(self, "git_repository")
+
+    @git_repository.setter
+    def git_repository(self, value: pulumi.Input[Optional['DbtProjectFromGitRepositoryArgs']]):
+        pulumi.set(self, "git_repository", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def stage(self) -> pulumi.Input[Optional['DbtProjectFromStageArgs']]:
+        """
+        Specifies an internal named stage. (conflicts with `git_repository`, `workspace`, and `dbt_project`)
+        """
+        return pulumi.get(self, "stage")
+
+    @stage.setter
+    def stage(self, value: pulumi.Input[Optional['DbtProjectFromStageArgs']]):
+        pulumi.set(self, "stage", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def workspace(self) -> pulumi.Input[Optional['DbtProjectFromWorkspaceArgs']]:
+        """
+        Specifies a workspace. (conflicts with `stage`, `git_repository`, and `dbt_project`)
+        """
+        return pulumi.get(self, "workspace")
+
+    @workspace.setter
+    def workspace(self, value: pulumi.Input[Optional['DbtProjectFromWorkspaceArgs']]):
+        pulumi.set(self, "workspace", value)
+
+
+class DbtProjectFromDbtProjectArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    Identifier of the dbt project.
+    """
+    version: pulumi.Input[_builtins.str]
+    """
+    Specifies the version of the dbt project: `live`, `last`, `head`, or a committed version like `version$1`. Snowflake replaces `head` with `live` and `last` with the last version at the time of the deployment, and the project does not follow later versions, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way.
+    """
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies the path to the dbt project in the version, without a slash at the beginning or at the end. When it is not set, the project is at the root.
+    """
+
+@pulumi.input_type
+class DbtProjectFromDbtProjectArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 version: pulumi.Input[_builtins.str],
+                 path: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: Identifier of the dbt project.
+        :param pulumi.Input[_builtins.str] version: Specifies the version of the dbt project: `live`, `last`, `head`, or a committed version like `version$1`. Snowflake replaces `head` with `live` and `last` with the last version at the time of the deployment, and the project does not follow later versions, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way.
+        :param pulumi.Input[_builtins.str] path: Specifies the path to the dbt project in the version, without a slash at the beginning or at the end. When it is not set, the project is at the root.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "version", version)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Identifier of the dbt project.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> pulumi.Input[_builtins.str]:
+        """
+        Specifies the version of the dbt project: `live`, `last`, `head`, or a committed version like `version$1`. Snowflake replaces `head` with `live` and `last` with the last version at the time of the deployment, and the project does not follow later versions, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way.
+        """
+        return pulumi.get(self, "version")
+
+    @version.setter
+    def version(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies the path to the dbt project in the version, without a slash at the beginning or at the end. When it is not set, the project is at the root.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "path", value)
+
+
+class DbtProjectFromGitRepositoryArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    Identifier of the Git repository.
+    """
+    path: pulumi.Input[_builtins.str]
+    """
+    Specifies the branch and the path to the dbt project in the repository, without a slash at the beginning or at the end, for example `branches/main/dbt`. Snowflake accepts only a branch. A branch name with a slash has to be quoted: `branches/"feat/x"`.
+    """
+
+@pulumi.input_type
+class DbtProjectFromGitRepositoryArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 path: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] id: Identifier of the Git repository.
+        :param pulumi.Input[_builtins.str] path: Specifies the branch and the path to the dbt project in the repository, without a slash at the beginning or at the end, for example `branches/main/dbt`. Snowflake accepts only a branch. A branch name with a slash has to be quoted: `branches/"feat/x"`.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "path", path)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Identifier of the Git repository.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[_builtins.str]:
+        """
+        Specifies the branch and the path to the dbt project in the repository, without a slash at the beginning or at the end, for example `branches/main/dbt`. Snowflake accepts only a branch. A branch name with a slash has to be quoted: `branches/"feat/x"`.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "path", value)
+
+
+class DbtProjectFromStageArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    Identifier of the stage.
+    """
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies the path to the dbt project in the stage, without a slash at the beginning or at the end. When it is not set, the project is at the root of the stage.
+    """
+
+@pulumi.input_type
+class DbtProjectFromStageArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 path: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: Identifier of the stage.
+        :param pulumi.Input[_builtins.str] path: Specifies the path to the dbt project in the stage, without a slash at the beginning or at the end. When it is not set, the project is at the root of the stage.
+        """
+        pulumi.set(__self__, "id", id)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Identifier of the stage.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies the path to the dbt project in the stage, without a slash at the beginning or at the end. When it is not set, the project is at the root of the stage.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "path", value)
+
+
+class DbtProjectFromWorkspaceArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    Identifier of the workspace.
+    """
+    version: pulumi.Input[_builtins.str]
+    """
+    Specifies the version of the workspace: `head`, `last`, `live`, or a committed version like `version$2`. `head` is the live version when the workspace has one, and the last committed version otherwise. `last` is the last committed version. Snowflake deploys the project from the version that `head` or `last` resolves to at that moment, and the project does not follow later commits, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way. `live` is the version that is being edited, and it has no number: the project keeps the location `live` after the live version is committed or aborted, so it does not show whether the project matches the live version now.
+    """
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies the path to the dbt project in the workspace, without a slash at the beginning or at the end. When it is not set, the project is at the root of the workspace.
+    """
+
+@pulumi.input_type
+class DbtProjectFromWorkspaceArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 version: pulumi.Input[_builtins.str],
+                 path: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: Identifier of the workspace.
+        :param pulumi.Input[_builtins.str] version: Specifies the version of the workspace: `head`, `last`, `live`, or a committed version like `version$2`. `head` is the live version when the workspace has one, and the last committed version otherwise. `last` is the last committed version. Snowflake deploys the project from the version that `head` or `last` resolves to at that moment, and the project does not follow later commits, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way. `live` is the version that is being edited, and it has no number: the project keeps the location `live` after the live version is committed or aborted, so it does not show whether the project matches the live version now.
+        :param pulumi.Input[_builtins.str] path: Specifies the path to the dbt project in the workspace, without a slash at the beginning or at the end. When it is not set, the project is at the root of the workspace.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "version", version)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Identifier of the workspace.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> pulumi.Input[_builtins.str]:
+        """
+        Specifies the version of the workspace: `head`, `last`, `live`, or a committed version like `version$2`. `head` is the live version when the workspace has one, and the last committed version otherwise. `last` is the last committed version. Snowflake deploys the project from the version that `head` or `last` resolves to at that moment, and the project does not follow later commits, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way. `live` is the version that is being edited, and it has no number: the project keeps the location `live` after the live version is committed or aborted, so it does not show whether the project matches the live version now.
+        """
+        return pulumi.get(self, "version")
+
+    @version.setter
+    def version(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies the path to the dbt project in the workspace, without a slash at the beginning or at the end. When it is not set, the project is at the root of the workspace.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "path", value)
+
+
+class DbtProjectShowOutputArgsDict(TypedDict):
+    auto_compile: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    dbt_snowflake_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    dbt_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_environment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_target: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_version_alias: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_version_location_uri: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_version_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_version_source_location_uri: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_writeback: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    external_access_integrations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    last_deployed_from: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    updated_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class DbtProjectShowOutputArgs:
+    def __init__(__self__, *,
+                 auto_compile: pulumi.Input[Optional[_builtins.bool]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 dbt_snowflake_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 dbt_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_environment: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_target: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_version_alias: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_version_location_uri: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_version_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_version_source_location_uri: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_writeback: pulumi.Input[Optional[_builtins.bool]] = None,
+                 external_access_integrations: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 last_deployed_from: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 updated_on: pulumi.Input[Optional[_builtins.str]] = None):
+        if auto_compile is not None:
+            pulumi.set(__self__, "auto_compile", auto_compile)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if database_name is not None:
+            pulumi.set(__self__, "database_name", database_name)
+        if dbt_snowflake_version is not None:
+            pulumi.set(__self__, "dbt_snowflake_version", dbt_snowflake_version)
+        if dbt_version is not None:
+            pulumi.set(__self__, "dbt_version", dbt_version)
+        if default_environment is not None:
+            pulumi.set(__self__, "default_environment", default_environment)
+        if default_target is not None:
+            pulumi.set(__self__, "default_target", default_target)
+        if default_version is not None:
+            pulumi.set(__self__, "default_version", default_version)
+        if default_version_alias is not None:
+            pulumi.set(__self__, "default_version_alias", default_version_alias)
+        if default_version_location_uri is not None:
+            pulumi.set(__self__, "default_version_location_uri", default_version_location_uri)
+        if default_version_name is not None:
+            pulumi.set(__self__, "default_version_name", default_version_name)
+        if default_version_source_location_uri is not None:
+            pulumi.set(__self__, "default_version_source_location_uri", default_version_source_location_uri)
+        if default_writeback is not None:
+            pulumi.set(__self__, "default_writeback", default_writeback)
+        if external_access_integrations is not None:
+            pulumi.set(__self__, "external_access_integrations", external_access_integrations)
+        if last_deployed_from is not None:
+            pulumi.set(__self__, "last_deployed_from", last_deployed_from)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if owner is not None:
+            pulumi.set(__self__, "owner", owner)
+        if schema_name is not None:
+            pulumi.set(__self__, "schema_name", schema_name)
+        if updated_on is not None:
+            pulumi.set(__self__, "updated_on", updated_on)
+
+    @_builtins.property
+    @pulumi.getter(name="autoCompile")
+    def auto_compile(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "auto_compile")
+
+    @auto_compile.setter
+    def auto_compile(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "auto_compile", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter(name="databaseName")
+    def database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "database_name")
+
+    @database_name.setter
+    def database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dbtSnowflakeVersion")
+    def dbt_snowflake_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "dbt_snowflake_version")
+
+    @dbt_snowflake_version.setter
+    def dbt_snowflake_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "dbt_snowflake_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dbtVersion")
+    def dbt_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "dbt_version")
+
+    @dbt_version.setter
+    def dbt_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "dbt_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultEnvironment")
+    def default_environment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_environment")
+
+    @default_environment.setter
+    def default_environment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_environment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultTarget")
+    def default_target(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_target")
+
+    @default_target.setter
+    def default_target(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_target", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultVersion")
+    def default_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_version")
+
+    @default_version.setter
+    def default_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultVersionAlias")
+    def default_version_alias(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_version_alias")
+
+    @default_version_alias.setter
+    def default_version_alias(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_version_alias", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultVersionLocationUri")
+    def default_version_location_uri(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_version_location_uri")
+
+    @default_version_location_uri.setter
+    def default_version_location_uri(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_version_location_uri", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultVersionName")
+    def default_version_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_version_name")
+
+    @default_version_name.setter
+    def default_version_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_version_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultVersionSourceLocationUri")
+    def default_version_source_location_uri(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_version_source_location_uri")
+
+    @default_version_source_location_uri.setter
+    def default_version_source_location_uri(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_version_source_location_uri", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultWriteback")
+    def default_writeback(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "default_writeback")
+
+    @default_writeback.setter
+    def default_writeback(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "default_writeback", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalAccessIntegrations")
+    def external_access_integrations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "external_access_integrations")
+
+    @external_access_integrations.setter
+    def external_access_integrations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "external_access_integrations", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastDeployedFrom")
+    def last_deployed_from(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "last_deployed_from")
+
+    @last_deployed_from.setter
+    def last_deployed_from(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_deployed_from", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner")
+
+    @owner.setter
+    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schemaName")
+    def schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "schema_name")
+
+    @schema_name.setter
+    def schema_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="updatedOn")
+    def updated_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "updated_on")
+
+    @updated_on.setter
+    def updated_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "updated_on", value)
+
+
+class DcmProjectDescribeOutputArgsDict(TypedDict):
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    last_executed_deployment_alias: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    last_executed_deployment_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    last_executed_deployment_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    last_executed_deployment_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    last_executed_source_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class DcmProjectDescribeOutputArgs:
+    def __init__(__self__, *,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_executed_deployment_alias: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_executed_deployment_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_executed_deployment_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_executed_deployment_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_executed_source_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner: pulumi.Input[Optional[_builtins.str]] = None):
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if last_executed_deployment_alias is not None:
+            pulumi.set(__self__, "last_executed_deployment_alias", last_executed_deployment_alias)
+        if last_executed_deployment_name is not None:
+            pulumi.set(__self__, "last_executed_deployment_name", last_executed_deployment_name)
+        if last_executed_deployment_path is not None:
+            pulumi.set(__self__, "last_executed_deployment_path", last_executed_deployment_path)
+        if last_executed_deployment_time is not None:
+            pulumi.set(__self__, "last_executed_deployment_time", last_executed_deployment_time)
+        if last_executed_source_path is not None:
+            pulumi.set(__self__, "last_executed_source_path", last_executed_source_path)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if owner is not None:
+            pulumi.set(__self__, "owner", owner)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastExecutedDeploymentAlias")
+    def last_executed_deployment_alias(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "last_executed_deployment_alias")
+
+    @last_executed_deployment_alias.setter
+    def last_executed_deployment_alias(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_executed_deployment_alias", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastExecutedDeploymentName")
+    def last_executed_deployment_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "last_executed_deployment_name")
+
+    @last_executed_deployment_name.setter
+    def last_executed_deployment_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_executed_deployment_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastExecutedDeploymentPath")
+    def last_executed_deployment_path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "last_executed_deployment_path")
+
+    @last_executed_deployment_path.setter
+    def last_executed_deployment_path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_executed_deployment_path", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastExecutedDeploymentTime")
+    def last_executed_deployment_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "last_executed_deployment_time")
+
+    @last_executed_deployment_time.setter
+    def last_executed_deployment_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_executed_deployment_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastExecutedSourcePath")
+    def last_executed_source_path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "last_executed_source_path")
+
+    @last_executed_source_path.setter
+    def last_executed_source_path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_executed_source_path", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner")
+
+    @owner.setter
+    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner", value)
+
+
+class DcmProjectParameterArgsDict(TypedDict):
+    log_levels: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DcmProjectParameterLogLevelArgsDict']]]]]
+
+@pulumi.input_type
+class DcmProjectParameterArgs:
+    def __init__(__self__, *,
+                 log_levels: pulumi.Input[Optional[Sequence[pulumi.Input['DcmProjectParameterLogLevelArgs']]]] = None):
+        if log_levels is not None:
+            pulumi.set(__self__, "log_levels", log_levels)
+
+    @_builtins.property
+    @pulumi.getter(name="logLevels")
+    def log_levels(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DcmProjectParameterLogLevelArgs']]]]:
+        return pulumi.get(self, "log_levels")
+
+    @log_levels.setter
+    def log_levels(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DcmProjectParameterLogLevelArgs']]]]):
+        pulumi.set(self, "log_levels", value)
+
+
+class DcmProjectParameterLogLevelArgsDict(TypedDict):
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class DcmProjectParameterLogLevelArgs:
+    def __init__(__self__, *,
+                 default: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level")
+
+    @level.setter
+    def level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class DcmProjectShowOutputArgsDict(TypedDict):
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    last_executed_deployment_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class DcmProjectShowOutputArgs:
+    def __init__(__self__, *,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_executed_deployment_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema_name: pulumi.Input[Optional[_builtins.str]] = None):
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if database_name is not None:
+            pulumi.set(__self__, "database_name", database_name)
+        if kind is not None:
+            pulumi.set(__self__, "kind", kind)
+        if last_executed_deployment_time is not None:
+            pulumi.set(__self__, "last_executed_deployment_time", last_executed_deployment_time)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if owner is not None:
+            pulumi.set(__self__, "owner", owner)
+        if schema_name is not None:
+            pulumi.set(__self__, "schema_name", schema_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter(name="databaseName")
+    def database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "database_name")
+
+    @database_name.setter
+    def database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def kind(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "kind")
+
+    @kind.setter
+    def kind(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kind", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastExecutedDeploymentTime")
+    def last_executed_deployment_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "last_executed_deployment_time")
+
+    @last_executed_deployment_time.setter
+    def last_executed_deployment_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_executed_deployment_time", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner")
+
+    @owner.setter
+    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schemaName")
+    def schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "schema_name")
+
+    @schema_name.setter
+    def schema_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema_name", value)
 
 
 class DynamicTableTargetLagArgsDict(TypedDict):
@@ -16456,166 +18939,616 @@ class ExternalVolumeStorageLocationArgs:
         pulumi.set(self, "use_privatelink_endpoint", value)
 
 
-class FailoverGroupFromReplicaArgsDict(TypedDict):
-    name: pulumi.Input[_builtins.str]
-    """
-    Identifier for the primary failover group in the source account.
-    """
-    organization_name: pulumi.Input[_builtins.str]
-    """
-    Name of your Snowflake organization.
-    """
-    source_account_name: pulumi.Input[_builtins.str]
-    """
-    Source account from which you are enabling replication and failover of the specified objects.
-    """
+class FailoverGroupSecondaryShowOutputArgsDict(TypedDict):
+    account_locator: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    account_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    allowed_accounts: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    allowed_integration_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    error_integration: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    is_listing_auto_fulfillment_group: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_optimized_refresh_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_primary: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_primary_read_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    next_scheduled_refresh: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    object_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    organization_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    primary: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    region_group: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    replication_schedule: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    rpo_assurance: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    secondary_state: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    snowflake_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
-class FailoverGroupFromReplicaArgs:
+class FailoverGroupSecondaryShowOutputArgs:
     def __init__(__self__, *,
-                 name: pulumi.Input[_builtins.str],
-                 organization_name: pulumi.Input[_builtins.str],
-                 source_account_name: pulumi.Input[_builtins.str]):
-        """
-        :param pulumi.Input[_builtins.str] name: Identifier for the primary failover group in the source account.
-        :param pulumi.Input[_builtins.str] organization_name: Name of your Snowflake organization.
-        :param pulumi.Input[_builtins.str] source_account_name: Source account from which you are enabling replication and failover of the specified objects.
-        """
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "organization_name", organization_name)
-        pulumi.set(__self__, "source_account_name", source_account_name)
+                 account_locator: pulumi.Input[Optional[_builtins.str]] = None,
+                 account_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 allowed_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_integration_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_integration: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_listing_auto_fulfillment_group: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_optimized_refresh_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_primary: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_primary_read_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 next_scheduled_refresh: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 organization_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner: pulumi.Input[Optional[_builtins.str]] = None,
+                 primary: pulumi.Input[Optional[_builtins.str]] = None,
+                 region_group: pulumi.Input[Optional[_builtins.str]] = None,
+                 replication_schedule: pulumi.Input[Optional[_builtins.str]] = None,
+                 rpo_assurance: pulumi.Input[Optional[_builtins.bool]] = None,
+                 secondary_state: pulumi.Input[Optional[_builtins.str]] = None,
+                 snowflake_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        if account_locator is not None:
+            pulumi.set(__self__, "account_locator", account_locator)
+        if account_name is not None:
+            pulumi.set(__self__, "account_name", account_name)
+        if allowed_accounts is not None:
+            pulumi.set(__self__, "allowed_accounts", allowed_accounts)
+        if allowed_integration_types is not None:
+            pulumi.set(__self__, "allowed_integration_types", allowed_integration_types)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if error_integration is not None:
+            pulumi.set(__self__, "error_integration", error_integration)
+        if is_listing_auto_fulfillment_group is not None:
+            pulumi.set(__self__, "is_listing_auto_fulfillment_group", is_listing_auto_fulfillment_group)
+        if is_optimized_refresh_enabled is not None:
+            pulumi.set(__self__, "is_optimized_refresh_enabled", is_optimized_refresh_enabled)
+        if is_primary is not None:
+            pulumi.set(__self__, "is_primary", is_primary)
+        if is_primary_read_only is not None:
+            pulumi.set(__self__, "is_primary_read_only", is_primary_read_only)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if next_scheduled_refresh is not None:
+            pulumi.set(__self__, "next_scheduled_refresh", next_scheduled_refresh)
+        if object_types is not None:
+            pulumi.set(__self__, "object_types", object_types)
+        if organization_name is not None:
+            pulumi.set(__self__, "organization_name", organization_name)
+        if owner is not None:
+            pulumi.set(__self__, "owner", owner)
+        if primary is not None:
+            pulumi.set(__self__, "primary", primary)
+        if region_group is not None:
+            pulumi.set(__self__, "region_group", region_group)
+        if replication_schedule is not None:
+            pulumi.set(__self__, "replication_schedule", replication_schedule)
+        if rpo_assurance is not None:
+            pulumi.set(__self__, "rpo_assurance", rpo_assurance)
+        if secondary_state is not None:
+            pulumi.set(__self__, "secondary_state", secondary_state)
+        if snowflake_region is not None:
+            pulumi.set(__self__, "snowflake_region", snowflake_region)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="accountLocator")
+    def account_locator(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "account_locator")
+
+    @account_locator.setter
+    def account_locator(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "account_locator", value)
+
+    @_builtins.property
+    @pulumi.getter(name="accountName")
+    def account_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "account_name")
+
+    @account_name.setter
+    def account_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "account_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedAccounts")
+    def allowed_accounts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "allowed_accounts")
+
+    @allowed_accounts.setter
+    def allowed_accounts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_accounts", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedIntegrationTypes")
+    def allowed_integration_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "allowed_integration_types")
+
+    @allowed_integration_types.setter
+    def allowed_integration_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_integration_types", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
-        """
-        Identifier for the primary failover group in the source account.
-        """
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter(name="errorIntegration")
+    def error_integration(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "error_integration")
+
+    @error_integration.setter
+    def error_integration(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "error_integration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isListingAutoFulfillmentGroup")
+    def is_listing_auto_fulfillment_group(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_listing_auto_fulfillment_group")
+
+    @is_listing_auto_fulfillment_group.setter
+    def is_listing_auto_fulfillment_group(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_listing_auto_fulfillment_group", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isOptimizedRefreshEnabled")
+    def is_optimized_refresh_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_optimized_refresh_enabled")
+
+    @is_optimized_refresh_enabled.setter
+    def is_optimized_refresh_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_optimized_refresh_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isPrimary")
+    def is_primary(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_primary")
+
+    @is_primary.setter
+    def is_primary(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_primary", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isPrimaryReadOnly")
+    def is_primary_read_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_primary_read_only")
+
+    @is_primary_read_only.setter
+    def is_primary_read_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_primary_read_only", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="nextScheduledRefresh")
+    def next_scheduled_refresh(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "next_scheduled_refresh")
+
+    @next_scheduled_refresh.setter
+    def next_scheduled_refresh(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "next_scheduled_refresh", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectTypes")
+    def object_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "object_types")
+
+    @object_types.setter
+    def object_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "object_types", value)
+
+    @_builtins.property
     @pulumi.getter(name="organizationName")
-    def organization_name(self) -> pulumi.Input[_builtins.str]:
-        """
-        Name of your Snowflake organization.
-        """
+    def organization_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         return pulumi.get(self, "organization_name")
 
     @organization_name.setter
-    def organization_name(self, value: pulumi.Input[_builtins.str]):
+    def organization_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "organization_name", value)
 
     @_builtins.property
-    @pulumi.getter(name="sourceAccountName")
-    def source_account_name(self) -> pulumi.Input[_builtins.str]:
-        """
-        Source account from which you are enabling replication and failover of the specified objects.
-        """
-        return pulumi.get(self, "source_account_name")
+    @pulumi.getter
+    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner")
 
-    @source_account_name.setter
-    def source_account_name(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "source_account_name", value)
+    @owner.setter
+    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def primary(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "primary")
+
+    @primary.setter
+    def primary(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "primary", value)
+
+    @_builtins.property
+    @pulumi.getter(name="regionGroup")
+    def region_group(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "region_group")
+
+    @region_group.setter
+    def region_group(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region_group", value)
+
+    @_builtins.property
+    @pulumi.getter(name="replicationSchedule")
+    def replication_schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "replication_schedule")
+
+    @replication_schedule.setter
+    def replication_schedule(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "replication_schedule", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rpoAssurance")
+    def rpo_assurance(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "rpo_assurance")
+
+    @rpo_assurance.setter
+    def rpo_assurance(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "rpo_assurance", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secondaryState")
+    def secondary_state(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "secondary_state")
+
+    @secondary_state.setter
+    def secondary_state(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "secondary_state", value)
+
+    @_builtins.property
+    @pulumi.getter(name="snowflakeRegion")
+    def snowflake_region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "snowflake_region")
+
+    @snowflake_region.setter
+    def snowflake_region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "snowflake_region", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
 
 
-class FailoverGroupReplicationScheduleArgsDict(TypedDict):
-    cron: NotRequired[pulumi.Input[Optional['FailoverGroupReplicationScheduleCronArgsDict']]]
-    """
-    Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-    """
-    interval: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    """
-    Specifies the interval in minutes for the replication schedule. The interval must be greater than 0 and less than 1440 (24 hours).
-    """
+class FailoverGroupShowOutputArgsDict(TypedDict):
+    account_locator: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    account_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    allowed_accounts: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    allowed_integration_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    error_integration: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    is_listing_auto_fulfillment_group: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_optimized_refresh_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_primary: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_primary_read_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    next_scheduled_refresh: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    object_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    organization_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    primary: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    region_group: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    replication_schedule: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    rpo_assurance: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    secondary_state: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    snowflake_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
-class FailoverGroupReplicationScheduleArgs:
+class FailoverGroupShowOutputArgs:
     def __init__(__self__, *,
-                 cron: pulumi.Input[Optional['FailoverGroupReplicationScheduleCronArgs']] = None,
-                 interval: pulumi.Input[Optional[_builtins.int]] = None):
-        """
-        :param pulumi.Input['FailoverGroupReplicationScheduleCronArgs'] cron: Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-        :param pulumi.Input[_builtins.int] interval: Specifies the interval in minutes for the replication schedule. The interval must be greater than 0 and less than 1440 (24 hours).
-        """
-        if cron is not None:
-            pulumi.set(__self__, "cron", cron)
-        if interval is not None:
-            pulumi.set(__self__, "interval", interval)
+                 account_locator: pulumi.Input[Optional[_builtins.str]] = None,
+                 account_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 allowed_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_integration_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_integration: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_listing_auto_fulfillment_group: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_optimized_refresh_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_primary: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_primary_read_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 next_scheduled_refresh: pulumi.Input[Optional[_builtins.str]] = None,
+                 object_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 organization_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner: pulumi.Input[Optional[_builtins.str]] = None,
+                 primary: pulumi.Input[Optional[_builtins.str]] = None,
+                 region_group: pulumi.Input[Optional[_builtins.str]] = None,
+                 replication_schedule: pulumi.Input[Optional[_builtins.str]] = None,
+                 rpo_assurance: pulumi.Input[Optional[_builtins.bool]] = None,
+                 secondary_state: pulumi.Input[Optional[_builtins.str]] = None,
+                 snowflake_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        if account_locator is not None:
+            pulumi.set(__self__, "account_locator", account_locator)
+        if account_name is not None:
+            pulumi.set(__self__, "account_name", account_name)
+        if allowed_accounts is not None:
+            pulumi.set(__self__, "allowed_accounts", allowed_accounts)
+        if allowed_integration_types is not None:
+            pulumi.set(__self__, "allowed_integration_types", allowed_integration_types)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if error_integration is not None:
+            pulumi.set(__self__, "error_integration", error_integration)
+        if is_listing_auto_fulfillment_group is not None:
+            pulumi.set(__self__, "is_listing_auto_fulfillment_group", is_listing_auto_fulfillment_group)
+        if is_optimized_refresh_enabled is not None:
+            pulumi.set(__self__, "is_optimized_refresh_enabled", is_optimized_refresh_enabled)
+        if is_primary is not None:
+            pulumi.set(__self__, "is_primary", is_primary)
+        if is_primary_read_only is not None:
+            pulumi.set(__self__, "is_primary_read_only", is_primary_read_only)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if next_scheduled_refresh is not None:
+            pulumi.set(__self__, "next_scheduled_refresh", next_scheduled_refresh)
+        if object_types is not None:
+            pulumi.set(__self__, "object_types", object_types)
+        if organization_name is not None:
+            pulumi.set(__self__, "organization_name", organization_name)
+        if owner is not None:
+            pulumi.set(__self__, "owner", owner)
+        if primary is not None:
+            pulumi.set(__self__, "primary", primary)
+        if region_group is not None:
+            pulumi.set(__self__, "region_group", region_group)
+        if replication_schedule is not None:
+            pulumi.set(__self__, "replication_schedule", replication_schedule)
+        if rpo_assurance is not None:
+            pulumi.set(__self__, "rpo_assurance", rpo_assurance)
+        if secondary_state is not None:
+            pulumi.set(__self__, "secondary_state", secondary_state)
+        if snowflake_region is not None:
+            pulumi.set(__self__, "snowflake_region", snowflake_region)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="accountLocator")
+    def account_locator(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "account_locator")
+
+    @account_locator.setter
+    def account_locator(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "account_locator", value)
+
+    @_builtins.property
+    @pulumi.getter(name="accountName")
+    def account_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "account_name")
+
+    @account_name.setter
+    def account_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "account_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedAccounts")
+    def allowed_accounts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "allowed_accounts")
+
+    @allowed_accounts.setter
+    def allowed_accounts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_accounts", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedIntegrationTypes")
+    def allowed_integration_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "allowed_integration_types")
+
+    @allowed_integration_types.setter
+    def allowed_integration_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_integration_types", value)
 
     @_builtins.property
     @pulumi.getter
-    def cron(self) -> pulumi.Input[Optional['FailoverGroupReplicationScheduleCronArgs']]:
-        """
-        Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-        """
-        return pulumi.get(self, "cron")
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
 
-    @cron.setter
-    def cron(self, value: pulumi.Input[Optional['FailoverGroupReplicationScheduleCronArgs']]):
-        pulumi.set(self, "cron", value)
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter(name="errorIntegration")
+    def error_integration(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "error_integration")
+
+    @error_integration.setter
+    def error_integration(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "error_integration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isListingAutoFulfillmentGroup")
+    def is_listing_auto_fulfillment_group(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_listing_auto_fulfillment_group")
+
+    @is_listing_auto_fulfillment_group.setter
+    def is_listing_auto_fulfillment_group(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_listing_auto_fulfillment_group", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isOptimizedRefreshEnabled")
+    def is_optimized_refresh_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_optimized_refresh_enabled")
+
+    @is_optimized_refresh_enabled.setter
+    def is_optimized_refresh_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_optimized_refresh_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isPrimary")
+    def is_primary(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_primary")
+
+    @is_primary.setter
+    def is_primary(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_primary", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isPrimaryReadOnly")
+    def is_primary_read_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_primary_read_only")
+
+    @is_primary_read_only.setter
+    def is_primary_read_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_primary_read_only", value)
 
     @_builtins.property
     @pulumi.getter
-    def interval(self) -> pulumi.Input[Optional[_builtins.int]]:
-        """
-        Specifies the interval in minutes for the replication schedule. The interval must be greater than 0 and less than 1440 (24 hours).
-        """
-        return pulumi.get(self, "interval")
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
 
-    @interval.setter
-    def interval(self, value: pulumi.Input[Optional[_builtins.int]]):
-        pulumi.set(self, "interval", value)
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
 
+    @_builtins.property
+    @pulumi.getter(name="nextScheduledRefresh")
+    def next_scheduled_refresh(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "next_scheduled_refresh")
 
-class FailoverGroupReplicationScheduleCronArgsDict(TypedDict):
-    expression: pulumi.Input[_builtins.str]
-    """
-    Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-    """
-    time_zone: pulumi.Input[_builtins.str]
-    """
-    Specifies the time zone for secondary group refresh.
-    """
+    @next_scheduled_refresh.setter
+    def next_scheduled_refresh(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "next_scheduled_refresh", value)
 
-@pulumi.input_type
-class FailoverGroupReplicationScheduleCronArgs:
-    def __init__(__self__, *,
-                 expression: pulumi.Input[_builtins.str],
-                 time_zone: pulumi.Input[_builtins.str]):
-        """
-        :param pulumi.Input[_builtins.str] expression: Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-        :param pulumi.Input[_builtins.str] time_zone: Specifies the time zone for secondary group refresh.
-        """
-        pulumi.set(__self__, "expression", expression)
-        pulumi.set(__self__, "time_zone", time_zone)
+    @_builtins.property
+    @pulumi.getter(name="objectTypes")
+    def object_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "object_types")
+
+    @object_types.setter
+    def object_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "object_types", value)
+
+    @_builtins.property
+    @pulumi.getter(name="organizationName")
+    def organization_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "organization_name")
+
+    @organization_name.setter
+    def organization_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "organization_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def expression(self) -> pulumi.Input[_builtins.str]:
-        """
-        Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-        """
-        return pulumi.get(self, "expression")
+    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner")
 
-    @expression.setter
-    def expression(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "expression", value)
+    @owner.setter
+    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner", value)
 
     @_builtins.property
-    @pulumi.getter(name="timeZone")
-    def time_zone(self) -> pulumi.Input[_builtins.str]:
-        """
-        Specifies the time zone for secondary group refresh.
-        """
-        return pulumi.get(self, "time_zone")
+    @pulumi.getter
+    def primary(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "primary")
 
-    @time_zone.setter
-    def time_zone(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "time_zone", value)
+    @primary.setter
+    def primary(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "primary", value)
+
+    @_builtins.property
+    @pulumi.getter(name="regionGroup")
+    def region_group(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "region_group")
+
+    @region_group.setter
+    def region_group(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region_group", value)
+
+    @_builtins.property
+    @pulumi.getter(name="replicationSchedule")
+    def replication_schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "replication_schedule")
+
+    @replication_schedule.setter
+    def replication_schedule(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "replication_schedule", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rpoAssurance")
+    def rpo_assurance(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "rpo_assurance")
+
+    @rpo_assurance.setter
+    def rpo_assurance(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "rpo_assurance", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secondaryState")
+    def secondary_state(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "secondary_state")
+
+    @secondary_state.setter
+    def secondary_state(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "secondary_state", value)
+
+    @_builtins.property
+    @pulumi.getter(name="snowflakeRegion")
+    def snowflake_region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "snowflake_region")
+
+    @snowflake_region.setter
+    def snowflake_region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "snowflake_region", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
 
 
 class FileFormatAvroDescribeOutputArgsDict(TypedDict):
@@ -23087,7 +26020,7 @@ class GrantOwnershipOnFutureArgs:
 class GrantPrivilegesToAccountRoleOnAccountObjectArgsDict(TypedDict):
     inherited: NotRequired[pulumi.Input[Optional['GrantPrivilegesToAccountRoleOnAccountObjectInheritedArgsDict']]]
     """
-    Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimental_features_disabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+    Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
     """
     object_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -23105,7 +26038,7 @@ class GrantPrivilegesToAccountRoleOnAccountObjectArgs:
                  object_name: pulumi.Input[Optional[_builtins.str]] = None,
                  object_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input['GrantPrivilegesToAccountRoleOnAccountObjectInheritedArgs'] inherited: Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimental_features_disabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+        :param pulumi.Input['GrantPrivilegesToAccountRoleOnAccountObjectInheritedArgs'] inherited: Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
         :param pulumi.Input[_builtins.str] object_name: The fully qualified name of the object on which privileges will be granted.
         :param pulumi.Input[_builtins.str] object_type: The object type of the account object on which privileges will be granted. For more information head over to [Snowflake documentation](https://docs.snowflake.com/en/sql-reference/sql/grant-privilege#required-parameters). Known examples (case-insensitive): `USER` | `RESOURCE MONITOR` | `WAREHOUSE` | `COMPUTE POOL` | `DATABASE` | `INTEGRATION` | `CONNECTION` | `FAILOVER GROUP` | `REPLICATION GROUP` | `EXTERNAL VOLUME` | `SNOWFLAKE INTELLIGENCE`. Snowflake validates the type at apply time.
         """
@@ -23120,7 +26053,7 @@ class GrantPrivilegesToAccountRoleOnAccountObjectArgs:
     @pulumi.getter
     def inherited(self) -> pulumi.Input[Optional['GrantPrivilegesToAccountRoleOnAccountObjectInheritedArgs']]:
         """
-        Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimental_features_disabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+        Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
         """
         return pulumi.get(self, "inherited")
 
@@ -23192,7 +26125,7 @@ class GrantPrivilegesToAccountRoleOnSchemaArgsDict(TypedDict):
     """
     inherited: NotRequired[pulumi.Input[Optional['GrantPrivilegesToAccountRoleOnSchemaInheritedArgsDict']]]
     """
-    Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimental_features_disabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+    Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
     """
     schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -23209,7 +26142,7 @@ class GrantPrivilegesToAccountRoleOnSchemaArgs:
         """
         :param pulumi.Input[_builtins.str] all_schemas_in_database: The fully qualified name of the database.
         :param pulumi.Input[_builtins.str] future_schemas_in_database: The fully qualified name of the database.
-        :param pulumi.Input['GrantPrivilegesToAccountRoleOnSchemaInheritedArgs'] inherited: Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimental_features_disabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+        :param pulumi.Input['GrantPrivilegesToAccountRoleOnSchemaInheritedArgs'] inherited: Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
         :param pulumi.Input[_builtins.str] schema_name: The fully qualified name of the schema.
         """
         if all_schemas_in_database is not None:
@@ -23249,7 +26182,7 @@ class GrantPrivilegesToAccountRoleOnSchemaArgs:
     @pulumi.getter
     def inherited(self) -> pulumi.Input[Optional['GrantPrivilegesToAccountRoleOnSchemaInheritedArgs']]:
         """
-        Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimental_features_disabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+        Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
         """
         return pulumi.get(self, "inherited")
 
@@ -23330,7 +26263,7 @@ class GrantPrivilegesToAccountRoleOnSchemaObjectArgsDict(TypedDict):
     """
     inherited: NotRequired[pulumi.Input[Optional['GrantPrivilegesToAccountRoleOnSchemaObjectInheritedArgsDict']]]
     """
-    Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimental_features_disabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+    Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
     """
     object_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -23352,7 +26285,7 @@ class GrantPrivilegesToAccountRoleOnSchemaObjectArgs:
         """
         :param pulumi.Input['GrantPrivilegesToAccountRoleOnSchemaObjectAllArgs'] all: Configures the privilege to be granted on all objects in either a database or schema.
         :param pulumi.Input['GrantPrivilegesToAccountRoleOnSchemaObjectFutureArgs'] future: Configures the privilege to be granted on future objects in either a database or schema.
-        :param pulumi.Input['GrantPrivilegesToAccountRoleOnSchemaObjectInheritedArgs'] inherited: Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimental_features_disabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+        :param pulumi.Input['GrantPrivilegesToAccountRoleOnSchemaObjectInheritedArgs'] inherited: Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
         :param pulumi.Input[_builtins.str] object_name: The fully qualified name of the object on which privileges will be granted.
         :param pulumi.Input[_builtins.str] object_type: The object type of the schema object on which privileges will be granted. For more information head over to [Snowflake documentation](https://docs.snowflake.com/en/sql-reference/sql/grant-privilege#required-parameters). Known examples (case-insensitive): `AGENT` | `AGGREGATION POLICY` | `ALERT` | `AUTHENTICATION POLICY` | `CORTEX SEARCH SERVICE` | `DATA METRIC FUNCTION` | `DATASET` | `DBT PROJECT` | `DYNAMIC TABLE` | `EVENT TABLE` | `EXPERIMENT` | `EXTERNAL TABLE` | `FILE FORMAT` | `FUNCTION` | `GATEWAY` | `GIT REPOSITORY` | `HYBRID TABLE` | `IMAGE REPOSITORY` | `ICEBERG TABLE` | `INTERACTIVE TABLE` | `JOIN POLICY` | `MASKING POLICY` | `MATERIALIZED VIEW` | `MCP SERVER` | `MODEL` | `MODEL MONITOR` | `NETWORK RULE` | `NOTEBOOK` | `NOTEBOOK PROJECT` | `ONLINE FEATURE TABLE` | `PACKAGES POLICY` | `PASSWORD POLICY` | `PIPE` | `PRIVACY POLICY` | `PROCEDURE` | `PROJECTION POLICY` | `ROW ACCESS POLICY` | `SECRET` | `SEMANTIC VIEW` | `SERVICE` | `SESSION POLICY` | `SEQUENCE` | `SNAPSHOT` | `SNAPSHOT POLICY` | `SNAPSHOT SET` | `STAGE` | `STORAGE LIFECYCLE POLICY` | `STREAM` | `STREAMLIT` | `TABLE` | `TAG` | `TASK` | `VIEW` | `WORKSPACE`. Snowflake validates the type at apply time.
         """
@@ -23395,7 +26328,7 @@ class GrantPrivilegesToAccountRoleOnSchemaObjectArgs:
     @pulumi.getter
     def inherited(self) -> pulumi.Input[Optional['GrantPrivilegesToAccountRoleOnSchemaObjectInheritedArgs']]:
         """
-        Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimental_features_disabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+        Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
         """
         return pulumi.get(self, "inherited")
 
@@ -23635,7 +26568,7 @@ class GrantPrivilegesToDatabaseRoleOnSchemaArgsDict(TypedDict):
     """
     inherited: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimental_features_disabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+    Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
     """
     schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -23652,7 +26585,7 @@ class GrantPrivilegesToDatabaseRoleOnSchemaArgs:
         """
         :param pulumi.Input[_builtins.str] all_schemas_in_database: The fully qualified name of the database.
         :param pulumi.Input[_builtins.str] future_schemas_in_database: The fully qualified name of the database.
-        :param pulumi.Input[_builtins.str] inherited: Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimental_features_disabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+        :param pulumi.Input[_builtins.str] inherited: Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
         :param pulumi.Input[_builtins.str] schema_name: The fully qualified name of the schema.
         """
         if all_schemas_in_database is not None:
@@ -23692,7 +26625,7 @@ class GrantPrivilegesToDatabaseRoleOnSchemaArgs:
     @pulumi.getter
     def inherited(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimental_features_disabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+        Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
         """
         return pulumi.get(self, "inherited")
 
@@ -23724,7 +26657,7 @@ class GrantPrivilegesToDatabaseRoleOnSchemaObjectArgsDict(TypedDict):
     """
     inherited: NotRequired[pulumi.Input[Optional['GrantPrivilegesToDatabaseRoleOnSchemaObjectInheritedArgsDict']]]
     """
-    Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimental_features_disabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+    Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
     """
     object_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -23746,7 +26679,7 @@ class GrantPrivilegesToDatabaseRoleOnSchemaObjectArgs:
         """
         :param pulumi.Input['GrantPrivilegesToDatabaseRoleOnSchemaObjectAllArgs'] all: Configures the privilege to be granted on all objects in either a database or schema.
         :param pulumi.Input['GrantPrivilegesToDatabaseRoleOnSchemaObjectFutureArgs'] future: Configures the privilege to be granted on future objects in either a database or schema.
-        :param pulumi.Input['GrantPrivilegesToDatabaseRoleOnSchemaObjectInheritedArgs'] inherited: Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimental_features_disabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+        :param pulumi.Input['GrantPrivilegesToDatabaseRoleOnSchemaObjectInheritedArgs'] inherited: Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
         :param pulumi.Input[_builtins.str] object_name: The fully qualified name of the object on which privileges will be granted.
         :param pulumi.Input[_builtins.str] object_type: The object type of the schema object on which privileges will be granted. For more information head over to [Snowflake documentation](https://docs.snowflake.com/en/sql-reference/sql/grant-privilege#required-parameters). Known examples (case-insensitive): `AGENT` | `AGGREGATION POLICY` | `ALERT` | `AUTHENTICATION POLICY` | `CORTEX SEARCH SERVICE` | `DATA METRIC FUNCTION` | `DATASET` | `DBT PROJECT` | `DYNAMIC TABLE` | `EVENT TABLE` | `EXPERIMENT` | `EXTERNAL TABLE` | `FILE FORMAT` | `FUNCTION` | `GATEWAY` | `GIT REPOSITORY` | `HYBRID TABLE` | `IMAGE REPOSITORY` | `ICEBERG TABLE` | `INTERACTIVE TABLE` | `JOIN POLICY` | `MASKING POLICY` | `MATERIALIZED VIEW` | `MCP SERVER` | `MODEL` | `MODEL MONITOR` | `NETWORK RULE` | `NOTEBOOK` | `NOTEBOOK PROJECT` | `ONLINE FEATURE TABLE` | `PACKAGES POLICY` | `PASSWORD POLICY` | `PIPE` | `PRIVACY POLICY` | `PROCEDURE` | `PROJECTION POLICY` | `ROW ACCESS POLICY` | `SECRET` | `SEMANTIC VIEW` | `SERVICE` | `SESSION POLICY` | `SEQUENCE` | `SNAPSHOT` | `SNAPSHOT POLICY` | `SNAPSHOT SET` | `STAGE` | `STORAGE LIFECYCLE POLICY` | `STREAM` | `STREAMLIT` | `TABLE` | `TAG` | `TASK` | `VIEW` | `WORKSPACE`. Snowflake validates the type at apply time.
         """
@@ -23789,7 +26722,7 @@ class GrantPrivilegesToDatabaseRoleOnSchemaObjectArgs:
     @pulumi.getter
     def inherited(self) -> pulumi.Input[Optional['GrantPrivilegesToDatabaseRoleOnSchemaObjectInheritedArgs']]:
         """
-        Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimental_features_disabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+        Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
         """
         return pulumi.get(self, "inherited")
 
@@ -32663,6 +35596,189 @@ class JobServiceShowOutputArgs:
         pulumi.set(self, "updated_on", value)
 
 
+class JoinPolicyDescribeOutputArgsDict(TypedDict):
+    body: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    return_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    signature: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class JoinPolicyDescribeOutputArgs:
+    def __init__(__self__, *,
+                 body: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 return_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 signature: pulumi.Input[Optional[_builtins.str]] = None):
+        if body is not None:
+            pulumi.set(__self__, "body", body)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if return_type is not None:
+            pulumi.set(__self__, "return_type", return_type)
+        if signature is not None:
+            pulumi.set(__self__, "signature", signature)
+
+    @_builtins.property
+    @pulumi.getter
+    def body(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "body")
+
+    @body.setter
+    def body(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "body", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="returnType")
+    def return_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "return_type")
+
+    @return_type.setter
+    def return_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "return_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def signature(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "signature")
+
+    @signature.setter
+    def signature(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "signature", value)
+
+
+class JoinPolicyShowOutputArgsDict(TypedDict):
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    options: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner_role_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class JoinPolicyShowOutputArgs:
+    def __init__(__self__, *,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 options: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_role_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema_name: pulumi.Input[Optional[_builtins.str]] = None):
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if database_name is not None:
+            pulumi.set(__self__, "database_name", database_name)
+        if kind is not None:
+            pulumi.set(__self__, "kind", kind)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if options is not None:
+            pulumi.set(__self__, "options", options)
+        if owner is not None:
+            pulumi.set(__self__, "owner", owner)
+        if owner_role_type is not None:
+            pulumi.set(__self__, "owner_role_type", owner_role_type)
+        if schema_name is not None:
+            pulumi.set(__self__, "schema_name", schema_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter(name="databaseName")
+    def database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "database_name")
+
+    @database_name.setter
+    def database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def kind(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "kind")
+
+    @kind.setter
+    def kind(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kind", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def options(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "options")
+
+    @options.setter
+    def options(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "options", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner")
+
+    @owner.setter
+    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ownerRoleType")
+    def owner_role_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner_role_type")
+
+    @owner_role_type.setter
+    def owner_role_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner_role_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schemaName")
+    def schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "schema_name")
+
+    @schema_name.setter
+    def schema_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema_name", value)
+
+
 class LegacyServiceUserDefaultWorkloadIdentityArgsDict(TypedDict):
     aws: NotRequired[pulumi.Input[Optional['LegacyServiceUserDefaultWorkloadIdentityAwsArgsDict']]]
     """
@@ -39595,6 +42711,228 @@ class ListingShowOutputArgs:
         pulumi.set(self, "updated_on", value)
 
 
+class MaintenancePolicyDescribeOutputArgsDict(TypedDict):
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner_role_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    schedule: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class MaintenancePolicyDescribeOutputArgs:
+    def __init__(__self__, *,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_role_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 schedule: pulumi.Input[Optional[_builtins.str]] = None):
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if owner is not None:
+            pulumi.set(__self__, "owner", owner)
+        if owner_role_type is not None:
+            pulumi.set(__self__, "owner_role_type", owner_role_type)
+        if schedule is not None:
+            pulumi.set(__self__, "schedule", schedule)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner")
+
+    @owner.setter
+    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ownerRoleType")
+    def owner_role_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner_role_type")
+
+    @owner_role_type.setter
+    def owner_role_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner_role_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "schedule")
+
+    @schedule.setter
+    def schedule(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schedule", value)
+
+
+class MaintenancePolicyShowOutputArgsDict(TypedDict):
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    options: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner_role_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    set_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class MaintenancePolicyShowOutputArgs:
+    def __init__(__self__, *,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 options: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_role_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 set_on: pulumi.Input[Optional[_builtins.str]] = None):
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if database_name is not None:
+            pulumi.set(__self__, "database_name", database_name)
+        if kind is not None:
+            pulumi.set(__self__, "kind", kind)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if options is not None:
+            pulumi.set(__self__, "options", options)
+        if owner is not None:
+            pulumi.set(__self__, "owner", owner)
+        if owner_role_type is not None:
+            pulumi.set(__self__, "owner_role_type", owner_role_type)
+        if schema_name is not None:
+            pulumi.set(__self__, "schema_name", schema_name)
+        if set_on is not None:
+            pulumi.set(__self__, "set_on", set_on)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter(name="databaseName")
+    def database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "database_name")
+
+    @database_name.setter
+    def database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def kind(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "kind")
+
+    @kind.setter
+    def kind(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kind", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def options(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "options")
+
+    @options.setter
+    def options(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "options", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner")
+
+    @owner.setter
+    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ownerRoleType")
+    def owner_role_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner_role_type")
+
+    @owner_role_type.setter
+    def owner_role_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner_role_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schemaName")
+    def schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "schema_name")
+
+    @schema_name.setter
+    def schema_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="setOn")
+    def set_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "set_on")
+
+    @set_on.setter
+    def set_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "set_on", value)
+
+
 class MaskingPolicyArgumentArgsDict(TypedDict):
     name: pulumi.Input[_builtins.str]
     """
@@ -39602,7 +42940,7 @@ class MaskingPolicyArgumentArgsDict(TypedDict):
     """
     type: pulumi.Input[_builtins.str]
     """
-    The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+    The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
     """
 
 @pulumi.input_type
@@ -39612,7 +42950,7 @@ class MaskingPolicyArgumentArgs:
                  type: pulumi.Input[_builtins.str]):
         """
         :param pulumi.Input[_builtins.str] name: The argument name
-        :param pulumi.Input[_builtins.str] type: The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+        :param pulumi.Input[_builtins.str] type: The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -39633,7 +42971,7 @@ class MaskingPolicyArgumentArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+        The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
         """
         return pulumi.get(self, "type")
 
@@ -41113,6 +44451,1905 @@ class NotebookShowOutputArgs:
     @url_id.setter
     def url_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "url_id", value)
+
+
+class NotificationIntegrationEmailDescribeOutputArgsDict(TypedDict):
+    allowed_recipients: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default_recipients: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    default_subject: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class NotificationIntegrationEmailDescribeOutputArgs:
+    def __init__(__self__, *,
+                 allowed_recipients: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_recipients: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 default_subject: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None):
+        if allowed_recipients is not None:
+            pulumi.set(__self__, "allowed_recipients", allowed_recipients)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if default_recipients is not None:
+            pulumi.set(__self__, "default_recipients", default_recipients)
+        if default_subject is not None:
+            pulumi.set(__self__, "default_subject", default_subject)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedRecipients")
+    def allowed_recipients(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "allowed_recipients")
+
+    @allowed_recipients.setter
+    def allowed_recipients(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_recipients", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultRecipients")
+    def default_recipients(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "default_recipients")
+
+    @default_recipients.setter
+    def default_recipients(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "default_recipients", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultSubject")
+    def default_subject(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default_subject")
+
+    @default_subject.setter
+    def default_subject(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_subject", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+
+class NotificationIntegrationEmailShowOutputArgsDict(TypedDict):
+    category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class NotificationIntegrationEmailShowOutputArgs:
+    def __init__(__self__, *,
+                 category: pulumi.Input[Optional[_builtins.str]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        if category is not None:
+            pulumi.set(__self__, "category", category)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "category")
+
+    @category.setter
+    def category(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "category", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class NotificationIntegrationInboundAzureStorageQueueDescribeOutputArgsDict(TypedDict):
+    azure_consent_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    azure_multi_tenant_app_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    azure_storage_queue_primary_uri: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    notification_provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    use_privatelink_endpoint: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+
+@pulumi.input_type
+class NotificationIntegrationInboundAzureStorageQueueDescribeOutputArgs:
+    def __init__(__self__, *,
+                 azure_consent_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 azure_multi_tenant_app_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 azure_storage_queue_primary_uri: pulumi.Input[Optional[_builtins.str]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 notification_provider: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_privatelink_endpoint: pulumi.Input[Optional[_builtins.bool]] = None):
+        if azure_consent_url is not None:
+            pulumi.set(__self__, "azure_consent_url", azure_consent_url)
+        if azure_multi_tenant_app_name is not None:
+            pulumi.set(__self__, "azure_multi_tenant_app_name", azure_multi_tenant_app_name)
+        if azure_storage_queue_primary_uri is not None:
+            pulumi.set(__self__, "azure_storage_queue_primary_uri", azure_storage_queue_primary_uri)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if notification_provider is not None:
+            pulumi.set(__self__, "notification_provider", notification_provider)
+        if use_privatelink_endpoint is not None:
+            pulumi.set(__self__, "use_privatelink_endpoint", use_privatelink_endpoint)
+
+    @_builtins.property
+    @pulumi.getter(name="azureConsentUrl")
+    def azure_consent_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "azure_consent_url")
+
+    @azure_consent_url.setter
+    def azure_consent_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "azure_consent_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="azureMultiTenantAppName")
+    def azure_multi_tenant_app_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "azure_multi_tenant_app_name")
+
+    @azure_multi_tenant_app_name.setter
+    def azure_multi_tenant_app_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "azure_multi_tenant_app_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="azureStorageQueuePrimaryUri")
+    def azure_storage_queue_primary_uri(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "azure_storage_queue_primary_uri")
+
+    @azure_storage_queue_primary_uri.setter
+    def azure_storage_queue_primary_uri(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "azure_storage_queue_primary_uri", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notificationProvider")
+    def notification_provider(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "notification_provider")
+
+    @notification_provider.setter
+    def notification_provider(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "notification_provider", value)
+
+    @_builtins.property
+    @pulumi.getter(name="usePrivatelinkEndpoint")
+    def use_privatelink_endpoint(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "use_privatelink_endpoint")
+
+    @use_privatelink_endpoint.setter
+    def use_privatelink_endpoint(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "use_privatelink_endpoint", value)
+
+
+class NotificationIntegrationInboundAzureStorageQueueShowOutputArgsDict(TypedDict):
+    category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class NotificationIntegrationInboundAzureStorageQueueShowOutputArgs:
+    def __init__(__self__, *,
+                 category: pulumi.Input[Optional[_builtins.str]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        if category is not None:
+            pulumi.set(__self__, "category", category)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "category")
+
+    @category.setter
+    def category(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "category", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class NotificationIntegrationInboundGcpPubsubDescribeOutputArgsDict(TypedDict):
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    gcp_pubsub_service_account: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    gcp_pubsub_subscription_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    notification_provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class NotificationIntegrationInboundGcpPubsubDescribeOutputArgs:
+    def __init__(__self__, *,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 gcp_pubsub_service_account: pulumi.Input[Optional[_builtins.str]] = None,
+                 gcp_pubsub_subscription_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 notification_provider: pulumi.Input[Optional[_builtins.str]] = None):
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if gcp_pubsub_service_account is not None:
+            pulumi.set(__self__, "gcp_pubsub_service_account", gcp_pubsub_service_account)
+        if gcp_pubsub_subscription_name is not None:
+            pulumi.set(__self__, "gcp_pubsub_subscription_name", gcp_pubsub_subscription_name)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if notification_provider is not None:
+            pulumi.set(__self__, "notification_provider", notification_provider)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gcpPubsubServiceAccount")
+    def gcp_pubsub_service_account(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "gcp_pubsub_service_account")
+
+    @gcp_pubsub_service_account.setter
+    def gcp_pubsub_service_account(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "gcp_pubsub_service_account", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gcpPubsubSubscriptionName")
+    def gcp_pubsub_subscription_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "gcp_pubsub_subscription_name")
+
+    @gcp_pubsub_subscription_name.setter
+    def gcp_pubsub_subscription_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "gcp_pubsub_subscription_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notificationProvider")
+    def notification_provider(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "notification_provider")
+
+    @notification_provider.setter
+    def notification_provider(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "notification_provider", value)
+
+
+class NotificationIntegrationInboundGcpPubsubShowOutputArgsDict(TypedDict):
+    category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class NotificationIntegrationInboundGcpPubsubShowOutputArgs:
+    def __init__(__self__, *,
+                 category: pulumi.Input[Optional[_builtins.str]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        if category is not None:
+            pulumi.set(__self__, "category", category)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "category")
+
+    @category.setter
+    def category(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "category", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class NotificationIntegrationInboundMultiQueueDescribeOutputArgsDict(TypedDict):
+    active: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    queues: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['NotificationIntegrationInboundMultiQueueDescribeOutputQueueArgsDict']]]]]
+
+@pulumi.input_type
+class NotificationIntegrationInboundMultiQueueDescribeOutputArgs:
+    def __init__(__self__, *,
+                 active: pulumi.Input[Optional[_builtins.str]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 queues: pulumi.Input[Optional[Sequence[pulumi.Input['NotificationIntegrationInboundMultiQueueDescribeOutputQueueArgs']]]] = None):
+        if active is not None:
+            pulumi.set(__self__, "active", active)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if queues is not None:
+            pulumi.set(__self__, "queues", queues)
+
+    @_builtins.property
+    @pulumi.getter
+    def active(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "active")
+
+    @active.setter
+    def active(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "active", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def queues(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NotificationIntegrationInboundMultiQueueDescribeOutputQueueArgs']]]]:
+        return pulumi.get(self, "queues")
+
+    @queues.setter
+    def queues(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['NotificationIntegrationInboundMultiQueueDescribeOutputQueueArgs']]]]):
+        pulumi.set(self, "queues", value)
+
+
+class NotificationIntegrationInboundMultiQueueDescribeOutputQueueArgsDict(TypedDict):
+    aws_sns_topic_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    azure_consent_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    azure_multi_tenant_app_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    azure_storage_queue_primary_uri: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    azure_tenant_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    gcp_pubsub_service_account: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    gcp_pubsub_subscription_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    notification_provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    use_privatelink_endpoint: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+
+@pulumi.input_type
+class NotificationIntegrationInboundMultiQueueDescribeOutputQueueArgs:
+    def __init__(__self__, *,
+                 aws_sns_topic_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 azure_consent_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 azure_multi_tenant_app_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 azure_storage_queue_primary_uri: pulumi.Input[Optional[_builtins.str]] = None,
+                 azure_tenant_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 gcp_pubsub_service_account: pulumi.Input[Optional[_builtins.str]] = None,
+                 gcp_pubsub_subscription_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 notification_provider: pulumi.Input[Optional[_builtins.str]] = None,
+                 use_privatelink_endpoint: pulumi.Input[Optional[_builtins.bool]] = None):
+        if aws_sns_topic_arn is not None:
+            pulumi.set(__self__, "aws_sns_topic_arn", aws_sns_topic_arn)
+        if azure_consent_url is not None:
+            pulumi.set(__self__, "azure_consent_url", azure_consent_url)
+        if azure_multi_tenant_app_name is not None:
+            pulumi.set(__self__, "azure_multi_tenant_app_name", azure_multi_tenant_app_name)
+        if azure_storage_queue_primary_uri is not None:
+            pulumi.set(__self__, "azure_storage_queue_primary_uri", azure_storage_queue_primary_uri)
+        if azure_tenant_id is not None:
+            pulumi.set(__self__, "azure_tenant_id", azure_tenant_id)
+        if gcp_pubsub_service_account is not None:
+            pulumi.set(__self__, "gcp_pubsub_service_account", gcp_pubsub_service_account)
+        if gcp_pubsub_subscription_name is not None:
+            pulumi.set(__self__, "gcp_pubsub_subscription_name", gcp_pubsub_subscription_name)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if notification_provider is not None:
+            pulumi.set(__self__, "notification_provider", notification_provider)
+        if use_privatelink_endpoint is not None:
+            pulumi.set(__self__, "use_privatelink_endpoint", use_privatelink_endpoint)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSnsTopicArn")
+    def aws_sns_topic_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "aws_sns_topic_arn")
+
+    @aws_sns_topic_arn.setter
+    def aws_sns_topic_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_sns_topic_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="azureConsentUrl")
+    def azure_consent_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "azure_consent_url")
+
+    @azure_consent_url.setter
+    def azure_consent_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "azure_consent_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="azureMultiTenantAppName")
+    def azure_multi_tenant_app_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "azure_multi_tenant_app_name")
+
+    @azure_multi_tenant_app_name.setter
+    def azure_multi_tenant_app_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "azure_multi_tenant_app_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="azureStorageQueuePrimaryUri")
+    def azure_storage_queue_primary_uri(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "azure_storage_queue_primary_uri")
+
+    @azure_storage_queue_primary_uri.setter
+    def azure_storage_queue_primary_uri(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "azure_storage_queue_primary_uri", value)
+
+    @_builtins.property
+    @pulumi.getter(name="azureTenantId")
+    def azure_tenant_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "azure_tenant_id")
+
+    @azure_tenant_id.setter
+    def azure_tenant_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "azure_tenant_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gcpPubsubServiceAccount")
+    def gcp_pubsub_service_account(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "gcp_pubsub_service_account")
+
+    @gcp_pubsub_service_account.setter
+    def gcp_pubsub_service_account(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "gcp_pubsub_service_account", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gcpPubsubSubscriptionName")
+    def gcp_pubsub_subscription_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "gcp_pubsub_subscription_name")
+
+    @gcp_pubsub_subscription_name.setter
+    def gcp_pubsub_subscription_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "gcp_pubsub_subscription_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notificationProvider")
+    def notification_provider(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "notification_provider")
+
+    @notification_provider.setter
+    def notification_provider(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "notification_provider", value)
+
+    @_builtins.property
+    @pulumi.getter(name="usePrivatelinkEndpoint")
+    def use_privatelink_endpoint(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "use_privatelink_endpoint")
+
+    @use_privatelink_endpoint.setter
+    def use_privatelink_endpoint(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "use_privatelink_endpoint", value)
+
+
+class NotificationIntegrationInboundMultiQueueQueueArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    Specifies the name of the queue. `active` refers to it.
+    """
+    aws_sns_topic_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies the ARN of the Amazon SNS topic that receives the S3 event notifications.
+    """
+    azure_storage_queue_primary_uri: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies the URL of the Azure Queue Storage queue.
+    """
+    azure_tenant_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies the ID of the Microsoft Entra ID tenant.
+    """
+    gcp_pubsub_subscription_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies the ID of the Pub/Sub subscription.
+    """
+
+@pulumi.input_type
+class NotificationIntegrationInboundMultiQueueQueueArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 aws_sns_topic_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 azure_storage_queue_primary_uri: pulumi.Input[Optional[_builtins.str]] = None,
+                 azure_tenant_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 gcp_pubsub_subscription_name: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Specifies the name of the queue. `active` refers to it.
+        :param pulumi.Input[_builtins.str] aws_sns_topic_arn: Specifies the ARN of the Amazon SNS topic that receives the S3 event notifications.
+        :param pulumi.Input[_builtins.str] azure_storage_queue_primary_uri: Specifies the URL of the Azure Queue Storage queue.
+        :param pulumi.Input[_builtins.str] azure_tenant_id: Specifies the ID of the Microsoft Entra ID tenant.
+        :param pulumi.Input[_builtins.str] gcp_pubsub_subscription_name: Specifies the ID of the Pub/Sub subscription.
+        """
+        pulumi.set(__self__, "name", name)
+        if aws_sns_topic_arn is not None:
+            pulumi.set(__self__, "aws_sns_topic_arn", aws_sns_topic_arn)
+        if azure_storage_queue_primary_uri is not None:
+            pulumi.set(__self__, "azure_storage_queue_primary_uri", azure_storage_queue_primary_uri)
+        if azure_tenant_id is not None:
+            pulumi.set(__self__, "azure_tenant_id", azure_tenant_id)
+        if gcp_pubsub_subscription_name is not None:
+            pulumi.set(__self__, "gcp_pubsub_subscription_name", gcp_pubsub_subscription_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Specifies the name of the queue. `active` refers to it.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSnsTopicArn")
+    def aws_sns_topic_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies the ARN of the Amazon SNS topic that receives the S3 event notifications.
+        """
+        return pulumi.get(self, "aws_sns_topic_arn")
+
+    @aws_sns_topic_arn.setter
+    def aws_sns_topic_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_sns_topic_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="azureStorageQueuePrimaryUri")
+    def azure_storage_queue_primary_uri(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies the URL of the Azure Queue Storage queue.
+        """
+        return pulumi.get(self, "azure_storage_queue_primary_uri")
+
+    @azure_storage_queue_primary_uri.setter
+    def azure_storage_queue_primary_uri(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "azure_storage_queue_primary_uri", value)
+
+    @_builtins.property
+    @pulumi.getter(name="azureTenantId")
+    def azure_tenant_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies the ID of the Microsoft Entra ID tenant.
+        """
+        return pulumi.get(self, "azure_tenant_id")
+
+    @azure_tenant_id.setter
+    def azure_tenant_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "azure_tenant_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gcpPubsubSubscriptionName")
+    def gcp_pubsub_subscription_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies the ID of the Pub/Sub subscription.
+        """
+        return pulumi.get(self, "gcp_pubsub_subscription_name")
+
+    @gcp_pubsub_subscription_name.setter
+    def gcp_pubsub_subscription_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "gcp_pubsub_subscription_name", value)
+
+
+class NotificationIntegrationInboundMultiQueueShowOutputArgsDict(TypedDict):
+    category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class NotificationIntegrationInboundMultiQueueShowOutputArgs:
+    def __init__(__self__, *,
+                 category: pulumi.Input[Optional[_builtins.str]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        if category is not None:
+            pulumi.set(__self__, "category", category)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "category")
+
+    @category.setter
+    def category(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "category", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class NotificationIntegrationOutboundAwsSnsDescribeOutputArgsDict(TypedDict):
+    aws_sns_external_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    aws_sns_iam_user_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    aws_sns_role_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    aws_sns_topic_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    notification_provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class NotificationIntegrationOutboundAwsSnsDescribeOutputArgs:
+    def __init__(__self__, *,
+                 aws_sns_external_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_sns_iam_user_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_sns_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 aws_sns_topic_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 notification_provider: pulumi.Input[Optional[_builtins.str]] = None):
+        if aws_sns_external_id is not None:
+            pulumi.set(__self__, "aws_sns_external_id", aws_sns_external_id)
+        if aws_sns_iam_user_arn is not None:
+            pulumi.set(__self__, "aws_sns_iam_user_arn", aws_sns_iam_user_arn)
+        if aws_sns_role_arn is not None:
+            pulumi.set(__self__, "aws_sns_role_arn", aws_sns_role_arn)
+        if aws_sns_topic_arn is not None:
+            pulumi.set(__self__, "aws_sns_topic_arn", aws_sns_topic_arn)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if notification_provider is not None:
+            pulumi.set(__self__, "notification_provider", notification_provider)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSnsExternalId")
+    def aws_sns_external_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "aws_sns_external_id")
+
+    @aws_sns_external_id.setter
+    def aws_sns_external_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_sns_external_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSnsIamUserArn")
+    def aws_sns_iam_user_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "aws_sns_iam_user_arn")
+
+    @aws_sns_iam_user_arn.setter
+    def aws_sns_iam_user_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_sns_iam_user_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSnsRoleArn")
+    def aws_sns_role_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "aws_sns_role_arn")
+
+    @aws_sns_role_arn.setter
+    def aws_sns_role_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_sns_role_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="awsSnsTopicArn")
+    def aws_sns_topic_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "aws_sns_topic_arn")
+
+    @aws_sns_topic_arn.setter
+    def aws_sns_topic_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "aws_sns_topic_arn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notificationProvider")
+    def notification_provider(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "notification_provider")
+
+    @notification_provider.setter
+    def notification_provider(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "notification_provider", value)
+
+
+class NotificationIntegrationOutboundAwsSnsShowOutputArgsDict(TypedDict):
+    category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class NotificationIntegrationOutboundAwsSnsShowOutputArgs:
+    def __init__(__self__, *,
+                 category: pulumi.Input[Optional[_builtins.str]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        if category is not None:
+            pulumi.set(__self__, "category", category)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "category")
+
+    @category.setter
+    def category(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "category", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class NotificationIntegrationOutboundAzureEventGridDescribeOutputArgsDict(TypedDict):
+    azure_consent_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    azure_event_grid_topic_endpoint: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    azure_multi_tenant_app_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    notification_provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class NotificationIntegrationOutboundAzureEventGridDescribeOutputArgs:
+    def __init__(__self__, *,
+                 azure_consent_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 azure_event_grid_topic_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 azure_multi_tenant_app_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 notification_provider: pulumi.Input[Optional[_builtins.str]] = None):
+        if azure_consent_url is not None:
+            pulumi.set(__self__, "azure_consent_url", azure_consent_url)
+        if azure_event_grid_topic_endpoint is not None:
+            pulumi.set(__self__, "azure_event_grid_topic_endpoint", azure_event_grid_topic_endpoint)
+        if azure_multi_tenant_app_name is not None:
+            pulumi.set(__self__, "azure_multi_tenant_app_name", azure_multi_tenant_app_name)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if notification_provider is not None:
+            pulumi.set(__self__, "notification_provider", notification_provider)
+
+    @_builtins.property
+    @pulumi.getter(name="azureConsentUrl")
+    def azure_consent_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "azure_consent_url")
+
+    @azure_consent_url.setter
+    def azure_consent_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "azure_consent_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="azureEventGridTopicEndpoint")
+    def azure_event_grid_topic_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "azure_event_grid_topic_endpoint")
+
+    @azure_event_grid_topic_endpoint.setter
+    def azure_event_grid_topic_endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "azure_event_grid_topic_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="azureMultiTenantAppName")
+    def azure_multi_tenant_app_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "azure_multi_tenant_app_name")
+
+    @azure_multi_tenant_app_name.setter
+    def azure_multi_tenant_app_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "azure_multi_tenant_app_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notificationProvider")
+    def notification_provider(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "notification_provider")
+
+    @notification_provider.setter
+    def notification_provider(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "notification_provider", value)
+
+
+class NotificationIntegrationOutboundAzureEventGridShowOutputArgsDict(TypedDict):
+    category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class NotificationIntegrationOutboundAzureEventGridShowOutputArgs:
+    def __init__(__self__, *,
+                 category: pulumi.Input[Optional[_builtins.str]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        if category is not None:
+            pulumi.set(__self__, "category", category)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "category")
+
+    @category.setter
+    def category(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "category", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class NotificationIntegrationOutboundGcpPubsubDescribeOutputArgsDict(TypedDict):
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    gcp_pubsub_service_account: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    gcp_pubsub_topic_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    notification_provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class NotificationIntegrationOutboundGcpPubsubDescribeOutputArgs:
+    def __init__(__self__, *,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 gcp_pubsub_service_account: pulumi.Input[Optional[_builtins.str]] = None,
+                 gcp_pubsub_topic_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 notification_provider: pulumi.Input[Optional[_builtins.str]] = None):
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if gcp_pubsub_service_account is not None:
+            pulumi.set(__self__, "gcp_pubsub_service_account", gcp_pubsub_service_account)
+        if gcp_pubsub_topic_name is not None:
+            pulumi.set(__self__, "gcp_pubsub_topic_name", gcp_pubsub_topic_name)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if notification_provider is not None:
+            pulumi.set(__self__, "notification_provider", notification_provider)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gcpPubsubServiceAccount")
+    def gcp_pubsub_service_account(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "gcp_pubsub_service_account")
+
+    @gcp_pubsub_service_account.setter
+    def gcp_pubsub_service_account(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "gcp_pubsub_service_account", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gcpPubsubTopicName")
+    def gcp_pubsub_topic_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "gcp_pubsub_topic_name")
+
+    @gcp_pubsub_topic_name.setter
+    def gcp_pubsub_topic_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "gcp_pubsub_topic_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="notificationProvider")
+    def notification_provider(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "notification_provider")
+
+    @notification_provider.setter
+    def notification_provider(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "notification_provider", value)
+
+
+class NotificationIntegrationOutboundGcpPubsubShowOutputArgsDict(TypedDict):
+    category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class NotificationIntegrationOutboundGcpPubsubShowOutputArgs:
+    def __init__(__self__, *,
+                 category: pulumi.Input[Optional[_builtins.str]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        if category is not None:
+            pulumi.set(__self__, "category", category)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "category")
+
+    @category.setter
+    def category(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "category", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class NotificationIntegrationWebhookDescribeOutputArgsDict(TypedDict):
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    webhook_body_template: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    webhook_secret: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class NotificationIntegrationWebhookDescribeOutputArgs:
+    def __init__(__self__, *,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 webhook_body_template: pulumi.Input[Optional[_builtins.str]] = None,
+                 webhook_secret: pulumi.Input[Optional[_builtins.str]] = None):
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if webhook_body_template is not None:
+            pulumi.set(__self__, "webhook_body_template", webhook_body_template)
+        if webhook_secret is not None:
+            pulumi.set(__self__, "webhook_secret", webhook_secret)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="webhookBodyTemplate")
+    def webhook_body_template(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "webhook_body_template")
+
+    @webhook_body_template.setter
+    def webhook_body_template(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "webhook_body_template", value)
+
+    @_builtins.property
+    @pulumi.getter(name="webhookSecret")
+    def webhook_secret(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "webhook_secret")
+
+    @webhook_secret.setter
+    def webhook_secret(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "webhook_secret", value)
+
+
+class NotificationIntegrationWebhookShowOutputArgsDict(TypedDict):
+    category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    direction: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class NotificationIntegrationWebhookShowOutputArgs:
+    def __init__(__self__, *,
+                 category: pulumi.Input[Optional[_builtins.str]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 direction: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        if category is not None:
+            pulumi.set(__self__, "category", category)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "category")
+
+    @category.setter
+    def category(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "category", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "direction")
+
+    @direction.setter
+    def direction(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "direction", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class NotificationIntegrationWebhookWebhookHeaderArgsDict(TypedDict):
+    header: pulumi.Input[_builtins.str]
+    """
+    Specifies the name of the header.
+    """
+    value: pulumi.Input[_builtins.str]
+    """
+    Specifies the value of the header.
+    """
+
+@pulumi.input_type
+class NotificationIntegrationWebhookWebhookHeaderArgs:
+    def __init__(__self__, *,
+                 header: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] header: Specifies the name of the header.
+        :param pulumi.Input[_builtins.str] value: Specifies the value of the header.
+        """
+        pulumi.set(__self__, "header", header)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def header(self) -> pulumi.Input[_builtins.str]:
+        """
+        Specifies the name of the header.
+        """
+        return pulumi.get(self, "header")
+
+    @header.setter
+    def header(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "header", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        Specifies the value of the header.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
 
 
 class OauthIntegrationForCustomClientsDescribeOutputArgsDict(TypedDict):
@@ -47952,6 +53189,189 @@ class PrimaryConnectionShowOutputArgs:
         pulumi.set(self, "snowflake_region", value)
 
 
+class PrivacyPolicyDescribeOutputArgsDict(TypedDict):
+    body: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    return_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    signature: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class PrivacyPolicyDescribeOutputArgs:
+    def __init__(__self__, *,
+                 body: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 return_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 signature: pulumi.Input[Optional[_builtins.str]] = None):
+        if body is not None:
+            pulumi.set(__self__, "body", body)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if return_type is not None:
+            pulumi.set(__self__, "return_type", return_type)
+        if signature is not None:
+            pulumi.set(__self__, "signature", signature)
+
+    @_builtins.property
+    @pulumi.getter
+    def body(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "body")
+
+    @body.setter
+    def body(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "body", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="returnType")
+    def return_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "return_type")
+
+    @return_type.setter
+    def return_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "return_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def signature(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "signature")
+
+    @signature.setter
+    def signature(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "signature", value)
+
+
+class PrivacyPolicyShowOutputArgsDict(TypedDict):
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    options: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner_role_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class PrivacyPolicyShowOutputArgs:
+    def __init__(__self__, *,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 options: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_role_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema_name: pulumi.Input[Optional[_builtins.str]] = None):
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if database_name is not None:
+            pulumi.set(__self__, "database_name", database_name)
+        if kind is not None:
+            pulumi.set(__self__, "kind", kind)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if options is not None:
+            pulumi.set(__self__, "options", options)
+        if owner is not None:
+            pulumi.set(__self__, "owner", owner)
+        if owner_role_type is not None:
+            pulumi.set(__self__, "owner_role_type", owner_role_type)
+        if schema_name is not None:
+            pulumi.set(__self__, "schema_name", schema_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter(name="databaseName")
+    def database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "database_name")
+
+    @database_name.setter
+    def database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def kind(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "kind")
+
+    @kind.setter
+    def kind(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kind", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def options(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "options")
+
+    @options.setter
+    def options(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "options", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner")
+
+    @owner.setter
+    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ownerRoleType")
+    def owner_role_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner_role_type")
+
+    @owner_role_type.setter
+    def owner_role_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner_role_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schemaName")
+    def schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "schema_name")
+
+    @schema_name.setter
+    def schema_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema_name", value)
+
+
 class ProcedureJavaArgumentArgsDict(TypedDict):
     arg_data_type: pulumi.Input[_builtins.str]
     """
@@ -52211,14 +57631,15 @@ class ReplicationGroupSecondaryShowOutputArgsDict(TypedDict):
     allowed_accounts: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    error_integration: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     is_listing_auto_fulfillment_group: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     is_primary: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_primary_read_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     next_scheduled_refresh: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     organization_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     primary: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    read_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     region_group: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     replication_schedule: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     secondary_state: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -52233,14 +57654,15 @@ class ReplicationGroupSecondaryShowOutputArgs:
                  allowed_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
                  created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_integration: pulumi.Input[Optional[_builtins.str]] = None,
                  is_listing_auto_fulfillment_group: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_primary: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_primary_read_only: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  next_scheduled_refresh: pulumi.Input[Optional[_builtins.str]] = None,
                  organization_name: pulumi.Input[Optional[_builtins.str]] = None,
                  owner: pulumi.Input[Optional[_builtins.str]] = None,
                  primary: pulumi.Input[Optional[_builtins.str]] = None,
-                 read_only: pulumi.Input[Optional[_builtins.bool]] = None,
                  region_group: pulumi.Input[Optional[_builtins.str]] = None,
                  replication_schedule: pulumi.Input[Optional[_builtins.str]] = None,
                  secondary_state: pulumi.Input[Optional[_builtins.str]] = None,
@@ -52256,10 +57678,14 @@ class ReplicationGroupSecondaryShowOutputArgs:
             pulumi.set(__self__, "comment", comment)
         if created_on is not None:
             pulumi.set(__self__, "created_on", created_on)
+        if error_integration is not None:
+            pulumi.set(__self__, "error_integration", error_integration)
         if is_listing_auto_fulfillment_group is not None:
             pulumi.set(__self__, "is_listing_auto_fulfillment_group", is_listing_auto_fulfillment_group)
         if is_primary is not None:
             pulumi.set(__self__, "is_primary", is_primary)
+        if is_primary_read_only is not None:
+            pulumi.set(__self__, "is_primary_read_only", is_primary_read_only)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if next_scheduled_refresh is not None:
@@ -52270,8 +57696,6 @@ class ReplicationGroupSecondaryShowOutputArgs:
             pulumi.set(__self__, "owner", owner)
         if primary is not None:
             pulumi.set(__self__, "primary", primary)
-        if read_only is not None:
-            pulumi.set(__self__, "read_only", read_only)
         if region_group is not None:
             pulumi.set(__self__, "region_group", region_group)
         if replication_schedule is not None:
@@ -52329,6 +57753,15 @@ class ReplicationGroupSecondaryShowOutputArgs:
         pulumi.set(self, "created_on", value)
 
     @_builtins.property
+    @pulumi.getter(name="errorIntegration")
+    def error_integration(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "error_integration")
+
+    @error_integration.setter
+    def error_integration(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "error_integration", value)
+
+    @_builtins.property
     @pulumi.getter(name="isListingAutoFulfillmentGroup")
     def is_listing_auto_fulfillment_group(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "is_listing_auto_fulfillment_group")
@@ -52345,6 +57778,15 @@ class ReplicationGroupSecondaryShowOutputArgs:
     @is_primary.setter
     def is_primary(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_primary", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isPrimaryReadOnly")
+    def is_primary_read_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_primary_read_only")
+
+    @is_primary_read_only.setter
+    def is_primary_read_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_primary_read_only", value)
 
     @_builtins.property
     @pulumi.getter
@@ -52390,15 +57832,6 @@ class ReplicationGroupSecondaryShowOutputArgs:
     @primary.setter
     def primary(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "primary", value)
-
-    @_builtins.property
-    @pulumi.getter(name="readOnly")
-    def read_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "read_only")
-
-    @read_only.setter
-    def read_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "read_only", value)
 
     @_builtins.property
     @pulumi.getter(name="regionGroup")
@@ -52452,14 +57885,15 @@ class ReplicationGroupShowOutputArgsDict(TypedDict):
     allowed_accounts: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    error_integration: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     is_listing_auto_fulfillment_group: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     is_primary: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_primary_read_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     next_scheduled_refresh: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     organization_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     primary: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    read_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     region_group: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     replication_schedule: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     secondary_state: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -52474,14 +57908,15 @@ class ReplicationGroupShowOutputArgs:
                  allowed_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
                  created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_integration: pulumi.Input[Optional[_builtins.str]] = None,
                  is_listing_auto_fulfillment_group: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_primary: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_primary_read_only: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  next_scheduled_refresh: pulumi.Input[Optional[_builtins.str]] = None,
                  organization_name: pulumi.Input[Optional[_builtins.str]] = None,
                  owner: pulumi.Input[Optional[_builtins.str]] = None,
                  primary: pulumi.Input[Optional[_builtins.str]] = None,
-                 read_only: pulumi.Input[Optional[_builtins.bool]] = None,
                  region_group: pulumi.Input[Optional[_builtins.str]] = None,
                  replication_schedule: pulumi.Input[Optional[_builtins.str]] = None,
                  secondary_state: pulumi.Input[Optional[_builtins.str]] = None,
@@ -52497,10 +57932,14 @@ class ReplicationGroupShowOutputArgs:
             pulumi.set(__self__, "comment", comment)
         if created_on is not None:
             pulumi.set(__self__, "created_on", created_on)
+        if error_integration is not None:
+            pulumi.set(__self__, "error_integration", error_integration)
         if is_listing_auto_fulfillment_group is not None:
             pulumi.set(__self__, "is_listing_auto_fulfillment_group", is_listing_auto_fulfillment_group)
         if is_primary is not None:
             pulumi.set(__self__, "is_primary", is_primary)
+        if is_primary_read_only is not None:
+            pulumi.set(__self__, "is_primary_read_only", is_primary_read_only)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if next_scheduled_refresh is not None:
@@ -52511,8 +57950,6 @@ class ReplicationGroupShowOutputArgs:
             pulumi.set(__self__, "owner", owner)
         if primary is not None:
             pulumi.set(__self__, "primary", primary)
-        if read_only is not None:
-            pulumi.set(__self__, "read_only", read_only)
         if region_group is not None:
             pulumi.set(__self__, "region_group", region_group)
         if replication_schedule is not None:
@@ -52570,6 +58007,15 @@ class ReplicationGroupShowOutputArgs:
         pulumi.set(self, "created_on", value)
 
     @_builtins.property
+    @pulumi.getter(name="errorIntegration")
+    def error_integration(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "error_integration")
+
+    @error_integration.setter
+    def error_integration(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "error_integration", value)
+
+    @_builtins.property
     @pulumi.getter(name="isListingAutoFulfillmentGroup")
     def is_listing_auto_fulfillment_group(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "is_listing_auto_fulfillment_group")
@@ -52586,6 +58032,15 @@ class ReplicationGroupShowOutputArgs:
     @is_primary.setter
     def is_primary(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_primary", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isPrimaryReadOnly")
+    def is_primary_read_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_primary_read_only")
+
+    @is_primary_read_only.setter
+    def is_primary_read_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_primary_read_only", value)
 
     @_builtins.property
     @pulumi.getter
@@ -52631,15 +58086,6 @@ class ReplicationGroupShowOutputArgs:
     @primary.setter
     def primary(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "primary", value)
-
-    @_builtins.property
-    @pulumi.getter(name="readOnly")
-    def read_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "read_only")
-
-    @read_only.setter
-    def read_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "read_only", value)
 
     @_builtins.property
     @pulumi.getter(name="regionGroup")
@@ -52870,7 +58316,7 @@ class RowAccessPolicyArgumentArgsDict(TypedDict):
     """
     type: pulumi.Input[_builtins.str]
     """
-    The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+    The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
     """
 
 @pulumi.input_type
@@ -52880,7 +58326,7 @@ class RowAccessPolicyArgumentArgs:
                  type: pulumi.Input[_builtins.str]):
         """
         :param pulumi.Input[_builtins.str] name: The argument name
-        :param pulumi.Input[_builtins.str] type: The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+        :param pulumi.Input[_builtins.str] type: The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
@@ -52901,7 +58347,7 @@ class RowAccessPolicyArgumentArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+        The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
         """
         return pulumi.get(self, "type")
 
@@ -86186,14 +91632,66 @@ class StreamlitShowOutputArgs:
         pulumi.set(self, "url_id", value)
 
 
+class TableAggregationPolicyArgsDict(TypedDict):
+    policy_name: pulumi.Input[_builtins.str]
+    """
+    Aggregation policy name.
+    """
+    entity_keys: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Defines which columns uniquely identify an entity within the table.
+    """
+
+@pulumi.input_type
+class TableAggregationPolicyArgs:
+    def __init__(__self__, *,
+                 policy_name: pulumi.Input[_builtins.str],
+                 entity_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] policy_name: Aggregation policy name.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] entity_keys: Defines which columns uniquely identify an entity within the table.
+        """
+        pulumi.set(__self__, "policy_name", policy_name)
+        if entity_keys is not None:
+            pulumi.set(__self__, "entity_keys", entity_keys)
+
+    @_builtins.property
+    @pulumi.getter(name="policyName")
+    def policy_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Aggregation policy name.
+        """
+        return pulumi.get(self, "policy_name")
+
+    @policy_name.setter
+    def policy_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "policy_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="entityKeys")
+    def entity_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Defines which columns uniquely identify an entity within the table.
+        """
+        return pulumi.get(self, "entity_keys")
+
+    @entity_keys.setter
+    def entity_keys(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "entity_keys", value)
+
+
 class TableColumnArgsDict(TypedDict):
     name: pulumi.Input[_builtins.str]
     """
-    Column name
+    Column name. The provider always double-quotes it, so the name is case-sensitive: `id` and `ID` are different columns. Use uppercase to get the same column as an unquoted identifier in SQL.
     """
     type: pulumi.Input[_builtins.str]
     """
     Column type, e.g. VARIANT. For a full list of column types, see [Summary of Data Types](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+    """
+    as_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Makes the column a [virtual column](https://docs.snowflake.com/en/sql-reference/virtual-columns) computed from this SQL expression, sent as `AS (<expression>)`. The expression can use literals, operators, deterministic system-defined functions, and virtual columns defined earlier in the table. The column `type` must be compatible with the type of the expression. A virtual column cannot have `default` or `identity`. Differences in letter case, whitespace, double quotes, and outer parentheses do not plan a change, because Snowflake reports the expression in a normalized form. Changing the expression drops the column and adds it again at the end of the table.
     """
     collate: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -86211,17 +91709,17 @@ class TableColumnArgsDict(TypedDict):
     """
     Defines the identity start/step values for a column. **Note** Identity/default are mutually exclusive.
     """
-    masking_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    masking_policy: NotRequired[pulumi.Input[Optional['TableColumnMaskingPolicyArgsDict']]]
     """
-    (Default: ``) Masking policy to apply on column. It has to be a fully qualified name.
+    Specifies the masking policy to set on a column. For more information about this resource, see docs.
     """
-    nullable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    not_null: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    (Default: `true`) Whether this column can contain null values. **Note**: Depending on your Snowflake version, the default value will not suffice if this column is used in a primary key constraint.
+    Whether to restrict the column to NOT NULL values. When it is not set or `false`, the column allows null values, and an external change of the NOT NULL constraint is planned as a change. **Note**: A column used in a primary key constraint is NOT NULL in Snowflake, so set it to `true` for such a column.
     """
-    schema_evolution_record: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    projection_policy: NotRequired[pulumi.Input[Optional['TableColumnProjectionPolicyArgsDict']]]
     """
-    Record of schema evolution.
+    Specifies the projection policy to set on a column.
     """
 
 @pulumi.input_type
@@ -86229,26 +91727,30 @@ class TableColumnArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
+                 as_: pulumi.Input[Optional[_builtins.str]] = None,
                  collate: pulumi.Input[Optional[_builtins.str]] = None,
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
                  default: pulumi.Input[Optional['TableColumnDefaultArgs']] = None,
                  identity: pulumi.Input[Optional['TableColumnIdentityArgs']] = None,
-                 masking_policy: pulumi.Input[Optional[_builtins.str]] = None,
-                 nullable: pulumi.Input[Optional[_builtins.bool]] = None,
-                 schema_evolution_record: pulumi.Input[Optional[_builtins.str]] = None):
+                 masking_policy: pulumi.Input[Optional['TableColumnMaskingPolicyArgs']] = None,
+                 not_null: pulumi.Input[Optional[_builtins.bool]] = None,
+                 projection_policy: pulumi.Input[Optional['TableColumnProjectionPolicyArgs']] = None):
         """
-        :param pulumi.Input[_builtins.str] name: Column name
+        :param pulumi.Input[_builtins.str] name: Column name. The provider always double-quotes it, so the name is case-sensitive: `id` and `ID` are different columns. Use uppercase to get the same column as an unquoted identifier in SQL.
         :param pulumi.Input[_builtins.str] type: Column type, e.g. VARIANT. For a full list of column types, see [Summary of Data Types](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+        :param pulumi.Input[_builtins.str] as_: Makes the column a [virtual column](https://docs.snowflake.com/en/sql-reference/virtual-columns) computed from this SQL expression, sent as `AS (<expression>)`. The expression can use literals, operators, deterministic system-defined functions, and virtual columns defined earlier in the table. The column `type` must be compatible with the type of the expression. A virtual column cannot have `default` or `identity`. Differences in letter case, whitespace, double quotes, and outer parentheses do not plan a change, because Snowflake reports the expression in a normalized form. Changing the expression drops the column and adds it again at the end of the table.
         :param pulumi.Input[_builtins.str] collate: (Default: ``) Column collation, e.g. utf8
         :param pulumi.Input[_builtins.str] comment: (Default: ``) Column comment
         :param pulumi.Input['TableColumnDefaultArgs'] default: Defines the column default value; note due to limitations of Snowflake's ALTER TABLE ADD/MODIFY COLUMN updates to default will not be applied
         :param pulumi.Input['TableColumnIdentityArgs'] identity: Defines the identity start/step values for a column. **Note** Identity/default are mutually exclusive.
-        :param pulumi.Input[_builtins.str] masking_policy: (Default: ``) Masking policy to apply on column. It has to be a fully qualified name.
-        :param pulumi.Input[_builtins.bool] nullable: (Default: `true`) Whether this column can contain null values. **Note**: Depending on your Snowflake version, the default value will not suffice if this column is used in a primary key constraint.
-        :param pulumi.Input[_builtins.str] schema_evolution_record: Record of schema evolution.
+        :param pulumi.Input['TableColumnMaskingPolicyArgs'] masking_policy: Specifies the masking policy to set on a column. For more information about this resource, see docs.
+        :param pulumi.Input[_builtins.bool] not_null: Whether to restrict the column to NOT NULL values. When it is not set or `false`, the column allows null values, and an external change of the NOT NULL constraint is planned as a change. **Note**: A column used in a primary key constraint is NOT NULL in Snowflake, so set it to `true` for such a column.
+        :param pulumi.Input['TableColumnProjectionPolicyArgs'] projection_policy: Specifies the projection policy to set on a column.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
+        if as_ is not None:
+            pulumi.set(__self__, "as_", as_)
         if collate is not None:
             pulumi.set(__self__, "collate", collate)
         if comment is not None:
@@ -86259,16 +91761,16 @@ class TableColumnArgs:
             pulumi.set(__self__, "identity", identity)
         if masking_policy is not None:
             pulumi.set(__self__, "masking_policy", masking_policy)
-        if nullable is not None:
-            pulumi.set(__self__, "nullable", nullable)
-        if schema_evolution_record is not None:
-            pulumi.set(__self__, "schema_evolution_record", schema_evolution_record)
+        if not_null is not None:
+            pulumi.set(__self__, "not_null", not_null)
+        if projection_policy is not None:
+            pulumi.set(__self__, "projection_policy", projection_policy)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        Column name
+        Column name. The provider always double-quotes it, so the name is case-sensitive: `id` and `ID` are different columns. Use uppercase to get the same column as an unquoted identifier in SQL.
         """
         return pulumi.get(self, "name")
 
@@ -86287,6 +91789,18 @@ class TableColumnArgs:
     @type.setter
     def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="as")
+    def as_(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Makes the column a [virtual column](https://docs.snowflake.com/en/sql-reference/virtual-columns) computed from this SQL expression, sent as `AS (<expression>)`. The expression can use literals, operators, deterministic system-defined functions, and virtual columns defined earlier in the table. The column `type` must be compatible with the type of the expression. A virtual column cannot have `default` or `identity`. Differences in letter case, whitespace, double quotes, and outer parentheses do not plan a change, because Snowflake reports the expression in a normalized form. Changing the expression drops the column and adds it again at the end of the table.
+        """
+        return pulumi.get(self, "as_")
+
+    @as_.setter
+    def as_(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "as_", value)
 
     @_builtins.property
     @pulumi.getter
@@ -86338,111 +91852,74 @@ class TableColumnArgs:
 
     @_builtins.property
     @pulumi.getter(name="maskingPolicy")
-    def masking_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def masking_policy(self) -> pulumi.Input[Optional['TableColumnMaskingPolicyArgs']]:
         """
-        (Default: ``) Masking policy to apply on column. It has to be a fully qualified name.
+        Specifies the masking policy to set on a column. For more information about this resource, see docs.
         """
         return pulumi.get(self, "masking_policy")
 
     @masking_policy.setter
-    def masking_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def masking_policy(self, value: pulumi.Input[Optional['TableColumnMaskingPolicyArgs']]):
         pulumi.set(self, "masking_policy", value)
 
     @_builtins.property
-    @pulumi.getter
-    def nullable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+    @pulumi.getter(name="notNull")
+    def not_null(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Default: `true`) Whether this column can contain null values. **Note**: Depending on your Snowflake version, the default value will not suffice if this column is used in a primary key constraint.
+        Whether to restrict the column to NOT NULL values. When it is not set or `false`, the column allows null values, and an external change of the NOT NULL constraint is planned as a change. **Note**: A column used in a primary key constraint is NOT NULL in Snowflake, so set it to `true` for such a column.
         """
-        return pulumi.get(self, "nullable")
+        return pulumi.get(self, "not_null")
 
-    @nullable.setter
-    def nullable(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "nullable", value)
+    @not_null.setter
+    def not_null(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "not_null", value)
 
     @_builtins.property
-    @pulumi.getter(name="schemaEvolutionRecord")
-    def schema_evolution_record(self) -> pulumi.Input[Optional[_builtins.str]]:
+    @pulumi.getter(name="projectionPolicy")
+    def projection_policy(self) -> pulumi.Input[Optional['TableColumnProjectionPolicyArgs']]:
         """
-        Record of schema evolution.
+        Specifies the projection policy to set on a column.
         """
-        return pulumi.get(self, "schema_evolution_record")
+        return pulumi.get(self, "projection_policy")
 
-    @schema_evolution_record.setter
-    def schema_evolution_record(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "schema_evolution_record", value)
+    @projection_policy.setter
+    def projection_policy(self, value: pulumi.Input[Optional['TableColumnProjectionPolicyArgs']]):
+        pulumi.set(self, "projection_policy", value)
 
 
 class TableColumnDefaultArgsDict(TypedDict):
-    constant: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    expression: pulumi.Input[_builtins.str]
     """
-    The default constant value for the column
-    """
-    expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The default expression value for the column
-    """
-    sequence: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    The default sequence to use for the column
+    The default value as a SQL expression, sent unchanged as `DEFAULT <expression>`. Quote string literals, for example `'pending'`. An empty string (`""`) is an empty string default: it is sent as `''`, and Snowflake returns it as `''`, so `""` and `"''"` show no difference. Use `<sequence>.NEXTVAL` for a sequence, for example `"${snowflake_sequence.example.fully_qualified_name}.NEXTVAL"`.
     """
 
 @pulumi.input_type
 class TableColumnDefaultArgs:
     def __init__(__self__, *,
-                 constant: pulumi.Input[Optional[_builtins.str]] = None,
-                 expression: pulumi.Input[Optional[_builtins.str]] = None,
-                 sequence: pulumi.Input[Optional[_builtins.str]] = None):
+                 expression: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] constant: The default constant value for the column
-        :param pulumi.Input[_builtins.str] expression: The default expression value for the column
-        :param pulumi.Input[_builtins.str] sequence: The default sequence to use for the column
+        :param pulumi.Input[_builtins.str] expression: The default value as a SQL expression, sent unchanged as `DEFAULT <expression>`. Quote string literals, for example `'pending'`. An empty string (`""`) is an empty string default: it is sent as `''`, and Snowflake returns it as `''`, so `""` and `"''"` show no difference. Use `<sequence>.NEXTVAL` for a sequence, for example `"${snowflake_sequence.example.fully_qualified_name}.NEXTVAL"`.
         """
-        if constant is not None:
-            pulumi.set(__self__, "constant", constant)
-        if expression is not None:
-            pulumi.set(__self__, "expression", expression)
-        if sequence is not None:
-            pulumi.set(__self__, "sequence", sequence)
+        pulumi.set(__self__, "expression", expression)
 
     @_builtins.property
     @pulumi.getter
-    def constant(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def expression(self) -> pulumi.Input[_builtins.str]:
         """
-        The default constant value for the column
-        """
-        return pulumi.get(self, "constant")
-
-    @constant.setter
-    def constant(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "constant", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def expression(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The default expression value for the column
+        The default value as a SQL expression, sent unchanged as `DEFAULT <expression>`. Quote string literals, for example `'pending'`. An empty string (`""`) is an empty string default: it is sent as `''`, and Snowflake returns it as `''`, so `""` and `"''"` show no difference. Use `<sequence>.NEXTVAL` for a sequence, for example `"${snowflake_sequence.example.fully_qualified_name}.NEXTVAL"`.
         """
         return pulumi.get(self, "expression")
 
     @expression.setter
-    def expression(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def expression(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "expression", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def sequence(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The default sequence to use for the column
-        """
-        return pulumi.get(self, "sequence")
-
-    @sequence.setter
-    def sequence(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "sequence", value)
 
 
 class TableColumnIdentityArgsDict(TypedDict):
+    order: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the identity values are generated in increasing order (`ORDER`) or with no order guarantee (`NOORDER`). When not set, Snowflake applies the [NOORDER*SEQUENCE*AS_DEFAULT](https://docs.snowflake.com/en/sql-reference/parameters#noorder-sequence-as-default) parameter. Changing it on an existing column is not applied, the same as `start_num` and `step_num`. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+    """
     start_num: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     (Default: `1`) The number to start incrementing at.
@@ -86455,16 +91932,32 @@ class TableColumnIdentityArgsDict(TypedDict):
 @pulumi.input_type
 class TableColumnIdentityArgs:
     def __init__(__self__, *,
+                 order: pulumi.Input[Optional[_builtins.str]] = None,
                  start_num: pulumi.Input[Optional[_builtins.int]] = None,
                  step_num: pulumi.Input[Optional[_builtins.int]] = None):
         """
+        :param pulumi.Input[_builtins.str] order: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the identity values are generated in increasing order (`ORDER`) or with no order guarantee (`NOORDER`). When not set, Snowflake applies the [NOORDER*SEQUENCE*AS_DEFAULT](https://docs.snowflake.com/en/sql-reference/parameters#noorder-sequence-as-default) parameter. Changing it on an existing column is not applied, the same as `start_num` and `step_num`. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
         :param pulumi.Input[_builtins.int] start_num: (Default: `1`) The number to start incrementing at.
         :param pulumi.Input[_builtins.int] step_num: (Default: `1`) Step size to increment by.
         """
+        if order is not None:
+            pulumi.set(__self__, "order", order)
         if start_num is not None:
             pulumi.set(__self__, "start_num", start_num)
         if step_num is not None:
             pulumi.set(__self__, "step_num", step_num)
+
+    @_builtins.property
+    @pulumi.getter
+    def order(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the identity values are generated in increasing order (`ORDER`) or with no order guarantee (`NOORDER`). When not set, Snowflake applies the [NOORDER*SEQUENCE*AS_DEFAULT](https://docs.snowflake.com/en/sql-reference/parameters#noorder-sequence-as-default) parameter. Changing it on an existing column is not applied, the same as `start_num` and `step_num`. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "order")
+
+    @order.setter
+    def order(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "order", value)
 
     @_builtins.property
     @pulumi.getter(name="startNum")
@@ -86489,6 +91982,82 @@ class TableColumnIdentityArgs:
     @step_num.setter
     def step_num(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "step_num", value)
+
+
+class TableColumnMaskingPolicyArgsDict(TypedDict):
+    policy_name: pulumi.Input[_builtins.str]
+    """
+    Masking policy name. For more information about this resource, see docs.
+    """
+    usings: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Specifies the arguments to pass into the conditional masking policy SQL expression, in order. The first column in the list specifies the column for the policy conditions to mask or tokenize the data and must match the column to which the masking policy is set. The additional columns specify the columns to evaluate to determine whether to mask or tokenize the data in each row of the query result when a query is made on the first column. If the USING clause is omitted, Snowflake treats the conditional masking policy as a normal masking policy.
+    """
+
+@pulumi.input_type
+class TableColumnMaskingPolicyArgs:
+    def __init__(__self__, *,
+                 policy_name: pulumi.Input[_builtins.str],
+                 usings: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] policy_name: Masking policy name. For more information about this resource, see docs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] usings: Specifies the arguments to pass into the conditional masking policy SQL expression, in order. The first column in the list specifies the column for the policy conditions to mask or tokenize the data and must match the column to which the masking policy is set. The additional columns specify the columns to evaluate to determine whether to mask or tokenize the data in each row of the query result when a query is made on the first column. If the USING clause is omitted, Snowflake treats the conditional masking policy as a normal masking policy.
+        """
+        pulumi.set(__self__, "policy_name", policy_name)
+        if usings is not None:
+            pulumi.set(__self__, "usings", usings)
+
+    @_builtins.property
+    @pulumi.getter(name="policyName")
+    def policy_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Masking policy name. For more information about this resource, see docs.
+        """
+        return pulumi.get(self, "policy_name")
+
+    @policy_name.setter
+    def policy_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "policy_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def usings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Specifies the arguments to pass into the conditional masking policy SQL expression, in order. The first column in the list specifies the column for the policy conditions to mask or tokenize the data and must match the column to which the masking policy is set. The additional columns specify the columns to evaluate to determine whether to mask or tokenize the data in each row of the query result when a query is made on the first column. If the USING clause is omitted, Snowflake treats the conditional masking policy as a normal masking policy.
+        """
+        return pulumi.get(self, "usings")
+
+    @usings.setter
+    def usings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "usings", value)
+
+
+class TableColumnProjectionPolicyArgsDict(TypedDict):
+    policy_name: pulumi.Input[_builtins.str]
+    """
+    Projection policy name.
+    """
+
+@pulumi.input_type
+class TableColumnProjectionPolicyArgs:
+    def __init__(__self__, *,
+                 policy_name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] policy_name: Projection policy name.
+        """
+        pulumi.set(__self__, "policy_name", policy_name)
+
+    @_builtins.property
+    @pulumi.getter(name="policyName")
+    def policy_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Projection policy name.
+        """
+        return pulumi.get(self, "policy_name")
+
+    @policy_name.setter
+    def policy_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "policy_name", value)
 
 
 class TableConstraintForeignKeyPropertiesArgsDict(TypedDict):
@@ -86626,46 +92195,288 @@ class TableConstraintForeignKeyPropertiesReferencesArgs:
         pulumi.set(self, "table_id", value)
 
 
-class TablePrimaryKeyArgsDict(TypedDict):
-    keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
-    """
-    Columns to use in primary key
-    """
+class TableDescribeOutputArgsDict(TypedDict):
+    check: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    collation: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    is_nullable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_primary: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_unique: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Name of constraint
-    """
+    policy_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    schema_evolution_record: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
-class TablePrimaryKeyArgs:
+class TableDescribeOutputArgs:
     def __init__(__self__, *,
-                 keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 name: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] keys: Columns to use in primary key
-        :param pulumi.Input[_builtins.str] name: Name of constraint
-        """
-        pulumi.set(__self__, "keys", keys)
+                 check: pulumi.Input[Optional[_builtins.str]] = None,
+                 collation: pulumi.Input[Optional[_builtins.str]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 default: pulumi.Input[Optional[_builtins.str]] = None,
+                 expression: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_nullable: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_primary: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_unique: pulumi.Input[Optional[_builtins.bool]] = None,
+                 kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 policy_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema_evolution_record: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        if check is not None:
+            pulumi.set(__self__, "check", check)
+        if collation is not None:
+            pulumi.set(__self__, "collation", collation)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if expression is not None:
+            pulumi.set(__self__, "expression", expression)
+        if is_nullable is not None:
+            pulumi.set(__self__, "is_nullable", is_nullable)
+        if is_primary is not None:
+            pulumi.set(__self__, "is_primary", is_primary)
+        if is_unique is not None:
+            pulumi.set(__self__, "is_unique", is_unique)
+        if kind is not None:
+            pulumi.set(__self__, "kind", kind)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if policy_name is not None:
+            pulumi.set(__self__, "policy_name", policy_name)
+        if schema_evolution_record is not None:
+            pulumi.set(__self__, "schema_evolution_record", schema_evolution_record)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
-    def keys(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
-        """
-        Columns to use in primary key
-        """
-        return pulumi.get(self, "keys")
+    def check(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "check")
 
-    @keys.setter
-    def keys(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "keys", value)
+    @check.setter
+    def check(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "check", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def collation(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "collation")
+
+    @collation.setter
+    def collation(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "collation", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "expression")
+
+    @expression.setter
+    def expression(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "expression", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isNullable")
+    def is_nullable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_nullable")
+
+    @is_nullable.setter
+    def is_nullable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_nullable", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isPrimary")
+    def is_primary(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_primary")
+
+    @is_primary.setter
+    def is_primary(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_primary", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isUnique")
+    def is_unique(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_unique")
+
+    @is_unique.setter
+    def is_unique(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_unique", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def kind(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "kind")
+
+    @kind.setter
+    def kind(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kind", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="policyName")
+    def policy_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "policy_name")
+
+    @policy_name.setter
+    def policy_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "policy_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schemaEvolutionRecord")
+    def schema_evolution_record(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "schema_evolution_record")
+
+    @schema_evolution_record.setter
+    def schema_evolution_record(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema_evolution_record", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class TableForeignKeyConstraintArgsDict(TypedDict):
+    columns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The local column(s) the foreign key is defined on.
+    """
+    ref_columns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The column(s) in the referenced table that the foreign key references.
+    """
+    table_name: pulumi.Input[_builtins.str]
+    """
+    The table that the foreign key references.
+    """
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Constraint comment.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Name of the constraint.
+    """
+    rely: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Whether the optimizer relies on the constraint (`RELY`) or not (`NORELY`) during query rewrite. Set it to `true` only if the data complies with the constraint. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+    """
+
+@pulumi.input_type
+class TableForeignKeyConstraintArgs:
+    def __init__(__self__, *,
+                 columns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 ref_columns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 table_name: pulumi.Input[_builtins.str],
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 rely: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] columns: The local column(s) the foreign key is defined on.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ref_columns: The column(s) in the referenced table that the foreign key references.
+        :param pulumi.Input[_builtins.str] table_name: The table that the foreign key references.
+        :param pulumi.Input[_builtins.str] comment: Constraint comment.
+        :param pulumi.Input[_builtins.str] name: Name of the constraint.
+        :param pulumi.Input[_builtins.str] rely: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Whether the optimizer relies on the constraint (`RELY`) or not (`NORELY`) during query rewrite. Set it to `true` only if the data complies with the constraint. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        pulumi.set(__self__, "columns", columns)
+        pulumi.set(__self__, "ref_columns", ref_columns)
+        pulumi.set(__self__, "table_name", table_name)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if rely is not None:
+            pulumi.set(__self__, "rely", rely)
+
+    @_builtins.property
+    @pulumi.getter
+    def columns(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The local column(s) the foreign key is defined on.
+        """
+        return pulumi.get(self, "columns")
+
+    @columns.setter
+    def columns(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "columns", value)
+
+    @_builtins.property
+    @pulumi.getter(name="refColumns")
+    def ref_columns(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The column(s) in the referenced table that the foreign key references.
+        """
+        return pulumi.get(self, "ref_columns")
+
+    @ref_columns.setter
+    def ref_columns(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "ref_columns", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tableName")
+    def table_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The table that the foreign key references.
+        """
+        return pulumi.get(self, "table_name")
+
+    @table_name.setter
+    def table_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "table_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Constraint comment.
+        """
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of constraint
+        Name of the constraint.
         """
         return pulumi.get(self, "name")
 
@@ -86673,92 +92484,1614 @@ class TablePrimaryKeyArgs:
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def rely(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Whether the optimizer relies on the constraint (`RELY`) or not (`NORELY`) during query rewrite. Set it to `true` only if the data complies with the constraint. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "rely")
 
-class TableTagArgsDict(TypedDict):
-    name: pulumi.Input[_builtins.str]
+    @rely.setter
+    def rely(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "rely", value)
+
+
+class TableJoinPolicyArgsDict(TypedDict):
+    policy_name: pulumi.Input[_builtins.str]
     """
-    Tag name, e.g. department.
+    Join policy name.
     """
-    value: pulumi.Input[_builtins.str]
+    allowed_join_keys: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Tag value, e.g. marketing_info.
-    """
-    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Name of the database that the tag was created in.
-    """
-    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Name of the schema that the tag was created in.
+    Defines which columns can be used as join keys on the table.
     """
 
 @pulumi.input_type
-class TableTagArgs:
+class TableJoinPolicyArgs:
     def __init__(__self__, *,
-                 name: pulumi.Input[_builtins.str],
-                 value: pulumi.Input[_builtins.str],
-                 database: pulumi.Input[Optional[_builtins.str]] = None,
-                 schema: pulumi.Input[Optional[_builtins.str]] = None):
+                 policy_name: pulumi.Input[_builtins.str],
+                 allowed_join_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[_builtins.str] name: Tag name, e.g. department.
-        :param pulumi.Input[_builtins.str] value: Tag value, e.g. marketing_info.
-        :param pulumi.Input[_builtins.str] database: Name of the database that the tag was created in.
-        :param pulumi.Input[_builtins.str] schema: Name of the schema that the tag was created in.
+        :param pulumi.Input[_builtins.str] policy_name: Join policy name.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_join_keys: Defines which columns can be used as join keys on the table.
         """
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "value", value)
-        if database is not None:
-            pulumi.set(__self__, "database", database)
-        if schema is not None:
-            pulumi.set(__self__, "schema", schema)
+        pulumi.set(__self__, "policy_name", policy_name)
+        if allowed_join_keys is not None:
+            pulumi.set(__self__, "allowed_join_keys", allowed_join_keys)
+
+    @_builtins.property
+    @pulumi.getter(name="policyName")
+    def policy_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Join policy name.
+        """
+        return pulumi.get(self, "policy_name")
+
+    @policy_name.setter
+    def policy_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "policy_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedJoinKeys")
+    def allowed_join_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Defines which columns can be used as join keys on the table.
+        """
+        return pulumi.get(self, "allowed_join_keys")
+
+    @allowed_join_keys.setter
+    def allowed_join_keys(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_join_keys", value)
+
+
+class TableParameterArgsDict(TypedDict):
+    catalogs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterCatalogArgsDict']]]]]
+    data_retention_time_in_days: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterDataRetentionTimeInDayArgsDict']]]]]
+    default_ddl_collations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterDefaultDdlCollationArgsDict']]]]]
+    enable_console_outputs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterEnableConsoleOutputArgsDict']]]]]
+    external_volumes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterExternalVolumeArgsDict']]]]]
+    log_event_levels: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterLogEventLevelArgsDict']]]]]
+    log_levels: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterLogLevelArgsDict']]]]]
+    max_data_extension_time_in_days: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterMaxDataExtensionTimeInDayArgsDict']]]]]
+    quoted_identifiers_ignore_cases: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterQuotedIdentifiersIgnoreCaseArgsDict']]]]]
+    replace_invalid_characters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterReplaceInvalidCharacterArgsDict']]]]]
+    storage_serialization_policies: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterStorageSerializationPolicyArgsDict']]]]]
+
+@pulumi.input_type
+class TableParameterArgs:
+    def __init__(__self__, *,
+                 catalogs: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterCatalogArgs']]]] = None,
+                 data_retention_time_in_days: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterDataRetentionTimeInDayArgs']]]] = None,
+                 default_ddl_collations: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterDefaultDdlCollationArgs']]]] = None,
+                 enable_console_outputs: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterEnableConsoleOutputArgs']]]] = None,
+                 external_volumes: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterExternalVolumeArgs']]]] = None,
+                 log_event_levels: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterLogEventLevelArgs']]]] = None,
+                 log_levels: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterLogLevelArgs']]]] = None,
+                 max_data_extension_time_in_days: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterMaxDataExtensionTimeInDayArgs']]]] = None,
+                 quoted_identifiers_ignore_cases: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterQuotedIdentifiersIgnoreCaseArgs']]]] = None,
+                 replace_invalid_characters: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterReplaceInvalidCharacterArgs']]]] = None,
+                 storage_serialization_policies: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterStorageSerializationPolicyArgs']]]] = None):
+        if catalogs is not None:
+            pulumi.set(__self__, "catalogs", catalogs)
+        if data_retention_time_in_days is not None:
+            pulumi.set(__self__, "data_retention_time_in_days", data_retention_time_in_days)
+        if default_ddl_collations is not None:
+            pulumi.set(__self__, "default_ddl_collations", default_ddl_collations)
+        if enable_console_outputs is not None:
+            pulumi.set(__self__, "enable_console_outputs", enable_console_outputs)
+        if external_volumes is not None:
+            pulumi.set(__self__, "external_volumes", external_volumes)
+        if log_event_levels is not None:
+            pulumi.set(__self__, "log_event_levels", log_event_levels)
+        if log_levels is not None:
+            pulumi.set(__self__, "log_levels", log_levels)
+        if max_data_extension_time_in_days is not None:
+            pulumi.set(__self__, "max_data_extension_time_in_days", max_data_extension_time_in_days)
+        if quoted_identifiers_ignore_cases is not None:
+            pulumi.set(__self__, "quoted_identifiers_ignore_cases", quoted_identifiers_ignore_cases)
+        if replace_invalid_characters is not None:
+            pulumi.set(__self__, "replace_invalid_characters", replace_invalid_characters)
+        if storage_serialization_policies is not None:
+            pulumi.set(__self__, "storage_serialization_policies", storage_serialization_policies)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
+    def catalogs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterCatalogArgs']]]]:
+        return pulumi.get(self, "catalogs")
+
+    @catalogs.setter
+    def catalogs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterCatalogArgs']]]]):
+        pulumi.set(self, "catalogs", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dataRetentionTimeInDays")
+    def data_retention_time_in_days(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterDataRetentionTimeInDayArgs']]]]:
+        return pulumi.get(self, "data_retention_time_in_days")
+
+    @data_retention_time_in_days.setter
+    def data_retention_time_in_days(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterDataRetentionTimeInDayArgs']]]]):
+        pulumi.set(self, "data_retention_time_in_days", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultDdlCollations")
+    def default_ddl_collations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterDefaultDdlCollationArgs']]]]:
+        return pulumi.get(self, "default_ddl_collations")
+
+    @default_ddl_collations.setter
+    def default_ddl_collations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterDefaultDdlCollationArgs']]]]):
+        pulumi.set(self, "default_ddl_collations", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableConsoleOutputs")
+    def enable_console_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterEnableConsoleOutputArgs']]]]:
+        return pulumi.get(self, "enable_console_outputs")
+
+    @enable_console_outputs.setter
+    def enable_console_outputs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterEnableConsoleOutputArgs']]]]):
+        pulumi.set(self, "enable_console_outputs", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalVolumes")
+    def external_volumes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterExternalVolumeArgs']]]]:
+        return pulumi.get(self, "external_volumes")
+
+    @external_volumes.setter
+    def external_volumes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterExternalVolumeArgs']]]]):
+        pulumi.set(self, "external_volumes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="logEventLevels")
+    def log_event_levels(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterLogEventLevelArgs']]]]:
+        return pulumi.get(self, "log_event_levels")
+
+    @log_event_levels.setter
+    def log_event_levels(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterLogEventLevelArgs']]]]):
+        pulumi.set(self, "log_event_levels", value)
+
+    @_builtins.property
+    @pulumi.getter(name="logLevels")
+    def log_levels(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterLogLevelArgs']]]]:
+        return pulumi.get(self, "log_levels")
+
+    @log_levels.setter
+    def log_levels(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterLogLevelArgs']]]]):
+        pulumi.set(self, "log_levels", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxDataExtensionTimeInDays")
+    def max_data_extension_time_in_days(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterMaxDataExtensionTimeInDayArgs']]]]:
+        return pulumi.get(self, "max_data_extension_time_in_days")
+
+    @max_data_extension_time_in_days.setter
+    def max_data_extension_time_in_days(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterMaxDataExtensionTimeInDayArgs']]]]):
+        pulumi.set(self, "max_data_extension_time_in_days", value)
+
+    @_builtins.property
+    @pulumi.getter(name="quotedIdentifiersIgnoreCases")
+    def quoted_identifiers_ignore_cases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterQuotedIdentifiersIgnoreCaseArgs']]]]:
+        return pulumi.get(self, "quoted_identifiers_ignore_cases")
+
+    @quoted_identifiers_ignore_cases.setter
+    def quoted_identifiers_ignore_cases(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterQuotedIdentifiersIgnoreCaseArgs']]]]):
+        pulumi.set(self, "quoted_identifiers_ignore_cases", value)
+
+    @_builtins.property
+    @pulumi.getter(name="replaceInvalidCharacters")
+    def replace_invalid_characters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterReplaceInvalidCharacterArgs']]]]:
+        return pulumi.get(self, "replace_invalid_characters")
+
+    @replace_invalid_characters.setter
+    def replace_invalid_characters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterReplaceInvalidCharacterArgs']]]]):
+        pulumi.set(self, "replace_invalid_characters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storageSerializationPolicies")
+    def storage_serialization_policies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterStorageSerializationPolicyArgs']]]]:
+        return pulumi.get(self, "storage_serialization_policies")
+
+    @storage_serialization_policies.setter
+    def storage_serialization_policies(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TableParameterStorageSerializationPolicyArgs']]]]):
+        pulumi.set(self, "storage_serialization_policies", value)
+
+
+class TableParameterCatalogArgsDict(TypedDict):
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class TableParameterCatalogArgs:
+    def __init__(__self__, *,
+                 default: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level")
+
+    @level.setter
+    def level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class TableParameterDataRetentionTimeInDayArgsDict(TypedDict):
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class TableParameterDataRetentionTimeInDayArgs:
+    def __init__(__self__, *,
+                 default: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level")
+
+    @level.setter
+    def level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class TableParameterDefaultDdlCollationArgsDict(TypedDict):
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class TableParameterDefaultDdlCollationArgs:
+    def __init__(__self__, *,
+                 default: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level")
+
+    @level.setter
+    def level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class TableParameterEnableConsoleOutputArgsDict(TypedDict):
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class TableParameterEnableConsoleOutputArgs:
+    def __init__(__self__, *,
+                 default: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level")
+
+    @level.setter
+    def level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class TableParameterExternalVolumeArgsDict(TypedDict):
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class TableParameterExternalVolumeArgs:
+    def __init__(__self__, *,
+                 default: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level")
+
+    @level.setter
+    def level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class TableParameterLogEventLevelArgsDict(TypedDict):
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class TableParameterLogEventLevelArgs:
+    def __init__(__self__, *,
+                 default: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level")
+
+    @level.setter
+    def level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class TableParameterLogLevelArgsDict(TypedDict):
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class TableParameterLogLevelArgs:
+    def __init__(__self__, *,
+                 default: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level")
+
+    @level.setter
+    def level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class TableParameterMaxDataExtensionTimeInDayArgsDict(TypedDict):
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class TableParameterMaxDataExtensionTimeInDayArgs:
+    def __init__(__self__, *,
+                 default: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level")
+
+    @level.setter
+    def level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class TableParameterQuotedIdentifiersIgnoreCaseArgsDict(TypedDict):
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class TableParameterQuotedIdentifiersIgnoreCaseArgs:
+    def __init__(__self__, *,
+                 default: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level")
+
+    @level.setter
+    def level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class TableParameterReplaceInvalidCharacterArgsDict(TypedDict):
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class TableParameterReplaceInvalidCharacterArgs:
+    def __init__(__self__, *,
+                 default: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level")
+
+    @level.setter
+    def level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class TableParameterStorageSerializationPolicyArgsDict(TypedDict):
+    default: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class TableParameterStorageSerializationPolicyArgs:
+    def __init__(__self__, *,
+                 default: pulumi.Input[Optional[_builtins.str]] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 level: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if level is not None:
+            pulumi.set(__self__, "level", level)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "default")
+
+    @default.setter
+    def default(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level")
+
+    @level.setter
+    def level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class TablePrimaryKeyConstraintArgsDict(TypedDict):
+    columns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The column(s) the constraint applies to.
+    """
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Constraint comment.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Name of the constraint.
+    """
+    rely: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Whether the optimizer relies on the constraint (`RELY`) or not (`NORELY`) during query rewrite. Set it to `true` only if the data complies with the constraint. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+    """
+
+@pulumi.input_type
+class TablePrimaryKeyConstraintArgs:
+    def __init__(__self__, *,
+                 columns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 rely: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        Tag name, e.g. department.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] columns: The column(s) the constraint applies to.
+        :param pulumi.Input[_builtins.str] comment: Constraint comment.
+        :param pulumi.Input[_builtins.str] name: Name of the constraint.
+        :param pulumi.Input[_builtins.str] rely: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Whether the optimizer relies on the constraint (`RELY`) or not (`NORELY`) during query rewrite. Set it to `true` only if the data complies with the constraint. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        pulumi.set(__self__, "columns", columns)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if rely is not None:
+            pulumi.set(__self__, "rely", rely)
+
+    @_builtins.property
+    @pulumi.getter
+    def columns(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The column(s) the constraint applies to.
+        """
+        return pulumi.get(self, "columns")
+
+    @columns.setter
+    def columns(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "columns", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Constraint comment.
+        """
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the constraint.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> pulumi.Input[_builtins.str]:
+    def rely(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Tag value, e.g. marketing_info.
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Whether the optimizer relies on the constraint (`RELY`) or not (`NORELY`) during query rewrite. Set it to `true` only if the data complies with the constraint. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
         """
-        return pulumi.get(self, "value")
+        return pulumi.get(self, "rely")
 
-    @value.setter
-    def value(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "value", value)
+    @rely.setter
+    def rely(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "rely", value)
+
+
+class TableRowAccessPolicyArgsDict(TypedDict):
+    ons: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Defines which columns are affected by the policy.
+    """
+    policy_name: pulumi.Input[_builtins.str]
+    """
+    Row access policy name. For more information about this resource, see docs.
+    """
+
+@pulumi.input_type
+class TableRowAccessPolicyArgs:
+    def __init__(__self__, *,
+                 ons: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 policy_name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ons: Defines which columns are affected by the policy.
+        :param pulumi.Input[_builtins.str] policy_name: Row access policy name. For more information about this resource, see docs.
+        """
+        pulumi.set(__self__, "ons", ons)
+        pulumi.set(__self__, "policy_name", policy_name)
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def ons(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        Name of the database that the tag was created in.
+        Defines which columns are affected by the policy.
         """
-        return pulumi.get(self, "database")
+        return pulumi.get(self, "ons")
 
-    @database.setter
-    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "database", value)
+    @ons.setter
+    def ons(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "ons", value)
+
+    @_builtins.property
+    @pulumi.getter(name="policyName")
+    def policy_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Row access policy name. For more information about this resource, see docs.
+        """
+        return pulumi.get(self, "policy_name")
+
+    @policy_name.setter
+    def policy_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "policy_name", value)
+
+
+class TableShowOutputArgsDict(TypedDict):
+    automatic_clustering: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    budget: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    change_tracking: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    cluster_by: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    created_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    dropped_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    enable_schema_evolution: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    error_logging: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_dynamic: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_event: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_external: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_hybrid: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_iceberg: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_immutable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    is_interactive: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    owner_role_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    retention_time: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    row_timestamp: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    rows: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    schema_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    search_optimization: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    search_optimization_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    search_optimization_progress: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class TableShowOutputArgs:
+    def __init__(__self__, *,
+                 automatic_clustering: pulumi.Input[Optional[_builtins.bool]] = None,
+                 budget: pulumi.Input[Optional[_builtins.str]] = None,
+                 bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 change_tracking: pulumi.Input[Optional[_builtins.bool]] = None,
+                 cluster_by: pulumi.Input[Optional[_builtins.str]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 database_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 dropped_on: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable_schema_evolution: pulumi.Input[Optional[_builtins.bool]] = None,
+                 error_logging: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_dynamic: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_event: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_external: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_hybrid: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_iceberg: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_immutable: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_interactive: pulumi.Input[Optional[_builtins.bool]] = None,
+                 kind: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner: pulumi.Input[Optional[_builtins.str]] = None,
+                 owner_role_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 retention_time: pulumi.Input[Optional[_builtins.int]] = None,
+                 row_timestamp: pulumi.Input[Optional[_builtins.bool]] = None,
+                 rows: pulumi.Input[Optional[_builtins.int]] = None,
+                 schema_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 search_optimization: pulumi.Input[Optional[_builtins.bool]] = None,
+                 search_optimization_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                 search_optimization_progress: pulumi.Input[Optional[_builtins.str]] = None):
+        if automatic_clustering is not None:
+            pulumi.set(__self__, "automatic_clustering", automatic_clustering)
+        if budget is not None:
+            pulumi.set(__self__, "budget", budget)
+        if bytes is not None:
+            pulumi.set(__self__, "bytes", bytes)
+        if change_tracking is not None:
+            pulumi.set(__self__, "change_tracking", change_tracking)
+        if cluster_by is not None:
+            pulumi.set(__self__, "cluster_by", cluster_by)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if created_on is not None:
+            pulumi.set(__self__, "created_on", created_on)
+        if database_name is not None:
+            pulumi.set(__self__, "database_name", database_name)
+        if dropped_on is not None:
+            pulumi.set(__self__, "dropped_on", dropped_on)
+        if enable_schema_evolution is not None:
+            pulumi.set(__self__, "enable_schema_evolution", enable_schema_evolution)
+        if error_logging is not None:
+            pulumi.set(__self__, "error_logging", error_logging)
+        if is_dynamic is not None:
+            pulumi.set(__self__, "is_dynamic", is_dynamic)
+        if is_event is not None:
+            pulumi.set(__self__, "is_event", is_event)
+        if is_external is not None:
+            pulumi.set(__self__, "is_external", is_external)
+        if is_hybrid is not None:
+            pulumi.set(__self__, "is_hybrid", is_hybrid)
+        if is_iceberg is not None:
+            pulumi.set(__self__, "is_iceberg", is_iceberg)
+        if is_immutable is not None:
+            pulumi.set(__self__, "is_immutable", is_immutable)
+        if is_interactive is not None:
+            pulumi.set(__self__, "is_interactive", is_interactive)
+        if kind is not None:
+            pulumi.set(__self__, "kind", kind)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if owner is not None:
+            pulumi.set(__self__, "owner", owner)
+        if owner_role_type is not None:
+            pulumi.set(__self__, "owner_role_type", owner_role_type)
+        if retention_time is not None:
+            pulumi.set(__self__, "retention_time", retention_time)
+        if row_timestamp is not None:
+            pulumi.set(__self__, "row_timestamp", row_timestamp)
+        if rows is not None:
+            pulumi.set(__self__, "rows", rows)
+        if schema_name is not None:
+            pulumi.set(__self__, "schema_name", schema_name)
+        if search_optimization is not None:
+            pulumi.set(__self__, "search_optimization", search_optimization)
+        if search_optimization_bytes is not None:
+            pulumi.set(__self__, "search_optimization_bytes", search_optimization_bytes)
+        if search_optimization_progress is not None:
+            pulumi.set(__self__, "search_optimization_progress", search_optimization_progress)
+
+    @_builtins.property
+    @pulumi.getter(name="automaticClustering")
+    def automatic_clustering(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "automatic_clustering")
+
+    @automatic_clustering.setter
+    def automatic_clustering(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "automatic_clustering", value)
 
     @_builtins.property
     @pulumi.getter
-    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Name of the schema that the tag was created in.
-        """
-        return pulumi.get(self, "schema")
+    def budget(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "budget")
 
-    @schema.setter
-    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "schema", value)
+    @budget.setter
+    def budget(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "budget", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "bytes")
+
+    @bytes.setter
+    def bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "bytes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="changeTracking")
+    def change_tracking(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "change_tracking")
+
+    @change_tracking.setter
+    def change_tracking(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "change_tracking", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterBy")
+    def cluster_by(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "cluster_by")
+
+    @cluster_by.setter
+    def cluster_by(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cluster_by", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="createdOn")
+    def created_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "created_on")
+
+    @created_on.setter
+    def created_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "created_on", value)
+
+    @_builtins.property
+    @pulumi.getter(name="databaseName")
+    def database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "database_name")
+
+    @database_name.setter
+    def database_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="droppedOn")
+    def dropped_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "dropped_on")
+
+    @dropped_on.setter
+    def dropped_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "dropped_on", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableSchemaEvolution")
+    def enable_schema_evolution(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "enable_schema_evolution")
+
+    @enable_schema_evolution.setter
+    def enable_schema_evolution(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_schema_evolution", value)
+
+    @_builtins.property
+    @pulumi.getter(name="errorLogging")
+    def error_logging(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "error_logging")
+
+    @error_logging.setter
+    def error_logging(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "error_logging", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isDynamic")
+    def is_dynamic(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_dynamic")
+
+    @is_dynamic.setter
+    def is_dynamic(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_dynamic", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isEvent")
+    def is_event(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_event")
+
+    @is_event.setter
+    def is_event(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_event", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isExternal")
+    def is_external(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_external")
+
+    @is_external.setter
+    def is_external(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_external", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isHybrid")
+    def is_hybrid(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_hybrid")
+
+    @is_hybrid.setter
+    def is_hybrid(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_hybrid", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isIceberg")
+    def is_iceberg(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_iceberg")
+
+    @is_iceberg.setter
+    def is_iceberg(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_iceberg", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isImmutable")
+    def is_immutable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_immutable")
+
+    @is_immutable.setter
+    def is_immutable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_immutable", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isInteractive")
+    def is_interactive(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "is_interactive")
+
+    @is_interactive.setter
+    def is_interactive(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_interactive", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def kind(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "kind")
+
+    @kind.setter
+    def kind(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kind", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner")
+
+    @owner.setter
+    def owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ownerRoleType")
+    def owner_role_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "owner_role_type")
+
+    @owner_role_type.setter
+    def owner_role_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "owner_role_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retentionTime")
+    def retention_time(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "retention_time")
+
+    @retention_time.setter
+    def retention_time(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "retention_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rowTimestamp")
+    def row_timestamp(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "row_timestamp")
+
+    @row_timestamp.setter
+    def row_timestamp(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "row_timestamp", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def rows(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "rows")
+
+    @rows.setter
+    def rows(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "rows", value)
+
+    @_builtins.property
+    @pulumi.getter(name="schemaName")
+    def schema_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "schema_name")
+
+    @schema_name.setter
+    def schema_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="searchOptimization")
+    def search_optimization(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "search_optimization")
+
+    @search_optimization.setter
+    def search_optimization(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "search_optimization", value)
+
+    @_builtins.property
+    @pulumi.getter(name="searchOptimizationBytes")
+    def search_optimization_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "search_optimization_bytes")
+
+    @search_optimization_bytes.setter
+    def search_optimization_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "search_optimization_bytes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="searchOptimizationProgress")
+    def search_optimization_progress(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "search_optimization_progress")
+
+    @search_optimization_progress.setter
+    def search_optimization_progress(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "search_optimization_progress", value)
+
+
+class TableUniqueConstraintArgsDict(TypedDict):
+    columns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    The column(s) the constraint applies to.
+    """
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Constraint comment.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Name of the constraint.
+    """
+    rely: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Whether the optimizer relies on the constraint (`RELY`) or not (`NORELY`) during query rewrite. Set it to `true` only if the data complies with the constraint. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+    """
+
+@pulumi.input_type
+class TableUniqueConstraintArgs:
+    def __init__(__self__, *,
+                 columns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 rely: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] columns: The column(s) the constraint applies to.
+        :param pulumi.Input[_builtins.str] comment: Constraint comment.
+        :param pulumi.Input[_builtins.str] name: Name of the constraint.
+        :param pulumi.Input[_builtins.str] rely: (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Whether the optimizer relies on the constraint (`RELY`) or not (`NORELY`) during query rewrite. Set it to `true` only if the data complies with the constraint. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        pulumi.set(__self__, "columns", columns)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if rely is not None:
+            pulumi.set(__self__, "rely", rely)
+
+    @_builtins.property
+    @pulumi.getter
+    def columns(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        The column(s) the constraint applies to.
+        """
+        return pulumi.get(self, "columns")
+
+    @columns.setter
+    def columns(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "columns", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Constraint comment.
+        """
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the constraint.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def rely(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Whether the optimizer relies on the constraint (`RELY`) or not (`NORELY`) during query rewrite. Set it to `true` only if the data complies with the constraint. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        """
+        return pulumi.get(self, "rely")
+
+    @rely.setter
+    def rely(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "rely", value)
 
 
 class TagOnConflictArgsDict(TypedDict):
@@ -101497,6 +108830,123 @@ class WarehouseShowOutputArgs:
         pulumi.set(self, "updated_on", value)
 
 
+class GetAggregationPoliciesInArgsDict(TypedDict):
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Returns records for the entire account.
+    """
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current database in use or for a specified database.
+    """
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current schema in use or a specified schema. Use fully qualified name.
+    """
+
+@pulumi.input_type
+class GetAggregationPoliciesInArgs:
+    def __init__(__self__, *,
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        if account is not None:
+            pulumi.set(__self__, "account", account)
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if schema is not None:
+            pulumi.set(__self__, "schema", schema)
+
+    @_builtins.property
+    @pulumi.getter
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Returns records for the entire account.
+        """
+        return pulumi.get(self, "account")
+
+    @account.setter
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "account", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current database in use or for a specified database.
+        """
+        return pulumi.get(self, "database")
+
+    @database.setter
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        return pulumi.get(self, "schema")
+
+    @schema.setter
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema", value)
+
+
+class GetAggregationPoliciesLimitArgsDict(TypedDict):
+    rows: pulumi.Input[_builtins.int]
+    """
+    The maximum number of rows to return.
+    """
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+    """
+
+@pulumi.input_type
+class GetAggregationPoliciesLimitArgs:
+    def __init__(__self__, *,
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        pulumi.set(__self__, "rows", rows)
+        if from_ is not None:
+            pulumi.set(__self__, "from_", from_)
+
+    @_builtins.property
+    @pulumi.getter
+    def rows(self) -> pulumi.Input[_builtins.int]:
+        """
+        The maximum number of rows to return.
+        """
+        return pulumi.get(self, "rows")
+
+    @rows.setter
+    def rows(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "rows", value)
+
+    @_builtins.property
+    @pulumi.getter(name="from")
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        return pulumi.get(self, "from_")
+
+    @from_.setter
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "from_", value)
+
+
 class GetAlertsInArgsDict(TypedDict):
     account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -101977,6 +109427,123 @@ class GetBackupPoliciesLimitArgs:
         pulumi.set(self, "from_", value)
 
 
+class GetBackupSetsInArgsDict(TypedDict):
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Returns records for the entire account.
+    """
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current database in use or for a specified database.
+    """
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current schema in use or a specified schema. Use fully qualified name.
+    """
+
+@pulumi.input_type
+class GetBackupSetsInArgs:
+    def __init__(__self__, *,
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        if account is not None:
+            pulumi.set(__self__, "account", account)
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if schema is not None:
+            pulumi.set(__self__, "schema", schema)
+
+    @_builtins.property
+    @pulumi.getter
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Returns records for the entire account.
+        """
+        return pulumi.get(self, "account")
+
+    @account.setter
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "account", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current database in use or for a specified database.
+        """
+        return pulumi.get(self, "database")
+
+    @database.setter
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        return pulumi.get(self, "schema")
+
+    @schema.setter
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema", value)
+
+
+class GetBackupSetsLimitArgsDict(TypedDict):
+    rows: pulumi.Input[_builtins.int]
+    """
+    The maximum number of rows to return.
+    """
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+    """
+
+@pulumi.input_type
+class GetBackupSetsLimitArgs:
+    def __init__(__self__, *,
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        pulumi.set(__self__, "rows", rows)
+        if from_ is not None:
+            pulumi.set(__self__, "from_", from_)
+
+    @_builtins.property
+    @pulumi.getter
+    def rows(self) -> pulumi.Input[_builtins.int]:
+        """
+        The maximum number of rows to return.
+        """
+        return pulumi.get(self, "rows")
+
+    @rows.setter
+    def rows(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "rows", value)
+
+    @_builtins.property
+    @pulumi.getter(name="from")
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        return pulumi.get(self, "from_")
+
+    @from_.setter
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "from_", value)
+
+
 class GetCodeBundlesInArgsDict(TypedDict):
     account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -102408,6 +109975,240 @@ class GetCortexSearchServicesLimitArgs:
         pulumi.set(self, "from_", value)
 
 
+class GetDataMovementPoliciesInArgsDict(TypedDict):
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Returns records for the entire account.
+    """
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current database in use or for a specified database.
+    """
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current schema in use or a specified schema. Use fully qualified name.
+    """
+
+@pulumi.input_type
+class GetDataMovementPoliciesInArgs:
+    def __init__(__self__, *,
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        if account is not None:
+            pulumi.set(__self__, "account", account)
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if schema is not None:
+            pulumi.set(__self__, "schema", schema)
+
+    @_builtins.property
+    @pulumi.getter
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Returns records for the entire account.
+        """
+        return pulumi.get(self, "account")
+
+    @account.setter
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "account", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current database in use or for a specified database.
+        """
+        return pulumi.get(self, "database")
+
+    @database.setter
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        return pulumi.get(self, "schema")
+
+    @schema.setter
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema", value)
+
+
+class GetDataMovementPoliciesLimitArgsDict(TypedDict):
+    rows: pulumi.Input[_builtins.int]
+    """
+    The maximum number of rows to return.
+    """
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+    """
+
+@pulumi.input_type
+class GetDataMovementPoliciesLimitArgs:
+    def __init__(__self__, *,
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        pulumi.set(__self__, "rows", rows)
+        if from_ is not None:
+            pulumi.set(__self__, "from_", from_)
+
+    @_builtins.property
+    @pulumi.getter
+    def rows(self) -> pulumi.Input[_builtins.int]:
+        """
+        The maximum number of rows to return.
+        """
+        return pulumi.get(self, "rows")
+
+    @rows.setter
+    def rows(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "rows", value)
+
+    @_builtins.property
+    @pulumi.getter(name="from")
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        return pulumi.get(self, "from_")
+
+    @from_.setter
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "from_", value)
+
+
+class GetDataMovementRulesInArgsDict(TypedDict):
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Returns records for the entire account.
+    """
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current database in use or for a specified database.
+    """
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current schema in use or a specified schema. Use fully qualified name.
+    """
+
+@pulumi.input_type
+class GetDataMovementRulesInArgs:
+    def __init__(__self__, *,
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        if account is not None:
+            pulumi.set(__self__, "account", account)
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if schema is not None:
+            pulumi.set(__self__, "schema", schema)
+
+    @_builtins.property
+    @pulumi.getter
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Returns records for the entire account.
+        """
+        return pulumi.get(self, "account")
+
+    @account.setter
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "account", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current database in use or for a specified database.
+        """
+        return pulumi.get(self, "database")
+
+    @database.setter
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        return pulumi.get(self, "schema")
+
+    @schema.setter
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema", value)
+
+
+class GetDataMovementRulesLimitArgsDict(TypedDict):
+    rows: pulumi.Input[_builtins.int]
+    """
+    The maximum number of rows to return.
+    """
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+    """
+
+@pulumi.input_type
+class GetDataMovementRulesLimitArgs:
+    def __init__(__self__, *,
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        pulumi.set(__self__, "rows", rows)
+        if from_ is not None:
+            pulumi.set(__self__, "from_", from_)
+
+    @_builtins.property
+    @pulumi.getter
+    def rows(self) -> pulumi.Input[_builtins.int]:
+        """
+        The maximum number of rows to return.
+        """
+        return pulumi.get(self, "rows")
+
+    @rows.setter
+    def rows(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "rows", value)
+
+    @_builtins.property
+    @pulumi.getter(name="from")
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        return pulumi.get(self, "from_")
+
+    @from_.setter
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "from_", value)
+
+
 class GetDatabaseRolesLimitArgsDict(TypedDict):
     rows: pulumi.Input[_builtins.int]
     """
@@ -102468,6 +110269,240 @@ class GetDatabasesLimitArgsDict(TypedDict):
 
 @pulumi.input_type
 class GetDatabasesLimitArgs:
+    def __init__(__self__, *,
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        pulumi.set(__self__, "rows", rows)
+        if from_ is not None:
+            pulumi.set(__self__, "from_", from_)
+
+    @_builtins.property
+    @pulumi.getter
+    def rows(self) -> pulumi.Input[_builtins.int]:
+        """
+        The maximum number of rows to return.
+        """
+        return pulumi.get(self, "rows")
+
+    @rows.setter
+    def rows(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "rows", value)
+
+    @_builtins.property
+    @pulumi.getter(name="from")
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        return pulumi.get(self, "from_")
+
+    @from_.setter
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "from_", value)
+
+
+class GetDbtProjectsInArgsDict(TypedDict):
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Returns records for the entire account.
+    """
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current database in use or for a specified database.
+    """
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current schema in use or a specified schema. Use fully qualified name.
+    """
+
+@pulumi.input_type
+class GetDbtProjectsInArgs:
+    def __init__(__self__, *,
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        if account is not None:
+            pulumi.set(__self__, "account", account)
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if schema is not None:
+            pulumi.set(__self__, "schema", schema)
+
+    @_builtins.property
+    @pulumi.getter
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Returns records for the entire account.
+        """
+        return pulumi.get(self, "account")
+
+    @account.setter
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "account", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current database in use or for a specified database.
+        """
+        return pulumi.get(self, "database")
+
+    @database.setter
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        return pulumi.get(self, "schema")
+
+    @schema.setter
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema", value)
+
+
+class GetDbtProjectsLimitArgsDict(TypedDict):
+    rows: pulumi.Input[_builtins.int]
+    """
+    The maximum number of rows to return.
+    """
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+    """
+
+@pulumi.input_type
+class GetDbtProjectsLimitArgs:
+    def __init__(__self__, *,
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        pulumi.set(__self__, "rows", rows)
+        if from_ is not None:
+            pulumi.set(__self__, "from_", from_)
+
+    @_builtins.property
+    @pulumi.getter
+    def rows(self) -> pulumi.Input[_builtins.int]:
+        """
+        The maximum number of rows to return.
+        """
+        return pulumi.get(self, "rows")
+
+    @rows.setter
+    def rows(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "rows", value)
+
+    @_builtins.property
+    @pulumi.getter(name="from")
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        return pulumi.get(self, "from_")
+
+    @from_.setter
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "from_", value)
+
+
+class GetDcmProjectsInArgsDict(TypedDict):
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Returns records for the entire account.
+    """
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current database in use or for a specified database.
+    """
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current schema in use or a specified schema. Use fully qualified name.
+    """
+
+@pulumi.input_type
+class GetDcmProjectsInArgs:
+    def __init__(__self__, *,
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        if account is not None:
+            pulumi.set(__self__, "account", account)
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if schema is not None:
+            pulumi.set(__self__, "schema", schema)
+
+    @_builtins.property
+    @pulumi.getter
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Returns records for the entire account.
+        """
+        return pulumi.get(self, "account")
+
+    @account.setter
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "account", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current database in use or for a specified database.
+        """
+        return pulumi.get(self, "database")
+
+    @database.setter
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        return pulumi.get(self, "schema")
+
+    @schema.setter
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema", value)
+
+
+class GetDcmProjectsLimitArgsDict(TypedDict):
+    rows: pulumi.Input[_builtins.int]
+    """
+    The maximum number of rows to return.
+    """
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+    """
+
+@pulumi.input_type
+class GetDcmProjectsLimitArgs:
     def __init__(__self__, *,
                  rows: pulumi.Input[_builtins.int],
                  from_: pulumi.Input[Optional[_builtins.str]] = None):
@@ -103621,6 +111656,123 @@ class GetImageRepositoriesInArgs:
         pulumi.set(self, "schema", value)
 
 
+class GetJoinPoliciesInArgsDict(TypedDict):
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Returns records for the entire account.
+    """
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current database in use or for a specified database.
+    """
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current schema in use or a specified schema. Use fully qualified name.
+    """
+
+@pulumi.input_type
+class GetJoinPoliciesInArgs:
+    def __init__(__self__, *,
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        if account is not None:
+            pulumi.set(__self__, "account", account)
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if schema is not None:
+            pulumi.set(__self__, "schema", schema)
+
+    @_builtins.property
+    @pulumi.getter
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Returns records for the entire account.
+        """
+        return pulumi.get(self, "account")
+
+    @account.setter
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "account", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current database in use or for a specified database.
+        """
+        return pulumi.get(self, "database")
+
+    @database.setter
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        return pulumi.get(self, "schema")
+
+    @schema.setter
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema", value)
+
+
+class GetJoinPoliciesLimitArgsDict(TypedDict):
+    rows: pulumi.Input[_builtins.int]
+    """
+    The maximum number of rows to return.
+    """
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+    """
+
+@pulumi.input_type
+class GetJoinPoliciesLimitArgs:
+    def __init__(__self__, *,
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        pulumi.set(__self__, "rows", rows)
+        if from_ is not None:
+            pulumi.set(__self__, "from_", from_)
+
+    @_builtins.property
+    @pulumi.getter
+    def rows(self) -> pulumi.Input[_builtins.int]:
+        """
+        The maximum number of rows to return.
+        """
+        return pulumi.get(self, "rows")
+
+    @rows.setter
+    def rows(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "rows", value)
+
+    @_builtins.property
+    @pulumi.getter(name="from")
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        return pulumi.get(self, "from_")
+
+    @from_.setter
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "from_", value)
+
+
 class GetListingsLimitArgsDict(TypedDict):
     rows: pulumi.Input[_builtins.int]
     """
@@ -103667,6 +111819,212 @@ class GetListingsLimitArgs:
     @from_.setter
     def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "from_", value)
+
+
+class GetMaintenancePoliciesInArgsDict(TypedDict):
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Returns records for the entire account.
+    """
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the specified application.
+    """
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the specified application package.
+    """
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current database in use or for a specified database.
+    """
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current schema in use or a specified schema. Use fully qualified name.
+    """
+
+@pulumi.input_type
+class GetMaintenancePoliciesInArgs:
+    def __init__(__self__, *,
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        if account is not None:
+            pulumi.set(__self__, "account", account)
+        if application is not None:
+            pulumi.set(__self__, "application", application)
+        if application_package is not None:
+            pulumi.set(__self__, "application_package", application_package)
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if schema is not None:
+            pulumi.set(__self__, "schema", schema)
+
+    @_builtins.property
+    @pulumi.getter
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Returns records for the entire account.
+        """
+        return pulumi.get(self, "account")
+
+    @account.setter
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "account", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the specified application.
+        """
+        return pulumi.get(self, "application")
+
+    @application.setter
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "application", value)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationPackage")
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the specified application package.
+        """
+        return pulumi.get(self, "application_package")
+
+    @application_package.setter
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "application_package", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current database in use or for a specified database.
+        """
+        return pulumi.get(self, "database")
+
+    @database.setter
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        return pulumi.get(self, "schema")
+
+    @schema.setter
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema", value)
+
+
+class GetMaintenancePoliciesLimitArgsDict(TypedDict):
+    rows: pulumi.Input[_builtins.int]
+    """
+    The maximum number of rows to return.
+    """
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+    """
+
+@pulumi.input_type
+class GetMaintenancePoliciesLimitArgs:
+    def __init__(__self__, *,
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        pulumi.set(__self__, "rows", rows)
+        if from_ is not None:
+            pulumi.set(__self__, "from_", from_)
+
+    @_builtins.property
+    @pulumi.getter
+    def rows(self) -> pulumi.Input[_builtins.int]:
+        """
+        The maximum number of rows to return.
+        """
+        return pulumi.get(self, "rows")
+
+    @rows.setter
+    def rows(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "rows", value)
+
+    @_builtins.property
+    @pulumi.getter(name="from")
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        return pulumi.get(self, "from_")
+
+    @from_.setter
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "from_", value)
+
+
+class GetMaintenancePoliciesOnArgsDict(TypedDict):
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Returns the object attached to the account.
+    """
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns the object attached to the specified application.
+    """
+
+@pulumi.input_type
+class GetMaintenancePoliciesOnArgs:
+    def __init__(__self__, *,
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] account: Returns the object attached to the account.
+        :param pulumi.Input[_builtins.str] application: Returns the object attached to the specified application.
+        """
+        if account is not None:
+            pulumi.set(__self__, "account", account)
+        if application is not None:
+            pulumi.set(__self__, "application", application)
+
+    @_builtins.property
+    @pulumi.getter
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Returns the object attached to the account.
+        """
+        return pulumi.get(self, "account")
+
+    @account.setter
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "account", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns the object attached to the specified application.
+        """
+        return pulumi.get(self, "application")
+
+    @application.setter
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "application", value)
 
 
 class GetMaskingPoliciesInArgsDict(TypedDict):
@@ -104705,6 +113063,163 @@ class GetPipesInArgs:
         pulumi.set(self, "schema", value)
 
 
+class GetPrivacyPoliciesInArgsDict(TypedDict):
+    account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Returns records for the entire account.
+    """
+    application: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the specified application.
+    """
+    application_package: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the specified application package.
+    """
+    database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current database in use or for a specified database.
+    """
+    schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Returns records for the current schema in use or a specified schema. Use fully qualified name.
+    """
+
+@pulumi.input_type
+class GetPrivacyPoliciesInArgs:
+    def __init__(__self__, *,
+                 account: pulumi.Input[Optional[_builtins.bool]] = None,
+                 application: pulumi.Input[Optional[_builtins.str]] = None,
+                 application_package: pulumi.Input[Optional[_builtins.str]] = None,
+                 database: pulumi.Input[Optional[_builtins.str]] = None,
+                 schema: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
+        :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
+        :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
+        :param pulumi.Input[_builtins.str] schema: Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        if account is not None:
+            pulumi.set(__self__, "account", account)
+        if application is not None:
+            pulumi.set(__self__, "application", application)
+        if application_package is not None:
+            pulumi.set(__self__, "application_package", application_package)
+        if database is not None:
+            pulumi.set(__self__, "database", database)
+        if schema is not None:
+            pulumi.set(__self__, "schema", schema)
+
+    @_builtins.property
+    @pulumi.getter
+    def account(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Returns records for the entire account.
+        """
+        return pulumi.get(self, "account")
+
+    @account.setter
+    def account(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "account", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def application(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the specified application.
+        """
+        return pulumi.get(self, "application")
+
+    @application.setter
+    def application(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "application", value)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationPackage")
+    def application_package(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the specified application package.
+        """
+        return pulumi.get(self, "application_package")
+
+    @application_package.setter
+    def application_package(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "application_package", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current database in use or for a specified database.
+        """
+        return pulumi.get(self, "database")
+
+    @database.setter
+    def database(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "database", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Returns records for the current schema in use or a specified schema. Use fully qualified name.
+        """
+        return pulumi.get(self, "schema")
+
+    @schema.setter
+    def schema(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "schema", value)
+
+
+class GetPrivacyPoliciesLimitArgsDict(TypedDict):
+    rows: pulumi.Input[_builtins.int]
+    """
+    The maximum number of rows to return.
+    """
+    from_: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+    """
+
+@pulumi.input_type
+class GetPrivacyPoliciesLimitArgs:
+    def __init__(__self__, *,
+                 rows: pulumi.Input[_builtins.int],
+                 from_: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] rows: The maximum number of rows to return.
+        :param pulumi.Input[_builtins.str] from_: Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        pulumi.set(__self__, "rows", rows)
+        if from_ is not None:
+            pulumi.set(__self__, "from_", from_)
+
+    @_builtins.property
+    @pulumi.getter
+    def rows(self) -> pulumi.Input[_builtins.int]:
+        """
+        The maximum number of rows to return.
+        """
+        return pulumi.get(self, "rows")
+
+    @rows.setter
+    def rows(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "rows", value)
+
+    @_builtins.property
+    @pulumi.getter(name="from")
+    def from_(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+        """
+        return pulumi.get(self, "from_")
+
+    @from_.setter
+    def from_(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "from_", value)
+
+
 class GetProjectionPoliciesInArgsDict(TypedDict):
     account: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -104994,7 +113509,7 @@ class GetSchemasInArgsDict(TypedDict):
     """
     database: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Returns records for the current database in use or for a specified database (db_name).
+    Returns records for the current database in use or for a specified database.
     """
 
 @pulumi.input_type
@@ -105008,7 +113523,7 @@ class GetSchemasInArgs:
         :param pulumi.Input[_builtins.bool] account: Returns records for the entire account.
         :param pulumi.Input[_builtins.str] application: Returns records for the specified application.
         :param pulumi.Input[_builtins.str] application_package: Returns records for the specified application package.
-        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database (db_name).
+        :param pulumi.Input[_builtins.str] database: Returns records for the current database in use or for a specified database.
         """
         if account is not None:
             pulumi.set(__self__, "account", account)
@@ -105059,7 +113574,7 @@ class GetSchemasInArgs:
     @pulumi.getter
     def database(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Returns records for the current database in use or for a specified database (db_name).
+        Returns records for the current database in use or for a specified database.
         """
         return pulumi.get(self, "database")
 

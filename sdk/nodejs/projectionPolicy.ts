@@ -97,7 +97,7 @@ export class ProjectionPolicy extends pulumi.CustomResource {
      */
     declare public readonly database: pulumi.Output<string>;
     /**
-     * Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+     * Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
      */
     declare public /*out*/ readonly describeOutputs: pulumi.Output<outputs.ProjectionPolicyDescribeOutput[]>;
     /**
@@ -113,7 +113,7 @@ export class ProjectionPolicy extends pulumi.CustomResource {
      */
     declare public readonly schema: pulumi.Output<string>;
     /**
-     * Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+     * Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
      */
     declare public /*out*/ readonly showOutputs: pulumi.Output<outputs.ProjectionPolicyShowOutput[]>;
 
@@ -180,7 +180,7 @@ export interface ProjectionPolicyState {
      */
     database?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `DESCRIBE PROJECTION POLICY` for the given projection policy.
+     * Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
      */
     describeOutputs?: pulumi.Input<pulumi.Input<inputs.ProjectionPolicyDescribeOutput>[] | undefined>;
     /**
@@ -196,7 +196,7 @@ export interface ProjectionPolicyState {
      */
     schema?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `SHOW PROJECTION POLICIES` for the given projection policy.
+     * Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
      */
     showOutputs?: pulumi.Input<pulumi.Input<inputs.ProjectionPolicyShowOutput>[] | undefined>;
 }

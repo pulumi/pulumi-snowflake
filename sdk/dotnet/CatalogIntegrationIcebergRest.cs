@@ -10,8 +10,6 @@ using Pulumi.Serialization;
 namespace Pulumi.Snowflake
 {
     /// <summary>
-    /// &gt; **Known limitation for SigV4 authentication:** `sigv4_rest_authentication.sigv4_external_id` is not returned by Snowflake, cannot be altered after creation, and is marked as `ForceNew` in the provider. If your configuration specifies this field after import, Terraform may still produce a destroy-before-create plan because the value cannot be populated in state during import and cannot be synced via an in-place update. To avoid recreation after import for `Sigv4RestAuthentication` you can omit `Sigv4ExternalId` if you don't need to track its changes within the configuration, adjust the state manually for this field, or accept a one-time recreation plan. We plan to address this limitation in a future release; for now, this behavior is expected. See the migration guide for details.
-    /// 
     /// &gt; **Note on import behavior** After import, the first `pulumi preview` may show an in-place **update** (not recreation) for write-only authentication secrets that Snowflake does not return: `oauth_rest_authentication.oauth_client_secret` and `bearer_rest_authentication.bearer_token`. Run `pulumi up` once to sync these values into state.
     /// 
     /// Resource used to manage catalog integration objects for Apache Iceberg™ tables managed in a remote catalog that complies with the open source Apache Iceberg™ REST OpenAPI specification. For more information, check [catalog integration documentation](https://docs.snowflake.com/en/sql-reference/sql/create-catalog-integration-rest).
@@ -148,7 +146,7 @@ namespace Pulumi.Snowflake
         public Output<string?> Comment { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+        /// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
         /// </summary>
         [Output("describeOutputs")]
         public Output<ImmutableArray<Outputs.CatalogIntegrationIcebergRestDescribeOutput>> DescribeOutputs { get; private set; } = null!;
@@ -190,7 +188,7 @@ namespace Pulumi.Snowflake
         public Output<Outputs.CatalogIntegrationIcebergRestRestConfig> RestConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration iceberg rest.
+        /// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
         /// </summary>
         [Output("showOutputs")]
         public Output<ImmutableArray<Outputs.CatalogIntegrationIcebergRestShowOutput>> ShowOutputs { get; private set; } = null!;
@@ -337,7 +335,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.CatalogIntegrationIcebergRestDescribeOutputGetArgs>? _describeOutputs;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+        /// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
         /// </summary>
         public InputList<Inputs.CatalogIntegrationIcebergRestDescribeOutputGetArgs> DescribeOutputs
         {
@@ -385,7 +383,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.CatalogIntegrationIcebergRestShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration iceberg rest.
+        /// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
         /// </summary>
         public InputList<Inputs.CatalogIntegrationIcebergRestShowOutputGetArgs> ShowOutputs
         {

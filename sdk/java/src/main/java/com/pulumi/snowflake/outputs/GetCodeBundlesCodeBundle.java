@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetCodeBundlesCodeBundle {
     /**
-     * @return Holds the output of DESCRIBE CODE BUNDLE.
+     * @return Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
      * 
      */
     private List<GetCodeBundlesCodeBundleDescribeOutput> describeOutputs;
     /**
-     * @return Holds the output of SHOW CODE BUNDLES.
+     * @return Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
      * 
      */
     private List<GetCodeBundlesCodeBundleShowOutput> showOutputs;
 
     private GetCodeBundlesCodeBundle() {}
     /**
-     * @return Holds the output of DESCRIBE CODE BUNDLE.
+     * @return Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
      * 
      */
     public List<GetCodeBundlesCodeBundleDescribeOutput> describeOutputs() {
         return this.describeOutputs;
     }
     /**
-     * @return Holds the output of SHOW CODE BUNDLES.
+     * @return Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
      * 
      */
     public List<GetCodeBundlesCodeBundleShowOutput> showOutputs() {

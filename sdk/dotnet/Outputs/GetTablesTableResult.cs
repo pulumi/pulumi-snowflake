@@ -14,11 +14,15 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class GetTablesTableResult
     {
         /// <summary>
-        /// Holds the output of DESCRIBE TABLES.
+        /// Holds the output of `DESCRIBE TABLE` for the given table. The statement is DESCRIBE TABLE ... TYPE = COLUMNS. It is empty for a dropped table that `History` returns.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTablesTableDescribeOutputResult> DescribeOutputs;
         /// <summary>
-        /// Holds the output of SHOW TABLES.
+        /// Holds the output of `SHOW PARAMETERS FOR TABLE` for the given table. It is empty for a dropped table that `History` returns.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetTablesTableParameterResult> Parameters;
+        /// <summary>
+        /// Holds the output of `SHOW TABLES` for the given table.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTablesTableShowOutputResult> ShowOutputs;
 
@@ -26,9 +30,12 @@ namespace Pulumi.Snowflake.Outputs
         private GetTablesTableResult(
             ImmutableArray<Outputs.GetTablesTableDescribeOutputResult> describeOutputs,
 
+            ImmutableArray<Outputs.GetTablesTableParameterResult> parameters,
+
             ImmutableArray<Outputs.GetTablesTableShowOutputResult> showOutputs)
         {
             DescribeOutputs = describeOutputs;
+            Parameters = parameters;
             ShowOutputs = showOutputs;
         }
     }

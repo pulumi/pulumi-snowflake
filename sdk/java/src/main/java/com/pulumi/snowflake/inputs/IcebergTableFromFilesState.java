@@ -111,14 +111,14 @@ public final class IcebergTableFromFilesState extends com.pulumi.resources.Resou
     }
 
     /**
-     * Specifies the relative path of the Iceberg metadata file in the external volume. Cannot be changed after creation. External changes for this field won&#39;t be detected. In case you want to apply external changes, you can re-create the resource manually using &#34;terraform taint&#34;.
+     * Specifies the relative path of the Iceberg metadata file in the external volume. Cannot be changed after creation, so changing it (also outside Terraform, for example by refreshing the table with another metadata file) recreates the table. The value is read from `SYSTEM$GET_ICEBERG_TABLE_INFORMATION` by removing the storage location of the external volume from the metadata location, so reading it requires the role to be able to describe the external volume (`DESCRIBE EXTERNAL VOLUME`). When that is not possible, the value is not read back and external changes are not detected.
      * 
      */
     @Import(name="metadataFilePath")
     private @Nullable Output<String> metadataFilePath;
 
     /**
-     * @return Specifies the relative path of the Iceberg metadata file in the external volume. Cannot be changed after creation. External changes for this field won&#39;t be detected. In case you want to apply external changes, you can re-create the resource manually using &#34;terraform taint&#34;.
+     * @return Specifies the relative path of the Iceberg metadata file in the external volume. Cannot be changed after creation, so changing it (also outside Terraform, for example by refreshing the table with another metadata file) recreates the table. The value is read from `SYSTEM$GET_ICEBERG_TABLE_INFORMATION` by removing the storage location of the external volume from the metadata location, so reading it requires the role to be able to describe the external volume (`DESCRIBE EXTERNAL VOLUME`). When that is not possible, the value is not read back and external changes are not detected.
      * 
      */
     public Optional<Output<String>> metadataFilePath() {
@@ -372,7 +372,7 @@ public final class IcebergTableFromFilesState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param metadataFilePath Specifies the relative path of the Iceberg metadata file in the external volume. Cannot be changed after creation. External changes for this field won&#39;t be detected. In case you want to apply external changes, you can re-create the resource manually using &#34;terraform taint&#34;.
+         * @param metadataFilePath Specifies the relative path of the Iceberg metadata file in the external volume. Cannot be changed after creation, so changing it (also outside Terraform, for example by refreshing the table with another metadata file) recreates the table. The value is read from `SYSTEM$GET_ICEBERG_TABLE_INFORMATION` by removing the storage location of the external volume from the metadata location, so reading it requires the role to be able to describe the external volume (`DESCRIBE EXTERNAL VOLUME`). When that is not possible, the value is not read back and external changes are not detected.
          * 
          * @return builder
          * 
@@ -383,7 +383,7 @@ public final class IcebergTableFromFilesState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param metadataFilePath Specifies the relative path of the Iceberg metadata file in the external volume. Cannot be changed after creation. External changes for this field won&#39;t be detected. In case you want to apply external changes, you can re-create the resource manually using &#34;terraform taint&#34;.
+         * @param metadataFilePath Specifies the relative path of the Iceberg metadata file in the external volume. Cannot be changed after creation, so changing it (also outside Terraform, for example by refreshing the table with another metadata file) recreates the table. The value is read from `SYSTEM$GET_ICEBERG_TABLE_INFORMATION` by removing the storage location of the external volume from the metadata location, so reading it requires the role to be able to describe the external volume (`DESCRIBE EXTERNAL VOLUME`). When that is not possible, the value is not read back and external changes are not detected.
          * 
          * @return builder
          * 

@@ -120,12 +120,12 @@ class _CodeBundleState:
 
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the code bundle.
         :param pulumi.Input[_builtins.str] database: The database in which to create the code bundle. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input['CodeBundleDescribeOutputArgs']]] describe_outputs: Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+        :param pulumi.Input[Sequence[pulumi.Input['CodeBundleDescribeOutputArgs']]] describe_outputs: Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
         :param pulumi.Input[_builtins.str] from_: Specifies the source that backs this code bundle: a snow://workspace/... URL, or an internal or temporary stage reference. External stages are not supported.
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the code bundle; must be unique for the schema in which the code bundle is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the code bundle. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input['CodeBundleShowOutputArgs']]] show_outputs: Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+        :param pulumi.Input[Sequence[pulumi.Input['CodeBundleShowOutputArgs']]] show_outputs: Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
         """
         if comment is not None:
             pulumi.set(__self__, "comment", comment)
@@ -172,7 +172,7 @@ class _CodeBundleState:
     @pulumi.getter(name="describeOutputs")
     def describe_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CodeBundleDescribeOutputArgs']]]]:
         """
-        Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+        Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
         """
         return pulumi.get(self, "describe_outputs")
 
@@ -232,7 +232,7 @@ class _CodeBundleState:
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['CodeBundleShowOutputArgs']]]]:
         """
-        Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+        Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
         """
         return pulumi.get(self, "show_outputs")
 
@@ -256,7 +256,7 @@ class CodeBundle(pulumi.CustomResource):
         """
         > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `preview_features_enabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
 
-        Resource used to manage code bundles. For more information, check [code bundle documentation](https://docs.snowflake.com/en/developer-guide/code-bundles/code-bundles).
+        Resource used to manage code bundles. For more information, check [code bundle documentation](https://docs.snowflake.com/en/sql-reference/sql/create-code-bundle).
 
         ## Example Usage
 
@@ -309,7 +309,7 @@ class CodeBundle(pulumi.CustomResource):
         """
         > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `preview_features_enabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
 
-        Resource used to manage code bundles. For more information, check [code bundle documentation](https://docs.snowflake.com/en/developer-guide/code-bundles/code-bundles).
+        Resource used to manage code bundles. For more information, check [code bundle documentation](https://docs.snowflake.com/en/sql-reference/sql/create-code-bundle).
 
         ## Example Usage
 
@@ -415,12 +415,12 @@ class CodeBundle(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] comment: Specifies a comment for the code bundle.
         :param pulumi.Input[_builtins.str] database: The database in which to create the code bundle. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CodeBundleDescribeOutputArgs', 'CodeBundleDescribeOutputArgsDict', 'outputs.CodeBundleDescribeOutput']]]] describe_outputs: Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CodeBundleDescribeOutputArgs', 'CodeBundleDescribeOutputArgsDict', 'outputs.CodeBundleDescribeOutput']]]] describe_outputs: Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
         :param pulumi.Input[_builtins.str] from_: Specifies the source that backs this code bundle: a snow://workspace/... URL, or an internal or temporary stage reference. External stages are not supported.
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the code bundle; must be unique for the schema in which the code bundle is created. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.str] schema: The schema in which to create the code bundle. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['CodeBundleShowOutputArgs', 'CodeBundleShowOutputArgsDict', 'outputs.CodeBundleShowOutput']]]] show_outputs: Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['CodeBundleShowOutputArgs', 'CodeBundleShowOutputArgsDict', 'outputs.CodeBundleShowOutput']]]] show_outputs: Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -478,7 +478,7 @@ class CodeBundle(pulumi.CustomResource):
     @pulumi.getter(name="describeOutputs")
     def describe_outputs(self) -> pulumi.Output[Sequence['outputs.CodeBundleDescribeOutput']]:
         """
-        Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+        Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
         """
         return pulumi.get(self, "describe_outputs")
 
@@ -518,7 +518,7 @@ class CodeBundle(pulumi.CustomResource):
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Output[Sequence['outputs.CodeBundleShowOutput']]:
         """
-        Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+        Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
         """
         return pulumi.get(self, "show_outputs")
 

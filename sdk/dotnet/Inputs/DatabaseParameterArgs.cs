@@ -92,6 +92,14 @@ namespace Pulumi.Snowflake.Inputs
             set => _maxDataExtensionTimeInDays = value;
         }
 
+        [Input("metricLevels")]
+        private InputList<Inputs.DatabaseParameterMetricLevelArgs>? _metricLevels;
+        public InputList<Inputs.DatabaseParameterMetricLevelArgs> MetricLevels
+        {
+            get => _metricLevels ?? (_metricLevels = new InputList<Inputs.DatabaseParameterMetricLevelArgs>());
+            set => _metricLevels = value;
+        }
+
         [Input("quotedIdentifiersIgnoreCases")]
         private InputList<Inputs.DatabaseParameterQuotedIdentifiersIgnoreCaseArgs>? _quotedIdentifiersIgnoreCases;
         public InputList<Inputs.DatabaseParameterQuotedIdentifiersIgnoreCaseArgs> QuotedIdentifiersIgnoreCases
@@ -106,6 +114,14 @@ namespace Pulumi.Snowflake.Inputs
         {
             get => _replaceInvalidCharacters ?? (_replaceInvalidCharacters = new InputList<Inputs.DatabaseParameterReplaceInvalidCharacterArgs>());
             set => _replaceInvalidCharacters = value;
+        }
+
+        [Input("serviceCallerTokenValiditySecs")]
+        private InputList<Inputs.DatabaseParameterServiceCallerTokenValiditySecArgs>? _serviceCallerTokenValiditySecs;
+        public InputList<Inputs.DatabaseParameterServiceCallerTokenValiditySecArgs> ServiceCallerTokenValiditySecs
+        {
+            get => _serviceCallerTokenValiditySecs ?? (_serviceCallerTokenValiditySecs = new InputList<Inputs.DatabaseParameterServiceCallerTokenValiditySecArgs>());
+            set => _serviceCallerTokenValiditySecs = value;
         }
 
         [Input("storageSerializationPolicies")]

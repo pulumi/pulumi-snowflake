@@ -29,7 +29,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **Shares with more than three accounts** `SHOW SHARES` lists at most three accounts of a share. For a share with more than three accounts, the provider reads the full list from the `SNOWFLAKE.ACCOUNT_USAGE.SHARES` view. This requires a warehouse in the connection (set a `DEFAULT_WAREHOUSE` for the user or specify a warehouse in the provider configuration) and `SELECT` on that view for the role used by the provider (for example through `IMPORTED PRIVILEGES` on the `SNOWFLAKE` database). The view can be up to 3 hours behind, so for up to 3 hours after accounts are added or removed outside the three listed by `SHOW SHARES`, a plan can still show them as changes; applying it does not alter the share. Without the warehouse or the privilege, the provider reports a warning and only the listed accounts are known.
  * 
- * Resource used to manage share objects. For more information, check [share documentation](https://docs.snowflake.com/en/sql-reference/sql/create-share).
+ * Resource used to manage shares. For more information, check [share documentation](https://docs.snowflake.com/en/sql-reference/sql/create-share).
  * 
  * ## Example Usage
  * 
@@ -127,14 +127,14 @@ public class Share extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.comment);
     }
     /**
-     * Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+     * Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
      * 
      */
     @Export(name="describeOutputs", refs={List.class,ShareDescribeOutput.class}, tree="[0,1]")
     private Output<List<ShareDescribeOutput>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+     * @return Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
      * 
      */
     public Output<List<ShareDescribeOutput>> describeOutputs() {
@@ -183,14 +183,14 @@ public class Share extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.secureObjectsOnly);
     }
     /**
-     * Outputs the result of `SHOW SHARES` for the given share.
+     * Holds the output of `SHOW SHARES` for the given share.
      * 
      */
     @Export(name="showOutputs", refs={List.class,ShareShowOutput.class}, tree="[0,1]")
     private Output<List<ShareShowOutput>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW SHARES` for the given share.
+     * @return Holds the output of `SHOW SHARES` for the given share.
      * 
      */
     public Output<List<ShareShowOutput>> showOutputs() {

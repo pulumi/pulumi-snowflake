@@ -52,7 +52,7 @@ class GetComputePoolsResult:
     @pulumi.getter(name="computePools")
     def compute_pools(self) -> Sequence['outputs.GetComputePoolsComputePoolResult']:
         """
-        Holds the aggregated output of all compute pools details queries.
+        Holds the aggregated output of all compute pool details queries.
         """
         return pulumi.get(self, "compute_pools")
 
@@ -92,7 +92,7 @@ class GetComputePoolsResult:
     @pulumi.getter(name="withDescribe")
     def with_describe(self) -> Optional[_builtins.bool]:
         """
-        (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+        (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the describe_output field. By default this value is set to true.
         """
         return pulumi.get(self, "with_describe")
 
@@ -123,7 +123,7 @@ def get_compute_pools(like: Optional[_builtins.str] = None,
     :param _builtins.str like: Filters the output with **case-insensitive** pattern, with support for SQL wildcard characters (`%` and `_`).
     :param Union['GetComputePoolsLimitArgs', 'GetComputePoolsLimitArgsDict', 'outputs.GetComputePoolsLimitResult'] limit: Limits the number of rows returned. If the `limit.from` is set, then the limit will start from the first element matched by the expression. The expression is only used to match with the first element, later on the elements are not matched by the prefix, but you can enforce a certain pattern with `starts_with` or `like`.
     :param _builtins.str starts_with: Filters the output with **case-sensitive** characters indicating the beginning of the object name.
-    :param _builtins.bool with_describe: (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+    :param _builtins.bool with_describe: (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the describe_output field. By default this value is set to true.
     """
     __args__ = dict()
     __args__['like'] = like
@@ -152,7 +152,7 @@ def get_compute_pools_output(like: pulumi.Input[Optional[_builtins.str]] = None,
     :param _builtins.str like: Filters the output with **case-insensitive** pattern, with support for SQL wildcard characters (`%` and `_`).
     :param Union['GetComputePoolsLimitArgs', 'GetComputePoolsLimitArgsDict', 'outputs.GetComputePoolsLimitResult'] limit: Limits the number of rows returned. If the `limit.from` is set, then the limit will start from the first element matched by the expression. The expression is only used to match with the first element, later on the elements are not matched by the prefix, but you can enforce a certain pattern with `starts_with` or `like`.
     :param _builtins.str starts_with: Filters the output with **case-sensitive** characters indicating the beginning of the object name.
-    :param _builtins.bool with_describe: (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+    :param _builtins.bool with_describe: (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the describe_output field. By default this value is set to true.
     """
     __args__ = dict()
     __args__['like'] = like

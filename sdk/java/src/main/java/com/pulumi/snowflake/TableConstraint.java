@@ -73,17 +73,17 @@ import javax.annotation.Nullable;
  *                 TableColumnArgs.builder()
  *                     .name("col1")
  *                     .type("text")
- *                     .nullable(false)
+ *                     .notNull(true)
  *                     .build(),
  *                 TableColumnArgs.builder()
  *                     .name("col2")
  *                     .type("text")
- *                     .nullable(false)
+ *                     .notNull(true)
  *                     .build(),
  *                 TableColumnArgs.builder()
  *                     .name("col3")
  *                     .type("text")
- *                     .nullable(false)
+ *                     .notNull(true)
  *                     .build())
  *             .build());
  * 
@@ -95,12 +95,12 @@ import javax.annotation.Nullable;
  *                 TableColumnArgs.builder()
  *                     .name("fk_col1")
  *                     .type("text")
- *                     .nullable(false)
+ *                     .notNull(true)
  *                     .build(),
  *                 TableColumnArgs.builder()
  *                     .name("fk_col2")
  *                     .type("text")
- *                     .nullable(false)
+ *                     .notNull(true)
  *                     .build())
  *             .build());
  * 

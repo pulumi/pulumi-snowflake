@@ -10,10 +10,14 @@ import java.util.Objects;
 
 @CustomType
 public final class GetCatalogIntegrationsCatalogIntegrationDescribeOutputSigv4RestAuthentication {
+    private String sigv4ExternalId;
     private String sigv4IamRole;
     private String sigv4SigningRegion;
 
     private GetCatalogIntegrationsCatalogIntegrationDescribeOutputSigv4RestAuthentication() {}
+    public String sigv4ExternalId() {
+        return this.sigv4ExternalId;
+    }
     public String sigv4IamRole() {
         return this.sigv4IamRole;
     }
@@ -30,15 +34,25 @@ public final class GetCatalogIntegrationsCatalogIntegrationDescribeOutputSigv4Re
     }
     @CustomType.Builder
     public static final class Builder {
+        private String sigv4ExternalId;
         private String sigv4IamRole;
         private String sigv4SigningRegion;
         public Builder() {}
         public Builder(GetCatalogIntegrationsCatalogIntegrationDescribeOutputSigv4RestAuthentication defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.sigv4ExternalId = defaults.sigv4ExternalId;
     	      this.sigv4IamRole = defaults.sigv4IamRole;
     	      this.sigv4SigningRegion = defaults.sigv4SigningRegion;
         }
 
+        @CustomType.Setter
+        public Builder sigv4ExternalId(String sigv4ExternalId) {
+            if (sigv4ExternalId == null) {
+              throw new MissingRequiredPropertyException("GetCatalogIntegrationsCatalogIntegrationDescribeOutputSigv4RestAuthentication", "sigv4ExternalId");
+            }
+            this.sigv4ExternalId = sigv4ExternalId;
+            return this;
+        }
         @CustomType.Setter
         public Builder sigv4IamRole(String sigv4IamRole) {
             if (sigv4IamRole == null) {
@@ -57,6 +71,7 @@ public final class GetCatalogIntegrationsCatalogIntegrationDescribeOutputSigv4Re
         }
         public GetCatalogIntegrationsCatalogIntegrationDescribeOutputSigv4RestAuthentication build() {
             final var _resultValue = new GetCatalogIntegrationsCatalogIntegrationDescribeOutputSigv4RestAuthentication();
+            _resultValue.sigv4ExternalId = sigv4ExternalId;
             _resultValue.sigv4IamRole = sigv4IamRole;
             _resultValue.sigv4SigningRegion = sigv4SigningRegion;
             return _resultValue;

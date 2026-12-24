@@ -21,18 +21,29 @@ __all__ = ['ReplicationGroupSecondaryArgs', 'ReplicationGroupSecondary']
 @pulumi.input_type
 class ReplicationGroupSecondaryArgs:
     def __init__(__self__, *,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 primary: pulumi.Input[Optional[_builtins.str]] = None):
+                 primary: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a ReplicationGroupSecondary resource.
 
-        :param pulumi.Input[_builtins.str] name: Specifies the identifier for the replication group secondary; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.str] primary: Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
+        :param pulumi.Input[_builtins.str] name: Specifies the identifier for the replication group secondary; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         """
+        pulumi.set(__self__, "primary", primary)
         if name is not None:
             pulumi.set(__self__, "name", name)
-        if primary is not None:
-            pulumi.set(__self__, "primary", primary)
+
+    @_builtins.property
+    @pulumi.getter
+    def primary(self) -> pulumi.Input[_builtins.str]:
+        """
+        Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
+        """
+        return pulumi.get(self, "primary")
+
+    @primary.setter
+    def primary(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "primary", value)
 
     @_builtins.property
     @pulumi.getter
@@ -45,18 +56,6 @@ class ReplicationGroupSecondaryArgs:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def primary(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
-        """
-        return pulumi.get(self, "primary")
-
-    @primary.setter
-    def primary(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "primary", value)
 
 
 @pulumi.input_type
@@ -74,7 +73,7 @@ class _ReplicationGroupSecondaryState:
         :param pulumi.Input[_builtins.bool] is_primary: Indicates if the replication group is primary. When Terraform detects that the primary status changed outside of Terraform, the resource is recreated.
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the replication group secondary; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.str] primary: Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
-        :param pulumi.Input[Sequence[pulumi.Input['ReplicationGroupSecondaryShowOutputArgs']]] show_outputs: Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group secondary.
+        :param pulumi.Input[Sequence[pulumi.Input['ReplicationGroupSecondaryShowOutputArgs']]] show_outputs: Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
         """
         if fully_qualified_name is not None:
             pulumi.set(__self__, "fully_qualified_name", fully_qualified_name)
@@ -139,7 +138,7 @@ class _ReplicationGroupSecondaryState:
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ReplicationGroupSecondaryShowOutputArgs']]]]:
         """
-        Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group secondary.
+        Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
         """
         return pulumi.get(self, "show_outputs")
 
@@ -196,7 +195,7 @@ class ReplicationGroupSecondary(pulumi.CustomResource):
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: Optional[ReplicationGroupSecondaryArgs] = None,
+                 args: ReplicationGroupSecondaryArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `preview_features_enabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
@@ -255,6 +254,8 @@ class ReplicationGroupSecondary(pulumi.CustomResource):
             __props__ = ReplicationGroupSecondaryArgs.__new__(ReplicationGroupSecondaryArgs)
 
             __props__.__dict__["name"] = name
+            if primary is None and not opts.urn:
+                raise TypeError("Missing required property 'primary'")
             __props__.__dict__["primary"] = primary
             __props__.__dict__["fully_qualified_name"] = None
             __props__.__dict__["is_primary"] = None
@@ -285,7 +286,7 @@ class ReplicationGroupSecondary(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] is_primary: Indicates if the replication group is primary. When Terraform detects that the primary status changed outside of Terraform, the resource is recreated.
         :param pulumi.Input[_builtins.str] name: Specifies the identifier for the replication group secondary; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         :param pulumi.Input[_builtins.str] primary: Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ReplicationGroupSecondaryShowOutputArgs', 'ReplicationGroupSecondaryShowOutputArgsDict', 'outputs.ReplicationGroupSecondaryShowOutput']]]] show_outputs: Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group secondary.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ReplicationGroupSecondaryShowOutputArgs', 'ReplicationGroupSecondaryShowOutputArgsDict', 'outputs.ReplicationGroupSecondaryShowOutput']]]] show_outputs: Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -340,7 +341,7 @@ class ReplicationGroupSecondary(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def primary(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def primary(self) -> pulumi.Output[_builtins.str]:
         """
         Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
         """
@@ -350,7 +351,7 @@ class ReplicationGroupSecondary(pulumi.CustomResource):
     @pulumi.getter(name="showOutputs")
     def show_outputs(self) -> pulumi.Output[Sequence['outputs.ReplicationGroupSecondaryShowOutput']]:
         """
-        Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group secondary.
+        Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
         """
         return pulumi.get(self, "show_outputs")
 

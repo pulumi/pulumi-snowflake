@@ -157,7 +157,7 @@ export class ReplicationGroup extends pulumi.CustomResource {
      */
     declare public readonly replicationSchedule: pulumi.Output<string | undefined>;
     /**
-     * Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+     * Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
      */
     declare public /*out*/ readonly showOutputs: pulumi.Output<outputs.ReplicationGroupShowOutput[]>;
 
@@ -273,7 +273,7 @@ export interface ReplicationGroupState {
      */
     replicationSchedule?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+     * Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
      */
     showOutputs?: pulumi.Input<pulumi.Input<inputs.ReplicationGroupShowOutput>[] | undefined>;
 }

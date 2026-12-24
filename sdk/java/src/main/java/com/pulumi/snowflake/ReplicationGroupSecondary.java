@@ -14,7 +14,6 @@ import com.pulumi.snowflake.outputs.ReplicationGroupSecondaryShowOutput;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
-import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
@@ -119,24 +118,24 @@ public class ReplicationGroupSecondary extends com.pulumi.resources.CustomResour
      * 
      */
     @Export(name="primary", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> primary;
+    private Output<String> primary;
 
     /**
      * @return Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
      * 
      */
-    public Output<Optional<String>> primary() {
-        return Codegen.optional(this.primary);
+    public Output<String> primary() {
+        return this.primary;
     }
     /**
-     * Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group secondary.
+     * Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
      * 
      */
     @Export(name="showOutputs", refs={List.class,ReplicationGroupSecondaryShowOutput.class}, tree="[0,1]")
     private Output<List<ReplicationGroupSecondaryShowOutput>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group secondary.
+     * @return Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
      * 
      */
     public Output<List<ReplicationGroupSecondaryShowOutput>> showOutputs() {
@@ -155,7 +154,7 @@ public class ReplicationGroupSecondary extends com.pulumi.resources.CustomResour
      * @param name The _unique_ name of the resulting resource.
      * @param args The arguments to use to populate this resource's properties.
      */
-    public ReplicationGroupSecondary(java.lang.String name, @Nullable ReplicationGroupSecondaryArgs args) {
+    public ReplicationGroupSecondary(java.lang.String name, ReplicationGroupSecondaryArgs args) {
         this(name, args, null);
     }
     /**
@@ -164,7 +163,7 @@ public class ReplicationGroupSecondary extends com.pulumi.resources.CustomResour
      * @param args The arguments to use to populate this resource's properties.
      * @param options A bag of options that control this resource's behavior.
      */
-    public ReplicationGroupSecondary(java.lang.String name, @Nullable ReplicationGroupSecondaryArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    public ReplicationGroupSecondary(java.lang.String name, ReplicationGroupSecondaryArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         super("snowflake:index/replicationGroupSecondary:ReplicationGroupSecondary", name, makeArgs(args, options), makeResourceOptions(options, Codegen.empty()), false);
     }
 
@@ -172,7 +171,7 @@ public class ReplicationGroupSecondary extends com.pulumi.resources.CustomResour
         super("snowflake:index/replicationGroupSecondary:ReplicationGroupSecondary", name, state, makeResourceOptions(options, id), false);
     }
 
-    private static ReplicationGroupSecondaryArgs makeArgs(@Nullable ReplicationGroupSecondaryArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    private static ReplicationGroupSecondaryArgs makeArgs(ReplicationGroupSecondaryArgs args, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         if (options != null && options.getUrn().isPresent()) {
             return null;
         }

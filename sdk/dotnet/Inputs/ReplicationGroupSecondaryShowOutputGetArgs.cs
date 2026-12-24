@@ -32,11 +32,17 @@ namespace Pulumi.Snowflake.Inputs
         [Input("createdOn")]
         public Input<string>? CreatedOn { get; set; }
 
+        [Input("errorIntegration")]
+        public Input<string>? ErrorIntegration { get; set; }
+
         [Input("isListingAutoFulfillmentGroup")]
         public Input<bool>? IsListingAutoFulfillmentGroup { get; set; }
 
         [Input("isPrimary")]
         public Input<bool>? IsPrimary { get; set; }
+
+        [Input("isPrimaryReadOnly")]
+        public Input<bool>? IsPrimaryReadOnly { get; set; }
 
         [Input("name")]
         public Input<string>? Name { get; set; }
@@ -52,9 +58,6 @@ namespace Pulumi.Snowflake.Inputs
 
         [Input("primary")]
         public Input<string>? Primary { get; set; }
-
-        [Input("readOnly")]
-        public Input<bool>? ReadOnly { get; set; }
 
         [Input("regionGroup")]
         public Input<string>? RegionGroup { get; set; }

@@ -21,14 +21,14 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
     public static final AlertState Empty = new AlertState();
 
     /**
-     * The SQL statement that should be executed if the condition returns one or more rows.
+     * The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
      * 
      */
     @Import(name="action")
     private @Nullable Output<String> action;
 
     /**
-     * @return The SQL statement that should be executed if the condition returns one or more rows.
+     * @return The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
      * 
      */
     public Optional<Output<String>> action() {
@@ -66,14 +66,14 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+     * The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
      * 
      */
     @Import(name="condition")
     private @Nullable Output<String> condition;
 
     /**
-     * @return The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+     * @return The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
      * 
      */
     public Optional<Output<String>> condition() {
@@ -96,14 +96,14 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Outputs the result of `DESCRIBE ALERT` for the given alert.
+     * Holds the output of `DESCRIBE ALERT` for the given alert.
      * 
      */
     @Import(name="describeOutputs")
     private @Nullable Output<List<AlertDescribeOutputArgs>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE ALERT` for the given alert.
+     * @return Holds the output of `DESCRIBE ALERT` for the given alert.
      * 
      */
     public Optional<Output<List<AlertDescribeOutputArgs>>> describeOutputs() {
@@ -171,14 +171,14 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Outputs the result of `SHOW ALERTS` for the given alert.
+     * Holds the output of `SHOW ALERTS` for the given alert.
      * 
      */
     @Import(name="showOutputs")
     private @Nullable Output<List<AlertShowOutputArgs>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW ALERTS` for the given alert.
+     * @return Holds the output of `SHOW ALERTS` for the given alert.
      * 
      */
     public Optional<Output<List<AlertShowOutputArgs>>> showOutputs() {
@@ -236,7 +236,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param action The SQL statement that should be executed if the condition returns one or more rows.
+         * @param action The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param action The SQL statement that should be executed if the condition returns one or more rows.
+         * @param action The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
          * 
          * @return builder
          * 
@@ -299,7 +299,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param condition The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+         * @param condition The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param condition The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+         * @param condition The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE ALERT` for the given alert.
+         * @param describeOutputs Holds the output of `DESCRIBE ALERT` for the given alert.
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE ALERT` for the given alert.
+         * @param describeOutputs Holds the output of `DESCRIBE ALERT` for the given alert.
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE ALERT` for the given alert.
+         * @param describeOutputs Holds the output of `DESCRIBE ALERT` for the given alert.
          * 
          * @return builder
          * 
@@ -456,7 +456,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW ALERTS` for the given alert.
+         * @param showOutputs Holds the output of `SHOW ALERTS` for the given alert.
          * 
          * @return builder
          * 
@@ -467,7 +467,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW ALERTS` for the given alert.
+         * @param showOutputs Holds the output of `SHOW ALERTS` for the given alert.
          * 
          * @return builder
          * 
@@ -477,7 +477,7 @@ public final class AlertState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW ALERTS` for the given alert.
+         * @param showOutputs Holds the output of `SHOW ALERTS` for the given alert.
          * 
          * @return builder
          * 

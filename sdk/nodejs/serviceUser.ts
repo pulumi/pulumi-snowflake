@@ -313,7 +313,7 @@ export class ServiceUser extends pulumi.CustomResource {
      */
     declare public readonly defaultWarehouse: pulumi.Output<string | undefined>;
     /**
-     * Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users. This field is enabled by default as part of the `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` experimental feature. You can opt out by listing `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.24.0 or v2.25.0. If this experiment is opted out, attempting to set this field will result in an error. The provider will not get WIF information from Snowflake.
+     * Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users.
      */
     declare public readonly defaultWorkloadIdentity: pulumi.Output<outputs.ServiceUserDefaultWorkloadIdentity | undefined>;
     /**
@@ -889,7 +889,7 @@ export interface ServiceUserState {
      */
     defaultWarehouse?: pulumi.Input<string | undefined>;
     /**
-     * Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users. This field is enabled by default as part of the `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` experimental feature. You can opt out by listing `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.24.0 or v2.25.0. If this experiment is opted out, attempting to set this field will result in an error. The provider will not get WIF information from Snowflake.
+     * Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users.
      */
     defaultWorkloadIdentity?: pulumi.Input<inputs.ServiceUserDefaultWorkloadIdentity | undefined>;
     /**
@@ -1261,7 +1261,7 @@ export interface ServiceUserArgs {
      */
     defaultWarehouse?: pulumi.Input<string | undefined>;
     /**
-     * Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users. This field is enabled by default as part of the `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` experimental feature. You can opt out by listing `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.24.0 or v2.25.0. If this experiment is opted out, attempting to set this field will result in an error. The provider will not get WIF information from Snowflake.
+     * Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users.
      */
     defaultWorkloadIdentity?: pulumi.Input<inputs.ServiceUserDefaultWorkloadIdentity | undefined>;
     /**

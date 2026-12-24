@@ -17,14 +17,14 @@ public final class CatalogIntegrationIcebergRestSigv4RestAuthenticationArgs exte
     public static final CatalogIntegrationIcebergRestSigv4RestAuthenticationArgs Empty = new CatalogIntegrationIcebergRestSigv4RestAuthenticationArgs();
 
     /**
-     * Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration. External changes for this field won&#39;t be detected. In case you want to apply external changes, you can re-create the resource manually using &#34;terraform taint&#34;.
+     * Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration.
      * 
      */
     @Import(name="sigv4ExternalId")
     private @Nullable Output<String> sigv4ExternalId;
 
     /**
-     * @return Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration. External changes for this field won&#39;t be detected. In case you want to apply external changes, you can re-create the resource manually using &#34;terraform taint&#34;.
+     * @return Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration.
      * 
      */
     public Optional<Output<String>> sigv4ExternalId() {
@@ -88,7 +88,7 @@ public final class CatalogIntegrationIcebergRestSigv4RestAuthenticationArgs exte
         }
 
         /**
-         * @param sigv4ExternalId Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration. External changes for this field won&#39;t be detected. In case you want to apply external changes, you can re-create the resource manually using &#34;terraform taint&#34;.
+         * @param sigv4ExternalId Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class CatalogIntegrationIcebergRestSigv4RestAuthenticationArgs exte
         }
 
         /**
-         * @param sigv4ExternalId Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration. External changes for this field won&#39;t be detected. In case you want to apply external changes, you can re-create the resource manually using &#34;terraform taint&#34;.
+         * @param sigv4ExternalId Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration.
          * 
          * @return builder
          * 

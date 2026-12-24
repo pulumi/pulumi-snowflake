@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetComputePoolsComputePool {
     /**
-     * @return Holds the output of DESCRIBE COMPUTE POOL.
+     * @return Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
      * 
      */
     private List<GetComputePoolsComputePoolDescribeOutput> describeOutputs;
     /**
-     * @return Holds the output of SHOW COMPUTE POOLS.
+     * @return Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
      * 
      */
     private List<GetComputePoolsComputePoolShowOutput> showOutputs;
 
     private GetComputePoolsComputePool() {}
     /**
-     * @return Holds the output of DESCRIBE COMPUTE POOL.
+     * @return Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
      * 
      */
     public List<GetComputePoolsComputePoolDescribeOutput> describeOutputs() {
         return this.describeOutputs;
     }
     /**
-     * @return Holds the output of SHOW COMPUTE POOLS.
+     * @return Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
      * 
      */
     public List<GetComputePoolsComputePoolShowOutput> showOutputs() {

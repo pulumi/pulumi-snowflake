@@ -572,14 +572,14 @@ public class LegacyServiceUser extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.defaultWarehouse);
     }
     /**
-     * Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users. This field is enabled by default as part of the `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` experimental feature. You can opt out by listing `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.24.0 or v2.25.0. If this experiment is opted out, attempting to set this field will result in an error. The provider will not get WIF information from Snowflake.
+     * Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users.
      * 
      */
     @Export(name="defaultWorkloadIdentity", refs={LegacyServiceUserDefaultWorkloadIdentity.class}, tree="[0]")
     private Output</* @Nullable */ LegacyServiceUserDefaultWorkloadIdentity> defaultWorkloadIdentity;
 
     /**
-     * @return Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users. This field is enabled by default as part of the `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` experimental feature. You can opt out by listing `USER_ENABLE_DEFAULT_WORKLOAD_IDENTITY` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.24.0 or v2.25.0. If this experiment is opted out, attempting to set this field will result in an error. The provider will not get WIF information from Snowflake.
+     * @return Configures the default workload identity for the user. This is used for workload identity federation to allow third-party services to authenticate as this user. Only applicable for service users and legacy service users.
      * 
      */
     public Output<Optional<LegacyServiceUserDefaultWorkloadIdentity>> defaultWorkloadIdentity() {

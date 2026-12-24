@@ -18,7 +18,7 @@ import * as utilities from "./utilities";
  *
  * > **Shares with more than three accounts** `SHOW SHARES` lists at most three accounts of a share. For a share with more than three accounts, the provider reads the full list from the `SNOWFLAKE.ACCOUNT_USAGE.SHARES` view. This requires a warehouse in the connection (set a `DEFAULT_WAREHOUSE` for the user or specify a warehouse in the provider configuration) and `SELECT` on that view for the role used by the provider (for example through `IMPORTED PRIVILEGES` on the `SNOWFLAKE` database). The view can be up to 3 hours behind, so for up to 3 hours after accounts are added or removed outside the three listed by `SHOW SHARES`, a plan can still show them as changes; applying it does not alter the share. Without the warehouse or the privilege, the provider reports a warning and only the listed accounts are known.
  *
- * Resource used to manage share objects. For more information, check [share documentation](https://docs.snowflake.com/en/sql-reference/sql/create-share).
+ * Resource used to manage shares. For more information, check [share documentation](https://docs.snowflake.com/en/sql-reference/sql/create-share).
  *
  * ## Example Usage
  *
@@ -101,7 +101,7 @@ export class Share extends pulumi.CustomResource {
      */
     declare public readonly comment: pulumi.Output<string | undefined>;
     /**
-     * Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+     * Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
      */
     declare public /*out*/ readonly describeOutputs: pulumi.Output<outputs.ShareDescribeOutput[]>;
     /**
@@ -117,7 +117,7 @@ export class Share extends pulumi.CustomResource {
      */
     declare public readonly secureObjectsOnly: pulumi.Output<string | undefined>;
     /**
-     * Outputs the result of `SHOW SHARES` for the given share.
+     * Holds the output of `SHOW SHARES` for the given share.
      */
     declare public /*out*/ readonly showOutputs: pulumi.Output<outputs.ShareShowOutput[]>;
 
@@ -169,7 +169,7 @@ export interface ShareState {
      */
     comment?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+     * Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
      */
     describeOutputs?: pulumi.Input<pulumi.Input<inputs.ShareDescribeOutput>[] | undefined>;
     /**
@@ -185,7 +185,7 @@ export interface ShareState {
      */
     secureObjectsOnly?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `SHOW SHARES` for the given share.
+     * Holds the output of `SHOW SHARES` for the given share.
      */
     showOutputs?: pulumi.Input<pulumi.Input<inputs.ShareShowOutput>[] | undefined>;
 }

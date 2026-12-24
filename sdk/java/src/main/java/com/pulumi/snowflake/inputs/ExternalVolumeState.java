@@ -50,14 +50,14 @@ public final class ExternalVolumeState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Outputs the result of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
+     * Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
      * 
      */
     @Import(name="describeOutputs")
     private @Nullable Output<List<ExternalVolumeDescribeOutputArgs>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
+     * @return Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
      * 
      */
     public Optional<Output<List<ExternalVolumeDescribeOutputArgs>>> describeOutputs() {
@@ -95,14 +95,14 @@ public final class ExternalVolumeState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Outputs the result of `SHOW EXTERNAL VOLUMES` for the given external volume.
+     * Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
      * 
      */
     @Import(name="showOutputs")
     private @Nullable Output<List<ExternalVolumeShowOutputArgs>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW EXTERNAL VOLUMES` for the given external volume.
+     * @return Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
      * 
      */
     public Optional<Output<List<ExternalVolumeShowOutputArgs>>> showOutputs() {
@@ -197,7 +197,7 @@ public final class ExternalVolumeState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
+         * @param describeOutputs Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class ExternalVolumeState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
+         * @param describeOutputs Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
          * 
          * @return builder
          * 
@@ -218,7 +218,7 @@ public final class ExternalVolumeState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
+         * @param describeOutputs Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class ExternalVolumeState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW EXTERNAL VOLUMES` for the given external volume.
+         * @param showOutputs Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
          * 
          * @return builder
          * 
@@ -281,7 +281,7 @@ public final class ExternalVolumeState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW EXTERNAL VOLUMES` for the given external volume.
+         * @param showOutputs Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class ExternalVolumeState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW EXTERNAL VOLUMES` for the given external volume.
+         * @param showOutputs Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
          * 
          * @return builder
          * 

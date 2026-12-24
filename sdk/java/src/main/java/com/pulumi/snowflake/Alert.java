@@ -22,7 +22,7 @@ import javax.annotation.Nullable;
 /**
  * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
  * 
- * Resource used to manage alert objects. For more information, check [alert documentation](https://docs.snowflake.com/en/sql-reference/sql/create-alert).
+ * Resource used to manage alerts. For more information, check [alert documentation](https://docs.snowflake.com/en/sql-reference/sql/create-alert).
  * 
  * ## Example Usage
  * 
@@ -110,14 +110,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="snowflake:index/alert:Alert")
 public class Alert extends com.pulumi.resources.CustomResource {
     /**
-     * The SQL statement that should be executed if the condition returns one or more rows.
+     * The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
      * 
      */
     @Export(name="action", refs={String.class}, tree="[0]")
     private Output<String> action;
 
     /**
-     * @return The SQL statement that should be executed if the condition returns one or more rows.
+     * @return The SQL statement that should be executed if the condition returns one or more rows. To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
      * 
      */
     public Output<String> action() {
@@ -152,14 +152,14 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.comment);
     }
     /**
-     * The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+     * The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
      * 
      */
     @Export(name="condition", refs={String.class}, tree="[0]")
     private Output<String> condition;
 
     /**
-     * @return The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL)
+     * @return The SQL statement that represents the condition for the alert. (SELECT, SHOW, CALL) To mitigate permadiff on this field, the provider replaces blank characters with a space. This can lead to false positives in cases where a change in case or run of whitespace is semantically significant.
      * 
      */
     public Output<String> condition() {
@@ -180,14 +180,14 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.database;
     }
     /**
-     * Outputs the result of `DESCRIBE ALERT` for the given alert.
+     * Holds the output of `DESCRIBE ALERT` for the given alert.
      * 
      */
     @Export(name="describeOutputs", refs={List.class,AlertDescribeOutput.class}, tree="[0,1]")
     private Output<List<AlertDescribeOutput>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE ALERT` for the given alert.
+     * @return Holds the output of `DESCRIBE ALERT` for the given alert.
      * 
      */
     public Output<List<AlertDescribeOutput>> describeOutputs() {
@@ -250,14 +250,14 @@ public class Alert extends com.pulumi.resources.CustomResource {
         return this.schema;
     }
     /**
-     * Outputs the result of `SHOW ALERTS` for the given alert.
+     * Holds the output of `SHOW ALERTS` for the given alert.
      * 
      */
     @Export(name="showOutputs", refs={List.class,AlertShowOutput.class}, tree="[0,1]")
     private Output<List<AlertShowOutput>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW ALERTS` for the given alert.
+     * @return Holds the output of `SHOW ALERTS` for the given alert.
      * 
      */
     public Output<List<AlertShowOutput>> showOutputs() {

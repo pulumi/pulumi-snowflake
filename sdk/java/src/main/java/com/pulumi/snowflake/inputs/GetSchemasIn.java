@@ -61,14 +61,14 @@ public final class GetSchemasIn extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Returns records for the current database in use or for a specified database (db_name).
+     * Returns records for the current database in use or for a specified database.
      * 
      */
     @Import(name="database")
     private @Nullable String database;
 
     /**
-     * @return Returns records for the current database in use or for a specified database (db_name).
+     * @return Returns records for the current database in use or for a specified database.
      * 
      */
     public Optional<String> database() {
@@ -136,7 +136,7 @@ public final class GetSchemasIn extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param database Returns records for the current database in use or for a specified database (db_name).
+         * @param database Returns records for the current database in use or for a specified database.
          * 
          * @return builder
          * 

@@ -228,6 +228,21 @@ public final class SecondaryDatabaseState extends com.pulumi.resources.ResourceA
     }
 
     /**
+     * Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
+     * 
+     */
+    @Import(name="metricLevel")
+    private @Nullable Output<String> metricLevel;
+
+    /**
+     * @return Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
+     * 
+     */
+    public Optional<Output<String>> metricLevel() {
+        return Optional.ofNullable(this.metricLevel);
+    }
+
+    /**
      * Specifies the identifier for the database; must be unique for your account. As a best practice for [Database Replication and Failover](https://docs.snowflake.com/en/user-guide/db-replication-intro), it is recommended to give each secondary database the same name as its primary database. This practice supports referencing fully-qualified objects (i.e. &#39;&#92;n&#92;n.&#92;n&#92;n.&#92;n&#92;n&#39;) by other objects in the same database, such as querying a fully-qualified table name in a view. If a secondary database has a different name from the primary database, then these object references would break in the secondary database. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `&#34;`.
      * 
      */
@@ -270,6 +285,21 @@ public final class SecondaryDatabaseState extends com.pulumi.resources.ResourceA
      */
     public Optional<Output<Boolean>> replaceInvalidCharacters() {
         return Optional.ofNullable(this.replaceInvalidCharacters);
+    }
+
+    /**
+     * Controls how long a caller&#39;s rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+     * 
+     */
+    @Import(name="serviceCallerTokenValiditySecs")
+    private @Nullable Output<Integer> serviceCallerTokenValiditySecs;
+
+    /**
+     * @return Controls how long a caller&#39;s rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+     * 
+     */
+    public Optional<Output<Integer>> serviceCallerTokenValiditySecs() {
+        return Optional.ofNullable(this.serviceCallerTokenValiditySecs);
     }
 
     /**
@@ -394,9 +424,11 @@ public final class SecondaryDatabaseState extends com.pulumi.resources.ResourceA
         this.logEventLevel = $.logEventLevel;
         this.logLevel = $.logLevel;
         this.maxDataExtensionTimeInDays = $.maxDataExtensionTimeInDays;
+        this.metricLevel = $.metricLevel;
         this.name = $.name;
         this.quotedIdentifiersIgnoreCase = $.quotedIdentifiersIgnoreCase;
         this.replaceInvalidCharacters = $.replaceInvalidCharacters;
+        this.serviceCallerTokenValiditySecs = $.serviceCallerTokenValiditySecs;
         this.storageSerializationPolicy = $.storageSerializationPolicy;
         this.suspendTaskAfterNumFailures = $.suspendTaskAfterNumFailures;
         this.taskAutoRetryAttempts = $.taskAutoRetryAttempts;
@@ -719,6 +751,27 @@ public final class SecondaryDatabaseState extends com.pulumi.resources.ResourceA
         }
 
         /**
+         * @param metricLevel Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder metricLevel(@Nullable Output<String> metricLevel) {
+            $.metricLevel = metricLevel;
+            return this;
+        }
+
+        /**
+         * @param metricLevel Controls how metrics data is ingested into the event table. For more information about metric levels, see [Setting levels for logging, metrics, and tracing](https://docs.snowflake.com/en/developer-guide/logging-tracing/telemetry-levels). Valid values are (case-insensitive): `ALL` | `NONE`. For more information, check [METRIC_LEVEL docs](https://docs.snowflake.com/en/sql-reference/parameters#metric-level).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder metricLevel(String metricLevel) {
+            return metricLevel(Output.of(metricLevel));
+        }
+
+        /**
          * @param name Specifies the identifier for the database; must be unique for your account. As a best practice for [Database Replication and Failover](https://docs.snowflake.com/en/user-guide/db-replication-intro), it is recommended to give each secondary database the same name as its primary database. This practice supports referencing fully-qualified objects (i.e. &#39;&#92;n&#92;n.&#92;n&#92;n.&#92;n&#92;n&#39;) by other objects in the same database, such as querying a fully-qualified table name in a view. If a secondary database has a different name from the primary database, then these object references would break in the secondary database. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `&#34;`.
          * 
          * @return builder
@@ -779,6 +832,27 @@ public final class SecondaryDatabaseState extends com.pulumi.resources.ResourceA
          */
         public Builder replaceInvalidCharacters(Boolean replaceInvalidCharacters) {
             return replaceInvalidCharacters(Output.of(replaceInvalidCharacters));
+        }
+
+        /**
+         * @param serviceCallerTokenValiditySecs Controls how long a caller&#39;s rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder serviceCallerTokenValiditySecs(@Nullable Output<Integer> serviceCallerTokenValiditySecs) {
+            $.serviceCallerTokenValiditySecs = serviceCallerTokenValiditySecs;
+            return this;
+        }
+
+        /**
+         * @param serviceCallerTokenValiditySecs Controls how long a caller&#39;s rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder serviceCallerTokenValiditySecs(Integer serviceCallerTokenValiditySecs) {
+            return serviceCallerTokenValiditySecs(Output.of(serviceCallerTokenValiditySecs));
         }
 
         /**

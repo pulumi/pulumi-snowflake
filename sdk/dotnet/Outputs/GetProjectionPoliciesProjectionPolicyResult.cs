@@ -14,11 +14,11 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class GetProjectionPoliciesProjectionPolicyResult
     {
         /// <summary>
-        /// Holds the output of DESCRIBE PROJECTION POLICY.
+        /// Holds the output of `DESCRIBE PROJECTION POLICY` for the given projection policy.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetProjectionPoliciesProjectionPolicyDescribeOutputResult> DescribeOutputs;
         /// <summary>
-        /// Holds the output of SHOW PROJECTION POLICIES.
+        /// Holds the output of `SHOW PROJECTION POLICIES` for the given projection policy.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetProjectionPoliciesProjectionPolicyShowOutputResult> ShowOutputs;
 

@@ -47,19 +47,19 @@ namespace Pulumi.Snowflake
     ///             {
     ///                 Name = "col1",
     ///                 Type = "text",
-    ///                 Nullable = false,
+    ///                 NotNull = true,
     ///             },
     ///             new Snowflake.Inputs.TableColumnArgs
     ///             {
     ///                 Name = "col2",
     ///                 Type = "text",
-    ///                 Nullable = false,
+    ///                 NotNull = true,
     ///             },
     ///             new Snowflake.Inputs.TableColumnArgs
     ///             {
     ///                 Name = "col3",
     ///                 Type = "text",
-    ///                 Nullable = false,
+    ///                 NotNull = true,
     ///             },
     ///         },
     ///     });
@@ -75,13 +75,13 @@ namespace Pulumi.Snowflake
     ///             {
     ///                 Name = "fk_col1",
     ///                 Type = "text",
-    ///                 Nullable = false,
+    ///                 NotNull = true,
     ///             },
     ///             new Snowflake.Inputs.TableColumnArgs
     ///             {
     ///                 Name = "fk_col2",
     ///                 Type = "text",
-    ///                 Nullable = false,
+    ///                 NotNull = true,
     ///             },
     ///         },
     ///     });

@@ -13,6 +13,7 @@ namespace Pulumi.Snowflake.Outputs
     [OutputType]
     public sealed class GetCatalogIntegrationsCatalogIntegrationDescribeOutputResult
     {
+        public readonly string ApiAwsIamUserArn;
         public readonly ImmutableArray<Outputs.GetCatalogIntegrationsCatalogIntegrationDescribeOutputBearerRestAuthenticationResult> BearerRestAuthentications;
         public readonly string CatalogNamespace;
         public readonly string CatalogSource;
@@ -32,6 +33,8 @@ namespace Pulumi.Snowflake.Outputs
 
         [OutputConstructor]
         private GetCatalogIntegrationsCatalogIntegrationDescribeOutputResult(
+            string apiAwsIamUserArn,
+
             ImmutableArray<Outputs.GetCatalogIntegrationsCatalogIntegrationDescribeOutputBearerRestAuthenticationResult> bearerRestAuthentications,
 
             string catalogNamespace,
@@ -64,6 +67,7 @@ namespace Pulumi.Snowflake.Outputs
 
             string tableFormat)
         {
+            ApiAwsIamUserArn = apiAwsIamUserArn;
             BearerRestAuthentications = bearerRestAuthentications;
             CatalogNamespace = catalogNamespace;
             CatalogSource = catalogSource;

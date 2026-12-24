@@ -76,7 +76,7 @@ class GetSharesResult:
     @pulumi.getter
     def shares(self) -> Sequence['outputs.GetSharesShareResult']:
         """
-        Holds the aggregated output of all shares details queries.
+        Holds the aggregated output of all share details queries.
         """
         return pulumi.get(self, "shares")
 

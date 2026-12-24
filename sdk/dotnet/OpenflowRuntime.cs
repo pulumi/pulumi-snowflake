@@ -12,6 +12,8 @@ namespace Pulumi.Snowflake
     /// <summary>
     /// &gt; **Note** Every mutating statement is asynchronous and the provider waits for the runtime to settle before returning, so applies take minutes rather than seconds. If you encounter timeout errors, use a `Timeouts` block to set higher limits for your environment.
     /// 
+    /// &gt; **Note** `NodeTypeTier` has to be used together with `NodeType`: each tier belongs to one node type. When `NodeTypeTier` is omitted, Snowflake uses the default tier of the node type and the tier Snowflake reports is in `DescribeOutput`. See the `NodeTypeTier` field description for the allowed combinations and for how changes, removal, and import behave.
+    /// 
     /// &gt; **Note** A runtime is created inside an Openflow deployment, and connectors are created inside a runtime's schema, so a connector's `Database` and `Schema` must match its runtime's.
     /// 
     /// Resource used to manage Openflow runtimes, the compute a deployment runs connectors on. Every mutating statement is asynchronous, so create and update return once the runtime reaches the ACTIVE state. For more information, check [Openflow runtime documentation](https://docs.snowflake.com/en/sql-reference/sql/create-openflow-runtime).
@@ -50,6 +52,7 @@ namespace Pulumi.Snowflake
     ///         Name = "my_runtime_complete",
     ///         Deployment = "my_deployment",
     ///         NodeType = "MEDIUM",
+    ///         NodeTypeTier = "M6",
     ///         MinNodes = 1,
     ///         MaxNodes = 4,
     ///         ExecuteAsRole = "MY_OPENFLOW_ROLE",
@@ -146,6 +149,12 @@ namespace Pulumi.Snowflake
         /// </summary>
         [Output("nodeType")]
         public Output<string> NodeType { get; private set; } = null!;
+
+        /// <summary>
+        /// Specifies the instance tier within `NodeType`. Valid values are (case-insensitive): `S1` | `S2` | `S3` | `M4` | `M6` | `L8`. The tier has to belong to `NodeType`: `S1`, `S2`, and `S3` require `SMALL`; `M4` and `M6` require `MEDIUM`; `L8` requires `LARGE`. A mismatch is reported during plan. When omitted, Snowflake picks the default tier of the `NodeType`. The tier Snowflake reports is available in `DescribeOutput`. Changes made outside of Terraform are detected and reverted to the configured tier, or to the default tier when the field is omitted. Changing it updates the runtime in place with `ALTER OPENFLOW RUNTIME ... SET NODE_TYPE_TIER`, but only within the current `NodeType`. Changing `NodeType` recreates the runtime, so update this field in the same change or remove it. Snowflake has no `UNSET` for the tier, so removing the field from the configuration sets the default tier of the `NodeType`. The tier is read on import. When the configuration omits the field, the first plan after import sets the default tier of the `NodeType`, which changes nothing if the runtime already uses it.
+        /// </summary>
+        [Output("nodeTypeTier")]
+        public Output<string?> NodeTypeTier { get; private set; } = null!;
 
         /// <summary>
         /// The schema in which to create the Openflow runtime. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
@@ -272,6 +281,12 @@ namespace Pulumi.Snowflake
         public Input<string> NodeType { get; set; } = null!;
 
         /// <summary>
+        /// Specifies the instance tier within `NodeType`. Valid values are (case-insensitive): `S1` | `S2` | `S3` | `M4` | `M6` | `L8`. The tier has to belong to `NodeType`: `S1`, `S2`, and `S3` require `SMALL`; `M4` and `M6` require `MEDIUM`; `L8` requires `LARGE`. A mismatch is reported during plan. When omitted, Snowflake picks the default tier of the `NodeType`. The tier Snowflake reports is available in `DescribeOutput`. Changes made outside of Terraform are detected and reverted to the configured tier, or to the default tier when the field is omitted. Changing it updates the runtime in place with `ALTER OPENFLOW RUNTIME ... SET NODE_TYPE_TIER`, but only within the current `NodeType`. Changing `NodeType` recreates the runtime, so update this field in the same change or remove it. Snowflake has no `UNSET` for the tier, so removing the field from the configuration sets the default tier of the `NodeType`. The tier is read on import. When the configuration omits the field, the first plan after import sets the default tier of the `NodeType`, which changes nothing if the runtime already uses it.
+        /// </summary>
+        [Input("nodeTypeTier")]
+        public Input<string>? NodeTypeTier { get; set; }
+
+        /// <summary>
         /// The schema in which to create the Openflow runtime. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         /// </summary>
         [Input("schema", required: true)]
@@ -368,6 +383,12 @@ namespace Pulumi.Snowflake
         /// </summary>
         [Input("nodeType")]
         public Input<string>? NodeType { get; set; }
+
+        /// <summary>
+        /// Specifies the instance tier within `NodeType`. Valid values are (case-insensitive): `S1` | `S2` | `S3` | `M4` | `M6` | `L8`. The tier has to belong to `NodeType`: `S1`, `S2`, and `S3` require `SMALL`; `M4` and `M6` require `MEDIUM`; `L8` requires `LARGE`. A mismatch is reported during plan. When omitted, Snowflake picks the default tier of the `NodeType`. The tier Snowflake reports is available in `DescribeOutput`. Changes made outside of Terraform are detected and reverted to the configured tier, or to the default tier when the field is omitted. Changing it updates the runtime in place with `ALTER OPENFLOW RUNTIME ... SET NODE_TYPE_TIER`, but only within the current `NodeType`. Changing `NodeType` recreates the runtime, so update this field in the same change or remove it. Snowflake has no `UNSET` for the tier, so removing the field from the configuration sets the default tier of the `NodeType`. The tier is read on import. When the configuration omits the field, the first plan after import sets the default tier of the `NodeType`, which changes nothing if the runtime already uses it.
+        /// </summary>
+        [Input("nodeTypeTier")]
+        public Input<string>? NodeTypeTier { get; set; }
 
         /// <summary>
         /// The schema in which to create the Openflow runtime. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.

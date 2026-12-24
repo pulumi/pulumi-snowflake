@@ -14,6 +14,10 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class TableColumnIdentity
     {
         /// <summary>
+        /// (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`Default`)) Specifies whether the identity values are generated in increasing order (`ORDER`) or with no order guarantee (`NOORDER`). When not set, Snowflake applies the [NOORDER*SEQUENCE*AS_DEFAULT](https://docs.snowflake.com/en/sql-reference/parameters#noorder-sequence-as-default) parameter. Changing it on an existing column is not applied, the same as `StartNum` and `StepNum`. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+        /// </summary>
+        public readonly string? Order;
+        /// <summary>
         /// (Default: `1`) The number to start incrementing at.
         /// </summary>
         public readonly int? StartNum;
@@ -24,10 +28,13 @@ namespace Pulumi.Snowflake.Outputs
 
         [OutputConstructor]
         private TableColumnIdentity(
+            string? order,
+
             int? startNum,
 
             int? stepNum)
         {
+            Order = order;
             StartNum = startNum;
             StepNum = stepNum;
         }

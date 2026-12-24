@@ -14,11 +14,11 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class GetComputePoolsComputePoolResult
     {
         /// <summary>
-        /// Holds the output of DESCRIBE COMPUTE POOL.
+        /// Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetComputePoolsComputePoolDescribeOutputResult> DescribeOutputs;
         /// <summary>
-        /// Holds the output of SHOW COMPUTE POOLS.
+        /// Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetComputePoolsComputePoolShowOutputResult> ShowOutputs;
 

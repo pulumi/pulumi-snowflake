@@ -5,6 +5,7 @@ package com.pulumi.snowflake;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -34,15 +35,15 @@ public final class ReplicationGroupSecondaryArgs extends com.pulumi.resources.Re
      * Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
      * 
      */
-    @Import(name="primary")
-    private @Nullable Output<String> primary;
+    @Import(name="primary", required=true)
+    private Output<String> primary;
 
     /**
      * @return Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
      * 
      */
-    public Optional<Output<String>> primary() {
-        return Optional.ofNullable(this.primary);
+    public Output<String> primary() {
+        return this.primary;
     }
 
     private ReplicationGroupSecondaryArgs() {}
@@ -97,7 +98,7 @@ public final class ReplicationGroupSecondaryArgs extends com.pulumi.resources.Re
          * @return builder
          * 
          */
-        public Builder primary(@Nullable Output<String> primary) {
+        public Builder primary(Output<String> primary) {
             $.primary = primary;
             return this;
         }
@@ -113,6 +114,9 @@ public final class ReplicationGroupSecondaryArgs extends com.pulumi.resources.Re
         }
 
         public ReplicationGroupSecondaryArgs build() {
+            if ($.primary == null) {
+                throw new MissingRequiredPropertyException("ReplicationGroupSecondaryArgs", "primary");
+            }
             return $;
         }
     }

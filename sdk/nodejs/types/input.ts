@@ -51,6 +51,25 @@ export interface AccountShowOutput {
     snowflakeRegion?: pulumi.Input<string | undefined>;
 }
 
+export interface AggregationPolicyDescribeOutput {
+    body?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    returnType?: pulumi.Input<string | undefined>;
+    signature?: pulumi.Input<string | undefined>;
+}
+
+export interface AggregationPolicyShowOutput {
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    databaseName?: pulumi.Input<string | undefined>;
+    kind?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    options?: pulumi.Input<string | undefined>;
+    owner?: pulumi.Input<string | undefined>;
+    ownerRoleType?: pulumi.Input<string | undefined>;
+    schemaName?: pulumi.Input<string | undefined>;
+}
+
 export interface AlertAlertSchedule {
     /**
      * Specifies the cron expression for the alert. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
@@ -728,6 +747,42 @@ export interface BackupPolicyShowOutput {
     schemaName?: pulumi.Input<string | undefined>;
 }
 
+export interface BackupSetDescribeOutput {
+    backupPolicyDatabaseName?: pulumi.Input<string | undefined>;
+    backupPolicyName?: pulumi.Input<string | undefined>;
+    backupPolicySchemaName?: pulumi.Input<string | undefined>;
+    backupPolicyState?: pulumi.Input<string | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    databaseName?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    objectDatabaseName?: pulumi.Input<string | undefined>;
+    objectKind?: pulumi.Input<string | undefined>;
+    objectName?: pulumi.Input<string | undefined>;
+    objectSchemaName?: pulumi.Input<string | undefined>;
+    ownerRole?: pulumi.Input<string | undefined>;
+    ownerRoleType?: pulumi.Input<string | undefined>;
+    schemaName?: pulumi.Input<string | undefined>;
+}
+
+export interface BackupSetShowOutput {
+    backupPolicyDatabaseName?: pulumi.Input<string | undefined>;
+    backupPolicyName?: pulumi.Input<string | undefined>;
+    backupPolicySchemaName?: pulumi.Input<string | undefined>;
+    backupPolicyState?: pulumi.Input<string | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    databaseName?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    objectDatabaseName?: pulumi.Input<string | undefined>;
+    objectKind?: pulumi.Input<string | undefined>;
+    objectName?: pulumi.Input<string | undefined>;
+    objectSchemaName?: pulumi.Input<string | undefined>;
+    ownerRole?: pulumi.Input<string | undefined>;
+    ownerRoleType?: pulumi.Input<string | undefined>;
+    schemaName?: pulumi.Input<string | undefined>;
+}
+
 export interface CatalogIntegrationAwsGlueDescribeOutput {
     catalogNamespace?: pulumi.Input<string | undefined>;
     catalogSource?: pulumi.Input<string | undefined>;
@@ -760,6 +815,7 @@ export interface CatalogIntegrationIcebergRestBearerRestAuthentication {
 }
 
 export interface CatalogIntegrationIcebergRestDescribeOutput {
+    apiAwsIamUserArn?: pulumi.Input<string | undefined>;
     bearerRestAuthentications?: pulumi.Input<pulumi.Input<inputs.CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthentication>[] | undefined>;
     catalogNamespace?: pulumi.Input<string | undefined>;
     catalogSource?: pulumi.Input<string | undefined>;
@@ -791,6 +847,7 @@ export interface CatalogIntegrationIcebergRestDescribeOutputRestConfig {
 }
 
 export interface CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthentication {
+    sigv4ExternalId?: pulumi.Input<string | undefined>;
     sigv4IamRole?: pulumi.Input<string | undefined>;
     sigv4SigningRegion?: pulumi.Input<string | undefined>;
 }
@@ -848,7 +905,7 @@ export interface CatalogIntegrationIcebergRestShowOutput {
 
 export interface CatalogIntegrationIcebergRestSigv4RestAuthentication {
     /**
-     * Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+     * Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration.
      */
     sigv4ExternalId?: pulumi.Input<string | undefined>;
     /**
@@ -1132,6 +1189,47 @@ export interface CurrentOrganizationAccountShowOutput {
     snowflakeRegion?: pulumi.Input<string | undefined>;
 }
 
+export interface DataMovementPolicyDescribeOutput {
+    alertRules?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    enforceRules?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface DataMovementPolicyShowOutput {
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    databaseName?: pulumi.Input<string | undefined>;
+    kind?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    options?: pulumi.Input<string | undefined>;
+    owner?: pulumi.Input<string | undefined>;
+    ownerRoleType?: pulumi.Input<string | undefined>;
+    schemaName?: pulumi.Input<string | undefined>;
+}
+
+export interface DataMovementRuleDescribeOutput {
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    databaseName?: pulumi.Input<string | undefined>;
+    maxRowsBody?: pulumi.Input<string | undefined>;
+    maxRowsSignature?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    owner?: pulumi.Input<string | undefined>;
+    schemaName?: pulumi.Input<string | undefined>;
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface DataMovementRuleShowOutput {
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    databaseName?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    owner?: pulumi.Input<string | undefined>;
+    ownerRoleType?: pulumi.Input<string | undefined>;
+    schemaName?: pulumi.Input<string | undefined>;
+    type?: pulumi.Input<string | undefined>;
+}
+
 export interface DatabaseParameter {
     catalogs?: pulumi.Input<pulumi.Input<inputs.DatabaseParameterCatalog>[] | undefined>;
     dataRetentionTimeInDays?: pulumi.Input<pulumi.Input<inputs.DatabaseParameterDataRetentionTimeInDay>[] | undefined>;
@@ -1143,8 +1241,10 @@ export interface DatabaseParameter {
     logEventLevels?: pulumi.Input<pulumi.Input<inputs.DatabaseParameterLogEventLevel>[] | undefined>;
     logLevels?: pulumi.Input<pulumi.Input<inputs.DatabaseParameterLogLevel>[] | undefined>;
     maxDataExtensionTimeInDays?: pulumi.Input<pulumi.Input<inputs.DatabaseParameterMaxDataExtensionTimeInDay>[] | undefined>;
+    metricLevels?: pulumi.Input<pulumi.Input<inputs.DatabaseParameterMetricLevel>[] | undefined>;
     quotedIdentifiersIgnoreCases?: pulumi.Input<pulumi.Input<inputs.DatabaseParameterQuotedIdentifiersIgnoreCase>[] | undefined>;
     replaceInvalidCharacters?: pulumi.Input<pulumi.Input<inputs.DatabaseParameterReplaceInvalidCharacter>[] | undefined>;
+    serviceCallerTokenValiditySecs?: pulumi.Input<pulumi.Input<inputs.DatabaseParameterServiceCallerTokenValiditySec>[] | undefined>;
     storageSerializationPolicies?: pulumi.Input<pulumi.Input<inputs.DatabaseParameterStorageSerializationPolicy>[] | undefined>;
     suspendTaskAfterNumFailures?: pulumi.Input<pulumi.Input<inputs.DatabaseParameterSuspendTaskAfterNumFailure>[] | undefined>;
     taskAutoRetryAttempts?: pulumi.Input<pulumi.Input<inputs.DatabaseParameterTaskAutoRetryAttempt>[] | undefined>;
@@ -1234,6 +1334,14 @@ export interface DatabaseParameterMaxDataExtensionTimeInDay {
     value?: pulumi.Input<string | undefined>;
 }
 
+export interface DatabaseParameterMetricLevel {
+    default?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string | undefined>;
+    key?: pulumi.Input<string | undefined>;
+    level?: pulumi.Input<string | undefined>;
+    value?: pulumi.Input<string | undefined>;
+}
+
 export interface DatabaseParameterQuotedIdentifiersIgnoreCase {
     default?: pulumi.Input<string | undefined>;
     description?: pulumi.Input<string | undefined>;
@@ -1243,6 +1351,14 @@ export interface DatabaseParameterQuotedIdentifiersIgnoreCase {
 }
 
 export interface DatabaseParameterReplaceInvalidCharacter {
+    default?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string | undefined>;
+    key?: pulumi.Input<string | undefined>;
+    level?: pulumi.Input<string | undefined>;
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface DatabaseParameterServiceCallerTokenValiditySec {
     default?: pulumi.Input<string | undefined>;
     description?: pulumi.Input<string | undefined>;
     key?: pulumi.Input<string | undefined>;
@@ -1341,6 +1457,154 @@ export interface DatabaseRoleShowOutput {
     name?: pulumi.Input<string | undefined>;
     owner?: pulumi.Input<string | undefined>;
     ownerRoleType?: pulumi.Input<string | undefined>;
+}
+
+export interface DbtProjectDescribeOutput {
+    autoCompile?: pulumi.Input<boolean | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    dbtSnowflakeVersion?: pulumi.Input<string | undefined>;
+    dbtVersion?: pulumi.Input<string | undefined>;
+    defaultEnvironment?: pulumi.Input<string | undefined>;
+    defaultTarget?: pulumi.Input<string | undefined>;
+    defaultVersion?: pulumi.Input<string | undefined>;
+    defaultVersionAlias?: pulumi.Input<string | undefined>;
+    defaultVersionLocationUri?: pulumi.Input<string | undefined>;
+    defaultVersionName?: pulumi.Input<string | undefined>;
+    defaultVersionSourceLocationUri?: pulumi.Input<string | undefined>;
+    defaultWriteback?: pulumi.Input<boolean | undefined>;
+    externalAccessIntegrations?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    lastDeployedFrom?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    owner?: pulumi.Input<string | undefined>;
+}
+
+export interface DbtProjectFrom {
+    /**
+     * Specifies an existing dbt project. (conflicts with `stage`, `gitRepository`, and `workspace`)
+     */
+    dbtProject?: pulumi.Input<inputs.DbtProjectFromDbtProject | undefined>;
+    /**
+     * Specifies a Git repository. (conflicts with `stage`, `workspace`, and `dbtProject`)
+     */
+    gitRepository?: pulumi.Input<inputs.DbtProjectFromGitRepository | undefined>;
+    /**
+     * Specifies an internal named stage. (conflicts with `gitRepository`, `workspace`, and `dbtProject`)
+     */
+    stage?: pulumi.Input<inputs.DbtProjectFromStage | undefined>;
+    /**
+     * Specifies a workspace. (conflicts with `stage`, `gitRepository`, and `dbtProject`)
+     */
+    workspace?: pulumi.Input<inputs.DbtProjectFromWorkspace | undefined>;
+}
+
+export interface DbtProjectFromDbtProject {
+    /**
+     * Identifier of the dbt project.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Specifies the path to the dbt project in the version, without a slash at the beginning or at the end. When it is not set, the project is at the root.
+     */
+    path?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies the version of the dbt project: `live`, `last`, `head`, or a committed version like `version$1`. Snowflake replaces `head` with `live` and `last` with the last version at the time of the deployment, and the project does not follow later versions, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way.
+     */
+    version: pulumi.Input<string>;
+}
+
+export interface DbtProjectFromGitRepository {
+    /**
+     * Identifier of the Git repository.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Specifies the branch and the path to the dbt project in the repository, without a slash at the beginning or at the end, for example `branches/main/dbt`. Snowflake accepts only a branch. A branch name with a slash has to be quoted: `branches/"feat/x"`.
+     */
+    path: pulumi.Input<string>;
+}
+
+export interface DbtProjectFromStage {
+    /**
+     * Identifier of the stage.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Specifies the path to the dbt project in the stage, without a slash at the beginning or at the end. When it is not set, the project is at the root of the stage.
+     */
+    path?: pulumi.Input<string | undefined>;
+}
+
+export interface DbtProjectFromWorkspace {
+    /**
+     * Identifier of the workspace.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Specifies the path to the dbt project in the workspace, without a slash at the beginning or at the end. When it is not set, the project is at the root of the workspace.
+     */
+    path?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies the version of the workspace: `head`, `last`, `live`, or a committed version like `version$2`. `head` is the live version when the workspace has one, and the last committed version otherwise. `last` is the last committed version. Snowflake deploys the project from the version that `head` or `last` resolves to at that moment, and the project does not follow later commits, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way. `live` is the version that is being edited, and it has no number: the project keeps the location `live` after the live version is committed or aborted, so it does not show whether the project matches the live version now.
+     */
+    version: pulumi.Input<string>;
+}
+
+export interface DbtProjectShowOutput {
+    autoCompile?: pulumi.Input<boolean | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    databaseName?: pulumi.Input<string | undefined>;
+    dbtSnowflakeVersion?: pulumi.Input<string | undefined>;
+    dbtVersion?: pulumi.Input<string | undefined>;
+    defaultEnvironment?: pulumi.Input<string | undefined>;
+    defaultTarget?: pulumi.Input<string | undefined>;
+    defaultVersion?: pulumi.Input<string | undefined>;
+    defaultVersionAlias?: pulumi.Input<string | undefined>;
+    defaultVersionLocationUri?: pulumi.Input<string | undefined>;
+    defaultVersionName?: pulumi.Input<string | undefined>;
+    defaultVersionSourceLocationUri?: pulumi.Input<string | undefined>;
+    defaultWriteback?: pulumi.Input<boolean | undefined>;
+    externalAccessIntegrations?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    lastDeployedFrom?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    owner?: pulumi.Input<string | undefined>;
+    schemaName?: pulumi.Input<string | undefined>;
+    updatedOn?: pulumi.Input<string | undefined>;
+}
+
+export interface DcmProjectDescribeOutput {
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    lastExecutedDeploymentAlias?: pulumi.Input<string | undefined>;
+    lastExecutedDeploymentName?: pulumi.Input<string | undefined>;
+    lastExecutedDeploymentPath?: pulumi.Input<string | undefined>;
+    lastExecutedDeploymentTime?: pulumi.Input<string | undefined>;
+    lastExecutedSourcePath?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    owner?: pulumi.Input<string | undefined>;
+}
+
+export interface DcmProjectParameter {
+    logLevels?: pulumi.Input<pulumi.Input<inputs.DcmProjectParameterLogLevel>[] | undefined>;
+}
+
+export interface DcmProjectParameterLogLevel {
+    default?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string | undefined>;
+    key?: pulumi.Input<string | undefined>;
+    level?: pulumi.Input<string | undefined>;
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface DcmProjectShowOutput {
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    databaseName?: pulumi.Input<string | undefined>;
+    kind?: pulumi.Input<string | undefined>;
+    lastExecutedDeploymentTime?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    owner?: pulumi.Input<string | undefined>;
+    schemaName?: pulumi.Input<string | undefined>;
 }
 
 export interface DynamicTableTargetLag {
@@ -1689,41 +1953,56 @@ export interface ExternalVolumeStorageLocation {
     usePrivatelinkEndpoint?: pulumi.Input<string | undefined>;
 }
 
-export interface FailoverGroupFromReplica {
-    /**
-     * Identifier for the primary failover group in the source account.
-     */
-    name: pulumi.Input<string>;
-    /**
-     * Name of your Snowflake organization.
-     */
-    organizationName: pulumi.Input<string>;
-    /**
-     * Source account from which you are enabling replication and failover of the specified objects.
-     */
-    sourceAccountName: pulumi.Input<string>;
+export interface FailoverGroupSecondaryShowOutput {
+    accountLocator?: pulumi.Input<string | undefined>;
+    accountName?: pulumi.Input<string | undefined>;
+    allowedAccounts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    allowedIntegrationTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    errorIntegration?: pulumi.Input<string | undefined>;
+    isListingAutoFulfillmentGroup?: pulumi.Input<boolean | undefined>;
+    isOptimizedRefreshEnabled?: pulumi.Input<boolean | undefined>;
+    isPrimary?: pulumi.Input<boolean | undefined>;
+    isPrimaryReadOnly?: pulumi.Input<boolean | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    nextScheduledRefresh?: pulumi.Input<string | undefined>;
+    objectTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    organizationName?: pulumi.Input<string | undefined>;
+    owner?: pulumi.Input<string | undefined>;
+    primary?: pulumi.Input<string | undefined>;
+    regionGroup?: pulumi.Input<string | undefined>;
+    replicationSchedule?: pulumi.Input<string | undefined>;
+    rpoAssurance?: pulumi.Input<boolean | undefined>;
+    secondaryState?: pulumi.Input<string | undefined>;
+    snowflakeRegion?: pulumi.Input<string | undefined>;
+    type?: pulumi.Input<string | undefined>;
 }
 
-export interface FailoverGroupReplicationSchedule {
-    /**
-     * Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-     */
-    cron?: pulumi.Input<inputs.FailoverGroupReplicationScheduleCron | undefined>;
-    /**
-     * Specifies the interval in minutes for the replication schedule. The interval must be greater than 0 and less than 1440 (24 hours).
-     */
-    interval?: pulumi.Input<number | undefined>;
-}
-
-export interface FailoverGroupReplicationScheduleCron {
-    /**
-     * Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-     */
-    expression: pulumi.Input<string>;
-    /**
-     * Specifies the time zone for secondary group refresh.
-     */
-    timeZone: pulumi.Input<string>;
+export interface FailoverGroupShowOutput {
+    accountLocator?: pulumi.Input<string | undefined>;
+    accountName?: pulumi.Input<string | undefined>;
+    allowedAccounts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    allowedIntegrationTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    errorIntegration?: pulumi.Input<string | undefined>;
+    isListingAutoFulfillmentGroup?: pulumi.Input<boolean | undefined>;
+    isOptimizedRefreshEnabled?: pulumi.Input<boolean | undefined>;
+    isPrimary?: pulumi.Input<boolean | undefined>;
+    isPrimaryReadOnly?: pulumi.Input<boolean | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    nextScheduledRefresh?: pulumi.Input<string | undefined>;
+    objectTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    organizationName?: pulumi.Input<string | undefined>;
+    owner?: pulumi.Input<string | undefined>;
+    primary?: pulumi.Input<string | undefined>;
+    regionGroup?: pulumi.Input<string | undefined>;
+    replicationSchedule?: pulumi.Input<string | undefined>;
+    rpoAssurance?: pulumi.Input<boolean | undefined>;
+    secondaryState?: pulumi.Input<string | undefined>;
+    snowflakeRegion?: pulumi.Input<string | undefined>;
+    type?: pulumi.Input<string | undefined>;
 }
 
 export interface FileFormatAvroDescribeOutput {
@@ -2407,6 +2686,58 @@ export interface FunctionSqlShowOutput {
     validForClustering?: pulumi.Input<boolean | undefined>;
 }
 
+export interface GetAggregationPoliciesIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetAggregationPoliciesInArgs {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: pulumi.Input<boolean | undefined>;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: pulumi.Input<string | undefined>;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAggregationPoliciesLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
+export interface GetAggregationPoliciesLimitArgs {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: pulumi.Input<string | undefined>;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: pulumi.Input<number>;
+}
+
 export interface GetAlertsIn {
     /**
      * Returns records for the entire account.
@@ -2617,6 +2948,58 @@ export interface GetBackupPoliciesLimitArgs {
     rows: pulumi.Input<number>;
 }
 
+export interface GetBackupSetsIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetBackupSetsInArgs {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: pulumi.Input<boolean | undefined>;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: pulumi.Input<string | undefined>;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: pulumi.Input<string | undefined>;
+}
+
+export interface GetBackupSetsLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
+export interface GetBackupSetsLimitArgs {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: pulumi.Input<string | undefined>;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: pulumi.Input<number>;
+}
+
 export interface GetCodeBundlesIn {
     /**
      * Returns records for the entire account.
@@ -2805,6 +3188,110 @@ export interface GetCortexSearchServicesLimitArgs {
     rows: pulumi.Input<number>;
 }
 
+export interface GetDataMovementPoliciesIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetDataMovementPoliciesInArgs {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: pulumi.Input<boolean | undefined>;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: pulumi.Input<string | undefined>;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: pulumi.Input<string | undefined>;
+}
+
+export interface GetDataMovementPoliciesLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
+export interface GetDataMovementPoliciesLimitArgs {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: pulumi.Input<string | undefined>;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: pulumi.Input<number>;
+}
+
+export interface GetDataMovementRulesIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetDataMovementRulesInArgs {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: pulumi.Input<boolean | undefined>;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: pulumi.Input<string | undefined>;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: pulumi.Input<string | undefined>;
+}
+
+export interface GetDataMovementRulesLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
+export interface GetDataMovementRulesLimitArgs {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: pulumi.Input<string | undefined>;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: pulumi.Input<number>;
+}
+
 export interface GetDatabaseRolesLimit {
     /**
      * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
@@ -2839,6 +3326,110 @@ export interface GetDatabasesLimit {
 }
 
 export interface GetDatabasesLimitArgs {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: pulumi.Input<string | undefined>;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: pulumi.Input<number>;
+}
+
+export interface GetDbtProjectsIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetDbtProjectsInArgs {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: pulumi.Input<boolean | undefined>;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: pulumi.Input<string | undefined>;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: pulumi.Input<string | undefined>;
+}
+
+export interface GetDbtProjectsLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
+export interface GetDbtProjectsLimitArgs {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: pulumi.Input<string | undefined>;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: pulumi.Input<number>;
+}
+
+export interface GetDcmProjectsIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetDcmProjectsInArgs {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: pulumi.Input<boolean | undefined>;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: pulumi.Input<string | undefined>;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: pulumi.Input<string | undefined>;
+}
+
+export interface GetDcmProjectsLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
+export interface GetDcmProjectsLimitArgs {
     /**
      * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
      */
@@ -3341,6 +3932,58 @@ export interface GetImageRepositoriesInArgs {
     schema?: pulumi.Input<string | undefined>;
 }
 
+export interface GetJoinPoliciesIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetJoinPoliciesInArgs {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: pulumi.Input<boolean | undefined>;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: pulumi.Input<string | undefined>;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: pulumi.Input<string | undefined>;
+}
+
+export interface GetJoinPoliciesLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
+export interface GetJoinPoliciesLimitArgs {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: pulumi.Input<string | undefined>;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: pulumi.Input<number>;
+}
+
 export interface GetListingsLimit {
     /**
      * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
@@ -3361,6 +4004,96 @@ export interface GetListingsLimitArgs {
      * The maximum number of rows to return.
      */
     rows: pulumi.Input<number>;
+}
+
+export interface GetMaintenancePoliciesIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the specified application.
+     */
+    application?: string;
+    /**
+     * Returns records for the specified application package.
+     */
+    applicationPackage?: string;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetMaintenancePoliciesInArgs {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: pulumi.Input<boolean | undefined>;
+    /**
+     * Returns records for the specified application.
+     */
+    application?: pulumi.Input<string | undefined>;
+    /**
+     * Returns records for the specified application package.
+     */
+    applicationPackage?: pulumi.Input<string | undefined>;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: pulumi.Input<string | undefined>;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: pulumi.Input<string | undefined>;
+}
+
+export interface GetMaintenancePoliciesLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
+export interface GetMaintenancePoliciesLimitArgs {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: pulumi.Input<string | undefined>;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: pulumi.Input<number>;
+}
+
+export interface GetMaintenancePoliciesOn {
+    /**
+     * Returns the object attached to the account.
+     */
+    account?: boolean;
+    /**
+     * Returns the object attached to the specified application.
+     */
+    application?: string;
+}
+
+export interface GetMaintenancePoliciesOnArgs {
+    /**
+     * Returns the object attached to the account.
+     */
+    account?: pulumi.Input<boolean | undefined>;
+    /**
+     * Returns the object attached to the specified application.
+     */
+    application?: pulumi.Input<string | undefined>;
 }
 
 export interface GetMaskingPoliciesIn {
@@ -3819,6 +4552,74 @@ export interface GetPipesInArgs {
     schema?: pulumi.Input<string | undefined>;
 }
 
+export interface GetPrivacyPoliciesIn {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: boolean;
+    /**
+     * Returns records for the specified application.
+     */
+    application?: string;
+    /**
+     * Returns records for the specified application package.
+     */
+    applicationPackage?: string;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: string;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: string;
+}
+
+export interface GetPrivacyPoliciesInArgs {
+    /**
+     * Returns records for the entire account.
+     */
+    account?: pulumi.Input<boolean | undefined>;
+    /**
+     * Returns records for the specified application.
+     */
+    application?: pulumi.Input<string | undefined>;
+    /**
+     * Returns records for the specified application package.
+     */
+    applicationPackage?: pulumi.Input<string | undefined>;
+    /**
+     * Returns records for the current database in use or for a specified database.
+     */
+    database?: pulumi.Input<string | undefined>;
+    /**
+     * Returns records for the current schema in use or a specified schema. Use fully qualified name.
+     */
+    schema?: pulumi.Input<string | undefined>;
+}
+
+export interface GetPrivacyPoliciesLimit {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: string;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: number;
+}
+
+export interface GetPrivacyPoliciesLimitArgs {
+    /**
+     * Specifies a **case-sensitive** pattern that is used to match object name. After the first match, the limit on the number of rows will be applied.
+     */
+    from?: pulumi.Input<string | undefined>;
+    /**
+     * The maximum number of rows to return.
+     */
+    rows: pulumi.Input<number>;
+}
+
 export interface GetProjectionPoliciesIn {
     /**
      * Returns records for the entire account.
@@ -3953,7 +4754,7 @@ export interface GetSchemasIn {
      */
     applicationPackage?: string;
     /**
-     * Returns records for the current database in use or for a specified database (db_name).
+     * Returns records for the current database in use or for a specified database.
      */
     database?: string;
 }
@@ -3972,7 +4773,7 @@ export interface GetSchemasInArgs {
      */
     applicationPackage?: pulumi.Input<string | undefined>;
     /**
-     * Returns records for the current database in use or for a specified database (db_name).
+     * Returns records for the current database in use or for a specified database.
      */
     database?: pulumi.Input<string | undefined>;
 }
@@ -4800,7 +5601,7 @@ export interface GrantOwnershipOnFuture {
 
 export interface GrantPrivilegesToAccountRoleOnAccountObject {
     /**
-     * Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+     * Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
      */
     inherited?: pulumi.Input<inputs.GrantPrivilegesToAccountRoleOnAccountObjectInherited | undefined>;
     /**
@@ -4830,7 +5631,7 @@ export interface GrantPrivilegesToAccountRoleOnSchema {
      */
     futureSchemasInDatabase?: pulumi.Input<string | undefined>;
     /**
-     * Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+     * Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
      */
     inherited?: pulumi.Input<inputs.GrantPrivilegesToAccountRoleOnSchemaInherited | undefined>;
     /**
@@ -4860,7 +5661,7 @@ export interface GrantPrivilegesToAccountRoleOnSchemaObject {
      */
     future?: pulumi.Input<inputs.GrantPrivilegesToAccountRoleOnSchemaObjectFuture | undefined>;
     /**
-     * Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+     * Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
      */
     inherited?: pulumi.Input<inputs.GrantPrivilegesToAccountRoleOnSchemaObjectInherited | undefined>;
     /**
@@ -4920,7 +5721,7 @@ export interface GrantPrivilegesToDatabaseRoleOnSchema {
      */
     futureSchemasInDatabase?: pulumi.Input<string | undefined>;
     /**
-     * Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+     * Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
      */
     inherited?: pulumi.Input<string | undefined>;
     /**
@@ -4939,7 +5740,7 @@ export interface GrantPrivilegesToDatabaseRoleOnSchemaObject {
      */
     future?: pulumi.Input<inputs.GrantPrivilegesToDatabaseRoleOnSchemaObjectFuture | undefined>;
     /**
-     * Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+     * Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
      */
     inherited?: pulumi.Input<inputs.GrantPrivilegesToDatabaseRoleOnSchemaObjectInherited | undefined>;
     /**
@@ -6091,6 +6892,25 @@ export interface JobServiceShowOutput {
     updatedOn?: pulumi.Input<string | undefined>;
 }
 
+export interface JoinPolicyDescribeOutput {
+    body?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    returnType?: pulumi.Input<string | undefined>;
+    signature?: pulumi.Input<string | undefined>;
+}
+
+export interface JoinPolicyShowOutput {
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    databaseName?: pulumi.Input<string | undefined>;
+    kind?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    options?: pulumi.Input<string | undefined>;
+    owner?: pulumi.Input<string | undefined>;
+    ownerRoleType?: pulumi.Input<string | undefined>;
+    schemaName?: pulumi.Input<string | undefined>;
+}
+
 export interface LegacyServiceUserDefaultWorkloadIdentity {
     /**
      * AWS workload identity configuration.
@@ -6860,13 +7680,35 @@ export interface ListingShowOutput {
     updatedOn?: pulumi.Input<string | undefined>;
 }
 
+export interface MaintenancePolicyDescribeOutput {
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    owner?: pulumi.Input<string | undefined>;
+    ownerRoleType?: pulumi.Input<string | undefined>;
+    schedule?: pulumi.Input<string | undefined>;
+}
+
+export interface MaintenancePolicyShowOutput {
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    databaseName?: pulumi.Input<string | undefined>;
+    kind?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    options?: pulumi.Input<string | undefined>;
+    owner?: pulumi.Input<string | undefined>;
+    ownerRoleType?: pulumi.Input<string | undefined>;
+    schemaName?: pulumi.Input<string | undefined>;
+    setOn?: pulumi.Input<string | undefined>;
+}
+
 export interface MaskingPolicyArgument {
     /**
      * The argument name
      */
     name: pulumi.Input<string>;
     /**
-     * The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+     * The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
      */
     type: pulumi.Input<string>;
 }
@@ -7029,6 +7871,216 @@ export interface NotebookShowOutput {
     queryWarehouse?: pulumi.Input<string | undefined>;
     schemaName?: pulumi.Input<string | undefined>;
     urlId?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationIntegrationEmailDescribeOutput {
+    allowedRecipients?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    defaultRecipients?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    defaultSubject?: pulumi.Input<string | undefined>;
+    direction?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    id?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationIntegrationEmailShowOutput {
+    category?: pulumi.Input<string | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    direction?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationIntegrationInboundAzureStorageQueueDescribeOutput {
+    azureConsentUrl?: pulumi.Input<string | undefined>;
+    azureMultiTenantAppName?: pulumi.Input<string | undefined>;
+    azureStorageQueuePrimaryUri?: pulumi.Input<string | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    direction?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    notificationProvider?: pulumi.Input<string | undefined>;
+    usePrivatelinkEndpoint?: pulumi.Input<boolean | undefined>;
+}
+
+export interface NotificationIntegrationInboundAzureStorageQueueShowOutput {
+    category?: pulumi.Input<string | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    direction?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationIntegrationInboundGcpPubsubDescribeOutput {
+    comment?: pulumi.Input<string | undefined>;
+    direction?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    gcpPubsubServiceAccount?: pulumi.Input<string | undefined>;
+    gcpPubsubSubscriptionName?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    notificationProvider?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationIntegrationInboundGcpPubsubShowOutput {
+    category?: pulumi.Input<string | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    direction?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationIntegrationInboundMultiQueueDescribeOutput {
+    active?: pulumi.Input<string | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    direction?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    queues?: pulumi.Input<pulumi.Input<inputs.NotificationIntegrationInboundMultiQueueDescribeOutputQueue>[] | undefined>;
+}
+
+export interface NotificationIntegrationInboundMultiQueueDescribeOutputQueue {
+    awsSnsTopicArn?: pulumi.Input<string | undefined>;
+    azureConsentUrl?: pulumi.Input<string | undefined>;
+    azureMultiTenantAppName?: pulumi.Input<string | undefined>;
+    azureStorageQueuePrimaryUri?: pulumi.Input<string | undefined>;
+    azureTenantId?: pulumi.Input<string | undefined>;
+    gcpPubsubServiceAccount?: pulumi.Input<string | undefined>;
+    gcpPubsubSubscriptionName?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    notificationProvider?: pulumi.Input<string | undefined>;
+    usePrivatelinkEndpoint?: pulumi.Input<boolean | undefined>;
+}
+
+export interface NotificationIntegrationInboundMultiQueueQueue {
+    /**
+     * Specifies the ARN of the Amazon SNS topic that receives the S3 event notifications.
+     */
+    awsSnsTopicArn?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies the URL of the Azure Queue Storage queue.
+     */
+    azureStorageQueuePrimaryUri?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies the ID of the Microsoft Entra ID tenant.
+     */
+    azureTenantId?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies the ID of the Pub/Sub subscription.
+     */
+    gcpPubsubSubscriptionName?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies the name of the queue. `active` refers to it.
+     */
+    name: pulumi.Input<string>;
+}
+
+export interface NotificationIntegrationInboundMultiQueueShowOutput {
+    category?: pulumi.Input<string | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    direction?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationIntegrationOutboundAwsSnsDescribeOutput {
+    awsSnsExternalId?: pulumi.Input<string | undefined>;
+    awsSnsIamUserArn?: pulumi.Input<string | undefined>;
+    awsSnsRoleArn?: pulumi.Input<string | undefined>;
+    awsSnsTopicArn?: pulumi.Input<string | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    direction?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    notificationProvider?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationIntegrationOutboundAwsSnsShowOutput {
+    category?: pulumi.Input<string | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    direction?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationIntegrationOutboundAzureEventGridDescribeOutput {
+    azureConsentUrl?: pulumi.Input<string | undefined>;
+    azureEventGridTopicEndpoint?: pulumi.Input<string | undefined>;
+    azureMultiTenantAppName?: pulumi.Input<string | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    direction?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    notificationProvider?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationIntegrationOutboundAzureEventGridShowOutput {
+    category?: pulumi.Input<string | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    direction?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationIntegrationOutboundGcpPubsubDescribeOutput {
+    comment?: pulumi.Input<string | undefined>;
+    direction?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    gcpPubsubServiceAccount?: pulumi.Input<string | undefined>;
+    gcpPubsubTopicName?: pulumi.Input<string | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    notificationProvider?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationIntegrationOutboundGcpPubsubShowOutput {
+    category?: pulumi.Input<string | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    direction?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationIntegrationWebhookDescribeOutput {
+    comment?: pulumi.Input<string | undefined>;
+    direction?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    id?: pulumi.Input<string | undefined>;
+    webhookBodyTemplate?: pulumi.Input<string | undefined>;
+    webhookSecret?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationIntegrationWebhookShowOutput {
+    category?: pulumi.Input<string | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    direction?: pulumi.Input<string | undefined>;
+    enabled?: pulumi.Input<boolean | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface NotificationIntegrationWebhookWebhookHeader {
+    /**
+     * Specifies the name of the header.
+     */
+    header: pulumi.Input<string>;
+    /**
+     * Specifies the value of the header.
+     */
+    value: pulumi.Input<string>;
 }
 
 export interface OauthIntegrationForCustomClientsDescribeOutput {
@@ -7751,6 +8803,25 @@ export interface PrimaryConnectionShowOutput {
     snowflakeRegion?: pulumi.Input<string | undefined>;
 }
 
+export interface PrivacyPolicyDescribeOutput {
+    body?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    returnType?: pulumi.Input<string | undefined>;
+    signature?: pulumi.Input<string | undefined>;
+}
+
+export interface PrivacyPolicyShowOutput {
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    databaseName?: pulumi.Input<string | undefined>;
+    kind?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    options?: pulumi.Input<string | undefined>;
+    owner?: pulumi.Input<string | undefined>;
+    ownerRoleType?: pulumi.Input<string | undefined>;
+    schemaName?: pulumi.Input<string | undefined>;
+}
+
 export interface ProcedureJavaArgument {
     /**
      * The argument type.
@@ -8301,14 +9372,15 @@ export interface ReplicationGroupSecondaryShowOutput {
     allowedAccounts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     comment?: pulumi.Input<string | undefined>;
     createdOn?: pulumi.Input<string | undefined>;
+    errorIntegration?: pulumi.Input<string | undefined>;
     isListingAutoFulfillmentGroup?: pulumi.Input<boolean | undefined>;
     isPrimary?: pulumi.Input<boolean | undefined>;
+    isPrimaryReadOnly?: pulumi.Input<boolean | undefined>;
     name?: pulumi.Input<string | undefined>;
     nextScheduledRefresh?: pulumi.Input<string | undefined>;
     organizationName?: pulumi.Input<string | undefined>;
     owner?: pulumi.Input<string | undefined>;
     primary?: pulumi.Input<string | undefined>;
-    readOnly?: pulumi.Input<boolean | undefined>;
     regionGroup?: pulumi.Input<string | undefined>;
     replicationSchedule?: pulumi.Input<string | undefined>;
     secondaryState?: pulumi.Input<string | undefined>;
@@ -8322,14 +9394,15 @@ export interface ReplicationGroupShowOutput {
     allowedAccounts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     comment?: pulumi.Input<string | undefined>;
     createdOn?: pulumi.Input<string | undefined>;
+    errorIntegration?: pulumi.Input<string | undefined>;
     isListingAutoFulfillmentGroup?: pulumi.Input<boolean | undefined>;
     isPrimary?: pulumi.Input<boolean | undefined>;
+    isPrimaryReadOnly?: pulumi.Input<boolean | undefined>;
     name?: pulumi.Input<string | undefined>;
     nextScheduledRefresh?: pulumi.Input<string | undefined>;
     organizationName?: pulumi.Input<string | undefined>;
     owner?: pulumi.Input<string | undefined>;
     primary?: pulumi.Input<string | undefined>;
-    readOnly?: pulumi.Input<boolean | undefined>;
     regionGroup?: pulumi.Input<string | undefined>;
     replicationSchedule?: pulumi.Input<string | undefined>;
     secondaryState?: pulumi.Input<string | undefined>;
@@ -8359,7 +9432,7 @@ export interface RowAccessPolicyArgument {
      */
     name: pulumi.Input<string>;
     /**
-     * The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+     * The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
      */
     type: pulumi.Input<string>;
 }
@@ -12826,7 +13899,22 @@ export interface StreamlitShowOutput {
     urlId?: pulumi.Input<string | undefined>;
 }
 
+export interface TableAggregationPolicy {
+    /**
+     * Defines which columns uniquely identify an entity within the table.
+     */
+    entityKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Aggregation policy name.
+     */
+    policyName: pulumi.Input<string>;
+}
+
 export interface TableColumn {
+    /**
+     * Makes the column a [virtual column](https://docs.snowflake.com/en/sql-reference/virtual-columns) computed from this SQL expression, sent as `AS (<expression>)`. The expression can use literals, operators, deterministic system-defined functions, and virtual columns defined earlier in the table. The column `type` must be compatible with the type of the expression. A virtual column cannot have `default` or `identity`. Differences in letter case, whitespace, double quotes, and outer parentheses do not plan a change, because Snowflake reports the expression in a normalized form. Changing the expression drops the column and adds it again at the end of the table.
+     */
+    as?: pulumi.Input<string | undefined>;
     /**
      * (Default: ``) Column collation, e.g. utf8
      */
@@ -12844,21 +13932,21 @@ export interface TableColumn {
      */
     identity?: pulumi.Input<inputs.TableColumnIdentity | undefined>;
     /**
-     * (Default: ``) Masking policy to apply on column. It has to be a fully qualified name.
+     * Specifies the masking policy to set on a column. For more information about this resource, see docs.
      */
-    maskingPolicy?: pulumi.Input<string | undefined>;
+    maskingPolicy?: pulumi.Input<inputs.TableColumnMaskingPolicy | undefined>;
     /**
-     * Column name
+     * Column name. The provider always double-quotes it, so the name is case-sensitive: `id` and `ID` are different columns. Use uppercase to get the same column as an unquoted identifier in SQL.
      */
     name: pulumi.Input<string>;
     /**
-     * (Default: `true`) Whether this column can contain null values. **Note**: Depending on your Snowflake version, the default value will not suffice if this column is used in a primary key constraint.
+     * Whether to restrict the column to NOT NULL values. When it is not set or `false`, the column allows null values, and an external change of the NOT NULL constraint is planned as a change. **Note**: A column used in a primary key constraint is NOT NULL in Snowflake, so set it to `true` for such a column.
      */
-    nullable?: pulumi.Input<boolean | undefined>;
+    notNull?: pulumi.Input<boolean | undefined>;
     /**
-     * Record of schema evolution.
+     * Specifies the projection policy to set on a column.
      */
-    schemaEvolutionRecord?: pulumi.Input<string | undefined>;
+    projectionPolicy?: pulumi.Input<inputs.TableColumnProjectionPolicy | undefined>;
     /**
      * Column type, e.g. VARIANT. For a full list of column types, see [Summary of Data Types](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
      */
@@ -12867,20 +13955,16 @@ export interface TableColumn {
 
 export interface TableColumnDefault {
     /**
-     * The default constant value for the column
+     * The default value as a SQL expression, sent unchanged as `DEFAULT <expression>`. Quote string literals, for example `'pending'`. An empty string (`""`) is an empty string default: it is sent as `''`, and Snowflake returns it as `''`, so `""` and `"''"` show no difference. Use `<sequence>.NEXTVAL` for a sequence, for example `"${snowflake_sequence.example.fully_qualified_name}.NEXTVAL"`.
      */
-    constant?: pulumi.Input<string | undefined>;
-    /**
-     * The default expression value for the column
-     */
-    expression?: pulumi.Input<string | undefined>;
-    /**
-     * The default sequence to use for the column
-     */
-    sequence?: pulumi.Input<string | undefined>;
+    expression: pulumi.Input<string>;
 }
 
 export interface TableColumnIdentity {
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the identity values are generated in increasing order (`ORDER`) or with no order guarantee (`NOORDER`). When not set, Snowflake applies the [NOORDER*SEQUENCE*AS_DEFAULT](https://docs.snowflake.com/en/sql-reference/parameters#noorder-sequence-as-default) parameter. Changing it on an existing column is not applied, the same as `startNum` and `stepNum`. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+     */
+    order?: pulumi.Input<string | undefined>;
     /**
      * (Default: `1`) The number to start incrementing at.
      */
@@ -12889,6 +13973,24 @@ export interface TableColumnIdentity {
      * (Default: `1`) Step size to increment by.
      */
     stepNum?: pulumi.Input<number | undefined>;
+}
+
+export interface TableColumnMaskingPolicy {
+    /**
+     * Masking policy name. For more information about this resource, see docs.
+     */
+    policyName: pulumi.Input<string>;
+    /**
+     * Specifies the arguments to pass into the conditional masking policy SQL expression, in order. The first column in the list specifies the column for the policy conditions to mask or tokenize the data and must match the column to which the masking policy is set. The additional columns specify the columns to evaluate to determine whether to mask or tokenize the data in each row of the query result when a query is made on the first column. If the USING clause is omitted, Snowflake treats the conditional masking policy as a normal masking policy.
+     */
+    usings?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface TableColumnProjectionPolicy {
+    /**
+     * Projection policy name.
+     */
+    policyName: pulumi.Input<string>;
 }
 
 export interface TableConstraintForeignKeyProperties {
@@ -12921,34 +14023,241 @@ export interface TableConstraintForeignKeyPropertiesReferences {
     tableId: pulumi.Input<string>;
 }
 
-export interface TablePrimaryKey {
-    /**
-     * Columns to use in primary key
-     */
-    keys: pulumi.Input<pulumi.Input<string>[]>;
-    /**
-     * Name of constraint
-     */
+export interface TableDescribeOutput {
+    check?: pulumi.Input<string | undefined>;
+    collation?: pulumi.Input<string | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    default?: pulumi.Input<string | undefined>;
+    expression?: pulumi.Input<string | undefined>;
+    isNullable?: pulumi.Input<boolean | undefined>;
+    isPrimary?: pulumi.Input<boolean | undefined>;
+    isUnique?: pulumi.Input<boolean | undefined>;
+    kind?: pulumi.Input<string | undefined>;
     name?: pulumi.Input<string | undefined>;
+    policyName?: pulumi.Input<string | undefined>;
+    schemaEvolutionRecord?: pulumi.Input<string | undefined>;
+    type?: pulumi.Input<string | undefined>;
 }
 
-export interface TableTag {
+export interface TableForeignKeyConstraint {
     /**
-     * Name of the database that the tag was created in.
+     * The local column(s) the foreign key is defined on.
      */
-    database?: pulumi.Input<string | undefined>;
+    columns: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * Tag name, e.g. department.
+     * Constraint comment.
      */
-    name: pulumi.Input<string>;
+    comment?: pulumi.Input<string | undefined>;
     /**
-     * Name of the schema that the tag was created in.
+     * Name of the constraint.
      */
-    schema?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
     /**
-     * Tag value, e.g. marketing_info.
+     * The column(s) in the referenced table that the foreign key references.
      */
-    value: pulumi.Input<string>;
+    refColumns: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Whether the optimizer relies on the constraint (`RELY`) or not (`NORELY`) during query rewrite. Set it to `true` only if the data complies with the constraint. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+     */
+    rely?: pulumi.Input<string | undefined>;
+    /**
+     * The table that the foreign key references.
+     */
+    tableName: pulumi.Input<string>;
+}
+
+export interface TableJoinPolicy {
+    /**
+     * Defines which columns can be used as join keys on the table.
+     */
+    allowedJoinKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Join policy name.
+     */
+    policyName: pulumi.Input<string>;
+}
+
+export interface TableParameter {
+    catalogs?: pulumi.Input<pulumi.Input<inputs.TableParameterCatalog>[] | undefined>;
+    dataRetentionTimeInDays?: pulumi.Input<pulumi.Input<inputs.TableParameterDataRetentionTimeInDay>[] | undefined>;
+    defaultDdlCollations?: pulumi.Input<pulumi.Input<inputs.TableParameterDefaultDdlCollation>[] | undefined>;
+    enableConsoleOutputs?: pulumi.Input<pulumi.Input<inputs.TableParameterEnableConsoleOutput>[] | undefined>;
+    externalVolumes?: pulumi.Input<pulumi.Input<inputs.TableParameterExternalVolume>[] | undefined>;
+    logEventLevels?: pulumi.Input<pulumi.Input<inputs.TableParameterLogEventLevel>[] | undefined>;
+    logLevels?: pulumi.Input<pulumi.Input<inputs.TableParameterLogLevel>[] | undefined>;
+    maxDataExtensionTimeInDays?: pulumi.Input<pulumi.Input<inputs.TableParameterMaxDataExtensionTimeInDay>[] | undefined>;
+    quotedIdentifiersIgnoreCases?: pulumi.Input<pulumi.Input<inputs.TableParameterQuotedIdentifiersIgnoreCase>[] | undefined>;
+    replaceInvalidCharacters?: pulumi.Input<pulumi.Input<inputs.TableParameterReplaceInvalidCharacter>[] | undefined>;
+    storageSerializationPolicies?: pulumi.Input<pulumi.Input<inputs.TableParameterStorageSerializationPolicy>[] | undefined>;
+}
+
+export interface TableParameterCatalog {
+    default?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string | undefined>;
+    key?: pulumi.Input<string | undefined>;
+    level?: pulumi.Input<string | undefined>;
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface TableParameterDataRetentionTimeInDay {
+    default?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string | undefined>;
+    key?: pulumi.Input<string | undefined>;
+    level?: pulumi.Input<string | undefined>;
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface TableParameterDefaultDdlCollation {
+    default?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string | undefined>;
+    key?: pulumi.Input<string | undefined>;
+    level?: pulumi.Input<string | undefined>;
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface TableParameterEnableConsoleOutput {
+    default?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string | undefined>;
+    key?: pulumi.Input<string | undefined>;
+    level?: pulumi.Input<string | undefined>;
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface TableParameterExternalVolume {
+    default?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string | undefined>;
+    key?: pulumi.Input<string | undefined>;
+    level?: pulumi.Input<string | undefined>;
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface TableParameterLogEventLevel {
+    default?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string | undefined>;
+    key?: pulumi.Input<string | undefined>;
+    level?: pulumi.Input<string | undefined>;
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface TableParameterLogLevel {
+    default?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string | undefined>;
+    key?: pulumi.Input<string | undefined>;
+    level?: pulumi.Input<string | undefined>;
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface TableParameterMaxDataExtensionTimeInDay {
+    default?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string | undefined>;
+    key?: pulumi.Input<string | undefined>;
+    level?: pulumi.Input<string | undefined>;
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface TableParameterQuotedIdentifiersIgnoreCase {
+    default?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string | undefined>;
+    key?: pulumi.Input<string | undefined>;
+    level?: pulumi.Input<string | undefined>;
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface TableParameterReplaceInvalidCharacter {
+    default?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string | undefined>;
+    key?: pulumi.Input<string | undefined>;
+    level?: pulumi.Input<string | undefined>;
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface TableParameterStorageSerializationPolicy {
+    default?: pulumi.Input<string | undefined>;
+    description?: pulumi.Input<string | undefined>;
+    key?: pulumi.Input<string | undefined>;
+    level?: pulumi.Input<string | undefined>;
+    value?: pulumi.Input<string | undefined>;
+}
+
+export interface TablePrimaryKeyConstraint {
+    /**
+     * The column(s) the constraint applies to.
+     */
+    columns: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * Constraint comment.
+     */
+    comment?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the constraint.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Whether the optimizer relies on the constraint (`RELY`) or not (`NORELY`) during query rewrite. Set it to `true` only if the data complies with the constraint. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+     */
+    rely?: pulumi.Input<string | undefined>;
+}
+
+export interface TableRowAccessPolicy {
+    /**
+     * Defines which columns are affected by the policy.
+     */
+    ons: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * Row access policy name. For more information about this resource, see docs.
+     */
+    policyName: pulumi.Input<string>;
+}
+
+export interface TableShowOutput {
+    automaticClustering?: pulumi.Input<boolean | undefined>;
+    budget?: pulumi.Input<string | undefined>;
+    bytes?: pulumi.Input<number | undefined>;
+    changeTracking?: pulumi.Input<boolean | undefined>;
+    clusterBy?: pulumi.Input<string | undefined>;
+    comment?: pulumi.Input<string | undefined>;
+    createdOn?: pulumi.Input<string | undefined>;
+    databaseName?: pulumi.Input<string | undefined>;
+    droppedOn?: pulumi.Input<string | undefined>;
+    enableSchemaEvolution?: pulumi.Input<boolean | undefined>;
+    errorLogging?: pulumi.Input<boolean | undefined>;
+    isDynamic?: pulumi.Input<boolean | undefined>;
+    isEvent?: pulumi.Input<boolean | undefined>;
+    isExternal?: pulumi.Input<boolean | undefined>;
+    isHybrid?: pulumi.Input<boolean | undefined>;
+    isIceberg?: pulumi.Input<boolean | undefined>;
+    isImmutable?: pulumi.Input<boolean | undefined>;
+    isInteractive?: pulumi.Input<boolean | undefined>;
+    kind?: pulumi.Input<string | undefined>;
+    name?: pulumi.Input<string | undefined>;
+    owner?: pulumi.Input<string | undefined>;
+    ownerRoleType?: pulumi.Input<string | undefined>;
+    retentionTime?: pulumi.Input<number | undefined>;
+    rowTimestamp?: pulumi.Input<boolean | undefined>;
+    rows?: pulumi.Input<number | undefined>;
+    schemaName?: pulumi.Input<string | undefined>;
+    searchOptimization?: pulumi.Input<boolean | undefined>;
+    searchOptimizationBytes?: pulumi.Input<number | undefined>;
+    searchOptimizationProgress?: pulumi.Input<string | undefined>;
+}
+
+export interface TableUniqueConstraint {
+    /**
+     * The column(s) the constraint applies to.
+     */
+    columns: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * Constraint comment.
+     */
+    comment?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the constraint.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Whether the optimizer relies on the constraint (`RELY`) or not (`NORELY`) during query rewrite. Set it to `true` only if the data complies with the constraint. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+     */
+    rely?: pulumi.Input<string | undefined>;
 }
 
 export interface TagOnConflict {

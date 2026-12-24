@@ -1728,6 +1728,21 @@ public final class CurrentAccountArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
+     * Controls how long a caller&#39;s rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+     * 
+     */
+    @Import(name="serviceCallerTokenValiditySecs")
+    private @Nullable Output<Integer> serviceCallerTokenValiditySecs;
+
+    /**
+     * @return Controls how long a caller&#39;s rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+     * 
+     */
+    public Optional<Output<Integer>> serviceCallerTokenValiditySecs() {
+        return Optional.ofNullable(this.serviceCallerTokenValiditySecs);
+    }
+
+    /**
      * Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.
      * 
      */
@@ -2324,6 +2339,7 @@ public final class CurrentAccountArgs extends com.pulumi.resources.ResourceArgs 
         this.searchPath = $.searchPath;
         this.serverlessTaskMaxStatementSize = $.serverlessTaskMaxStatementSize;
         this.serverlessTaskMinStatementSize = $.serverlessTaskMinStatementSize;
+        this.serviceCallerTokenValiditySecs = $.serviceCallerTokenValiditySecs;
         this.sessionPolicy = $.sessionPolicy;
         this.simulatedDataSharingConsumer = $.simulatedDataSharingConsumer;
         this.sqlTraceQueryText = $.sqlTraceQueryText;
@@ -4768,6 +4784,27 @@ public final class CurrentAccountArgs extends com.pulumi.resources.ResourceArgs 
          */
         public Builder serverlessTaskMinStatementSize(String serverlessTaskMinStatementSize) {
             return serverlessTaskMinStatementSize(Output.of(serverlessTaskMinStatementSize));
+        }
+
+        /**
+         * @param serviceCallerTokenValiditySecs Controls how long a caller&#39;s rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder serviceCallerTokenValiditySecs(@Nullable Output<Integer> serviceCallerTokenValiditySecs) {
+            $.serviceCallerTokenValiditySecs = serviceCallerTokenValiditySecs;
+            return this;
+        }
+
+        /**
+         * @param serviceCallerTokenValiditySecs Controls how long a caller&#39;s rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder serviceCallerTokenValiditySecs(Integer serviceCallerTokenValiditySecs) {
+            return serviceCallerTokenValiditySecs(Output.of(serviceCallerTokenValiditySecs));
         }
 
         /**

@@ -66,14 +66,14 @@ public final class CatalogIntegrationAwsGlueState extends com.pulumi.resources.R
     }
 
     /**
-     * Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+     * Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      * 
      */
     @Import(name="describeOutputs")
     private @Nullable Output<List<CatalogIntegrationAwsGlueDescribeOutputArgs>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+     * @return Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
      * 
      */
     public Optional<Output<List<CatalogIntegrationAwsGlueDescribeOutputArgs>>> describeOutputs() {
@@ -186,14 +186,14 @@ public final class CatalogIntegrationAwsGlueState extends com.pulumi.resources.R
     }
 
     /**
-     * Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration aws glue.
+     * Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      * 
      */
     @Import(name="showOutputs")
     private @Nullable Output<List<CatalogIntegrationAwsGlueShowOutputArgs>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration aws glue.
+     * @return Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
      * 
      */
     public Optional<Output<List<CatalogIntegrationAwsGlueShowOutputArgs>>> showOutputs() {
@@ -299,7 +299,7 @@ public final class CatalogIntegrationAwsGlueState extends com.pulumi.resources.R
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+         * @param describeOutputs Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class CatalogIntegrationAwsGlueState extends com.pulumi.resources.R
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+         * @param describeOutputs Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
          * 
          * @return builder
          * 
@@ -320,7 +320,7 @@ public final class CatalogIntegrationAwsGlueState extends com.pulumi.resources.R
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+         * @param describeOutputs Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
          * 
          * @return builder
          * 
@@ -477,7 +477,7 @@ public final class CatalogIntegrationAwsGlueState extends com.pulumi.resources.R
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration aws glue.
+         * @param showOutputs Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
          * 
          * @return builder
          * 
@@ -488,7 +488,7 @@ public final class CatalogIntegrationAwsGlueState extends com.pulumi.resources.R
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration aws glue.
+         * @param showOutputs Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
          * 
          * @return builder
          * 
@@ -498,7 +498,7 @@ public final class CatalogIntegrationAwsGlueState extends com.pulumi.resources.R
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration aws glue.
+         * @param showOutputs Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
          * 
          * @return builder
          * 

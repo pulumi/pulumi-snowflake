@@ -18,6 +18,7 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class CatalogIntegrationIcebergRestDescribeOutput {
+    private @Nullable String apiAwsIamUserArn;
     private @Nullable List<CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthentication> bearerRestAuthentications;
     private @Nullable String catalogNamespace;
     private @Nullable String catalogSource;
@@ -31,6 +32,9 @@ public final class CatalogIntegrationIcebergRestDescribeOutput {
     private @Nullable String tableFormat;
 
     private CatalogIntegrationIcebergRestDescribeOutput() {}
+    public Optional<String> apiAwsIamUserArn() {
+        return Optional.ofNullable(this.apiAwsIamUserArn);
+    }
     public List<CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthentication> bearerRestAuthentications() {
         return this.bearerRestAuthentications == null ? List.of() : this.bearerRestAuthentications;
     }
@@ -74,6 +78,7 @@ public final class CatalogIntegrationIcebergRestDescribeOutput {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable String apiAwsIamUserArn;
         private @Nullable List<CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthentication> bearerRestAuthentications;
         private @Nullable String catalogNamespace;
         private @Nullable String catalogSource;
@@ -88,6 +93,7 @@ public final class CatalogIntegrationIcebergRestDescribeOutput {
         public Builder() {}
         public Builder(CatalogIntegrationIcebergRestDescribeOutput defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.apiAwsIamUserArn = defaults.apiAwsIamUserArn;
     	      this.bearerRestAuthentications = defaults.bearerRestAuthentications;
     	      this.catalogNamespace = defaults.catalogNamespace;
     	      this.catalogSource = defaults.catalogSource;
@@ -101,6 +107,12 @@ public final class CatalogIntegrationIcebergRestDescribeOutput {
     	      this.tableFormat = defaults.tableFormat;
         }
 
+        @CustomType.Setter
+        public Builder apiAwsIamUserArn(@Nullable String apiAwsIamUserArn) {
+
+            this.apiAwsIamUserArn = apiAwsIamUserArn;
+            return this;
+        }
         @CustomType.Setter
         public Builder bearerRestAuthentications(@Nullable List<CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthentication> bearerRestAuthentications) {
 
@@ -181,6 +193,7 @@ public final class CatalogIntegrationIcebergRestDescribeOutput {
         }
         public CatalogIntegrationIcebergRestDescribeOutput build() {
             final var _resultValue = new CatalogIntegrationIcebergRestDescribeOutput();
+            _resultValue.apiAwsIamUserArn = apiAwsIamUserArn;
             _resultValue.bearerRestAuthentications = bearerRestAuthentications;
             _resultValue.catalogNamespace = catalogNamespace;
             _resultValue.catalogSource = catalogSource;

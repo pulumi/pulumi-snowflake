@@ -14,15 +14,15 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class GetSchemasSchemaResult
     {
         /// <summary>
-        /// Holds the output of DESCRIBE SCHEMA.
+        /// Holds the output of `DESCRIBE SCHEMA` for the given schema.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSchemasSchemaDescribeOutputResult> DescribeOutputs;
         /// <summary>
-        /// Holds the output of SHOW PARAMETERS FOR SCHEMA.
+        /// Holds the output of `SHOW PARAMETERS FOR SCHEMA` for the given schema.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSchemasSchemaParameterResult> Parameters;
         /// <summary>
-        /// Holds the output of SHOW SCHEMAS.
+        /// Holds the output of `SHOW SCHEMAS` for the given schema.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSchemasSchemaShowOutputResult> ShowOutputs;
 

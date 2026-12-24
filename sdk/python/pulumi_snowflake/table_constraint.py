@@ -468,17 +468,17 @@ class TableConstraint(pulumi.CustomResource):
                 {
                     "name": "col1",
                     "type": "text",
-                    "nullable": False,
+                    "not_null": True,
                 },
                 {
                     "name": "col2",
                     "type": "text",
-                    "nullable": False,
+                    "not_null": True,
                 },
                 {
                     "name": "col3",
                     "type": "text",
-                    "nullable": False,
+                    "not_null": True,
                 },
             ])
         fk_t = snowflake.Table("fk_t",
@@ -489,12 +489,12 @@ class TableConstraint(pulumi.CustomResource):
                 {
                     "name": "fk_col1",
                     "type": "text",
-                    "nullable": False,
+                    "not_null": True,
                 },
                 {
                     "name": "fk_col2",
                     "type": "text",
-                    "nullable": False,
+                    "not_null": True,
                 },
             ])
         primary_key = snowflake.TableConstraint("primary_key",
@@ -577,17 +577,17 @@ class TableConstraint(pulumi.CustomResource):
                 {
                     "name": "col1",
                     "type": "text",
-                    "nullable": False,
+                    "not_null": True,
                 },
                 {
                     "name": "col2",
                     "type": "text",
-                    "nullable": False,
+                    "not_null": True,
                 },
                 {
                     "name": "col3",
                     "type": "text",
-                    "nullable": False,
+                    "not_null": True,
                 },
             ])
         fk_t = snowflake.Table("fk_t",
@@ -598,12 +598,12 @@ class TableConstraint(pulumi.CustomResource):
                 {
                     "name": "fk_col1",
                     "type": "text",
-                    "nullable": False,
+                    "not_null": True,
                 },
                 {
                     "name": "fk_col2",
                     "type": "text",
-                    "nullable": False,
+                    "not_null": True,
                 },
             ])
         primary_key = snowflake.TableConstraint("primary_key",

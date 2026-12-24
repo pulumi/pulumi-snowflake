@@ -13,6 +13,12 @@ namespace Pulumi.Snowflake.Inputs
     public sealed class TableColumnGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Makes the column a [virtual column](https://docs.snowflake.com/en/sql-reference/virtual-columns) computed from this SQL expression, sent as `AS (&lt;expression&gt;)`. The expression can use literals, operators, deterministic system-defined functions, and virtual columns defined earlier in the table. The column `Type` must be compatible with the type of the expression. A virtual column cannot have `Default` or `Identity`. Differences in letter case, whitespace, double quotes, and outer parentheses do not plan a change, because Snowflake reports the expression in a normalized form. Changing the expression drops the column and adds it again at the end of the table.
+        /// </summary>
+        [Input("as")]
+        public Input<string>? As { get; set; }
+
+        /// <summary>
         /// (Default: ``) Column collation, e.g. utf8
         /// </summary>
         [Input("collate")]
@@ -37,28 +43,28 @@ namespace Pulumi.Snowflake.Inputs
         public Input<Inputs.TableColumnIdentityGetArgs>? Identity { get; set; }
 
         /// <summary>
-        /// (Default: ``) Masking policy to apply on column. It has to be a fully qualified name.
+        /// Specifies the masking policy to set on a column. For more information about this resource, see docs.
         /// </summary>
         [Input("maskingPolicy")]
-        public Input<string>? MaskingPolicy { get; set; }
+        public Input<Inputs.TableColumnMaskingPolicyGetArgs>? MaskingPolicy { get; set; }
 
         /// <summary>
-        /// Column name
+        /// Column name. The provider always double-quotes it, so the name is case-sensitive: `Id` and `ID` are different columns. Use uppercase to get the same column as an unquoted identifier in SQL.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// (Default: `True`) Whether this column can contain null values. **Note**: Depending on your Snowflake version, the default value will not suffice if this column is used in a primary key constraint.
+        /// Whether to restrict the column to NOT NULL values. When it is not set or `False`, the column allows null values, and an external change of the NOT NULL constraint is planned as a change. **Note**: A column used in a primary key constraint is NOT NULL in Snowflake, so set it to `True` for such a column.
         /// </summary>
-        [Input("nullable")]
-        public Input<bool>? Nullable { get; set; }
+        [Input("notNull")]
+        public Input<bool>? NotNull { get; set; }
 
         /// <summary>
-        /// Record of schema evolution.
+        /// Specifies the projection policy to set on a column.
         /// </summary>
-        [Input("schemaEvolutionRecord")]
-        public Input<string>? SchemaEvolutionRecord { get; set; }
+        [Input("projectionPolicy")]
+        public Input<Inputs.TableColumnProjectionPolicyGetArgs>? ProjectionPolicy { get; set; }
 
         /// <summary>
         /// Column type, e.g. VARIANT. For a full list of column types, see [Summary of Data Types](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).

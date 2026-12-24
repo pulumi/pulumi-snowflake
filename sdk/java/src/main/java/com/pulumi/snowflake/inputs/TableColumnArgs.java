@@ -8,6 +8,8 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.snowflake.inputs.TableColumnDefaultArgs;
 import com.pulumi.snowflake.inputs.TableColumnIdentityArgs;
+import com.pulumi.snowflake.inputs.TableColumnMaskingPolicyArgs;
+import com.pulumi.snowflake.inputs.TableColumnProjectionPolicyArgs;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
@@ -18,6 +20,21 @@ import javax.annotation.Nullable;
 public final class TableColumnArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final TableColumnArgs Empty = new TableColumnArgs();
+
+    /**
+     * Makes the column a [virtual column](https://docs.snowflake.com/en/sql-reference/virtual-columns) computed from this SQL expression, sent as `AS (&lt;expression&gt;)`. The expression can use literals, operators, deterministic system-defined functions, and virtual columns defined earlier in the table. The column `type` must be compatible with the type of the expression. A virtual column cannot have `default` or `identity`. Differences in letter case, whitespace, double quotes, and outer parentheses do not plan a change, because Snowflake reports the expression in a normalized form. Changing the expression drops the column and adds it again at the end of the table.
+     * 
+     */
+    @Import(name="as")
+    private @Nullable Output<String> as;
+
+    /**
+     * @return Makes the column a [virtual column](https://docs.snowflake.com/en/sql-reference/virtual-columns) computed from this SQL expression, sent as `AS (&lt;expression&gt;)`. The expression can use literals, operators, deterministic system-defined functions, and virtual columns defined earlier in the table. The column `type` must be compatible with the type of the expression. A virtual column cannot have `default` or `identity`. Differences in letter case, whitespace, double quotes, and outer parentheses do not plan a change, because Snowflake reports the expression in a normalized form. Changing the expression drops the column and adds it again at the end of the table.
+     * 
+     */
+    public Optional<Output<String>> as() {
+        return Optional.ofNullable(this.as);
+    }
 
     /**
      * (Default: ``) Column collation, e.g. utf8
@@ -80,29 +97,29 @@ public final class TableColumnArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Default: ``) Masking policy to apply on column. It has to be a fully qualified name.
+     * Specifies the masking policy to set on a column. For more information about this resource, see docs.
      * 
      */
     @Import(name="maskingPolicy")
-    private @Nullable Output<String> maskingPolicy;
+    private @Nullable Output<TableColumnMaskingPolicyArgs> maskingPolicy;
 
     /**
-     * @return (Default: ``) Masking policy to apply on column. It has to be a fully qualified name.
+     * @return Specifies the masking policy to set on a column. For more information about this resource, see docs.
      * 
      */
-    public Optional<Output<String>> maskingPolicy() {
+    public Optional<Output<TableColumnMaskingPolicyArgs>> maskingPolicy() {
         return Optional.ofNullable(this.maskingPolicy);
     }
 
     /**
-     * Column name
+     * Column name. The provider always double-quotes it, so the name is case-sensitive: `id` and `ID` are different columns. Use uppercase to get the same column as an unquoted identifier in SQL.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return Column name
+     * @return Column name. The provider always double-quotes it, so the name is case-sensitive: `id` and `ID` are different columns. Use uppercase to get the same column as an unquoted identifier in SQL.
      * 
      */
     public Output<String> name() {
@@ -110,33 +127,33 @@ public final class TableColumnArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Default: `true`) Whether this column can contain null values. **Note**: Depending on your Snowflake version, the default value will not suffice if this column is used in a primary key constraint.
+     * Whether to restrict the column to NOT NULL values. When it is not set or `false`, the column allows null values, and an external change of the NOT NULL constraint is planned as a change. **Note**: A column used in a primary key constraint is NOT NULL in Snowflake, so set it to `true` for such a column.
      * 
      */
-    @Import(name="nullable")
-    private @Nullable Output<Boolean> nullable;
+    @Import(name="notNull")
+    private @Nullable Output<Boolean> notNull;
 
     /**
-     * @return (Default: `true`) Whether this column can contain null values. **Note**: Depending on your Snowflake version, the default value will not suffice if this column is used in a primary key constraint.
+     * @return Whether to restrict the column to NOT NULL values. When it is not set or `false`, the column allows null values, and an external change of the NOT NULL constraint is planned as a change. **Note**: A column used in a primary key constraint is NOT NULL in Snowflake, so set it to `true` for such a column.
      * 
      */
-    public Optional<Output<Boolean>> nullable() {
-        return Optional.ofNullable(this.nullable);
+    public Optional<Output<Boolean>> notNull() {
+        return Optional.ofNullable(this.notNull);
     }
 
     /**
-     * Record of schema evolution.
+     * Specifies the projection policy to set on a column.
      * 
      */
-    @Import(name="schemaEvolutionRecord")
-    private @Nullable Output<String> schemaEvolutionRecord;
+    @Import(name="projectionPolicy")
+    private @Nullable Output<TableColumnProjectionPolicyArgs> projectionPolicy;
 
     /**
-     * @return Record of schema evolution.
+     * @return Specifies the projection policy to set on a column.
      * 
      */
-    public Optional<Output<String>> schemaEvolutionRecord() {
-        return Optional.ofNullable(this.schemaEvolutionRecord);
+    public Optional<Output<TableColumnProjectionPolicyArgs>> projectionPolicy() {
+        return Optional.ofNullable(this.projectionPolicy);
     }
 
     /**
@@ -157,14 +174,15 @@ public final class TableColumnArgs extends com.pulumi.resources.ResourceArgs {
     private TableColumnArgs() {}
 
     private TableColumnArgs(TableColumnArgs $) {
+        this.as = $.as;
         this.collate = $.collate;
         this.comment = $.comment;
         this.default_ = $.default_;
         this.identity = $.identity;
         this.maskingPolicy = $.maskingPolicy;
         this.name = $.name;
-        this.nullable = $.nullable;
-        this.schemaEvolutionRecord = $.schemaEvolutionRecord;
+        this.notNull = $.notNull;
+        this.projectionPolicy = $.projectionPolicy;
         this.type = $.type;
     }
 
@@ -184,6 +202,27 @@ public final class TableColumnArgs extends com.pulumi.resources.ResourceArgs {
 
         public Builder(TableColumnArgs defaults) {
             $ = new TableColumnArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param as Makes the column a [virtual column](https://docs.snowflake.com/en/sql-reference/virtual-columns) computed from this SQL expression, sent as `AS (&lt;expression&gt;)`. The expression can use literals, operators, deterministic system-defined functions, and virtual columns defined earlier in the table. The column `type` must be compatible with the type of the expression. A virtual column cannot have `default` or `identity`. Differences in letter case, whitespace, double quotes, and outer parentheses do not plan a change, because Snowflake reports the expression in a normalized form. Changing the expression drops the column and adds it again at the end of the table.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder as(@Nullable Output<String> as) {
+            $.as = as;
+            return this;
+        }
+
+        /**
+         * @param as Makes the column a [virtual column](https://docs.snowflake.com/en/sql-reference/virtual-columns) computed from this SQL expression, sent as `AS (&lt;expression&gt;)`. The expression can use literals, operators, deterministic system-defined functions, and virtual columns defined earlier in the table. The column `type` must be compatible with the type of the expression. A virtual column cannot have `default` or `identity`. Differences in letter case, whitespace, double quotes, and outer parentheses do not plan a change, because Snowflake reports the expression in a normalized form. Changing the expression drops the column and adds it again at the end of the table.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder as(String as) {
+            return as(Output.of(as));
         }
 
         /**
@@ -271,28 +310,28 @@ public final class TableColumnArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maskingPolicy (Default: ``) Masking policy to apply on column. It has to be a fully qualified name.
+         * @param maskingPolicy Specifies the masking policy to set on a column. For more information about this resource, see docs.
          * 
          * @return builder
          * 
          */
-        public Builder maskingPolicy(@Nullable Output<String> maskingPolicy) {
+        public Builder maskingPolicy(@Nullable Output<TableColumnMaskingPolicyArgs> maskingPolicy) {
             $.maskingPolicy = maskingPolicy;
             return this;
         }
 
         /**
-         * @param maskingPolicy (Default: ``) Masking policy to apply on column. It has to be a fully qualified name.
+         * @param maskingPolicy Specifies the masking policy to set on a column. For more information about this resource, see docs.
          * 
          * @return builder
          * 
          */
-        public Builder maskingPolicy(String maskingPolicy) {
+        public Builder maskingPolicy(TableColumnMaskingPolicyArgs maskingPolicy) {
             return maskingPolicy(Output.of(maskingPolicy));
         }
 
         /**
-         * @param name Column name
+         * @param name Column name. The provider always double-quotes it, so the name is case-sensitive: `id` and `ID` are different columns. Use uppercase to get the same column as an unquoted identifier in SQL.
          * 
          * @return builder
          * 
@@ -303,7 +342,7 @@ public final class TableColumnArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name Column name
+         * @param name Column name. The provider always double-quotes it, so the name is case-sensitive: `id` and `ID` are different columns. Use uppercase to get the same column as an unquoted identifier in SQL.
          * 
          * @return builder
          * 
@@ -313,45 +352,45 @@ public final class TableColumnArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nullable (Default: `true`) Whether this column can contain null values. **Note**: Depending on your Snowflake version, the default value will not suffice if this column is used in a primary key constraint.
+         * @param notNull Whether to restrict the column to NOT NULL values. When it is not set or `false`, the column allows null values, and an external change of the NOT NULL constraint is planned as a change. **Note**: A column used in a primary key constraint is NOT NULL in Snowflake, so set it to `true` for such a column.
          * 
          * @return builder
          * 
          */
-        public Builder nullable(@Nullable Output<Boolean> nullable) {
-            $.nullable = nullable;
+        public Builder notNull(@Nullable Output<Boolean> notNull) {
+            $.notNull = notNull;
             return this;
         }
 
         /**
-         * @param nullable (Default: `true`) Whether this column can contain null values. **Note**: Depending on your Snowflake version, the default value will not suffice if this column is used in a primary key constraint.
+         * @param notNull Whether to restrict the column to NOT NULL values. When it is not set or `false`, the column allows null values, and an external change of the NOT NULL constraint is planned as a change. **Note**: A column used in a primary key constraint is NOT NULL in Snowflake, so set it to `true` for such a column.
          * 
          * @return builder
          * 
          */
-        public Builder nullable(Boolean nullable) {
-            return nullable(Output.of(nullable));
+        public Builder notNull(Boolean notNull) {
+            return notNull(Output.of(notNull));
         }
 
         /**
-         * @param schemaEvolutionRecord Record of schema evolution.
+         * @param projectionPolicy Specifies the projection policy to set on a column.
          * 
          * @return builder
          * 
          */
-        public Builder schemaEvolutionRecord(@Nullable Output<String> schemaEvolutionRecord) {
-            $.schemaEvolutionRecord = schemaEvolutionRecord;
+        public Builder projectionPolicy(@Nullable Output<TableColumnProjectionPolicyArgs> projectionPolicy) {
+            $.projectionPolicy = projectionPolicy;
             return this;
         }
 
         /**
-         * @param schemaEvolutionRecord Record of schema evolution.
+         * @param projectionPolicy Specifies the projection policy to set on a column.
          * 
          * @return builder
          * 
          */
-        public Builder schemaEvolutionRecord(String schemaEvolutionRecord) {
-            return schemaEvolutionRecord(Output.of(schemaEvolutionRecord));
+        public Builder projectionPolicy(TableColumnProjectionPolicyArgs projectionPolicy) {
+            return projectionPolicy(Output.of(projectionPolicy));
         }
 
         /**

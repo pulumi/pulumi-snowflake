@@ -339,11 +339,9 @@ class StageInternal(pulumi.CustomResource):
         """
         > **Note** Temporary stages are not supported because they result in per-session objects.
 
-        > **Note** External changes detection on the `encryption` field is not supported because Snowflake does not return encryption settings in DESCRIBE or SHOW STAGE output.
-
         > **Note** Due to Snowflake limitations, when `directory.auto_refresh` is set to a new value in the configuration, the resource is recreated. When it is unset, the provider alters the whole `directory` field with the `enable` value from the configuration.
 
-        > **Note** If you experience persistent diffs after importing this resource, enable the `IMPORT_BOOLEAN_DEFAULT` experimental feature and reimport the resource for the fix to take effect. See the migration guide for details.
+        > **Note** If you experience persistent diffs after importing this resource, enable the `IMPORT_PERMISSIVE_MODE` experimental feature and reimport the resource for the fix to take effect. See the migration guide for details.
 
         Resource used to manage internal stages. For more information, check [internal stage documentation](https://docs.snowflake.com/en/sql-reference/sql/create-stage#internal-stage-parameters-internalstageparams).
 
@@ -537,11 +535,9 @@ class StageInternal(pulumi.CustomResource):
         """
         > **Note** Temporary stages are not supported because they result in per-session objects.
 
-        > **Note** External changes detection on the `encryption` field is not supported because Snowflake does not return encryption settings in DESCRIBE or SHOW STAGE output.
-
         > **Note** Due to Snowflake limitations, when `directory.auto_refresh` is set to a new value in the configuration, the resource is recreated. When it is unset, the provider alters the whole `directory` field with the `enable` value from the configuration.
 
-        > **Note** If you experience persistent diffs after importing this resource, enable the `IMPORT_BOOLEAN_DEFAULT` experimental feature and reimport the resource for the fix to take effect. See the migration guide for details.
+        > **Note** If you experience persistent diffs after importing this resource, enable the `IMPORT_PERMISSIVE_MODE` experimental feature and reimport the resource for the fix to take effect. See the migration guide for details.
 
         Resource used to manage internal stages. For more information, check [internal stage documentation](https://docs.snowflake.com/en/sql-reference/sql/create-stage#internal-stage-parameters-internalstageparams).
 

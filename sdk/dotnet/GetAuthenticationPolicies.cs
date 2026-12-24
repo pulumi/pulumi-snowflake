@@ -70,7 +70,7 @@ namespace Pulumi.Snowflake
         public string? StartsWith { get; set; }
 
         /// <summary>
-        /// (Default: `True`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+        /// (Default: `True`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the DescribeOutput field. By default this value is set to true.
         /// </summary>
         [Input("withDescribe")]
         public bool? WithDescribe { get; set; }
@@ -114,7 +114,7 @@ namespace Pulumi.Snowflake
         public Input<string>? StartsWith { get; set; }
 
         /// <summary>
-        /// (Default: `True`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+        /// (Default: `True`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the DescribeOutput field. By default this value is set to true.
         /// </summary>
         [Input("withDescribe")]
         public Input<bool>? WithDescribe { get; set; }
@@ -130,7 +130,7 @@ namespace Pulumi.Snowflake
     public sealed class GetAuthenticationPoliciesResult
     {
         /// <summary>
-        /// Holds the aggregated output of all authentication policies details queries.
+        /// Holds the aggregated output of all authentication policy details queries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAuthenticationPoliciesAuthenticationPolicyResult> AuthenticationPolicies;
         /// <summary>
@@ -158,7 +158,7 @@ namespace Pulumi.Snowflake
         /// </summary>
         public readonly string? StartsWith;
         /// <summary>
-        /// (Default: `True`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+        /// (Default: `True`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the DescribeOutput field. By default this value is set to true.
         /// </summary>
         public readonly bool? WithDescribe;
 

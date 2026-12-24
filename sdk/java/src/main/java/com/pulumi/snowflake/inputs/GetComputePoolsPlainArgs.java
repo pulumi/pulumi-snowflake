@@ -62,14 +62,14 @@ public final class GetComputePoolsPlainArgs extends com.pulumi.resources.InvokeA
     }
 
     /**
-     * (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     @Import(name="withDescribe")
     private @Nullable Boolean withDescribe;
 
     /**
-     * @return (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+     * @return (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     public Optional<Boolean> withDescribe() {
@@ -137,7 +137,7 @@ public final class GetComputePoolsPlainArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param withDescribe (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the description field. By default this value is set to true.
+         * @param withDescribe (Default: `true`) Runs DESC COMPUTE POOL for each compute pool returned by SHOW COMPUTE POOLS. The output of describe is saved to the describeOutput field. By default this value is set to true.
          * 
          * @return builder
          * 

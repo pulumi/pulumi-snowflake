@@ -11,10 +11,14 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthentication {
+    private @Nullable String sigv4ExternalId;
     private @Nullable String sigv4IamRole;
     private @Nullable String sigv4SigningRegion;
 
     private CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthentication() {}
+    public Optional<String> sigv4ExternalId() {
+        return Optional.ofNullable(this.sigv4ExternalId);
+    }
     public Optional<String> sigv4IamRole() {
         return Optional.ofNullable(this.sigv4IamRole);
     }
@@ -31,15 +35,23 @@ public final class CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthentic
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable String sigv4ExternalId;
         private @Nullable String sigv4IamRole;
         private @Nullable String sigv4SigningRegion;
         public Builder() {}
         public Builder(CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthentication defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.sigv4ExternalId = defaults.sigv4ExternalId;
     	      this.sigv4IamRole = defaults.sigv4IamRole;
     	      this.sigv4SigningRegion = defaults.sigv4SigningRegion;
         }
 
+        @CustomType.Setter
+        public Builder sigv4ExternalId(@Nullable String sigv4ExternalId) {
+
+            this.sigv4ExternalId = sigv4ExternalId;
+            return this;
+        }
         @CustomType.Setter
         public Builder sigv4IamRole(@Nullable String sigv4IamRole) {
 
@@ -54,6 +66,7 @@ public final class CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthentic
         }
         public CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthentication build() {
             final var _resultValue = new CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthentication();
+            _resultValue.sigv4ExternalId = sigv4ExternalId;
             _resultValue.sigv4IamRole = sigv4IamRole;
             _resultValue.sigv4SigningRegion = sigv4SigningRegion;
             return _resultValue;

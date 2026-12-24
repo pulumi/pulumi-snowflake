@@ -58,7 +58,7 @@ class GetAuthenticationPoliciesResult:
     @pulumi.getter(name="authenticationPolicies")
     def authentication_policies(self) -> Sequence['outputs.GetAuthenticationPoliciesAuthenticationPolicyResult']:
         """
-        Holds the aggregated output of all authentication policies details queries.
+        Holds the aggregated output of all authentication policy details queries.
         """
         return pulumi.get(self, "authentication_policies")
 
@@ -114,7 +114,7 @@ class GetAuthenticationPoliciesResult:
     @pulumi.getter(name="withDescribe")
     def with_describe(self) -> Optional[_builtins.bool]:
         """
-        (Default: `true`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+        (Default: `true`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the describe_output field. By default this value is set to true.
         """
         return pulumi.get(self, "with_describe")
 
@@ -153,7 +153,7 @@ def get_authentication_policies(in_: Optional[Union['GetAuthenticationPoliciesIn
     :param Union['GetAuthenticationPoliciesLimitArgs', 'GetAuthenticationPoliciesLimitArgsDict', 'outputs.GetAuthenticationPoliciesLimitResult'] limit: Limits the number of rows returned. If the `limit.from` is set, then the limit will start from the first element matched by the expression. The expression is only used to match with the first element, later on the elements are not matched by the prefix, but you can enforce a certain pattern with `starts_with` or `like`.
     :param Union['GetAuthenticationPoliciesOnArgs', 'GetAuthenticationPoliciesOnArgsDict', 'outputs.GetAuthenticationPoliciesOnResult'] on: Lists the policies that are effective on the specified object.
     :param _builtins.str starts_with: Filters the output with **case-sensitive** characters indicating the beginning of the object name.
-    :param _builtins.bool with_describe: (Default: `true`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+    :param _builtins.bool with_describe: (Default: `true`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the describe_output field. By default this value is set to true.
     """
     __args__ = dict()
     __args__['in'] = in_
@@ -192,7 +192,7 @@ def get_authentication_policies_output(in_: pulumi.Input[Optional[Union['GetAuth
     :param Union['GetAuthenticationPoliciesLimitArgs', 'GetAuthenticationPoliciesLimitArgsDict', 'outputs.GetAuthenticationPoliciesLimitResult'] limit: Limits the number of rows returned. If the `limit.from` is set, then the limit will start from the first element matched by the expression. The expression is only used to match with the first element, later on the elements are not matched by the prefix, but you can enforce a certain pattern with `starts_with` or `like`.
     :param Union['GetAuthenticationPoliciesOnArgs', 'GetAuthenticationPoliciesOnArgsDict', 'outputs.GetAuthenticationPoliciesOnResult'] on: Lists the policies that are effective on the specified object.
     :param _builtins.str starts_with: Filters the output with **case-sensitive** characters indicating the beginning of the object name.
-    :param _builtins.bool with_describe: (Default: `true`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+    :param _builtins.bool with_describe: (Default: `true`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the describe_output field. By default this value is set to true.
     """
     __args__ = dict()
     __args__['in'] = in_

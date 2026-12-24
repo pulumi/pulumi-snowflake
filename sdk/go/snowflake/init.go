@@ -33,6 +33,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AccountRole{}
 	case "snowflake:index/accountSessionPolicyAttachment:AccountSessionPolicyAttachment":
 		r = &AccountSessionPolicyAttachment{}
+	case "snowflake:index/aggregationPolicy:AggregationPolicy":
+		r = &AggregationPolicy{}
 	case "snowflake:index/alert:Alert":
 		r = &Alert{}
 	case "snowflake:index/apiAuthenticationIntegrationWithAuthorizationCodeGrant:ApiAuthenticationIntegrationWithAuthorizationCodeGrant":
@@ -65,6 +67,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AuthenticationPolicy{}
 	case "snowflake:index/backupPolicy:BackupPolicy":
 		r = &BackupPolicy{}
+	case "snowflake:index/backupSet:BackupSet":
+		r = &BackupSet{}
 	case "snowflake:index/catalogIntegrationAwsGlue:CatalogIntegrationAwsGlue":
 		r = &CatalogIntegrationAwsGlue{}
 	case "snowflake:index/catalogIntegrationIcebergRest:CatalogIntegrationIcebergRest":
@@ -85,10 +89,18 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &CurrentAccount{}
 	case "snowflake:index/currentOrganizationAccount:CurrentOrganizationAccount":
 		r = &CurrentOrganizationAccount{}
+	case "snowflake:index/dataMovementPolicy:DataMovementPolicy":
+		r = &DataMovementPolicy{}
+	case "snowflake:index/dataMovementRule:DataMovementRule":
+		r = &DataMovementRule{}
 	case "snowflake:index/database:Database":
 		r = &Database{}
 	case "snowflake:index/databaseRole:DatabaseRole":
 		r = &DatabaseRole{}
+	case "snowflake:index/dbtProject:DbtProject":
+		r = &DbtProject{}
+	case "snowflake:index/dcmProject:DcmProject":
+		r = &DcmProject{}
 	case "snowflake:index/dynamicTable:DynamicTable":
 		r = &DynamicTable{}
 	case "snowflake:index/emailNotificationIntegration:EmailNotificationIntegration":
@@ -107,6 +119,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ExternalVolume{}
 	case "snowflake:index/failoverGroup:FailoverGroup":
 		r = &FailoverGroup{}
+	case "snowflake:index/failoverGroupSecondary:FailoverGroupSecondary":
+		r = &FailoverGroupSecondary{}
 	case "snowflake:index/fileFormat:FileFormat":
 		r = &FileFormat{}
 	case "snowflake:index/fileFormatAvro:FileFormatAvro":
@@ -165,10 +179,14 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &IntelligenceCortexAgentAttachment{}
 	case "snowflake:index/jobService:JobService":
 		r = &JobService{}
+	case "snowflake:index/joinPolicy:JoinPolicy":
+		r = &JoinPolicy{}
 	case "snowflake:index/legacyServiceUser:LegacyServiceUser":
 		r = &LegacyServiceUser{}
 	case "snowflake:index/listing:Listing":
 		r = &Listing{}
+	case "snowflake:index/maintenancePolicy:MaintenancePolicy":
+		r = &MaintenancePolicy{}
 	case "snowflake:index/managedAccount:ManagedAccount":
 		r = &ManagedAccount{}
 	case "snowflake:index/maskingPolicy:MaskingPolicy":
@@ -187,6 +205,22 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Notebook{}
 	case "snowflake:index/notificationIntegration:NotificationIntegration":
 		r = &NotificationIntegration{}
+	case "snowflake:index/notificationIntegrationEmail:NotificationIntegrationEmail":
+		r = &NotificationIntegrationEmail{}
+	case "snowflake:index/notificationIntegrationInboundAzureStorageQueue:NotificationIntegrationInboundAzureStorageQueue":
+		r = &NotificationIntegrationInboundAzureStorageQueue{}
+	case "snowflake:index/notificationIntegrationInboundGcpPubsub:NotificationIntegrationInboundGcpPubsub":
+		r = &NotificationIntegrationInboundGcpPubsub{}
+	case "snowflake:index/notificationIntegrationInboundMultiQueue:NotificationIntegrationInboundMultiQueue":
+		r = &NotificationIntegrationInboundMultiQueue{}
+	case "snowflake:index/notificationIntegrationOutboundAwsSns:NotificationIntegrationOutboundAwsSns":
+		r = &NotificationIntegrationOutboundAwsSns{}
+	case "snowflake:index/notificationIntegrationOutboundAzureEventGrid:NotificationIntegrationOutboundAzureEventGrid":
+		r = &NotificationIntegrationOutboundAzureEventGrid{}
+	case "snowflake:index/notificationIntegrationOutboundGcpPubsub:NotificationIntegrationOutboundGcpPubsub":
+		r = &NotificationIntegrationOutboundGcpPubsub{}
+	case "snowflake:index/notificationIntegrationWebhook:NotificationIntegrationWebhook":
+		r = &NotificationIntegrationWebhook{}
 	case "snowflake:index/oauthIntegrationForCustomClients:OauthIntegrationForCustomClients":
 		r = &OauthIntegrationForCustomClients{}
 	case "snowflake:index/oauthIntegrationForPartnerApplications:OauthIntegrationForPartnerApplications":
@@ -211,6 +245,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &PostgresMirror{}
 	case "snowflake:index/primaryConnection:PrimaryConnection":
 		r = &PrimaryConnection{}
+	case "snowflake:index/privacyPolicy:PrivacyPolicy":
+		r = &PrivacyPolicy{}
 	case "snowflake:index/procedureJava:ProcedureJava":
 		r = &ProcedureJava{}
 	case "snowflake:index/procedureJavascript:ProcedureJavascript":
@@ -392,6 +428,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"snowflake",
+		"index/aggregationPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
 		"index/alert",
 		&module{version},
 	)
@@ -472,6 +513,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"snowflake",
+		"index/backupSet",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
 		"index/catalogIntegrationAwsGlue",
 		&module{version},
 	)
@@ -522,12 +568,32 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"snowflake",
+		"index/dataMovementPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
+		"index/dataMovementRule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
 		"index/database",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"snowflake",
 		"index/databaseRole",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
+		"index/dbtProject",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
+		"index/dcmProject",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -573,6 +639,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"snowflake",
 		"index/failoverGroup",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
+		"index/failoverGroupSecondary",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -722,12 +793,22 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"snowflake",
+		"index/joinPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
 		"index/legacyServiceUser",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"snowflake",
 		"index/listing",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
+		"index/maintenancePolicy",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -773,6 +854,46 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"snowflake",
 		"index/notificationIntegration",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
+		"index/notificationIntegrationEmail",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
+		"index/notificationIntegrationInboundAzureStorageQueue",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
+		"index/notificationIntegrationInboundGcpPubsub",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
+		"index/notificationIntegrationInboundMultiQueue",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
+		"index/notificationIntegrationOutboundAwsSns",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
+		"index/notificationIntegrationOutboundAzureEventGrid",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
+		"index/notificationIntegrationOutboundGcpPubsub",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
+		"index/notificationIntegrationWebhook",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -833,6 +954,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"snowflake",
 		"index/primaryConnection",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"snowflake",
+		"index/privacyPolicy",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

@@ -17,6 +17,7 @@ import java.util.Objects;
 
 @CustomType
 public final class GetCatalogIntegrationsCatalogIntegrationDescribeOutput {
+    private String apiAwsIamUserArn;
     private List<GetCatalogIntegrationsCatalogIntegrationDescribeOutputBearerRestAuthentication> bearerRestAuthentications;
     private String catalogNamespace;
     private String catalogSource;
@@ -35,6 +36,9 @@ public final class GetCatalogIntegrationsCatalogIntegrationDescribeOutput {
     private String tableFormat;
 
     private GetCatalogIntegrationsCatalogIntegrationDescribeOutput() {}
+    public String apiAwsIamUserArn() {
+        return this.apiAwsIamUserArn;
+    }
     public List<GetCatalogIntegrationsCatalogIntegrationDescribeOutputBearerRestAuthentication> bearerRestAuthentications() {
         return this.bearerRestAuthentications;
     }
@@ -93,6 +97,7 @@ public final class GetCatalogIntegrationsCatalogIntegrationDescribeOutput {
     }
     @CustomType.Builder
     public static final class Builder {
+        private String apiAwsIamUserArn;
         private List<GetCatalogIntegrationsCatalogIntegrationDescribeOutputBearerRestAuthentication> bearerRestAuthentications;
         private String catalogNamespace;
         private String catalogSource;
@@ -112,6 +117,7 @@ public final class GetCatalogIntegrationsCatalogIntegrationDescribeOutput {
         public Builder() {}
         public Builder(GetCatalogIntegrationsCatalogIntegrationDescribeOutput defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.apiAwsIamUserArn = defaults.apiAwsIamUserArn;
     	      this.bearerRestAuthentications = defaults.bearerRestAuthentications;
     	      this.catalogNamespace = defaults.catalogNamespace;
     	      this.catalogSource = defaults.catalogSource;
@@ -130,6 +136,14 @@ public final class GetCatalogIntegrationsCatalogIntegrationDescribeOutput {
     	      this.tableFormat = defaults.tableFormat;
         }
 
+        @CustomType.Setter
+        public Builder apiAwsIamUserArn(String apiAwsIamUserArn) {
+            if (apiAwsIamUserArn == null) {
+              throw new MissingRequiredPropertyException("GetCatalogIntegrationsCatalogIntegrationDescribeOutput", "apiAwsIamUserArn");
+            }
+            this.apiAwsIamUserArn = apiAwsIamUserArn;
+            return this;
+        }
         @CustomType.Setter
         public Builder bearerRestAuthentications(List<GetCatalogIntegrationsCatalogIntegrationDescribeOutputBearerRestAuthentication> bearerRestAuthentications) {
             if (bearerRestAuthentications == null) {
@@ -272,6 +286,7 @@ public final class GetCatalogIntegrationsCatalogIntegrationDescribeOutput {
         }
         public GetCatalogIntegrationsCatalogIntegrationDescribeOutput build() {
             final var _resultValue = new GetCatalogIntegrationsCatalogIntegrationDescribeOutput();
+            _resultValue.apiAwsIamUserArn = apiAwsIamUserArn;
             _resultValue.bearerRestAuthentications = bearerRestAuthentications;
             _resultValue.catalogNamespace = catalogNamespace;
             _resultValue.catalogSource = catalogSource;

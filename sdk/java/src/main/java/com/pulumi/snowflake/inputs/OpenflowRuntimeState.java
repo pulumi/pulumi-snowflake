@@ -200,6 +200,21 @@ public final class OpenflowRuntimeState extends com.pulumi.resources.ResourceArg
     }
 
     /**
+     * Specifies the instance tier within `nodeType`. Valid values are (case-insensitive): `S1` | `S2` | `S3` | `M4` | `M6` | `L8`. The tier has to belong to `nodeType`: `S1`, `S2`, and `S3` require `SMALL`; `M4` and `M6` require `MEDIUM`; `L8` requires `LARGE`. A mismatch is reported during plan. When omitted, Snowflake picks the default tier of the `nodeType`. The tier Snowflake reports is available in `describeOutput`. Changes made outside of Terraform are detected and reverted to the configured tier, or to the default tier when the field is omitted. Changing it updates the runtime in place with `ALTER OPENFLOW RUNTIME ... SET NODE_TYPE_TIER`, but only within the current `nodeType`. Changing `nodeType` recreates the runtime, so update this field in the same change or remove it. Snowflake has no `UNSET` for the tier, so removing the field from the configuration sets the default tier of the `nodeType`. The tier is read on import. When the configuration omits the field, the first plan after import sets the default tier of the `nodeType`, which changes nothing if the runtime already uses it.
+     * 
+     */
+    @Import(name="nodeTypeTier")
+    private @Nullable Output<String> nodeTypeTier;
+
+    /**
+     * @return Specifies the instance tier within `nodeType`. Valid values are (case-insensitive): `S1` | `S2` | `S3` | `M4` | `M6` | `L8`. The tier has to belong to `nodeType`: `S1`, `S2`, and `S3` require `SMALL`; `M4` and `M6` require `MEDIUM`; `L8` requires `LARGE`. A mismatch is reported during plan. When omitted, Snowflake picks the default tier of the `nodeType`. The tier Snowflake reports is available in `describeOutput`. Changes made outside of Terraform are detected and reverted to the configured tier, or to the default tier when the field is omitted. Changing it updates the runtime in place with `ALTER OPENFLOW RUNTIME ... SET NODE_TYPE_TIER`, but only within the current `nodeType`. Changing `nodeType` recreates the runtime, so update this field in the same change or remove it. Snowflake has no `UNSET` for the tier, so removing the field from the configuration sets the default tier of the `nodeType`. The tier is read on import. When the configuration omits the field, the first plan after import sets the default tier of the `nodeType`, which changes nothing if the runtime already uses it.
+     * 
+     */
+    public Optional<Output<String>> nodeTypeTier() {
+        return Optional.ofNullable(this.nodeTypeTier);
+    }
+
+    /**
      * The schema in which to create the Openflow runtime. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `&#34;`.
      * 
      */
@@ -244,6 +259,7 @@ public final class OpenflowRuntimeState extends com.pulumi.resources.ResourceArg
         this.minNodes = $.minNodes;
         this.name = $.name;
         this.nodeType = $.nodeType;
+        this.nodeTypeTier = $.nodeTypeTier;
         this.schema = $.schema;
         this.showOutputs = $.showOutputs;
     }
@@ -536,6 +552,27 @@ public final class OpenflowRuntimeState extends com.pulumi.resources.ResourceArg
          */
         public Builder nodeType(String nodeType) {
             return nodeType(Output.of(nodeType));
+        }
+
+        /**
+         * @param nodeTypeTier Specifies the instance tier within `nodeType`. Valid values are (case-insensitive): `S1` | `S2` | `S3` | `M4` | `M6` | `L8`. The tier has to belong to `nodeType`: `S1`, `S2`, and `S3` require `SMALL`; `M4` and `M6` require `MEDIUM`; `L8` requires `LARGE`. A mismatch is reported during plan. When omitted, Snowflake picks the default tier of the `nodeType`. The tier Snowflake reports is available in `describeOutput`. Changes made outside of Terraform are detected and reverted to the configured tier, or to the default tier when the field is omitted. Changing it updates the runtime in place with `ALTER OPENFLOW RUNTIME ... SET NODE_TYPE_TIER`, but only within the current `nodeType`. Changing `nodeType` recreates the runtime, so update this field in the same change or remove it. Snowflake has no `UNSET` for the tier, so removing the field from the configuration sets the default tier of the `nodeType`. The tier is read on import. When the configuration omits the field, the first plan after import sets the default tier of the `nodeType`, which changes nothing if the runtime already uses it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nodeTypeTier(@Nullable Output<String> nodeTypeTier) {
+            $.nodeTypeTier = nodeTypeTier;
+            return this;
+        }
+
+        /**
+         * @param nodeTypeTier Specifies the instance tier within `nodeType`. Valid values are (case-insensitive): `S1` | `S2` | `S3` | `M4` | `M6` | `L8`. The tier has to belong to `nodeType`: `S1`, `S2`, and `S3` require `SMALL`; `M4` and `M6` require `MEDIUM`; `L8` requires `LARGE`. A mismatch is reported during plan. When omitted, Snowflake picks the default tier of the `nodeType`. The tier Snowflake reports is available in `describeOutput`. Changes made outside of Terraform are detected and reverted to the configured tier, or to the default tier when the field is omitted. Changing it updates the runtime in place with `ALTER OPENFLOW RUNTIME ... SET NODE_TYPE_TIER`, but only within the current `nodeType`. Changing `nodeType` recreates the runtime, so update this field in the same change or remove it. Snowflake has no `UNSET` for the tier, so removing the field from the configuration sets the default tier of the `nodeType`. The tier is read on import. When the configuration omits the field, the first plan after import sets the default tier of the `nodeType`, which changes nothing if the runtime already uses it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nodeTypeTier(String nodeTypeTier) {
+            return nodeTypeTier(Output.of(nodeTypeTier));
         }
 
         /**

@@ -9,6 +9,8 @@ import * as utilities from "./utilities";
 /**
  * > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
  *
+ * Data source used to get details of filtered failover groups. Filtering is aligned with the current possibilities for [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) query. The results of SHOW are encapsulated in one output collection `failoverGroups`.
+ *
  * > **Note** If a field has a default value, it is shown next to the type in the schema.
  */
 export function getFailoverGroups(args?: GetFailoverGroupsArgs, opts?: pulumi.InvokeOptions): Promise<GetFailoverGroupsResult> {
@@ -24,7 +26,7 @@ export function getFailoverGroups(args?: GetFailoverGroupsArgs, opts?: pulumi.In
  */
 export interface GetFailoverGroupsArgs {
     /**
-     * Specifies the identifier for the account
+     * Limits results to failover groups in this account, as organization and account name. Matches [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) `IN ACCOUNT`.
      */
     inAccount?: string;
 }
@@ -34,7 +36,7 @@ export interface GetFailoverGroupsArgs {
  */
 export interface GetFailoverGroupsResult {
     /**
-     * List of all the failover groups available in the system.
+     * Holds the output of SHOW FAILOVER GROUPS.
      */
     readonly failoverGroups: outputs.GetFailoverGroupsFailoverGroup[];
     /**
@@ -42,12 +44,14 @@ export interface GetFailoverGroupsResult {
      */
     readonly id: string;
     /**
-     * Specifies the identifier for the account
+     * Limits results to failover groups in this account, as organization and account name. Matches [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) `IN ACCOUNT`.
      */
     readonly inAccount?: string;
 }
 /**
  * > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+ *
+ * Data source used to get details of filtered failover groups. Filtering is aligned with the current possibilities for [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) query. The results of SHOW are encapsulated in one output collection `failoverGroups`.
  *
  * > **Note** If a field has a default value, it is shown next to the type in the schema.
  */
@@ -64,7 +68,7 @@ export function getFailoverGroupsOutput(args?: GetFailoverGroupsOutputArgs, opts
  */
 export interface GetFailoverGroupsOutputArgs {
     /**
-     * Specifies the identifier for the account
+     * Limits results to failover groups in this account, as organization and account name. Matches [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) `IN ACCOUNT`.
      */
     inAccount?: pulumi.Input<string | undefined>;
 }

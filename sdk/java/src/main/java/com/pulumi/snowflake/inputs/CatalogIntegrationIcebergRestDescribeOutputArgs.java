@@ -22,6 +22,13 @@ public final class CatalogIntegrationIcebergRestDescribeOutputArgs extends com.p
 
     public static final CatalogIntegrationIcebergRestDescribeOutputArgs Empty = new CatalogIntegrationIcebergRestDescribeOutputArgs();
 
+    @Import(name="apiAwsIamUserArn")
+    private @Nullable Output<String> apiAwsIamUserArn;
+
+    public Optional<Output<String>> apiAwsIamUserArn() {
+        return Optional.ofNullable(this.apiAwsIamUserArn);
+    }
+
     @Import(name="bearerRestAuthentications")
     private @Nullable Output<List<CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthenticationArgs>> bearerRestAuthentications;
 
@@ -102,6 +109,7 @@ public final class CatalogIntegrationIcebergRestDescribeOutputArgs extends com.p
     private CatalogIntegrationIcebergRestDescribeOutputArgs() {}
 
     private CatalogIntegrationIcebergRestDescribeOutputArgs(CatalogIntegrationIcebergRestDescribeOutputArgs $) {
+        this.apiAwsIamUserArn = $.apiAwsIamUserArn;
         this.bearerRestAuthentications = $.bearerRestAuthentications;
         this.catalogNamespace = $.catalogNamespace;
         this.catalogSource = $.catalogSource;
@@ -131,6 +139,15 @@ public final class CatalogIntegrationIcebergRestDescribeOutputArgs extends com.p
 
         public Builder(CatalogIntegrationIcebergRestDescribeOutputArgs defaults) {
             $ = new CatalogIntegrationIcebergRestDescribeOutputArgs(Objects.requireNonNull(defaults));
+        }
+
+        public Builder apiAwsIamUserArn(@Nullable Output<String> apiAwsIamUserArn) {
+            $.apiAwsIamUserArn = apiAwsIamUserArn;
+            return this;
+        }
+
+        public Builder apiAwsIamUserArn(String apiAwsIamUserArn) {
+            return apiAwsIamUserArn(Output.of(apiAwsIamUserArn));
         }
 
         public Builder bearerRestAuthentications(@Nullable Output<List<CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthenticationArgs>> bearerRestAuthentications) {

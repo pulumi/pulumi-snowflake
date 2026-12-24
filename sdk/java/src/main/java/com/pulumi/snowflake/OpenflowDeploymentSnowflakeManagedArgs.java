@@ -75,6 +75,21 @@ public final class OpenflowDeploymentSnowflakeManagedArgs extends com.pulumi.res
         return Optional.ofNullable(this.name);
     }
 
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    @Import(name="usePrivateLink")
+    private @Nullable Output<String> usePrivateLink;
+
+    /**
+     * @return (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+     * 
+     */
+    public Optional<Output<String>> usePrivateLink() {
+        return Optional.ofNullable(this.usePrivateLink);
+    }
+
     private OpenflowDeploymentSnowflakeManagedArgs() {}
 
     private OpenflowDeploymentSnowflakeManagedArgs(OpenflowDeploymentSnowflakeManagedArgs $) {
@@ -82,6 +97,7 @@ public final class OpenflowDeploymentSnowflakeManagedArgs extends com.pulumi.res
         this.displayName = $.displayName;
         this.eventTable = $.eventTable;
         this.name = $.name;
+        this.usePrivateLink = $.usePrivateLink;
     }
 
     public static Builder builder() {
@@ -184,6 +200,27 @@ public final class OpenflowDeploymentSnowflakeManagedArgs extends com.pulumi.res
          */
         public Builder name(String name) {
             return name(Output.of(name));
+        }
+
+        /**
+         * @param usePrivateLink (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder usePrivateLink(@Nullable Output<String> usePrivateLink) {
+            $.usePrivateLink = usePrivateLink;
+            return this;
+        }
+
+        /**
+         * @param usePrivateLink (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: &#34;true&#34; or &#34;false&#34;. When the value is not set in the configuration the provider will put &#34;default&#34; there which means to use the Snowflake default for this value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder usePrivateLink(String usePrivateLink) {
+            return usePrivateLink(Output.of(usePrivateLink));
         }
 
         public OpenflowDeploymentSnowflakeManagedArgs build() {

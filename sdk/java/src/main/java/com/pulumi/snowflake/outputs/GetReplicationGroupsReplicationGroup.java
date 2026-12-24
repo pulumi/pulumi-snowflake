@@ -12,14 +12,14 @@ import java.util.Objects;
 @CustomType
 public final class GetReplicationGroupsReplicationGroup {
     /**
-     * @return Holds the output of SHOW REPLICATION GROUPS.
+     * @return Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
      * 
      */
     private List<GetReplicationGroupsReplicationGroupShowOutput> showOutputs;
 
     private GetReplicationGroupsReplicationGroup() {}
     /**
-     * @return Holds the output of SHOW REPLICATION GROUPS.
+     * @return Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
      * 
      */
     public List<GetReplicationGroupsReplicationGroupShowOutput> showOutputs() {

@@ -29,6 +29,7 @@ import * as utilities from "./utilities";
  *     name: "my_deployment_complete",
  *     displayName: "My deployment",
  *     eventTable: "\"<database_name>\".\"<schema_name>\".\"<event_table_name>\"",
+ *     usePrivateLink: "true",
  *     comment: "Managed by Terraform.",
  * });
  * ```
@@ -116,6 +117,10 @@ export class OpenflowDeploymentSnowflakeManaged extends pulumi.CustomResource {
      * Specifies the type of the Openflow deployment. This field is used to detect when the deployment type was changed outside of Terraform and to recreate the resource when that happens.
      */
     declare public /*out*/ readonly type: pulumi.Output<string>;
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+     */
+    declare public readonly usePrivateLink: pulumi.Output<string | undefined>;
 
     /**
      * Create a OpenflowDeploymentSnowflakeManaged resource with the given unique name, arguments, and options.
@@ -139,12 +144,14 @@ export class OpenflowDeploymentSnowflakeManaged extends pulumi.CustomResource {
             resourceInputs["parameters"] = state?.parameters;
             resourceInputs["showOutputs"] = state?.showOutputs;
             resourceInputs["type"] = state?.type;
+            resourceInputs["usePrivateLink"] = state?.usePrivateLink;
         } else {
             const args = argsOrState as OpenflowDeploymentSnowflakeManagedArgs | undefined;
             resourceInputs["comment"] = args?.comment;
             resourceInputs["displayName"] = args?.displayName;
             resourceInputs["eventTable"] = args?.eventTable;
             resourceInputs["name"] = args?.name;
+            resourceInputs["usePrivateLink"] = args?.usePrivateLink;
             resourceInputs["describeOutputs"] = undefined /*out*/;
             resourceInputs["fullyQualifiedName"] = undefined /*out*/;
             resourceInputs["parameters"] = undefined /*out*/;
@@ -196,6 +203,10 @@ export interface OpenflowDeploymentSnowflakeManagedState {
      * Specifies the type of the Openflow deployment. This field is used to detect when the deployment type was changed outside of Terraform and to recreate the resource when that happens.
      */
     type?: pulumi.Input<string | undefined>;
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+     */
+    usePrivateLink?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -218,4 +229,8 @@ export interface OpenflowDeploymentSnowflakeManagedArgs {
      * Specifies the identifier for the Openflow deployment; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * (Default: fallback to Snowflake default - uses special value that cannot be set in the configuration manually (`default`)) Specifies whether the deployment is reached over private link. Available options are: "true" or "false". When the value is not set in the configuration the provider will put "default" there which means to use the Snowflake default for this value.
+     */
+    usePrivateLink?: pulumi.Input<string | undefined>;
 }

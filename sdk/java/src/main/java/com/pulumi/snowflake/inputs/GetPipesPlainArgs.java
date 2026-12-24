@@ -62,14 +62,14 @@ public final class GetPipesPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * (Default: `true`) Runs SHOW PARAMETERS FOR PIPE for each pipe returned by SHOW PIPES. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+     * (Default: `true`) Runs SHOW PARAMETERS FOR PIPE for each pipe returned by SHOW PIPES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
      * 
      */
     @Import(name="withParameters")
     private @Nullable Boolean withParameters;
 
     /**
-     * @return (Default: `true`) Runs SHOW PARAMETERS FOR PIPE for each pipe returned by SHOW PIPES. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+     * @return (Default: `true`) Runs SHOW PARAMETERS FOR PIPE for each pipe returned by SHOW PIPES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
      * 
      */
     public Optional<Boolean> withParameters() {
@@ -137,7 +137,7 @@ public final class GetPipesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param withParameters (Default: `true`) Runs SHOW PARAMETERS FOR PIPE for each pipe returned by SHOW PIPES. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+         * @param withParameters (Default: `true`) Runs SHOW PARAMETERS FOR PIPE for each pipe returned by SHOW PIPES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
          * 
          * @return builder
          * 

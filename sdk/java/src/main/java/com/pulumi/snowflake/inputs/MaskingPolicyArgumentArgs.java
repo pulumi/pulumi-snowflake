@@ -30,14 +30,14 @@ public final class MaskingPolicyArgumentArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+     * The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+     * @return The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
      * 
      */
     public Output<String> type() {
@@ -91,7 +91,7 @@ public final class MaskingPolicyArgumentArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param type The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+         * @param type The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
          * 
          * @return builder
          * 
@@ -102,7 +102,7 @@ public final class MaskingPolicyArgumentArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param type The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+         * @param type The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
          * 
          * @return builder
          * 

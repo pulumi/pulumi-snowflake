@@ -23,8 +23,10 @@ namespace Pulumi.Snowflake.Outputs
         public readonly ImmutableArray<Outputs.GetDatabasesDatabaseParameterLogEventLevelResult> LogEventLevels;
         public readonly ImmutableArray<Outputs.GetDatabasesDatabaseParameterLogLevelResult> LogLevels;
         public readonly ImmutableArray<Outputs.GetDatabasesDatabaseParameterMaxDataExtensionTimeInDayResult> MaxDataExtensionTimeInDays;
+        public readonly ImmutableArray<Outputs.GetDatabasesDatabaseParameterMetricLevelResult> MetricLevels;
         public readonly ImmutableArray<Outputs.GetDatabasesDatabaseParameterQuotedIdentifiersIgnoreCaseResult> QuotedIdentifiersIgnoreCases;
         public readonly ImmutableArray<Outputs.GetDatabasesDatabaseParameterReplaceInvalidCharacterResult> ReplaceInvalidCharacters;
+        public readonly ImmutableArray<Outputs.GetDatabasesDatabaseParameterServiceCallerTokenValiditySecResult> ServiceCallerTokenValiditySecs;
         public readonly ImmutableArray<Outputs.GetDatabasesDatabaseParameterStorageSerializationPolicyResult> StorageSerializationPolicies;
         public readonly ImmutableArray<Outputs.GetDatabasesDatabaseParameterSuspendTaskAfterNumFailureResult> SuspendTaskAfterNumFailures;
         public readonly ImmutableArray<Outputs.GetDatabasesDatabaseParameterTaskAutoRetryAttemptResult> TaskAutoRetryAttempts;
@@ -55,9 +57,13 @@ namespace Pulumi.Snowflake.Outputs
 
             ImmutableArray<Outputs.GetDatabasesDatabaseParameterMaxDataExtensionTimeInDayResult> maxDataExtensionTimeInDays,
 
+            ImmutableArray<Outputs.GetDatabasesDatabaseParameterMetricLevelResult> metricLevels,
+
             ImmutableArray<Outputs.GetDatabasesDatabaseParameterQuotedIdentifiersIgnoreCaseResult> quotedIdentifiersIgnoreCases,
 
             ImmutableArray<Outputs.GetDatabasesDatabaseParameterReplaceInvalidCharacterResult> replaceInvalidCharacters,
+
+            ImmutableArray<Outputs.GetDatabasesDatabaseParameterServiceCallerTokenValiditySecResult> serviceCallerTokenValiditySecs,
 
             ImmutableArray<Outputs.GetDatabasesDatabaseParameterStorageSerializationPolicyResult> storageSerializationPolicies,
 
@@ -83,8 +89,10 @@ namespace Pulumi.Snowflake.Outputs
             LogEventLevels = logEventLevels;
             LogLevels = logLevels;
             MaxDataExtensionTimeInDays = maxDataExtensionTimeInDays;
+            MetricLevels = metricLevels;
             QuotedIdentifiersIgnoreCases = quotedIdentifiersIgnoreCases;
             ReplaceInvalidCharacters = replaceInvalidCharacters;
+            ServiceCallerTokenValiditySecs = serviceCallerTokenValiditySecs;
             StorageSerializationPolicies = storageSerializationPolicies;
             SuspendTaskAfterNumFailures = suspendTaskAfterNumFailures;
             TaskAutoRetryAttempts = taskAutoRetryAttempts;

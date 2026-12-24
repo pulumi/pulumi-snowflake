@@ -1812,6 +1812,20 @@ public class CurrentOrganizationAccount extends com.pulumi.resources.CustomResou
         return this.serverlessTaskMinStatementSize;
     }
     /**
+     * Controls how long a caller&#39;s rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+     * 
+     */
+    @Export(name="serviceCallerTokenValiditySecs", refs={Integer.class}, tree="[0]")
+    private Output<Integer> serviceCallerTokenValiditySecs;
+
+    /**
+     * @return Controls how long a caller&#39;s rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+     * 
+     */
+    public Output<Integer> serviceCallerTokenValiditySecs() {
+        return this.serviceCallerTokenValiditySecs;
+    }
+    /**
      * Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.
      * 
      */

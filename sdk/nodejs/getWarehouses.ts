@@ -9,7 +9,7 @@ import * as utilities from "./utilities";
 /**
  * > **Note** Since [202507 BCR](https://docs.snowflake.com/en/release-notes/bcr-bundles/2025_07/bcr-2110), `describeOutput` field is different from Snowflake. Now, in Snowflake always `resourceConstraint` and `generation` are present. The provider, always takes the value from `resourceConstraint` and dispatches it based on the warehouse type: for Standard warehouses, it sets `generation`, for Snowpark-optimized warehouses, it sets `resourceConstraint`. This will be adjusted later.
  *
- * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query (only `like` is supported). The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+ * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `warehouses`.
  */
 export function getWarehouses(args?: GetWarehousesArgs, opts?: pulumi.InvokeOptions): Promise<GetWarehousesResult> {
     args = args || {};
@@ -30,11 +30,11 @@ export interface GetWarehousesArgs {
      */
     like?: string;
     /**
-     * (Default: `true`) Runs DESC WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     withDescribe?: boolean;
     /**
-     * (Default: `true`) Runs SHOW PARAMETERS FOR WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+     * (Default: `true`) Runs SHOW PARAMETERS FOR WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
      */
     withParameters?: boolean;
 }
@@ -56,18 +56,18 @@ export interface GetWarehousesResult {
      */
     readonly warehouses: outputs.GetWarehousesWarehouse[];
     /**
-     * (Default: `true`) Runs DESC WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     readonly withDescribe?: boolean;
     /**
-     * (Default: `true`) Runs SHOW PARAMETERS FOR WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+     * (Default: `true`) Runs SHOW PARAMETERS FOR WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
      */
     readonly withParameters?: boolean;
 }
 /**
  * > **Note** Since [202507 BCR](https://docs.snowflake.com/en/release-notes/bcr-bundles/2025_07/bcr-2110), `describeOutput` field is different from Snowflake. Now, in Snowflake always `resourceConstraint` and `generation` are present. The provider, always takes the value from `resourceConstraint` and dispatches it based on the warehouse type: for Standard warehouses, it sets `generation`, for Snowpark-optimized warehouses, it sets `resourceConstraint`. This will be adjusted later.
  *
- * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query (only `like` is supported). The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+ * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `warehouses`.
  */
 export function getWarehousesOutput(args?: GetWarehousesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetWarehousesResult> {
     args = args || {};
@@ -88,11 +88,11 @@ export interface GetWarehousesOutputArgs {
      */
     like?: pulumi.Input<string | undefined>;
     /**
-     * (Default: `true`) Runs DESC WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of describe is saved to the description field. By default this value is set to true.
+     * (Default: `true`) Runs DESC WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      */
     withDescribe?: pulumi.Input<boolean | undefined>;
     /**
-     * (Default: `true`) Runs SHOW PARAMETERS FOR WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+     * (Default: `true`) Runs SHOW PARAMETERS FOR WAREHOUSE for each warehouse returned by SHOW WAREHOUSES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
      */
     withParameters?: pulumi.Input<boolean | undefined>;
 }

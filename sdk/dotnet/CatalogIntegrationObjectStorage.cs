@@ -70,7 +70,7 @@ namespace Pulumi.Snowflake
         public Output<string?> Comment { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+        /// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
         /// </summary>
         [Output("describeOutputs")]
         public Output<ImmutableArray<Outputs.CatalogIntegrationObjectStorageDescribeOutput>> DescribeOutputs { get; private set; } = null!;
@@ -100,7 +100,7 @@ namespace Pulumi.Snowflake
         public Output<int?> RefreshIntervalSeconds { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration object storage.
+        /// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
         /// </summary>
         [Output("showOutputs")]
         public Output<ImmutableArray<Outputs.CatalogIntegrationObjectStorageShowOutput>> ShowOutputs { get; private set; } = null!;
@@ -211,7 +211,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.CatalogIntegrationObjectStorageDescribeOutputGetArgs>? _describeOutputs;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+        /// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
         /// </summary>
         public InputList<Inputs.CatalogIntegrationObjectStorageDescribeOutputGetArgs> DescribeOutputs
         {
@@ -247,7 +247,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.CatalogIntegrationObjectStorageShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration object storage.
+        /// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
         /// </summary>
         public InputList<Inputs.CatalogIntegrationObjectStorageShowOutputGetArgs> ShowOutputs
         {

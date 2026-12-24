@@ -35,6 +35,18 @@
                 "current": "snowflake:index/accountSessionPolicyAttachment:AccountSessionPolicyAttachment",
                 "majorVersion": 2
             },
+            "snowflake_aggregation_policy": {
+                "current": "snowflake:index/aggregationPolicy:AggregationPolicy",
+                "majorVersion": 2,
+                "fields": {
+                    "describe_output": {
+                        "maxItemsOne": false
+                    },
+                    "show_output": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "snowflake_alert": {
                 "current": "snowflake:index/alert:Alert",
                 "majorVersion": 2,
@@ -583,6 +595,18 @@
                     }
                 }
             },
+            "snowflake_backup_set": {
+                "current": "snowflake:index/backupSet:BackupSet",
+                "majorVersion": 2,
+                "fields": {
+                    "describe_output": {
+                        "maxItemsOne": false
+                    },
+                    "show_output": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "snowflake_catalog_integration_aws_glue": {
                 "current": "snowflake:index/catalogIntegrationAwsGlue:CatalogIntegrationAwsGlue",
                 "majorVersion": 2,
@@ -814,6 +838,46 @@
                     }
                 }
             },
+            "snowflake_data_movement_policy": {
+                "current": "snowflake:index/dataMovementPolicy:DataMovementPolicy",
+                "majorVersion": 2,
+                "fields": {
+                    "alert_rules": {
+                        "maxItemsOne": false
+                    },
+                    "describe_output": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "alert_rules": {
+                                    "maxItemsOne": false
+                                },
+                                "enforce_rules": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "enforce_rules": {
+                        "maxItemsOne": false
+                    },
+                    "show_output": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "snowflake_data_movement_rule": {
+                "current": "snowflake:index/dataMovementRule:DataMovementRule",
+                "majorVersion": 2,
+                "fields": {
+                    "describe_output": {
+                        "maxItemsOne": false
+                    },
+                    "show_output": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "snowflake_database": {
                 "current": "snowflake:index/database:Database",
                 "majorVersion": 2,
@@ -852,10 +916,16 @@
                                 "max_data_extension_time_in_days": {
                                     "maxItemsOne": false
                                 },
+                                "metric_level": {
+                                    "maxItemsOne": false
+                                },
                                 "quoted_identifiers_ignore_case": {
                                     "maxItemsOne": false
                                 },
                                 "replace_invalid_characters": {
+                                    "maxItemsOne": false
+                                },
+                                "service_caller_token_validity_secs": {
                                     "maxItemsOne": false
                                 },
                                 "storage_serialization_policy": {
@@ -898,6 +968,76 @@
                 "current": "snowflake:index/databaseRole:DatabaseRole",
                 "majorVersion": 2,
                 "fields": {
+                    "show_output": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "snowflake_dbt_project": {
+                "current": "snowflake:index/dbtProject:DbtProject",
+                "majorVersion": 2,
+                "fields": {
+                    "describe_output": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "external_access_integrations": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "external_access_integrations": {
+                        "maxItemsOne": false
+                    },
+                    "from": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "dbt_project": {
+                                    "maxItemsOne": true
+                                },
+                                "git_repository": {
+                                    "maxItemsOne": true
+                                },
+                                "stage": {
+                                    "maxItemsOne": true
+                                },
+                                "workspace": {
+                                    "maxItemsOne": true
+                                }
+                            }
+                        }
+                    },
+                    "show_output": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "external_access_integrations": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "snowflake_dcm_project": {
+                "current": "snowflake:index/dcmProject:DcmProject",
+                "majorVersion": 2,
+                "fields": {
+                    "describe_output": {
+                        "maxItemsOne": false
+                    },
+                    "parameters": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "log_level": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
                     "show_output": {
                         "maxItemsOne": false
                     }
@@ -1139,24 +1279,52 @@
                     "allowed_databases": {
                         "maxItemsOne": false
                     },
+                    "allowed_external_volumes": {
+                        "maxItemsOne": false
+                    },
                     "allowed_integration_types": {
                         "maxItemsOne": false
                     },
                     "allowed_shares": {
                         "maxItemsOne": false
                     },
-                    "from_replica": {
-                        "maxItemsOne": true
-                    },
                     "object_types": {
                         "maxItemsOne": false
                     },
-                    "replication_schedule": {
-                        "maxItemsOne": true,
+                    "show_output": {
+                        "maxItemsOne": false,
                         "elem": {
                             "fields": {
-                                "cron": {
-                                    "maxItemsOne": true
+                                "allowed_accounts": {
+                                    "maxItemsOne": false
+                                },
+                                "allowed_integration_types": {
+                                    "maxItemsOne": false
+                                },
+                                "object_types": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "snowflake_failover_group_secondary": {
+                "current": "snowflake:index/failoverGroupSecondary:FailoverGroupSecondary",
+                "majorVersion": 2,
+                "fields": {
+                    "show_output": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "allowed_accounts": {
+                                    "maxItemsOne": false
+                                },
+                                "allowed_integration_types": {
+                                    "maxItemsOne": false
+                                },
+                                "object_types": {
+                                    "maxItemsOne": false
                                 }
                             }
                         }
@@ -2117,6 +2285,18 @@
                     }
                 }
             },
+            "snowflake_join_policy": {
+                "current": "snowflake:index/joinPolicy:JoinPolicy",
+                "majorVersion": 2,
+                "fields": {
+                    "describe_output": {
+                        "maxItemsOne": false
+                    },
+                    "show_output": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "snowflake_legacy_service_user": {
                 "current": "snowflake:index/legacyServiceUser:LegacyServiceUser",
                 "majorVersion": 2,
@@ -2382,6 +2562,18 @@
                     }
                 }
             },
+            "snowflake_maintenance_policy": {
+                "current": "snowflake:index/maintenancePolicy:MaintenancePolicy",
+                "majorVersion": 2,
+                "fields": {
+                    "describe_output": {
+                        "maxItemsOne": false
+                    },
+                    "show_output": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "snowflake_managed_account": {
                 "current": "snowflake:index/managedAccount:ManagedAccount",
                 "majorVersion": 2
@@ -2502,6 +2694,131 @@
             "snowflake_notification_integration": {
                 "current": "snowflake:index/notificationIntegration:NotificationIntegration",
                 "majorVersion": 2
+            },
+            "snowflake_notification_integration_email": {
+                "current": "snowflake:index/notificationIntegrationEmail:NotificationIntegrationEmail",
+                "majorVersion": 2,
+                "fields": {
+                    "allowed_recipients": {
+                        "maxItemsOne": false
+                    },
+                    "default_recipients": {
+                        "maxItemsOne": false
+                    },
+                    "describe_output": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "allowed_recipients": {
+                                    "maxItemsOne": false
+                                },
+                                "default_recipients": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "show_output": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "snowflake_notification_integration_inbound_azure_storage_queue": {
+                "current": "snowflake:index/notificationIntegrationInboundAzureStorageQueue:NotificationIntegrationInboundAzureStorageQueue",
+                "majorVersion": 2,
+                "fields": {
+                    "describe_output": {
+                        "maxItemsOne": false
+                    },
+                    "show_output": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "snowflake_notification_integration_inbound_gcp_pubsub": {
+                "current": "snowflake:index/notificationIntegrationInboundGcpPubsub:NotificationIntegrationInboundGcpPubsub",
+                "majorVersion": 2,
+                "fields": {
+                    "describe_output": {
+                        "maxItemsOne": false
+                    },
+                    "show_output": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "snowflake_notification_integration_inbound_multi_queue": {
+                "current": "snowflake:index/notificationIntegrationInboundMultiQueue:NotificationIntegrationInboundMultiQueue",
+                "majorVersion": 2,
+                "fields": {
+                    "describe_output": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "queues": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "queues": {
+                        "maxItemsOne": false
+                    },
+                    "show_output": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "snowflake_notification_integration_outbound_aws_sns": {
+                "current": "snowflake:index/notificationIntegrationOutboundAwsSns:NotificationIntegrationOutboundAwsSns",
+                "majorVersion": 2,
+                "fields": {
+                    "describe_output": {
+                        "maxItemsOne": false
+                    },
+                    "show_output": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "snowflake_notification_integration_outbound_azure_event_grid": {
+                "current": "snowflake:index/notificationIntegrationOutboundAzureEventGrid:NotificationIntegrationOutboundAzureEventGrid",
+                "majorVersion": 2,
+                "fields": {
+                    "describe_output": {
+                        "maxItemsOne": false
+                    },
+                    "show_output": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "snowflake_notification_integration_outbound_gcp_pubsub": {
+                "current": "snowflake:index/notificationIntegrationOutboundGcpPubsub:NotificationIntegrationOutboundGcpPubsub",
+                "majorVersion": 2,
+                "fields": {
+                    "describe_output": {
+                        "maxItemsOne": false
+                    },
+                    "show_output": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "snowflake_notification_integration_webhook": {
+                "current": "snowflake:index/notificationIntegrationWebhook:NotificationIntegrationWebhook",
+                "majorVersion": 2,
+                "fields": {
+                    "describe_output": {
+                        "maxItemsOne": false
+                    },
+                    "show_output": {
+                        "maxItemsOne": false
+                    },
+                    "webhook_headers": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "snowflake_oauth_integration_for_custom_clients": {
                 "current": "snowflake:index/oauthIntegrationForCustomClients:OauthIntegrationForCustomClients",
@@ -2868,6 +3185,18 @@
                                 }
                             }
                         }
+                    }
+                }
+            },
+            "snowflake_privacy_policy": {
+                "current": "snowflake:index/privacyPolicy:PrivacyPolicy",
+                "majorVersion": 2,
+                "fields": {
+                    "describe_output": {
+                        "maxItemsOne": false
+                    },
+                    "show_output": {
+                        "maxItemsOne": false
                     }
                 }
             },
@@ -5094,6 +5423,16 @@
                 "current": "snowflake:index/table:Table",
                 "majorVersion": 2,
                 "fields": {
+                    "aggregation_policy": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "entity_key": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
                     "cluster_by": {
                         "maxItemsOne": false
                     },
@@ -5106,22 +5445,121 @@
                                 },
                                 "identity": {
                                     "maxItemsOne": true
+                                },
+                                "masking_policy": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "using": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "projection_policy": {
+                                    "maxItemsOne": true
                                 }
                             }
                         }
                     },
-                    "primary_key": {
-                        "maxItemsOne": true,
+                    "describe_output": {
+                        "maxItemsOne": false
+                    },
+                    "foreign_key_constraint": {
+                        "maxItemsOne": false,
                         "elem": {
                             "fields": {
-                                "keys": {
+                                "columns": {
+                                    "maxItemsOne": false
+                                },
+                                "ref_columns": {
                                     "maxItemsOne": false
                                 }
                             }
                         }
                     },
-                    "tag": {
+                    "join_policy": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "allowed_join_keys": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "parameters": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "catalog": {
+                                    "maxItemsOne": false
+                                },
+                                "data_retention_time_in_days": {
+                                    "maxItemsOne": false
+                                },
+                                "default_ddl_collation": {
+                                    "maxItemsOne": false
+                                },
+                                "enable_console_output": {
+                                    "maxItemsOne": false
+                                },
+                                "external_volume": {
+                                    "maxItemsOne": false
+                                },
+                                "log_event_level": {
+                                    "maxItemsOne": false
+                                },
+                                "log_level": {
+                                    "maxItemsOne": false
+                                },
+                                "max_data_extension_time_in_days": {
+                                    "maxItemsOne": false
+                                },
+                                "quoted_identifiers_ignore_case": {
+                                    "maxItemsOne": false
+                                },
+                                "replace_invalid_characters": {
+                                    "maxItemsOne": false
+                                },
+                                "storage_serialization_policy": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "primary_key_constraint": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "columns": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "row_access_policy": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "on": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "show_output": {
                         "maxItemsOne": false
+                    },
+                    "unique_constraint": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "columns": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -6190,6 +6628,9 @@
                                             "serverless_task_min_statement_size": {
                                                 "maxItemsOne": false
                                             },
+                                            "service_caller_token_validity_secs": {
+                                                "maxItemsOne": false
+                                            },
                                             "share_restrictions": {
                                                 "maxItemsOne": false
                                             },
@@ -6297,6 +6738,31 @@
                     }
                 }
             },
+            "snowflake_aggregation_policies": {
+                "current": "snowflake:index/getAggregationPolicies:getAggregationPolicies",
+                "majorVersion": 2,
+                "fields": {
+                    "aggregation_policies": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "describe_output": {
+                                    "maxItemsOne": false
+                                },
+                                "show_output": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "in": {
+                        "maxItemsOne": true
+                    },
+                    "limit": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
             "snowflake_alerts": {
                 "current": "snowflake:index/getAlerts:getAlerts",
                 "majorVersion": 2,
@@ -6397,6 +6863,31 @@
                 "majorVersion": 2,
                 "fields": {
                     "backup_policies": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "describe_output": {
+                                    "maxItemsOne": false
+                                },
+                                "show_output": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "in": {
+                        "maxItemsOne": true
+                    },
+                    "limit": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
+            "snowflake_backup_sets": {
+                "current": "snowflake:index/getBackupSets:getBackupSets",
+                "majorVersion": 2,
+                "fields": {
+                    "backup_sets": {
                         "maxItemsOne": false,
                         "elem": {
                             "fields": {
@@ -6602,6 +7093,66 @@
                 "current": "snowflake:index/getCurrentRole:getCurrentRole",
                 "majorVersion": 2
             },
+            "snowflake_data_movement_policies": {
+                "current": "snowflake:index/getDataMovementPolicies:getDataMovementPolicies",
+                "majorVersion": 2,
+                "fields": {
+                    "data_movement_policies": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "describe_output": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "alert_rules": {
+                                                "maxItemsOne": false
+                                            },
+                                            "enforce_rules": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "show_output": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "in": {
+                        "maxItemsOne": true
+                    },
+                    "limit": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
+            "snowflake_data_movement_rules": {
+                "current": "snowflake:index/getDataMovementRules:getDataMovementRules",
+                "majorVersion": 2,
+                "fields": {
+                    "data_movement_rules": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "describe_output": {
+                                    "maxItemsOne": false
+                                },
+                                "show_output": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "in": {
+                        "maxItemsOne": true
+                    },
+                    "limit": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
             "snowflake_database": {
                 "current": "snowflake:index/getDatabase:getDatabase",
                 "majorVersion": 2
@@ -6674,10 +7225,16 @@
                                             "max_data_extension_time_in_days": {
                                                 "maxItemsOne": false
                                             },
+                                            "metric_level": {
+                                                "maxItemsOne": false
+                                            },
                                             "quoted_identifiers_ignore_case": {
                                                 "maxItemsOne": false
                                             },
                                             "replace_invalid_characters": {
+                                                "maxItemsOne": false
+                                            },
+                                            "service_caller_token_validity_secs": {
                                                 "maxItemsOne": false
                                             },
                                             "storage_serialization_policy": {
@@ -6709,6 +7266,80 @@
                                 }
                             }
                         }
+                    },
+                    "limit": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
+            "snowflake_dbt_projects": {
+                "current": "snowflake:index/getDbtProjects:getDbtProjects",
+                "majorVersion": 2,
+                "fields": {
+                    "dbt_projects": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "describe_output": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "external_access_integrations": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "show_output": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "external_access_integrations": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "in": {
+                        "maxItemsOne": true
+                    },
+                    "limit": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
+            "snowflake_dcm_projects": {
+                "current": "snowflake:index/getDcmProjects:getDcmProjects",
+                "majorVersion": 2,
+                "fields": {
+                    "dcm_projects": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "describe_output": {
+                                    "maxItemsOne": false
+                                },
+                                "parameters": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "log_level": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "show_output": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "in": {
+                        "maxItemsOne": true
                     },
                     "limit": {
                         "maxItemsOne": true
@@ -6836,14 +7467,21 @@
                         "maxItemsOne": false,
                         "elem": {
                             "fields": {
-                                "allowed_accounts": {
-                                    "maxItemsOne": false
-                                },
-                                "allowed_integration_types": {
-                                    "maxItemsOne": false
-                                },
-                                "object_types": {
-                                    "maxItemsOne": false
+                                "show_output": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "allowed_accounts": {
+                                                "maxItemsOne": false
+                                            },
+                                            "allowed_integration_types": {
+                                                "maxItemsOne": false
+                                            },
+                                            "object_types": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -7109,6 +7747,31 @@
                     }
                 }
             },
+            "snowflake_join_policies": {
+                "current": "snowflake:index/getJoinPolicies:getJoinPolicies",
+                "majorVersion": 2,
+                "fields": {
+                    "in": {
+                        "maxItemsOne": true
+                    },
+                    "join_policies": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "describe_output": {
+                                    "maxItemsOne": false
+                                },
+                                "show_output": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "limit": {
+                        "maxItemsOne": true
+                    }
+                }
+            },
             "snowflake_listings": {
                 "current": "snowflake:index/getListings:getListings",
                 "majorVersion": 2,
@@ -7128,6 +7791,34 @@
                                 }
                             }
                         }
+                    }
+                }
+            },
+            "snowflake_maintenance_policies": {
+                "current": "snowflake:index/getMaintenancePolicies:getMaintenancePolicies",
+                "majorVersion": 2,
+                "fields": {
+                    "in": {
+                        "maxItemsOne": true
+                    },
+                    "limit": {
+                        "maxItemsOne": true
+                    },
+                    "maintenance_policies": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "describe_output": {
+                                    "maxItemsOne": false
+                                },
+                                "show_output": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "on": {
+                        "maxItemsOne": true
                     }
                 }
             },
@@ -7258,6 +7949,38 @@
                             "fields": {
                                 "describe_output": {
                                     "maxItemsOne": false
+                                },
+                                "show_output": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "snowflake_notification_integrations": {
+                "current": "snowflake:index/getNotificationIntegrations:getNotificationIntegrations",
+                "majorVersion": 2,
+                "fields": {
+                    "notification_integrations": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "describe_output": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "allowed_recipients": {
+                                                "maxItemsOne": false
+                                            },
+                                            "default_recipients": {
+                                                "maxItemsOne": false
+                                            },
+                                            "queues": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
                                 },
                                 "show_output": {
                                     "maxItemsOne": false
@@ -7481,6 +8204,31 @@
                                             }
                                         }
                                     }
+                                },
+                                "show_output": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "snowflake_privacy_policies": {
+                "current": "snowflake:index/getPrivacyPolicies:getPrivacyPolicies",
+                "majorVersion": 2,
+                "fields": {
+                    "in": {
+                        "maxItemsOne": true
+                    },
+                    "limit": {
+                        "maxItemsOne": true
+                    },
+                    "privacy_policies": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "describe_output": {
+                                    "maxItemsOne": false
                                 },
                                 "show_output": {
                                     "maxItemsOne": false
@@ -8305,6 +9053,22 @@
                 "current": "snowflake:index/getSystemGetPrivateLinkConfig:getSystemGetPrivateLinkConfig",
                 "majorVersion": 2
             },
+            "snowflake_system_get_snowflake_egress_ip_ranges": {
+                "current": "snowflake:index/getSystemGetSnowflakeEgressIpRanges:getSystemGetSnowflakeEgressIpRanges",
+                "majorVersion": 2,
+                "fields": {
+                    "ip_ranges": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "usage": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "snowflake_system_get_snowflake_platform_info": {
                 "current": "snowflake:index/getSystemGetSnowflakePlatformInfo:getSystemGetSnowflakePlatformInfo",
                 "majorVersion": 2,
@@ -8333,6 +9097,46 @@
                             "fields": {
                                 "describe_output": {
                                     "maxItemsOne": false
+                                },
+                                "parameters": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "catalog": {
+                                                "maxItemsOne": false
+                                            },
+                                            "data_retention_time_in_days": {
+                                                "maxItemsOne": false
+                                            },
+                                            "default_ddl_collation": {
+                                                "maxItemsOne": false
+                                            },
+                                            "enable_console_output": {
+                                                "maxItemsOne": false
+                                            },
+                                            "external_volume": {
+                                                "maxItemsOne": false
+                                            },
+                                            "log_event_level": {
+                                                "maxItemsOne": false
+                                            },
+                                            "log_level": {
+                                                "maxItemsOne": false
+                                            },
+                                            "max_data_extension_time_in_days": {
+                                                "maxItemsOne": false
+                                            },
+                                            "quoted_identifiers_ignore_case": {
+                                                "maxItemsOne": false
+                                            },
+                                            "replace_invalid_characters": {
+                                                "maxItemsOne": false
+                                            },
+                                            "storage_serialization_policy": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
                                 },
                                 "show_output": {
                                     "maxItemsOne": false

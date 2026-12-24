@@ -151,14 +151,14 @@ public class ComputePool extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.comment);
     }
     /**
-     * Outputs the result of `DESCRIBE COMPUTE POOL` for the given compute pool.
+     * Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
      * 
      */
     @Export(name="describeOutputs", refs={List.class,ComputePoolDescribeOutput.class}, tree="[0,1]")
     private Output<List<ComputePoolDescribeOutput>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE COMPUTE POOL` for the given compute pool.
+     * @return Holds the output of `DESCRIBE COMPUTE POOL` for the given compute pool.
      * 
      */
     public Output<List<ComputePoolDescribeOutput>> describeOutputs() {
@@ -263,14 +263,14 @@ public class ComputePool extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * Outputs the result of `SHOW COMPUTE POOLS` for the given compute pool.
+     * Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
      * 
      */
     @Export(name="showOutputs", refs={List.class,ComputePoolShowOutput.class}, tree="[0,1]")
     private Output<List<ComputePoolShowOutput>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW COMPUTE POOLS` for the given compute pool.
+     * @return Holds the output of `SHOW COMPUTE POOLS` for the given compute pool.
      * 
      */
     public Output<List<ComputePoolShowOutput>> showOutputs() {

@@ -258,8 +258,9 @@ var fixUpstreamLinks = info.DocsEdit{
 	},
 }
 
-// The bridge's Terraform-to-Pulumi word replacement rewrites links to the upstream
-// repository into links to a repository that doesn't exist. The bridge also wraps a
+// The bridge's Terraform-to-Pulumi word replacement rewrites literal upstream
+// identifiers and repo URLs into names that don't exist (including the Go driver
+// application name reported in Snowflake Trust Center). The bridge also wraps a
 // bare URL in angle brackets, and upstream follows one with ")", which ends up inside them.
 var restoreUpstreamRepoURLs = info.DocsEdit{
 	Path:  indexPath,
@@ -270,6 +271,8 @@ var restoreUpstreamRepoURLs = info.DocsEdit{
 			"github.com/snowflakedb/terraform-provider-snowflake",
 			"/issues/3332)>",
 			"/issues/3332>)",
+			"Go-<driver version>-pulumi-provider-snowflake",
+			"Go-<driver version>-terraform-provider-snowflake",
 		).Replace(string(content))), nil
 	},
 }

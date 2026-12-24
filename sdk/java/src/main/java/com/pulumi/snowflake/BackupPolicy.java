@@ -131,14 +131,14 @@ public class BackupPolicy extends com.pulumi.resources.CustomResource {
         return this.database;
     }
     /**
-     * Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+     * Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
      * 
      */
     @Export(name="describeOutputs", refs={List.class,BackupPolicyDescribeOutput.class}, tree="[0,1]")
     private Output<List<BackupPolicyDescribeOutput>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE BACKUP POLICY` for the given backup policy.
+     * @return Holds the output of `DESCRIBE BACKUP POLICY` for the given backup policy.
      * 
      */
     public Output<List<BackupPolicyDescribeOutput>> describeOutputs() {
@@ -215,14 +215,14 @@ public class BackupPolicy extends com.pulumi.resources.CustomResource {
         return this.schema;
     }
     /**
-     * Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+     * Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
      * 
      */
     @Export(name="showOutputs", refs={List.class,BackupPolicyShowOutput.class}, tree="[0,1]")
     private Output<List<BackupPolicyShowOutput>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW BACKUP POLICIES` for the given backup policy.
+     * @return Holds the output of `SHOW BACKUP POLICIES` for the given backup policy.
      * 
      */
     public Output<List<BackupPolicyShowOutput>> showOutputs() {

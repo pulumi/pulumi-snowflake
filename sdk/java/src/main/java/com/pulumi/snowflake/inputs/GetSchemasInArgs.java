@@ -62,14 +62,14 @@ public final class GetSchemasInArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Returns records for the current database in use or for a specified database (db_name).
+     * Returns records for the current database in use or for a specified database.
      * 
      */
     @Import(name="database")
     private @Nullable Output<String> database;
 
     /**
-     * @return Returns records for the current database in use or for a specified database (db_name).
+     * @return Returns records for the current database in use or for a specified database.
      * 
      */
     public Optional<Output<String>> database() {
@@ -167,7 +167,7 @@ public final class GetSchemasInArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param database Returns records for the current database in use or for a specified database (db_name).
+         * @param database Returns records for the current database in use or for a specified database.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class GetSchemasInArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param database Returns records for the current database in use or for a specified database (db_name).
+         * @param database Returns records for the current database in use or for a specified database.
          * 
          * @return builder
          * 

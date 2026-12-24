@@ -96,14 +96,14 @@ public final class PipeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Outputs the result of `DESCRIBE PIPE` for the given pipe.
+     * Holds the output of `DESCRIBE PIPE` for the given pipe.
      * 
      */
     @Import(name="describeOutputs")
     private @Nullable Output<List<PipeDescribeOutputArgs>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE PIPE` for the given pipe.
+     * @return Holds the output of `DESCRIBE PIPE` for the given pipe.
      * 
      */
     public Optional<Output<List<PipeDescribeOutputArgs>>> describeOutputs() {
@@ -273,14 +273,14 @@ public final class PipeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Outputs the result of `SHOW PIPES` for the given pipe.
+     * Holds the output of `SHOW PIPES` for the given pipe.
      * 
      */
     @Import(name="showOutputs")
     private @Nullable Output<List<PipeShowOutputArgs>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW PIPES` for the given pipe.
+     * @return Holds the output of `SHOW PIPES` for the given pipe.
      * 
      */
     public Optional<Output<List<PipeShowOutputArgs>>> showOutputs() {
@@ -433,7 +433,7 @@ public final class PipeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE PIPE` for the given pipe.
+         * @param describeOutputs Holds the output of `DESCRIBE PIPE` for the given pipe.
          * 
          * @return builder
          * 
@@ -444,7 +444,7 @@ public final class PipeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE PIPE` for the given pipe.
+         * @param describeOutputs Holds the output of `DESCRIBE PIPE` for the given pipe.
          * 
          * @return builder
          * 
@@ -454,7 +454,7 @@ public final class PipeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param describeOutputs Outputs the result of `DESCRIBE PIPE` for the given pipe.
+         * @param describeOutputs Holds the output of `DESCRIBE PIPE` for the given pipe.
          * 
          * @return builder
          * 
@@ -696,7 +696,7 @@ public final class PipeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW PIPES` for the given pipe.
+         * @param showOutputs Holds the output of `SHOW PIPES` for the given pipe.
          * 
          * @return builder
          * 
@@ -707,7 +707,7 @@ public final class PipeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW PIPES` for the given pipe.
+         * @param showOutputs Holds the output of `SHOW PIPES` for the given pipe.
          * 
          * @return builder
          * 
@@ -717,7 +717,7 @@ public final class PipeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW PIPES` for the given pipe.
+         * @param showOutputs Holds the output of `SHOW PIPES` for the given pipe.
          * 
          * @return builder
          * 

@@ -90,9 +90,9 @@ export class ReplicationGroupSecondary extends pulumi.CustomResource {
     /**
      * Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
      */
-    declare public readonly primary: pulumi.Output<string | undefined>;
+    declare public readonly primary: pulumi.Output<string>;
     /**
-     * Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group secondary.
+     * Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
      */
     declare public /*out*/ readonly showOutputs: pulumi.Output<outputs.ReplicationGroupSecondaryShowOutput[]>;
 
@@ -103,7 +103,7 @@ export class ReplicationGroupSecondary extends pulumi.CustomResource {
      * @param args The arguments to use to populate this resource's properties.
      * @param opts A bag of options that control this resource's behavior.
      */
-    constructor(name: string, args?: ReplicationGroupSecondaryArgs, opts?: pulumi.CustomResourceOptions)
+    constructor(name: string, args: ReplicationGroupSecondaryArgs, opts?: pulumi.CustomResourceOptions)
     constructor(name: string, argsOrState?: ReplicationGroupSecondaryArgs | ReplicationGroupSecondaryState, opts?: pulumi.CustomResourceOptions) {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
@@ -116,6 +116,9 @@ export class ReplicationGroupSecondary extends pulumi.CustomResource {
             resourceInputs["showOutputs"] = state?.showOutputs;
         } else {
             const args = argsOrState as ReplicationGroupSecondaryArgs | undefined;
+            if (args?.primary === undefined && !opts.urn) {
+                throw new Error("Missing required property 'primary'");
+            }
             resourceInputs["name"] = args?.name;
             resourceInputs["primary"] = args?.primary;
             resourceInputs["fullyQualifiedName"] = undefined /*out*/;
@@ -148,7 +151,7 @@ export interface ReplicationGroupSecondaryState {
      */
     primary?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group secondary.
+     * Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
      */
     showOutputs?: pulumi.Input<pulumi.Input<inputs.ReplicationGroupSecondaryShowOutput>[] | undefined>;
 }
@@ -164,5 +167,5 @@ export interface ReplicationGroupSecondaryArgs {
     /**
      * Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
      */
-    primary?: pulumi.Input<string | undefined>;
+    primary: pulumi.Input<string>;
 }

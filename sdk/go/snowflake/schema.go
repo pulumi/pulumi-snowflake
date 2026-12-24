@@ -18,7 +18,7 @@ import (
 // > **Note** A schema cannot be dropped successfully if it contains network rule-network policy associations. The error looks like `098508 (2BP01): Cannot drop schema SCHEMA as it includes network rule - policy associations.
 // `. Currently, the provider does not unassign such objects automatically. Before dropping the resource, first unassign the network rule from the relevant objects. See guide for more details.
 //
-// Resource used to manage schema objects. For more information, check [schema documentation](https://docs.snowflake.com/en/sql-reference/sql/create-schema).
+// Resource used to manage schemas. For more information, check [schema documentation](https://docs.snowflake.com/en/sql-reference/sql/create-schema).
 //
 // ## Import
 //
@@ -45,7 +45,7 @@ type Schema struct {
 	DefaultNotebookComputePoolCpu pulumi.StringOutput `pulumi:"defaultNotebookComputePoolCpu"`
 	// Sets the preferred GPU compute pool used for Notebooks on GPU Container Runtime. For more information, check [DEFAULT*NOTEBOOK*COMPUTE*POOL*GPU docs](https://docs.snowflake.com/en/sql-reference/parameters#default-notebook-compute-pool-gpu).
 	DefaultNotebookComputePoolGpu pulumi.StringOutput `pulumi:"defaultNotebookComputePoolGpu"`
-	// Outputs the result of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
+	// Holds the output of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
 	DescribeOutputs SchemaDescribeOutputArrayOutput `pulumi:"describeOutputs"`
 	// If true, enables stdout/stderr fast path logging for anonymous stored procedures. For more information, check [ENABLE*CONSOLE*OUTPUT docs](https://docs.snowflake.com/en/sql-reference/parameters#enable-console-output).
 	EnableConsoleOutput pulumi.BoolOutput `pulumi:"enableConsoleOutput"`
@@ -71,7 +71,7 @@ type Schema struct {
 	QuotedIdentifiersIgnoreCase pulumi.BoolOutput `pulumi:"quotedIdentifiersIgnoreCase"`
 	// Specifies whether to replace invalid UTF-8 characters with the Unicode replacement character in query results for an Iceberg table. You can only set this parameter for tables that use an external Iceberg catalog. For more information, check [REPLACE*INVALID*CHARACTERS docs](https://docs.snowflake.com/en/sql-reference/parameters#replace-invalid-characters).
 	ReplaceInvalidCharacters pulumi.BoolOutput `pulumi:"replaceInvalidCharacters"`
-	// Outputs the result of `SHOW SCHEMAS` for the given schema.
+	// Holds the output of `SHOW SCHEMAS` for the given schema.
 	ShowOutputs SchemaShowOutputArrayOutput `pulumi:"showOutputs"`
 	// The storage serialization policy for Iceberg tables that use Snowflake as the catalog. COMPATIBLE: Snowflake performs encoding and compression of data files that ensures interoperability with third-party compute engines. OPTIMIZED: Snowflake performs encoding and compression of data files that ensures the best table performance within Snowflake. Valid values are (case-insensitive): `COMPATIBLE` | `OPTIMIZED`. For more information, check [STORAGE*SERIALIZATION*POLICY docs](https://docs.snowflake.com/en/sql-reference/parameters#storage-serialization-policy).
 	StorageSerializationPolicy pulumi.StringOutput `pulumi:"storageSerializationPolicy"`
@@ -138,7 +138,7 @@ type schemaState struct {
 	DefaultNotebookComputePoolCpu *string `pulumi:"defaultNotebookComputePoolCpu"`
 	// Sets the preferred GPU compute pool used for Notebooks on GPU Container Runtime. For more information, check [DEFAULT*NOTEBOOK*COMPUTE*POOL*GPU docs](https://docs.snowflake.com/en/sql-reference/parameters#default-notebook-compute-pool-gpu).
 	DefaultNotebookComputePoolGpu *string `pulumi:"defaultNotebookComputePoolGpu"`
-	// Outputs the result of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
+	// Holds the output of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
 	DescribeOutputs []SchemaDescribeOutput `pulumi:"describeOutputs"`
 	// If true, enables stdout/stderr fast path logging for anonymous stored procedures. For more information, check [ENABLE*CONSOLE*OUTPUT docs](https://docs.snowflake.com/en/sql-reference/parameters#enable-console-output).
 	EnableConsoleOutput *bool `pulumi:"enableConsoleOutput"`
@@ -164,7 +164,7 @@ type schemaState struct {
 	QuotedIdentifiersIgnoreCase *bool `pulumi:"quotedIdentifiersIgnoreCase"`
 	// Specifies whether to replace invalid UTF-8 characters with the Unicode replacement character in query results for an Iceberg table. You can only set this parameter for tables that use an external Iceberg catalog. For more information, check [REPLACE*INVALID*CHARACTERS docs](https://docs.snowflake.com/en/sql-reference/parameters#replace-invalid-characters).
 	ReplaceInvalidCharacters *bool `pulumi:"replaceInvalidCharacters"`
-	// Outputs the result of `SHOW SCHEMAS` for the given schema.
+	// Holds the output of `SHOW SCHEMAS` for the given schema.
 	ShowOutputs []SchemaShowOutput `pulumi:"showOutputs"`
 	// The storage serialization policy for Iceberg tables that use Snowflake as the catalog. COMPATIBLE: Snowflake performs encoding and compression of data files that ensures interoperability with third-party compute engines. OPTIMIZED: Snowflake performs encoding and compression of data files that ensures the best table performance within Snowflake. Valid values are (case-insensitive): `COMPATIBLE` | `OPTIMIZED`. For more information, check [STORAGE*SERIALIZATION*POLICY docs](https://docs.snowflake.com/en/sql-reference/parameters#storage-serialization-policy).
 	StorageSerializationPolicy *string `pulumi:"storageSerializationPolicy"`
@@ -199,7 +199,7 @@ type SchemaState struct {
 	DefaultNotebookComputePoolCpu pulumi.StringPtrInput
 	// Sets the preferred GPU compute pool used for Notebooks on GPU Container Runtime. For more information, check [DEFAULT*NOTEBOOK*COMPUTE*POOL*GPU docs](https://docs.snowflake.com/en/sql-reference/parameters#default-notebook-compute-pool-gpu).
 	DefaultNotebookComputePoolGpu pulumi.StringPtrInput
-	// Outputs the result of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
+	// Holds the output of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
 	DescribeOutputs SchemaDescribeOutputArrayInput
 	// If true, enables stdout/stderr fast path logging for anonymous stored procedures. For more information, check [ENABLE*CONSOLE*OUTPUT docs](https://docs.snowflake.com/en/sql-reference/parameters#enable-console-output).
 	EnableConsoleOutput pulumi.BoolPtrInput
@@ -225,7 +225,7 @@ type SchemaState struct {
 	QuotedIdentifiersIgnoreCase pulumi.BoolPtrInput
 	// Specifies whether to replace invalid UTF-8 characters with the Unicode replacement character in query results for an Iceberg table. You can only set this parameter for tables that use an external Iceberg catalog. For more information, check [REPLACE*INVALID*CHARACTERS docs](https://docs.snowflake.com/en/sql-reference/parameters#replace-invalid-characters).
 	ReplaceInvalidCharacters pulumi.BoolPtrInput
-	// Outputs the result of `SHOW SCHEMAS` for the given schema.
+	// Holds the output of `SHOW SCHEMAS` for the given schema.
 	ShowOutputs SchemaShowOutputArrayInput
 	// The storage serialization policy for Iceberg tables that use Snowflake as the catalog. COMPATIBLE: Snowflake performs encoding and compression of data files that ensures interoperability with third-party compute engines. OPTIMIZED: Snowflake performs encoding and compression of data files that ensures the best table performance within Snowflake. Valid values are (case-insensitive): `COMPATIBLE` | `OPTIMIZED`. For more information, check [STORAGE*SERIALIZATION*POLICY docs](https://docs.snowflake.com/en/sql-reference/parameters#storage-serialization-policy).
 	StorageSerializationPolicy pulumi.StringPtrInput
@@ -484,7 +484,7 @@ func (o SchemaOutput) DefaultNotebookComputePoolGpu() pulumi.StringOutput {
 	return o.ApplyT(func(v *Schema) pulumi.StringOutput { return v.DefaultNotebookComputePoolGpu }).(pulumi.StringOutput)
 }
 
-// Outputs the result of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
+// Holds the output of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
 func (o SchemaOutput) DescribeOutputs() SchemaDescribeOutputArrayOutput {
 	return o.ApplyT(func(v *Schema) SchemaDescribeOutputArrayOutput { return v.DescribeOutputs }).(SchemaDescribeOutputArrayOutput)
 }
@@ -549,7 +549,7 @@ func (o SchemaOutput) ReplaceInvalidCharacters() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Schema) pulumi.BoolOutput { return v.ReplaceInvalidCharacters }).(pulumi.BoolOutput)
 }
 
-// Outputs the result of `SHOW SCHEMAS` for the given schema.
+// Holds the output of `SHOW SCHEMAS` for the given schema.
 func (o SchemaOutput) ShowOutputs() SchemaShowOutputArrayOutput {
 	return o.ApplyT(func(v *Schema) SchemaShowOutputArrayOutput { return v.ShowOutputs }).(SchemaShowOutputArrayOutput)
 }

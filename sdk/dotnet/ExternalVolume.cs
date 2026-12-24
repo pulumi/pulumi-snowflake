@@ -12,7 +12,7 @@ namespace Pulumi.Snowflake
     /// <summary>
     /// &gt; **Note** According to Snowflake [docs](https://docs.snowflake.com/en/sql-reference/sql/alter-external-volume), the `ALTER EXTERNAL VOLUME` statement fails if you attempt to remove the active storage location used by Iceberg tables in your account. This means that Terraform may produce an error during apply. Ensure the active storage location is not being removed, or manually adjust the external volume in Snowflake before applying.
     /// 
-    /// Resource used to manage external volume objects. For more information, check [external volume documentation](https://docs.snowflake.com/en/sql-reference/commands-data-loading#external-volume).
+    /// Resource used to manage external volumes. For more information, check [external volume documentation](https://docs.snowflake.com/en/sql-reference/sql/create-external-volume).
     /// 
     /// ## Example Usage
     /// 
@@ -174,7 +174,7 @@ namespace Pulumi.Snowflake
         public Output<string?> Comment { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
+        /// Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
         /// </summary>
         [Output("describeOutputs")]
         public Output<ImmutableArray<Outputs.ExternalVolumeDescribeOutput>> DescribeOutputs { get; private set; } = null!;
@@ -192,7 +192,7 @@ namespace Pulumi.Snowflake
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `SHOW EXTERNAL VOLUMES` for the given external volume.
+        /// Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
         /// </summary>
         [Output("showOutputs")]
         public Output<ImmutableArray<Outputs.ExternalVolumeShowOutput>> ShowOutputs { get; private set; } = null!;
@@ -303,7 +303,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.ExternalVolumeDescribeOutputGetArgs>? _describeOutputs;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
+        /// Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume. Because of Terraform limitations, the changes on storage*location field do not mark this field as computed.
         /// </summary>
         public InputList<Inputs.ExternalVolumeDescribeOutputGetArgs> DescribeOutputs
         {
@@ -327,7 +327,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.ExternalVolumeShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Outputs the result of `SHOW EXTERNAL VOLUMES` for the given external volume.
+        /// Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
         /// </summary>
         public InputList<Inputs.ExternalVolumeShowOutputGetArgs> ShowOutputs
         {

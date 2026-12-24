@@ -27,7 +27,7 @@ import javax.annotation.Nullable;
  * &gt; **Note** A schema cannot be dropped successfully if it contains network rule-network policy associations. The error looks like `098508 (2BP01): Cannot drop schema SCHEMA as it includes network rule - policy associations.
  * `. Currently, the provider does not unassign such objects automatically. Before dropping the resource, first unassign the network rule from the relevant objects. See guide for more details.
  * 
- * Resource used to manage schema objects. For more information, check [schema documentation](https://docs.snowflake.com/en/sql-reference/sql/create-schema).
+ * Resource used to manage schemas. For more information, check [schema documentation](https://docs.snowflake.com/en/sql-reference/sql/create-schema).
  * 
  * ## Import
  * 
@@ -140,14 +140,14 @@ public class Schema extends com.pulumi.resources.CustomResource {
         return this.defaultNotebookComputePoolGpu;
     }
     /**
-     * Outputs the result of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
+     * Holds the output of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
      * 
      */
     @Export(name="describeOutputs", refs={List.class,SchemaDescribeOutput.class}, tree="[0,1]")
     private Output<List<SchemaDescribeOutput>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
+     * @return Holds the output of `DESCRIBE SCHEMA` for the given schema. In order to handle this output, one must grant sufficient privileges, e.g. grantOwnership on all objects in the schema.
      * 
      */
     public Output<List<SchemaDescribeOutput>> describeOutputs() {
@@ -322,14 +322,14 @@ public class Schema extends com.pulumi.resources.CustomResource {
         return this.replaceInvalidCharacters;
     }
     /**
-     * Outputs the result of `SHOW SCHEMAS` for the given schema.
+     * Holds the output of `SHOW SCHEMAS` for the given schema.
      * 
      */
     @Export(name="showOutputs", refs={List.class,SchemaShowOutput.class}, tree="[0,1]")
     private Output<List<SchemaShowOutput>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW SCHEMAS` for the given schema.
+     * @return Holds the output of `SHOW SCHEMAS` for the given schema.
      * 
      */
     public Output<List<SchemaShowOutput>> showOutputs() {

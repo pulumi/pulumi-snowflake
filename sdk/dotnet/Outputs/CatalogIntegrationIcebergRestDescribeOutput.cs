@@ -13,6 +13,7 @@ namespace Pulumi.Snowflake.Outputs
     [OutputType]
     public sealed class CatalogIntegrationIcebergRestDescribeOutput
     {
+        public readonly string? ApiAwsIamUserArn;
         public readonly ImmutableArray<Outputs.CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthentication> BearerRestAuthentications;
         public readonly string? CatalogNamespace;
         public readonly string? CatalogSource;
@@ -27,6 +28,8 @@ namespace Pulumi.Snowflake.Outputs
 
         [OutputConstructor]
         private CatalogIntegrationIcebergRestDescribeOutput(
+            string? apiAwsIamUserArn,
+
             ImmutableArray<Outputs.CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthentication> bearerRestAuthentications,
 
             string? catalogNamespace,
@@ -49,6 +52,7 @@ namespace Pulumi.Snowflake.Outputs
 
             string? tableFormat)
         {
+            ApiAwsIamUserArn = apiAwsIamUserArn;
             BearerRestAuthentications = bearerRestAuthentications;
             CatalogNamespace = catalogNamespace;
             CatalogSource = catalogSource;

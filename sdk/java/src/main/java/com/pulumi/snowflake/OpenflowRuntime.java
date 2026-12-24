@@ -21,6 +21,8 @@ import javax.annotation.Nullable;
 /**
  * &gt; **Note** Every mutating statement is asynchronous and the provider waits for the runtime to settle before returning, so applies take minutes rather than seconds. If you encounter timeout errors, use a `timeouts` block to set higher limits for your environment.
  * 
+ * &gt; **Note** `nodeTypeTier` has to be used together with `nodeType`: each tier belongs to one node type. When `nodeTypeTier` is omitted, Snowflake uses the default tier of the node type and the tier Snowflake reports is in `describeOutput`. See the `nodeTypeTier` field description for the allowed combinations and for how changes, removal, and import behave.
+ * 
  * &gt; **Note** A runtime is created inside an Openflow deployment, and connectors are created inside a runtime&#39;s schema, so a connector&#39;s `database` and `schema` must match its runtime&#39;s.
  * 
  * Resource used to manage Openflow runtimes, the compute a deployment runs connectors on. Every mutating statement is asynchronous, so create and update return once the runtime reaches the ACTIVE state. For more information, check [Openflow runtime documentation](https://docs.snowflake.com/en/sql-reference/sql/create-openflow-runtime).
@@ -71,6 +73,7 @@ import javax.annotation.Nullable;
  *             .name("my_runtime_complete")
  *             .deployment("my_deployment")
  *             .nodeType("MEDIUM")
+ *             .nodeTypeTier("M6")
  *             .minNodes(1)
  *             .maxNodes(4)
  *             .executeAsRole("MY_OPENFLOW_ROLE")
@@ -262,6 +265,20 @@ public class OpenflowRuntime extends com.pulumi.resources.CustomResource {
      */
     public Output<String> nodeType() {
         return this.nodeType;
+    }
+    /**
+     * Specifies the instance tier within `nodeType`. Valid values are (case-insensitive): `S1` | `S2` | `S3` | `M4` | `M6` | `L8`. The tier has to belong to `nodeType`: `S1`, `S2`, and `S3` require `SMALL`; `M4` and `M6` require `MEDIUM`; `L8` requires `LARGE`. A mismatch is reported during plan. When omitted, Snowflake picks the default tier of the `nodeType`. The tier Snowflake reports is available in `describeOutput`. Changes made outside of Terraform are detected and reverted to the configured tier, or to the default tier when the field is omitted. Changing it updates the runtime in place with `ALTER OPENFLOW RUNTIME ... SET NODE_TYPE_TIER`, but only within the current `nodeType`. Changing `nodeType` recreates the runtime, so update this field in the same change or remove it. Snowflake has no `UNSET` for the tier, so removing the field from the configuration sets the default tier of the `nodeType`. The tier is read on import. When the configuration omits the field, the first plan after import sets the default tier of the `nodeType`, which changes nothing if the runtime already uses it.
+     * 
+     */
+    @Export(name="nodeTypeTier", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> nodeTypeTier;
+
+    /**
+     * @return Specifies the instance tier within `nodeType`. Valid values are (case-insensitive): `S1` | `S2` | `S3` | `M4` | `M6` | `L8`. The tier has to belong to `nodeType`: `S1`, `S2`, and `S3` require `SMALL`; `M4` and `M6` require `MEDIUM`; `L8` requires `LARGE`. A mismatch is reported during plan. When omitted, Snowflake picks the default tier of the `nodeType`. The tier Snowflake reports is available in `describeOutput`. Changes made outside of Terraform are detected and reverted to the configured tier, or to the default tier when the field is omitted. Changing it updates the runtime in place with `ALTER OPENFLOW RUNTIME ... SET NODE_TYPE_TIER`, but only within the current `nodeType`. Changing `nodeType` recreates the runtime, so update this field in the same change or remove it. Snowflake has no `UNSET` for the tier, so removing the field from the configuration sets the default tier of the `nodeType`. The tier is read on import. When the configuration omits the field, the first plan after import sets the default tier of the `nodeType`, which changes nothing if the runtime already uses it.
+     * 
+     */
+    public Output<Optional<String>> nodeTypeTier() {
+        return Codegen.optional(this.nodeTypeTier);
     }
     /**
      * The schema in which to create the Openflow runtime. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `&#34;`.

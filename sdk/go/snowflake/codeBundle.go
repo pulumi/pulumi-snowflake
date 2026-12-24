@@ -14,7 +14,7 @@ import (
 
 // > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
 //
-// Resource used to manage code bundles. For more information, check [code bundle documentation](https://docs.snowflake.com/en/developer-guide/code-bundles/code-bundles).
+// Resource used to manage code bundles. For more information, check [code bundle documentation](https://docs.snowflake.com/en/sql-reference/sql/create-code-bundle).
 //
 // ## Example Usage
 //
@@ -75,7 +75,7 @@ type CodeBundle struct {
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
 	// The database in which to create the code bundle. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringOutput `pulumi:"database"`
-	// Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+	// Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
 	DescribeOutputs CodeBundleDescribeOutputArrayOutput `pulumi:"describeOutputs"`
 	// Specifies the source that backs this code bundle: a snow://workspace/... URL, or an internal or temporary stage reference. External stages are not supported.
 	From pulumi.StringOutput `pulumi:"from"`
@@ -85,7 +85,7 @@ type CodeBundle struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The schema in which to create the code bundle. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema pulumi.StringOutput `pulumi:"schema"`
-	// Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+	// Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
 	ShowOutputs CodeBundleShowOutputArrayOutput `pulumi:"showOutputs"`
 }
 
@@ -132,7 +132,7 @@ type codeBundleState struct {
 	Comment *string `pulumi:"comment"`
 	// The database in which to create the code bundle. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database *string `pulumi:"database"`
-	// Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+	// Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
 	DescribeOutputs []CodeBundleDescribeOutput `pulumi:"describeOutputs"`
 	// Specifies the source that backs this code bundle: a snow://workspace/... URL, or an internal or temporary stage reference. External stages are not supported.
 	From *string `pulumi:"from"`
@@ -142,7 +142,7 @@ type codeBundleState struct {
 	Name *string `pulumi:"name"`
 	// The schema in which to create the code bundle. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema *string `pulumi:"schema"`
-	// Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+	// Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
 	ShowOutputs []CodeBundleShowOutput `pulumi:"showOutputs"`
 }
 
@@ -151,7 +151,7 @@ type CodeBundleState struct {
 	Comment pulumi.StringPtrInput
 	// The database in which to create the code bundle. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringPtrInput
-	// Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+	// Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
 	DescribeOutputs CodeBundleDescribeOutputArrayInput
 	// Specifies the source that backs this code bundle: a snow://workspace/... URL, or an internal or temporary stage reference. External stages are not supported.
 	From pulumi.StringPtrInput
@@ -161,7 +161,7 @@ type CodeBundleState struct {
 	Name pulumi.StringPtrInput
 	// The schema in which to create the code bundle. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema pulumi.StringPtrInput
-	// Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+	// Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
 	ShowOutputs CodeBundleShowOutputArrayInput
 }
 
@@ -299,7 +299,7 @@ func (o CodeBundleOutput) Database() pulumi.StringOutput {
 	return o.ApplyT(func(v *CodeBundle) pulumi.StringOutput { return v.Database }).(pulumi.StringOutput)
 }
 
-// Outputs the result of `DESCRIBE CODE BUNDLE` for the given code bundle.
+// Holds the output of `DESCRIBE CODE BUNDLE` for the given code bundle.
 func (o CodeBundleOutput) DescribeOutputs() CodeBundleDescribeOutputArrayOutput {
 	return o.ApplyT(func(v *CodeBundle) CodeBundleDescribeOutputArrayOutput { return v.DescribeOutputs }).(CodeBundleDescribeOutputArrayOutput)
 }
@@ -324,7 +324,7 @@ func (o CodeBundleOutput) Schema() pulumi.StringOutput {
 	return o.ApplyT(func(v *CodeBundle) pulumi.StringOutput { return v.Schema }).(pulumi.StringOutput)
 }
 
-// Outputs the result of `SHOW CODE BUNDLES` for the given code bundle.
+// Holds the output of `SHOW CODE BUNDLES` for the given code bundle.
 func (o CodeBundleOutput) ShowOutputs() CodeBundleShowOutputArrayOutput {
 	return o.ApplyT(func(v *CodeBundle) CodeBundleShowOutputArrayOutput { return v.ShowOutputs }).(CodeBundleShowOutputArrayOutput)
 }

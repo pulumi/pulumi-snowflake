@@ -21,50 +21,60 @@ __all__ = ['FailoverGroupArgs', 'FailoverGroup']
 @pulumi.input_type
 class FailoverGroupArgs:
     def __init__(__self__, *,
-                 allowed_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_accounts: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 object_types: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  allowed_databases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_external_volumes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_integration_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_shares: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 from_replica: pulumi.Input[Optional['FailoverGroupFromReplicaArgs']] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_integration: pulumi.Input[Optional[_builtins.str]] = None,
                  ignore_edition_check: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 object_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  optimized_refresh: pulumi.Input[Optional[_builtins.bool]] = None,
-                 replication_schedule: pulumi.Input[Optional['FailoverGroupReplicationScheduleArgs']] = None,
+                 read_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 replication_schedule: pulumi.Input[Optional[_builtins.str]] = None,
                  rpo_assurance: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a FailoverGroup resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_accounts: Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `<org_name>.<target_account_name>`. This value is case-sensitive.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_databases: Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_integration_types: Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: "SECURITY INTEGRATIONS", "API INTEGRATIONS", "STORAGE INTEGRATIONS", "EXTERNAL ACCESS INTEGRATIONS", "NOTIFICATION INTEGRATIONS"
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_shares: Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
-        :param pulumi.Input['FailoverGroupFromReplicaArgs'] from_replica: Specifies the name of the replica to use as the source for the failover group.
-        :param pulumi.Input[_builtins.bool] ignore_edition_check: (Default: `false`) Allows replicating objects to accounts on lower editions.
-        :param pulumi.Input[_builtins.str] name: Specifies the identifier for the failover group. The identifier must start with an alphabetic character and cannot contain spaces or special characters unless the identifier string is enclosed in double quotes (e.g. "My object"). Identifiers enclosed in double quotes are also case-sensitive.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] object_types: Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: "ACCOUNT PARAMETERS", "DATABASES", "INTEGRATIONS", "NETWORK POLICIES", "RESOURCE MONITORS", "ROLES", "SHARES", "USERS", "WAREHOUSES"
-        :param pulumi.Input[_builtins.bool] optimized_refresh: (Default: `false`) Specifies whether the failover group uses Optimized Refresh. Can be set on the primary failover group only. When true, a replication*schedule with an interval of 6 hours or less is required (Snowflake recommends 10 MINUTE or less). Do not set when rpo*assurance is true. Default: false.
-        :param pulumi.Input['FailoverGroupReplicationScheduleArgs'] replication_schedule: Specifies the schedule for refreshing secondary failover groups.
-        :param pulumi.Input[_builtins.bool] rpo_assurance: (Default: `false`) Specifies whether the failover group uses RPO Assurance. Can be set on the primary failover group only. Cannot be set with replication*schedule (unset the schedule first). Enables Optimized Refresh automatically; do not also set optimized*refresh. Default: false.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_accounts: Target accounts, in the form `<organization_name>.<account_name>`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] object_types: Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_databases: Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_external_volumes: External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_integration_types: Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_shares: Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
+        :param pulumi.Input[_builtins.str] comment: Comment for the failover group.
+        :param pulumi.Input[_builtins.str] error_integration: Notification integration that receives refresh error notifications.
+        :param pulumi.Input[_builtins.bool] ignore_edition_check: Allows replicating objects to accounts on lower editions.
+        :param pulumi.Input[_builtins.str] name: Specifies the identifier for the failover group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
+        :param pulumi.Input[_builtins.bool] optimized_refresh: Specifies whether the failover group uses Optimized Refresh. Set on the primary failover group only. When true, a `replication_schedule` with an interval of 6 hours or less is required (Snowflake recommends `10 MINUTE` or less). Cannot be set together with `rpo_assurance`.
+        :param pulumi.Input[_builtins.bool] read_only: Enables the read-only mode of a primary failover group. Snowflake rejects changes to `object_types`, `allowed_databases`, `allowed_external_volumes`, `allowed_shares` and `allowed_integration_types` in this mode, so set it to false (or remove it) before changing them. With the `FAILOVER_GROUP_READ_ONLY_AUTO_SWITCH` experiment listed in `experimental_features_enabled` in the provider block, the provider leaves the read-only mode and enters it again around these changes.
+        :param pulumi.Input[_builtins.str] replication_schedule: Schedule for refreshing secondary failover groups. An interval (`<num> MINUTE`) or `USING CRON <expr> <time_zone>`. Remove the attribute to unset the schedule.
+        :param pulumi.Input[_builtins.bool] rpo_assurance: Specifies whether the failover group uses RPO Assurance. Set on the primary failover group only. Needs no replication schedule, enables Optimized Refresh automatically, and cannot be set together with `optimized_refresh`.
         """
-        if allowed_accounts is not None:
-            pulumi.set(__self__, "allowed_accounts", allowed_accounts)
+        pulumi.set(__self__, "allowed_accounts", allowed_accounts)
+        pulumi.set(__self__, "object_types", object_types)
         if allowed_databases is not None:
             pulumi.set(__self__, "allowed_databases", allowed_databases)
+        if allowed_external_volumes is not None:
+            pulumi.set(__self__, "allowed_external_volumes", allowed_external_volumes)
         if allowed_integration_types is not None:
             pulumi.set(__self__, "allowed_integration_types", allowed_integration_types)
         if allowed_shares is not None:
             pulumi.set(__self__, "allowed_shares", allowed_shares)
-        if from_replica is not None:
-            pulumi.set(__self__, "from_replica", from_replica)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if error_integration is not None:
+            pulumi.set(__self__, "error_integration", error_integration)
         if ignore_edition_check is not None:
             pulumi.set(__self__, "ignore_edition_check", ignore_edition_check)
         if name is not None:
             pulumi.set(__self__, "name", name)
-        if object_types is not None:
-            pulumi.set(__self__, "object_types", object_types)
         if optimized_refresh is not None:
             pulumi.set(__self__, "optimized_refresh", optimized_refresh)
+        if read_only is not None:
+            pulumi.set(__self__, "read_only", read_only)
         if replication_schedule is not None:
             pulumi.set(__self__, "replication_schedule", replication_schedule)
         if rpo_assurance is not None:
@@ -72,21 +82,33 @@ class FailoverGroupArgs:
 
     @_builtins.property
     @pulumi.getter(name="allowedAccounts")
-    def allowed_accounts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def allowed_accounts(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `<org_name>.<target_account_name>`. This value is case-sensitive.
+        Target accounts, in the form `<organization_name>.<account_name>`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
         """
         return pulumi.get(self, "allowed_accounts")
 
     @allowed_accounts.setter
-    def allowed_accounts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def allowed_accounts(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "allowed_accounts", value)
+
+    @_builtins.property
+    @pulumi.getter(name="objectTypes")
+    def object_types(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
+        """
+        return pulumi.get(self, "object_types")
+
+    @object_types.setter
+    def object_types(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "object_types", value)
 
     @_builtins.property
     @pulumi.getter(name="allowedDatabases")
     def allowed_databases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
+        Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
         """
         return pulumi.get(self, "allowed_databases")
 
@@ -95,10 +117,22 @@ class FailoverGroupArgs:
         pulumi.set(self, "allowed_databases", value)
 
     @_builtins.property
+    @pulumi.getter(name="allowedExternalVolumes")
+    def allowed_external_volumes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+        """
+        return pulumi.get(self, "allowed_external_volumes")
+
+    @allowed_external_volumes.setter
+    def allowed_external_volumes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_external_volumes", value)
+
+    @_builtins.property
     @pulumi.getter(name="allowedIntegrationTypes")
     def allowed_integration_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: "SECURITY INTEGRATIONS", "API INTEGRATIONS", "STORAGE INTEGRATIONS", "EXTERNAL ACCESS INTEGRATIONS", "NOTIFICATION INTEGRATIONS"
+        Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
         """
         return pulumi.get(self, "allowed_integration_types")
 
@@ -110,7 +144,7 @@ class FailoverGroupArgs:
     @pulumi.getter(name="allowedShares")
     def allowed_shares(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
+        Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
         """
         return pulumi.get(self, "allowed_shares")
 
@@ -119,22 +153,34 @@ class FailoverGroupArgs:
         pulumi.set(self, "allowed_shares", value)
 
     @_builtins.property
-    @pulumi.getter(name="fromReplica")
-    def from_replica(self) -> pulumi.Input[Optional['FailoverGroupFromReplicaArgs']]:
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the name of the replica to use as the source for the failover group.
+        Comment for the failover group.
         """
-        return pulumi.get(self, "from_replica")
+        return pulumi.get(self, "comment")
 
-    @from_replica.setter
-    def from_replica(self, value: pulumi.Input[Optional['FailoverGroupFromReplicaArgs']]):
-        pulumi.set(self, "from_replica", value)
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="errorIntegration")
+    def error_integration(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Notification integration that receives refresh error notifications.
+        """
+        return pulumi.get(self, "error_integration")
+
+    @error_integration.setter
+    def error_integration(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "error_integration", value)
 
     @_builtins.property
     @pulumi.getter(name="ignoreEditionCheck")
     def ignore_edition_check(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Default: `false`) Allows replicating objects to accounts on lower editions.
+        Allows replicating objects to accounts on lower editions.
         """
         return pulumi.get(self, "ignore_edition_check")
 
@@ -146,7 +192,7 @@ class FailoverGroupArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the identifier for the failover group. The identifier must start with an alphabetic character and cannot contain spaces or special characters unless the identifier string is enclosed in double quotes (e.g. "My object"). Identifiers enclosed in double quotes are also case-sensitive.
+        Specifies the identifier for the failover group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         """
         return pulumi.get(self, "name")
 
@@ -155,22 +201,10 @@ class FailoverGroupArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
-    @pulumi.getter(name="objectTypes")
-    def object_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: "ACCOUNT PARAMETERS", "DATABASES", "INTEGRATIONS", "NETWORK POLICIES", "RESOURCE MONITORS", "ROLES", "SHARES", "USERS", "WAREHOUSES"
-        """
-        return pulumi.get(self, "object_types")
-
-    @object_types.setter
-    def object_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "object_types", value)
-
-    @_builtins.property
     @pulumi.getter(name="optimizedRefresh")
     def optimized_refresh(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Default: `false`) Specifies whether the failover group uses Optimized Refresh. Can be set on the primary failover group only. When true, a replication*schedule with an interval of 6 hours or less is required (Snowflake recommends 10 MINUTE or less). Do not set when rpo*assurance is true. Default: false.
+        Specifies whether the failover group uses Optimized Refresh. Set on the primary failover group only. When true, a `replication_schedule` with an interval of 6 hours or less is required (Snowflake recommends `10 MINUTE` or less). Cannot be set together with `rpo_assurance`.
         """
         return pulumi.get(self, "optimized_refresh")
 
@@ -179,22 +213,34 @@ class FailoverGroupArgs:
         pulumi.set(self, "optimized_refresh", value)
 
     @_builtins.property
-    @pulumi.getter(name="replicationSchedule")
-    def replication_schedule(self) -> pulumi.Input[Optional['FailoverGroupReplicationScheduleArgs']]:
+    @pulumi.getter(name="readOnly")
+    def read_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies the schedule for refreshing secondary failover groups.
+        Enables the read-only mode of a primary failover group. Snowflake rejects changes to `object_types`, `allowed_databases`, `allowed_external_volumes`, `allowed_shares` and `allowed_integration_types` in this mode, so set it to false (or remove it) before changing them. With the `FAILOVER_GROUP_READ_ONLY_AUTO_SWITCH` experiment listed in `experimental_features_enabled` in the provider block, the provider leaves the read-only mode and enters it again around these changes.
+        """
+        return pulumi.get(self, "read_only")
+
+    @read_only.setter
+    def read_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "read_only", value)
+
+    @_builtins.property
+    @pulumi.getter(name="replicationSchedule")
+    def replication_schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Schedule for refreshing secondary failover groups. An interval (`<num> MINUTE`) or `USING CRON <expr> <time_zone>`. Remove the attribute to unset the schedule.
         """
         return pulumi.get(self, "replication_schedule")
 
     @replication_schedule.setter
-    def replication_schedule(self, value: pulumi.Input[Optional['FailoverGroupReplicationScheduleArgs']]):
+    def replication_schedule(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "replication_schedule", value)
 
     @_builtins.property
     @pulumi.getter(name="rpoAssurance")
     def rpo_assurance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Default: `false`) Specifies whether the failover group uses RPO Assurance. Can be set on the primary failover group only. Cannot be set with replication*schedule (unset the schedule first). Enables Optimized Refresh automatically; do not also set optimized*refresh. Default: false.
+        Specifies whether the failover group uses RPO Assurance. Set on the primary failover group only. Needs no replication schedule, enables Optimized Refresh automatically, and cannot be set together with `optimized_refresh`.
         """
         return pulumi.get(self, "rpo_assurance")
 
@@ -208,62 +254,82 @@ class _FailoverGroupState:
     def __init__(__self__, *,
                  allowed_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_databases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_external_volumes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_integration_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_shares: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 from_replica: pulumi.Input[Optional['FailoverGroupFromReplicaArgs']] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_integration: pulumi.Input[Optional[_builtins.str]] = None,
                  fully_qualified_name: pulumi.Input[Optional[_builtins.str]] = None,
                  ignore_edition_check: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_primary: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  object_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  optimized_refresh: pulumi.Input[Optional[_builtins.bool]] = None,
-                 replication_schedule: pulumi.Input[Optional['FailoverGroupReplicationScheduleArgs']] = None,
-                 rpo_assurance: pulumi.Input[Optional[_builtins.bool]] = None):
+                 read_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 replication_schedule: pulumi.Input[Optional[_builtins.str]] = None,
+                 rpo_assurance: pulumi.Input[Optional[_builtins.bool]] = None,
+                 show_outputs: pulumi.Input[Optional[Sequence[pulumi.Input['FailoverGroupShowOutputArgs']]]] = None):
         """
         Input properties used for looking up and filtering FailoverGroup resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_accounts: Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `<org_name>.<target_account_name>`. This value is case-sensitive.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_databases: Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_integration_types: Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: "SECURITY INTEGRATIONS", "API INTEGRATIONS", "STORAGE INTEGRATIONS", "EXTERNAL ACCESS INTEGRATIONS", "NOTIFICATION INTEGRATIONS"
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_shares: Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
-        :param pulumi.Input['FailoverGroupFromReplicaArgs'] from_replica: Specifies the name of the replica to use as the source for the failover group.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_accounts: Target accounts, in the form `<organization_name>.<account_name>`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_databases: Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_external_volumes: External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_integration_types: Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_shares: Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
+        :param pulumi.Input[_builtins.str] comment: Comment for the failover group.
+        :param pulumi.Input[_builtins.str] error_integration: Notification integration that receives refresh error notifications.
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
-        :param pulumi.Input[_builtins.bool] ignore_edition_check: (Default: `false`) Allows replicating objects to accounts on lower editions.
-        :param pulumi.Input[_builtins.str] name: Specifies the identifier for the failover group. The identifier must start with an alphabetic character and cannot contain spaces or special characters unless the identifier string is enclosed in double quotes (e.g. "My object"). Identifiers enclosed in double quotes are also case-sensitive.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] object_types: Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: "ACCOUNT PARAMETERS", "DATABASES", "INTEGRATIONS", "NETWORK POLICIES", "RESOURCE MONITORS", "ROLES", "SHARES", "USERS", "WAREHOUSES"
-        :param pulumi.Input[_builtins.bool] optimized_refresh: (Default: `false`) Specifies whether the failover group uses Optimized Refresh. Can be set on the primary failover group only. When true, a replication*schedule with an interval of 6 hours or less is required (Snowflake recommends 10 MINUTE or less). Do not set when rpo*assurance is true. Default: false.
-        :param pulumi.Input['FailoverGroupReplicationScheduleArgs'] replication_schedule: Specifies the schedule for refreshing secondary failover groups.
-        :param pulumi.Input[_builtins.bool] rpo_assurance: (Default: `false`) Specifies whether the failover group uses RPO Assurance. Can be set on the primary failover group only. Cannot be set with replication*schedule (unset the schedule first). Enables Optimized Refresh automatically; do not also set optimized*refresh. Default: false.
+        :param pulumi.Input[_builtins.bool] ignore_edition_check: Allows replicating objects to accounts on lower editions.
+        :param pulumi.Input[_builtins.bool] is_primary: Indicates if the failover group is primary. When Terraform detects that the primary status changed outside of Terraform, the resource is recreated.
+        :param pulumi.Input[_builtins.str] name: Specifies the identifier for the failover group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] object_types: Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
+        :param pulumi.Input[_builtins.bool] optimized_refresh: Specifies whether the failover group uses Optimized Refresh. Set on the primary failover group only. When true, a `replication_schedule` with an interval of 6 hours or less is required (Snowflake recommends `10 MINUTE` or less). Cannot be set together with `rpo_assurance`.
+        :param pulumi.Input[_builtins.bool] read_only: Enables the read-only mode of a primary failover group. Snowflake rejects changes to `object_types`, `allowed_databases`, `allowed_external_volumes`, `allowed_shares` and `allowed_integration_types` in this mode, so set it to false (or remove it) before changing them. With the `FAILOVER_GROUP_READ_ONLY_AUTO_SWITCH` experiment listed in `experimental_features_enabled` in the provider block, the provider leaves the read-only mode and enters it again around these changes.
+        :param pulumi.Input[_builtins.str] replication_schedule: Schedule for refreshing secondary failover groups. An interval (`<num> MINUTE`) or `USING CRON <expr> <time_zone>`. Remove the attribute to unset the schedule.
+        :param pulumi.Input[_builtins.bool] rpo_assurance: Specifies whether the failover group uses RPO Assurance. Set on the primary failover group only. Needs no replication schedule, enables Optimized Refresh automatically, and cannot be set together with `optimized_refresh`.
+        :param pulumi.Input[Sequence[pulumi.Input['FailoverGroupShowOutputArgs']]] show_outputs: Holds the output of `SHOW FAILOVER GROUPS` for the given failover group.
         """
         if allowed_accounts is not None:
             pulumi.set(__self__, "allowed_accounts", allowed_accounts)
         if allowed_databases is not None:
             pulumi.set(__self__, "allowed_databases", allowed_databases)
+        if allowed_external_volumes is not None:
+            pulumi.set(__self__, "allowed_external_volumes", allowed_external_volumes)
         if allowed_integration_types is not None:
             pulumi.set(__self__, "allowed_integration_types", allowed_integration_types)
         if allowed_shares is not None:
             pulumi.set(__self__, "allowed_shares", allowed_shares)
-        if from_replica is not None:
-            pulumi.set(__self__, "from_replica", from_replica)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+        if error_integration is not None:
+            pulumi.set(__self__, "error_integration", error_integration)
         if fully_qualified_name is not None:
             pulumi.set(__self__, "fully_qualified_name", fully_qualified_name)
         if ignore_edition_check is not None:
             pulumi.set(__self__, "ignore_edition_check", ignore_edition_check)
+        if is_primary is not None:
+            pulumi.set(__self__, "is_primary", is_primary)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if object_types is not None:
             pulumi.set(__self__, "object_types", object_types)
         if optimized_refresh is not None:
             pulumi.set(__self__, "optimized_refresh", optimized_refresh)
+        if read_only is not None:
+            pulumi.set(__self__, "read_only", read_only)
         if replication_schedule is not None:
             pulumi.set(__self__, "replication_schedule", replication_schedule)
         if rpo_assurance is not None:
             pulumi.set(__self__, "rpo_assurance", rpo_assurance)
+        if show_outputs is not None:
+            pulumi.set(__self__, "show_outputs", show_outputs)
 
     @_builtins.property
     @pulumi.getter(name="allowedAccounts")
     def allowed_accounts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `<org_name>.<target_account_name>`. This value is case-sensitive.
+        Target accounts, in the form `<organization_name>.<account_name>`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
         """
         return pulumi.get(self, "allowed_accounts")
 
@@ -275,7 +341,7 @@ class _FailoverGroupState:
     @pulumi.getter(name="allowedDatabases")
     def allowed_databases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
+        Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
         """
         return pulumi.get(self, "allowed_databases")
 
@@ -284,10 +350,22 @@ class _FailoverGroupState:
         pulumi.set(self, "allowed_databases", value)
 
     @_builtins.property
+    @pulumi.getter(name="allowedExternalVolumes")
+    def allowed_external_volumes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+        """
+        return pulumi.get(self, "allowed_external_volumes")
+
+    @allowed_external_volumes.setter
+    def allowed_external_volumes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_external_volumes", value)
+
+    @_builtins.property
     @pulumi.getter(name="allowedIntegrationTypes")
     def allowed_integration_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: "SECURITY INTEGRATIONS", "API INTEGRATIONS", "STORAGE INTEGRATIONS", "EXTERNAL ACCESS INTEGRATIONS", "NOTIFICATION INTEGRATIONS"
+        Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
         """
         return pulumi.get(self, "allowed_integration_types")
 
@@ -299,7 +377,7 @@ class _FailoverGroupState:
     @pulumi.getter(name="allowedShares")
     def allowed_shares(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
+        Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
         """
         return pulumi.get(self, "allowed_shares")
 
@@ -308,16 +386,28 @@ class _FailoverGroupState:
         pulumi.set(self, "allowed_shares", value)
 
     @_builtins.property
-    @pulumi.getter(name="fromReplica")
-    def from_replica(self) -> pulumi.Input[Optional['FailoverGroupFromReplicaArgs']]:
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the name of the replica to use as the source for the failover group.
+        Comment for the failover group.
         """
-        return pulumi.get(self, "from_replica")
+        return pulumi.get(self, "comment")
 
-    @from_replica.setter
-    def from_replica(self, value: pulumi.Input[Optional['FailoverGroupFromReplicaArgs']]):
-        pulumi.set(self, "from_replica", value)
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="errorIntegration")
+    def error_integration(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Notification integration that receives refresh error notifications.
+        """
+        return pulumi.get(self, "error_integration")
+
+    @error_integration.setter
+    def error_integration(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "error_integration", value)
 
     @_builtins.property
     @pulumi.getter(name="fullyQualifiedName")
@@ -335,7 +425,7 @@ class _FailoverGroupState:
     @pulumi.getter(name="ignoreEditionCheck")
     def ignore_edition_check(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Default: `false`) Allows replicating objects to accounts on lower editions.
+        Allows replicating objects to accounts on lower editions.
         """
         return pulumi.get(self, "ignore_edition_check")
 
@@ -344,10 +434,22 @@ class _FailoverGroupState:
         pulumi.set(self, "ignore_edition_check", value)
 
     @_builtins.property
+    @pulumi.getter(name="isPrimary")
+    def is_primary(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates if the failover group is primary. When Terraform detects that the primary status changed outside of Terraform, the resource is recreated.
+        """
+        return pulumi.get(self, "is_primary")
+
+    @is_primary.setter
+    def is_primary(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_primary", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the identifier for the failover group. The identifier must start with an alphabetic character and cannot contain spaces or special characters unless the identifier string is enclosed in double quotes (e.g. "My object"). Identifiers enclosed in double quotes are also case-sensitive.
+        Specifies the identifier for the failover group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         """
         return pulumi.get(self, "name")
 
@@ -359,7 +461,7 @@ class _FailoverGroupState:
     @pulumi.getter(name="objectTypes")
     def object_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: "ACCOUNT PARAMETERS", "DATABASES", "INTEGRATIONS", "NETWORK POLICIES", "RESOURCE MONITORS", "ROLES", "SHARES", "USERS", "WAREHOUSES"
+        Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
         """
         return pulumi.get(self, "object_types")
 
@@ -371,7 +473,7 @@ class _FailoverGroupState:
     @pulumi.getter(name="optimizedRefresh")
     def optimized_refresh(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Default: `false`) Specifies whether the failover group uses Optimized Refresh. Can be set on the primary failover group only. When true, a replication*schedule with an interval of 6 hours or less is required (Snowflake recommends 10 MINUTE or less). Do not set when rpo*assurance is true. Default: false.
+        Specifies whether the failover group uses Optimized Refresh. Set on the primary failover group only. When true, a `replication_schedule` with an interval of 6 hours or less is required (Snowflake recommends `10 MINUTE` or less). Cannot be set together with `rpo_assurance`.
         """
         return pulumi.get(self, "optimized_refresh")
 
@@ -380,28 +482,52 @@ class _FailoverGroupState:
         pulumi.set(self, "optimized_refresh", value)
 
     @_builtins.property
-    @pulumi.getter(name="replicationSchedule")
-    def replication_schedule(self) -> pulumi.Input[Optional['FailoverGroupReplicationScheduleArgs']]:
+    @pulumi.getter(name="readOnly")
+    def read_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies the schedule for refreshing secondary failover groups.
+        Enables the read-only mode of a primary failover group. Snowflake rejects changes to `object_types`, `allowed_databases`, `allowed_external_volumes`, `allowed_shares` and `allowed_integration_types` in this mode, so set it to false (or remove it) before changing them. With the `FAILOVER_GROUP_READ_ONLY_AUTO_SWITCH` experiment listed in `experimental_features_enabled` in the provider block, the provider leaves the read-only mode and enters it again around these changes.
+        """
+        return pulumi.get(self, "read_only")
+
+    @read_only.setter
+    def read_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "read_only", value)
+
+    @_builtins.property
+    @pulumi.getter(name="replicationSchedule")
+    def replication_schedule(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Schedule for refreshing secondary failover groups. An interval (`<num> MINUTE`) or `USING CRON <expr> <time_zone>`. Remove the attribute to unset the schedule.
         """
         return pulumi.get(self, "replication_schedule")
 
     @replication_schedule.setter
-    def replication_schedule(self, value: pulumi.Input[Optional['FailoverGroupReplicationScheduleArgs']]):
+    def replication_schedule(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "replication_schedule", value)
 
     @_builtins.property
     @pulumi.getter(name="rpoAssurance")
     def rpo_assurance(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        (Default: `false`) Specifies whether the failover group uses RPO Assurance. Can be set on the primary failover group only. Cannot be set with replication*schedule (unset the schedule first). Enables Optimized Refresh automatically; do not also set optimized*refresh. Default: false.
+        Specifies whether the failover group uses RPO Assurance. Set on the primary failover group only. Needs no replication schedule, enables Optimized Refresh automatically, and cannot be set together with `optimized_refresh`.
         """
         return pulumi.get(self, "rpo_assurance")
 
     @rpo_assurance.setter
     def rpo_assurance(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "rpo_assurance", value)
+
+    @_builtins.property
+    @pulumi.getter(name="showOutputs")
+    def show_outputs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['FailoverGroupShowOutputArgs']]]]:
+        """
+        Holds the output of `SHOW FAILOVER GROUPS` for the given failover group.
+        """
+        return pulumi.get(self, "show_outputs")
+
+    @show_outputs.setter
+    def show_outputs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['FailoverGroupShowOutputArgs']]]]):
+        pulumi.set(self, "show_outputs", value)
 
 
 @pulumi.type_token("snowflake:index/failoverGroup:FailoverGroup")
@@ -412,19 +538,24 @@ class FailoverGroup(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  allowed_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_databases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_external_volumes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_integration_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_shares: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 from_replica: pulumi.Input[Optional[Union['FailoverGroupFromReplicaArgs', 'FailoverGroupFromReplicaArgsDict', 'outputs.FailoverGroupFromReplica']]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_integration: pulumi.Input[Optional[_builtins.str]] = None,
                  ignore_edition_check: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  object_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  optimized_refresh: pulumi.Input[Optional[_builtins.bool]] = None,
-                 replication_schedule: pulumi.Input[Optional[Union['FailoverGroupReplicationScheduleArgs', 'FailoverGroupReplicationScheduleArgsDict', 'outputs.FailoverGroupReplicationSchedule']]] = None,
+                 read_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 replication_schedule: pulumi.Input[Optional[_builtins.str]] = None,
                  rpo_assurance: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
         > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `preview_features_enabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
 
+        Resource used to manage failover groups in the source account. To manage a failover group in a target account, use `FailoverGroupSecondary`. For more information, check [failover group documentation](https://docs.snowflake.com/en/sql-reference/sql/create-failover-group).
+
         ## Example Usage
 
         > **Note** Instead of using fully_qualified_name, you can reference objects managed outside Terraform by constructing a correct ID, consult identifiers guide.
@@ -434,67 +565,78 @@ class FailoverGroup(pulumi.CustomResource):
         import pulumi
         import pulumi_snowflake as snowflake
 
-        db = snowflake.Database("db", name="db1")
-        source_failover_group = snowflake.FailoverGroup("source_failover_group",
-            name="FG1",
+        ## Minimal
+        basic = snowflake.FailoverGroup("basic",
+            name="failover_group_name",
+            object_types=["DATABASES"],
+            allowed_accounts=["\\"<organization_name>\\".\\"<account_name>\\""],
+            allowed_databases=[example["fullyQualifiedName"]])
+        ## Complete
+        complete = snowflake.FailoverGroup("complete",
+            name="failover_group_name",
             object_types=[
-                "WAREHOUSES",
                 "DATABASES",
-                "INTEGRATIONS",
                 "ROLES",
+                "EXTERNAL VOLUMES",
+                "SHARES",
+                "INTEGRATIONS",
             ],
-            allowed_accounts=[
-                "<org_name>.<target_account_name1>",
-                "<org_name>.<target_account_name2>",
+            allowed_accounts=["\\"<organization_name>\\".\\"<account_name>\\""],
+            allowed_databases=[example["fullyQualifiedName"]],
+            allowed_external_volumes=[example_snowflake_external_volume["fullyQualifiedName"]],
+            allowed_shares=[example_snowflake_share["fullyQualifiedName"]],
+            allowed_integration_types=[
+                "API INTEGRATIONS",
+                "EXTERNAL ACCESS INTEGRATIONS",
+                "NOTIFICATION INTEGRATIONS",
+                "SECURITY INTEGRATIONS",
+                "STORAGE INTEGRATIONS",
             ],
-            allowed_databases=[db.name],
-            allowed_integration_types=["SECURITY INTEGRATIONS"],
-            replication_schedule={
-                "cron": {
-                    "expression": "0 0 10-20 * TUE,THU",
-                    "time_zone": "UTC",
-                },
-            })
-        target_failover_group = snowflake.FailoverGroup("target_failover_group",
-            name="FG1",
-            from_replica={
-                "organization_name": "...",
-                "source_account_name": "...",
-                "name": source_failover_group.name,
-            })
+            ignore_edition_check=True,
+            replication_schedule="10 MINUTE",
+            optimized_refresh=True,
+            error_integration=example_snowflake_notification_integration["fullyQualifiedName"],
+            comment="My failover group")
         ```
+
+        > **Note** When this failover group is no longer primary, Terraform recreates it as a primary group. Snowflake adds the source account to every failover group, and this resource leaves it out of `allowed_accounts`: list only the target accounts. A failover group that was created in the target account with `from_replica` is managed by `FailoverGroupSecondary` now. Moving the object is a manual state migration. See resource migration.
 
         > **Note** If a field has a default value, it is shown next to the type in the schema.
 
         ## Import
 
         ```sh
-        $ pulumi import snowflake:index/failoverGroup:FailoverGroup example 'fg1'
+        $ pulumi import snowflake:index/failoverGroup:FailoverGroup example '"<failover_group_name>"'
         ```
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_accounts: Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `<org_name>.<target_account_name>`. This value is case-sensitive.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_databases: Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_integration_types: Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: "SECURITY INTEGRATIONS", "API INTEGRATIONS", "STORAGE INTEGRATIONS", "EXTERNAL ACCESS INTEGRATIONS", "NOTIFICATION INTEGRATIONS"
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_shares: Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
-        :param pulumi.Input[Union['FailoverGroupFromReplicaArgs', 'FailoverGroupFromReplicaArgsDict', 'outputs.FailoverGroupFromReplica']] from_replica: Specifies the name of the replica to use as the source for the failover group.
-        :param pulumi.Input[_builtins.bool] ignore_edition_check: (Default: `false`) Allows replicating objects to accounts on lower editions.
-        :param pulumi.Input[_builtins.str] name: Specifies the identifier for the failover group. The identifier must start with an alphabetic character and cannot contain spaces or special characters unless the identifier string is enclosed in double quotes (e.g. "My object"). Identifiers enclosed in double quotes are also case-sensitive.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] object_types: Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: "ACCOUNT PARAMETERS", "DATABASES", "INTEGRATIONS", "NETWORK POLICIES", "RESOURCE MONITORS", "ROLES", "SHARES", "USERS", "WAREHOUSES"
-        :param pulumi.Input[_builtins.bool] optimized_refresh: (Default: `false`) Specifies whether the failover group uses Optimized Refresh. Can be set on the primary failover group only. When true, a replication*schedule with an interval of 6 hours or less is required (Snowflake recommends 10 MINUTE or less). Do not set when rpo*assurance is true. Default: false.
-        :param pulumi.Input[Union['FailoverGroupReplicationScheduleArgs', 'FailoverGroupReplicationScheduleArgsDict', 'outputs.FailoverGroupReplicationSchedule']] replication_schedule: Specifies the schedule for refreshing secondary failover groups.
-        :param pulumi.Input[_builtins.bool] rpo_assurance: (Default: `false`) Specifies whether the failover group uses RPO Assurance. Can be set on the primary failover group only. Cannot be set with replication*schedule (unset the schedule first). Enables Optimized Refresh automatically; do not also set optimized*refresh. Default: false.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_accounts: Target accounts, in the form `<organization_name>.<account_name>`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_databases: Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_external_volumes: External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_integration_types: Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_shares: Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
+        :param pulumi.Input[_builtins.str] comment: Comment for the failover group.
+        :param pulumi.Input[_builtins.str] error_integration: Notification integration that receives refresh error notifications.
+        :param pulumi.Input[_builtins.bool] ignore_edition_check: Allows replicating objects to accounts on lower editions.
+        :param pulumi.Input[_builtins.str] name: Specifies the identifier for the failover group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] object_types: Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
+        :param pulumi.Input[_builtins.bool] optimized_refresh: Specifies whether the failover group uses Optimized Refresh. Set on the primary failover group only. When true, a `replication_schedule` with an interval of 6 hours or less is required (Snowflake recommends `10 MINUTE` or less). Cannot be set together with `rpo_assurance`.
+        :param pulumi.Input[_builtins.bool] read_only: Enables the read-only mode of a primary failover group. Snowflake rejects changes to `object_types`, `allowed_databases`, `allowed_external_volumes`, `allowed_shares` and `allowed_integration_types` in this mode, so set it to false (or remove it) before changing them. With the `FAILOVER_GROUP_READ_ONLY_AUTO_SWITCH` experiment listed in `experimental_features_enabled` in the provider block, the provider leaves the read-only mode and enters it again around these changes.
+        :param pulumi.Input[_builtins.str] replication_schedule: Schedule for refreshing secondary failover groups. An interval (`<num> MINUTE`) or `USING CRON <expr> <time_zone>`. Remove the attribute to unset the schedule.
+        :param pulumi.Input[_builtins.bool] rpo_assurance: Specifies whether the failover group uses RPO Assurance. Set on the primary failover group only. Needs no replication schedule, enables Optimized Refresh automatically, and cannot be set together with `optimized_refresh`.
         """
         ...
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: Optional[FailoverGroupArgs] = None,
+                 args: FailoverGroupArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         > **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `preview_features_enabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+
+        Resource used to manage failover groups in the source account. To manage a failover group in a target account, use `FailoverGroupSecondary`. For more information, check [failover group documentation](https://docs.snowflake.com/en/sql-reference/sql/create-failover-group).
 
         ## Example Usage
 
@@ -505,42 +647,48 @@ class FailoverGroup(pulumi.CustomResource):
         import pulumi
         import pulumi_snowflake as snowflake
 
-        db = snowflake.Database("db", name="db1")
-        source_failover_group = snowflake.FailoverGroup("source_failover_group",
-            name="FG1",
+        ## Minimal
+        basic = snowflake.FailoverGroup("basic",
+            name="failover_group_name",
+            object_types=["DATABASES"],
+            allowed_accounts=["\\"<organization_name>\\".\\"<account_name>\\""],
+            allowed_databases=[example["fullyQualifiedName"]])
+        ## Complete
+        complete = snowflake.FailoverGroup("complete",
+            name="failover_group_name",
             object_types=[
-                "WAREHOUSES",
                 "DATABASES",
-                "INTEGRATIONS",
                 "ROLES",
+                "EXTERNAL VOLUMES",
+                "SHARES",
+                "INTEGRATIONS",
             ],
-            allowed_accounts=[
-                "<org_name>.<target_account_name1>",
-                "<org_name>.<target_account_name2>",
+            allowed_accounts=["\\"<organization_name>\\".\\"<account_name>\\""],
+            allowed_databases=[example["fullyQualifiedName"]],
+            allowed_external_volumes=[example_snowflake_external_volume["fullyQualifiedName"]],
+            allowed_shares=[example_snowflake_share["fullyQualifiedName"]],
+            allowed_integration_types=[
+                "API INTEGRATIONS",
+                "EXTERNAL ACCESS INTEGRATIONS",
+                "NOTIFICATION INTEGRATIONS",
+                "SECURITY INTEGRATIONS",
+                "STORAGE INTEGRATIONS",
             ],
-            allowed_databases=[db.name],
-            allowed_integration_types=["SECURITY INTEGRATIONS"],
-            replication_schedule={
-                "cron": {
-                    "expression": "0 0 10-20 * TUE,THU",
-                    "time_zone": "UTC",
-                },
-            })
-        target_failover_group = snowflake.FailoverGroup("target_failover_group",
-            name="FG1",
-            from_replica={
-                "organization_name": "...",
-                "source_account_name": "...",
-                "name": source_failover_group.name,
-            })
+            ignore_edition_check=True,
+            replication_schedule="10 MINUTE",
+            optimized_refresh=True,
+            error_integration=example_snowflake_notification_integration["fullyQualifiedName"],
+            comment="My failover group")
         ```
+
+        > **Note** When this failover group is no longer primary, Terraform recreates it as a primary group. Snowflake adds the source account to every failover group, and this resource leaves it out of `allowed_accounts`: list only the target accounts. A failover group that was created in the target account with `from_replica` is managed by `FailoverGroupSecondary` now. Moving the object is a manual state migration. See resource migration.
 
         > **Note** If a field has a default value, it is shown next to the type in the schema.
 
         ## Import
 
         ```sh
-        $ pulumi import snowflake:index/failoverGroup:FailoverGroup example 'fg1'
+        $ pulumi import snowflake:index/failoverGroup:FailoverGroup example '"<failover_group_name>"'
         ```
 
 
@@ -561,14 +709,17 @@ class FailoverGroup(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  allowed_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_databases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 allowed_external_volumes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_integration_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_shares: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 from_replica: pulumi.Input[Optional[Union['FailoverGroupFromReplicaArgs', 'FailoverGroupFromReplicaArgsDict', 'outputs.FailoverGroupFromReplica']]] = None,
+                 comment: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_integration: pulumi.Input[Optional[_builtins.str]] = None,
                  ignore_edition_check: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  object_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  optimized_refresh: pulumi.Input[Optional[_builtins.bool]] = None,
-                 replication_schedule: pulumi.Input[Optional[Union['FailoverGroupReplicationScheduleArgs', 'FailoverGroupReplicationScheduleArgsDict', 'outputs.FailoverGroupReplicationSchedule']]] = None,
+                 read_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 replication_schedule: pulumi.Input[Optional[_builtins.str]] = None,
                  rpo_assurance: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -579,18 +730,27 @@ class FailoverGroup(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = FailoverGroupArgs.__new__(FailoverGroupArgs)
 
+            if allowed_accounts is None and not opts.urn:
+                raise TypeError("Missing required property 'allowed_accounts'")
             __props__.__dict__["allowed_accounts"] = allowed_accounts
             __props__.__dict__["allowed_databases"] = allowed_databases
+            __props__.__dict__["allowed_external_volumes"] = allowed_external_volumes
             __props__.__dict__["allowed_integration_types"] = allowed_integration_types
             __props__.__dict__["allowed_shares"] = allowed_shares
-            __props__.__dict__["from_replica"] = from_replica
+            __props__.__dict__["comment"] = comment
+            __props__.__dict__["error_integration"] = error_integration
             __props__.__dict__["ignore_edition_check"] = ignore_edition_check
             __props__.__dict__["name"] = name
+            if object_types is None and not opts.urn:
+                raise TypeError("Missing required property 'object_types'")
             __props__.__dict__["object_types"] = object_types
             __props__.__dict__["optimized_refresh"] = optimized_refresh
+            __props__.__dict__["read_only"] = read_only
             __props__.__dict__["replication_schedule"] = replication_schedule
             __props__.__dict__["rpo_assurance"] = rpo_assurance
             __props__.__dict__["fully_qualified_name"] = None
+            __props__.__dict__["is_primary"] = None
+            __props__.__dict__["show_outputs"] = None
         super(FailoverGroup, __self__).__init__(
             'snowflake:index/failoverGroup:FailoverGroup',
             resource_name,
@@ -603,16 +763,21 @@ class FailoverGroup(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             allowed_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             allowed_databases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            allowed_external_volumes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             allowed_integration_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             allowed_shares: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            from_replica: pulumi.Input[Optional[Union['FailoverGroupFromReplicaArgs', 'FailoverGroupFromReplicaArgsDict', 'outputs.FailoverGroupFromReplica']]] = None,
+            comment: pulumi.Input[Optional[_builtins.str]] = None,
+            error_integration: pulumi.Input[Optional[_builtins.str]] = None,
             fully_qualified_name: pulumi.Input[Optional[_builtins.str]] = None,
             ignore_edition_check: pulumi.Input[Optional[_builtins.bool]] = None,
+            is_primary: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             object_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             optimized_refresh: pulumi.Input[Optional[_builtins.bool]] = None,
-            replication_schedule: pulumi.Input[Optional[Union['FailoverGroupReplicationScheduleArgs', 'FailoverGroupReplicationScheduleArgsDict', 'outputs.FailoverGroupReplicationSchedule']]] = None,
-            rpo_assurance: pulumi.Input[Optional[_builtins.bool]] = None) -> 'FailoverGroup':
+            read_only: pulumi.Input[Optional[_builtins.bool]] = None,
+            replication_schedule: pulumi.Input[Optional[_builtins.str]] = None,
+            rpo_assurance: pulumi.Input[Optional[_builtins.bool]] = None,
+            show_outputs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FailoverGroupShowOutputArgs', 'FailoverGroupShowOutputArgsDict', 'outputs.FailoverGroupShowOutput']]]]] = None) -> 'FailoverGroup':
         """
         Get an existing FailoverGroup resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -620,18 +785,23 @@ class FailoverGroup(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_accounts: Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `<org_name>.<target_account_name>`. This value is case-sensitive.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_databases: Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_integration_types: Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: "SECURITY INTEGRATIONS", "API INTEGRATIONS", "STORAGE INTEGRATIONS", "EXTERNAL ACCESS INTEGRATIONS", "NOTIFICATION INTEGRATIONS"
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_shares: Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
-        :param pulumi.Input[Union['FailoverGroupFromReplicaArgs', 'FailoverGroupFromReplicaArgsDict', 'outputs.FailoverGroupFromReplica']] from_replica: Specifies the name of the replica to use as the source for the failover group.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_accounts: Target accounts, in the form `<organization_name>.<account_name>`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_databases: Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_external_volumes: External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_integration_types: Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_shares: Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
+        :param pulumi.Input[_builtins.str] comment: Comment for the failover group.
+        :param pulumi.Input[_builtins.str] error_integration: Notification integration that receives refresh error notifications.
         :param pulumi.Input[_builtins.str] fully_qualified_name: Fully qualified name of the resource. For more information, see [object name resolution](https://docs.snowflake.com/en/sql-reference/name-resolution).
-        :param pulumi.Input[_builtins.bool] ignore_edition_check: (Default: `false`) Allows replicating objects to accounts on lower editions.
-        :param pulumi.Input[_builtins.str] name: Specifies the identifier for the failover group. The identifier must start with an alphabetic character and cannot contain spaces or special characters unless the identifier string is enclosed in double quotes (e.g. "My object"). Identifiers enclosed in double quotes are also case-sensitive.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] object_types: Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: "ACCOUNT PARAMETERS", "DATABASES", "INTEGRATIONS", "NETWORK POLICIES", "RESOURCE MONITORS", "ROLES", "SHARES", "USERS", "WAREHOUSES"
-        :param pulumi.Input[_builtins.bool] optimized_refresh: (Default: `false`) Specifies whether the failover group uses Optimized Refresh. Can be set on the primary failover group only. When true, a replication*schedule with an interval of 6 hours or less is required (Snowflake recommends 10 MINUTE or less). Do not set when rpo*assurance is true. Default: false.
-        :param pulumi.Input[Union['FailoverGroupReplicationScheduleArgs', 'FailoverGroupReplicationScheduleArgsDict', 'outputs.FailoverGroupReplicationSchedule']] replication_schedule: Specifies the schedule for refreshing secondary failover groups.
-        :param pulumi.Input[_builtins.bool] rpo_assurance: (Default: `false`) Specifies whether the failover group uses RPO Assurance. Can be set on the primary failover group only. Cannot be set with replication*schedule (unset the schedule first). Enables Optimized Refresh automatically; do not also set optimized*refresh. Default: false.
+        :param pulumi.Input[_builtins.bool] ignore_edition_check: Allows replicating objects to accounts on lower editions.
+        :param pulumi.Input[_builtins.bool] is_primary: Indicates if the failover group is primary. When Terraform detects that the primary status changed outside of Terraform, the resource is recreated.
+        :param pulumi.Input[_builtins.str] name: Specifies the identifier for the failover group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] object_types: Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
+        :param pulumi.Input[_builtins.bool] optimized_refresh: Specifies whether the failover group uses Optimized Refresh. Set on the primary failover group only. When true, a `replication_schedule` with an interval of 6 hours or less is required (Snowflake recommends `10 MINUTE` or less). Cannot be set together with `rpo_assurance`.
+        :param pulumi.Input[_builtins.bool] read_only: Enables the read-only mode of a primary failover group. Snowflake rejects changes to `object_types`, `allowed_databases`, `allowed_external_volumes`, `allowed_shares` and `allowed_integration_types` in this mode, so set it to false (or remove it) before changing them. With the `FAILOVER_GROUP_READ_ONLY_AUTO_SWITCH` experiment listed in `experimental_features_enabled` in the provider block, the provider leaves the read-only mode and enters it again around these changes.
+        :param pulumi.Input[_builtins.str] replication_schedule: Schedule for refreshing secondary failover groups. An interval (`<num> MINUTE`) or `USING CRON <expr> <time_zone>`. Remove the attribute to unset the schedule.
+        :param pulumi.Input[_builtins.bool] rpo_assurance: Specifies whether the failover group uses RPO Assurance. Set on the primary failover group only. Needs no replication schedule, enables Optimized Refresh automatically, and cannot be set together with `optimized_refresh`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['FailoverGroupShowOutputArgs', 'FailoverGroupShowOutputArgsDict', 'outputs.FailoverGroupShowOutput']]]] show_outputs: Holds the output of `SHOW FAILOVER GROUPS` for the given failover group.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -639,16 +809,21 @@ class FailoverGroup(pulumi.CustomResource):
 
         __props__.__dict__["allowed_accounts"] = allowed_accounts
         __props__.__dict__["allowed_databases"] = allowed_databases
+        __props__.__dict__["allowed_external_volumes"] = allowed_external_volumes
         __props__.__dict__["allowed_integration_types"] = allowed_integration_types
         __props__.__dict__["allowed_shares"] = allowed_shares
-        __props__.__dict__["from_replica"] = from_replica
+        __props__.__dict__["comment"] = comment
+        __props__.__dict__["error_integration"] = error_integration
         __props__.__dict__["fully_qualified_name"] = fully_qualified_name
         __props__.__dict__["ignore_edition_check"] = ignore_edition_check
+        __props__.__dict__["is_primary"] = is_primary
         __props__.__dict__["name"] = name
         __props__.__dict__["object_types"] = object_types
         __props__.__dict__["optimized_refresh"] = optimized_refresh
+        __props__.__dict__["read_only"] = read_only
         __props__.__dict__["replication_schedule"] = replication_schedule
         __props__.__dict__["rpo_assurance"] = rpo_assurance
+        __props__.__dict__["show_outputs"] = show_outputs
         return FailoverGroup(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -656,36 +831,46 @@ class FailoverGroup(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             allowed_accounts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             allowed_databases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            allowed_external_volumes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             allowed_integration_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             allowed_shares: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            from_replica: pulumi.Input[Optional[Union['FailoverGroupFromReplicaArgs', 'FailoverGroupFromReplicaArgsDict', 'outputs.FailoverGroupFromReplica']]] = None,
+            comment: pulumi.Input[Optional[_builtins.str]] = None,
+            error_integration: pulumi.Input[Optional[_builtins.str]] = None,
             fully_qualified_name: pulumi.Input[Optional[_builtins.str]] = None,
             ignore_edition_check: pulumi.Input[Optional[_builtins.bool]] = None,
+            is_primary: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             object_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             optimized_refresh: pulumi.Input[Optional[_builtins.bool]] = None,
-            replication_schedule: pulumi.Input[Optional[Union['FailoverGroupReplicationScheduleArgs', 'FailoverGroupReplicationScheduleArgsDict', 'outputs.FailoverGroupReplicationSchedule']]] = None,
-            rpo_assurance: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+            read_only: pulumi.Input[Optional[_builtins.bool]] = None,
+            replication_schedule: pulumi.Input[Optional[_builtins.str]] = None,
+            rpo_assurance: pulumi.Input[Optional[_builtins.bool]] = None,
+            show_outputs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FailoverGroupShowOutputArgs', 'FailoverGroupShowOutputArgsDict', 'outputs.FailoverGroupShowOutput']]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["allowedAccounts"] = allowed_accounts
         __props__["allowedDatabases"] = allowed_databases
+        __props__["allowedExternalVolumes"] = allowed_external_volumes
         __props__["allowedIntegrationTypes"] = allowed_integration_types
         __props__["allowedShares"] = allowed_shares
-        __props__["fromReplica"] = from_replica
+        __props__["comment"] = comment
+        __props__["errorIntegration"] = error_integration
         __props__["fullyQualifiedName"] = fully_qualified_name
         __props__["ignoreEditionCheck"] = ignore_edition_check
+        __props__["isPrimary"] = is_primary
         __props__["name"] = name
         __props__["objectTypes"] = object_types
         __props__["optimizedRefresh"] = optimized_refresh
+        __props__["readOnly"] = read_only
         __props__["replicationSchedule"] = replication_schedule
         __props__["rpoAssurance"] = rpo_assurance
+        __props__["showOutputs"] = show_outputs
         return pulumi.runtime.exists_resource(None, 'snowflake:index/failoverGroup:FailoverGroup', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="allowedAccounts")
-    def allowed_accounts(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+    def allowed_accounts(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Specifies the target account or list of target accounts to which replication and failover of specified objects from the source account is enabled. Secondary failover groups in the target accounts in this list can be promoted to serve as the primary failover group in case of failover. Expected in the form `<org_name>.<target_account_name>`. This value is case-sensitive.
+        Target accounts, in the form `<organization_name>.<account_name>`, to which replication and failover is enabled. Snowflake adds the source account to every failover group, so do not list it.
         """
         return pulumi.get(self, "allowed_accounts")
 
@@ -693,15 +878,23 @@ class FailoverGroup(pulumi.CustomResource):
     @pulumi.getter(name="allowedDatabases")
     def allowed_databases(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        Specifies the database or list of databases for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include DATABASES to set this parameter.
+        Databases enabled for replication and failover. OBJECT_TYPES must include DATABASES.
         """
         return pulumi.get(self, "allowed_databases")
+
+    @_builtins.property
+    @pulumi.getter(name="allowedExternalVolumes")
+    def allowed_external_volumes(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        External volumes enabled for replication and failover. OBJECT_TYPES must include EXTERNAL VOLUMES. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+        """
+        return pulumi.get(self, "allowed_external_volumes")
 
     @_builtins.property
     @pulumi.getter(name="allowedIntegrationTypes")
     def allowed_integration_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        Type(s) of integrations for which you are enabling replication and failover from the source account to the target account. This property requires that the OBJECT_TYPES list include INTEGRATIONS to set this parameter. The following integration types are supported: "SECURITY INTEGRATIONS", "API INTEGRATIONS", "STORAGE INTEGRATIONS", "EXTERNAL ACCESS INTEGRATIONS", "NOTIFICATION INTEGRATIONS"
+        Integration types enabled for replication and failover. OBJECT_TYPES must include INTEGRATIONS. SECURITY INTEGRATIONS also requires ROLES. Valid values are (case-insensitive): `SECURITY INTEGRATIONS` | `API INTEGRATIONS` | `STORAGE INTEGRATIONS` | `EXTERNAL ACCESS INTEGRATIONS` | `NOTIFICATION INTEGRATIONS`.
         """
         return pulumi.get(self, "allowed_integration_types")
 
@@ -709,17 +902,25 @@ class FailoverGroup(pulumi.CustomResource):
     @pulumi.getter(name="allowedShares")
     def allowed_shares(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        Specifies the share or list of shares for which you are enabling replication and failover from the source account to the target account. The OBJECT_TYPES list must include SHARES to set this parameter.
+        Shares enabled for replication and failover. OBJECT_TYPES must include SHARES.
         """
         return pulumi.get(self, "allowed_shares")
 
     @_builtins.property
-    @pulumi.getter(name="fromReplica")
-    def from_replica(self) -> pulumi.Output[Optional['outputs.FailoverGroupFromReplica']]:
+    @pulumi.getter
+    def comment(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specifies the name of the replica to use as the source for the failover group.
+        Comment for the failover group.
         """
-        return pulumi.get(self, "from_replica")
+        return pulumi.get(self, "comment")
+
+    @_builtins.property
+    @pulumi.getter(name="errorIntegration")
+    def error_integration(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Notification integration that receives refresh error notifications.
+        """
+        return pulumi.get(self, "error_integration")
 
     @_builtins.property
     @pulumi.getter(name="fullyQualifiedName")
@@ -733,23 +934,31 @@ class FailoverGroup(pulumi.CustomResource):
     @pulumi.getter(name="ignoreEditionCheck")
     def ignore_edition_check(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        (Default: `false`) Allows replicating objects to accounts on lower editions.
+        Allows replicating objects to accounts on lower editions.
         """
         return pulumi.get(self, "ignore_edition_check")
+
+    @_builtins.property
+    @pulumi.getter(name="isPrimary")
+    def is_primary(self) -> pulumi.Output[_builtins.bool]:
+        """
+        Indicates if the failover group is primary. When Terraform detects that the primary status changed outside of Terraform, the resource is recreated.
+        """
+        return pulumi.get(self, "is_primary")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies the identifier for the failover group. The identifier must start with an alphabetic character and cannot contain spaces or special characters unless the identifier string is enclosed in double quotes (e.g. "My object"). Identifiers enclosed in double quotes are also case-sensitive.
+        Specifies the identifier for the failover group; must be unique for the account. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
         """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter(name="objectTypes")
-    def object_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+    def object_types(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Type(s) of objects for which you are enabling replication and failover from the source account to the target account. The following object types are supported: "ACCOUNT PARAMETERS", "DATABASES", "INTEGRATIONS", "NETWORK POLICIES", "RESOURCE MONITORS", "ROLES", "SHARES", "USERS", "WAREHOUSES"
+        Types of objects for which replication and failover from the source account to the target accounts is enabled. Valid values are (case-insensitive): `ACCOUNT PARAMETERS` | `DATABASES` | `EXTERNAL VOLUMES` | `INTEGRATIONS` | `LISTINGS` | `NETWORK POLICIES` | `PROFILES` | `RESOURCE MONITORS` | `ROLES` | `SHARES` | `USERS` | `WAREHOUSES`.
         """
         return pulumi.get(self, "object_types")
 
@@ -757,15 +966,23 @@ class FailoverGroup(pulumi.CustomResource):
     @pulumi.getter(name="optimizedRefresh")
     def optimized_refresh(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        (Default: `false`) Specifies whether the failover group uses Optimized Refresh. Can be set on the primary failover group only. When true, a replication*schedule with an interval of 6 hours or less is required (Snowflake recommends 10 MINUTE or less). Do not set when rpo*assurance is true. Default: false.
+        Specifies whether the failover group uses Optimized Refresh. Set on the primary failover group only. When true, a `replication_schedule` with an interval of 6 hours or less is required (Snowflake recommends `10 MINUTE` or less). Cannot be set together with `rpo_assurance`.
         """
         return pulumi.get(self, "optimized_refresh")
 
     @_builtins.property
-    @pulumi.getter(name="replicationSchedule")
-    def replication_schedule(self) -> pulumi.Output[Optional['outputs.FailoverGroupReplicationSchedule']]:
+    @pulumi.getter(name="readOnly")
+    def read_only(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies the schedule for refreshing secondary failover groups.
+        Enables the read-only mode of a primary failover group. Snowflake rejects changes to `object_types`, `allowed_databases`, `allowed_external_volumes`, `allowed_shares` and `allowed_integration_types` in this mode, so set it to false (or remove it) before changing them. With the `FAILOVER_GROUP_READ_ONLY_AUTO_SWITCH` experiment listed in `experimental_features_enabled` in the provider block, the provider leaves the read-only mode and enters it again around these changes.
+        """
+        return pulumi.get(self, "read_only")
+
+    @_builtins.property
+    @pulumi.getter(name="replicationSchedule")
+    def replication_schedule(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Schedule for refreshing secondary failover groups. An interval (`<num> MINUTE`) or `USING CRON <expr> <time_zone>`. Remove the attribute to unset the schedule.
         """
         return pulumi.get(self, "replication_schedule")
 
@@ -773,7 +990,15 @@ class FailoverGroup(pulumi.CustomResource):
     @pulumi.getter(name="rpoAssurance")
     def rpo_assurance(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        (Default: `false`) Specifies whether the failover group uses RPO Assurance. Can be set on the primary failover group only. Cannot be set with replication*schedule (unset the schedule first). Enables Optimized Refresh automatically; do not also set optimized*refresh. Default: false.
+        Specifies whether the failover group uses RPO Assurance. Set on the primary failover group only. Needs no replication schedule, enables Optimized Refresh automatically, and cannot be set together with `optimized_refresh`.
         """
         return pulumi.get(self, "rpo_assurance")
+
+    @_builtins.property
+    @pulumi.getter(name="showOutputs")
+    def show_outputs(self) -> pulumi.Output[Sequence['outputs.FailoverGroupShowOutput']]:
+        """
+        Holds the output of `SHOW FAILOVER GROUPS` for the given failover group.
+        """
+        return pulumi.get(self, "show_outputs")
 

@@ -36,13 +36,13 @@ type GetAuthenticationPoliciesArgs struct {
 	On *GetAuthenticationPoliciesOn `pulumi:"on"`
 	// Filters the output with **case-sensitive** characters indicating the beginning of the object name.
 	StartsWith *string `pulumi:"startsWith"`
-	// (Default: `true`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+	// (Default: `true`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the describeOutput field. By default this value is set to true.
 	WithDescribe *bool `pulumi:"withDescribe"`
 }
 
 // A collection of values returned by getAuthenticationPolicies.
 type GetAuthenticationPoliciesResult struct {
-	// Holds the aggregated output of all authentication policies details queries.
+	// Holds the aggregated output of all authentication policy details queries.
 	AuthenticationPolicies []GetAuthenticationPoliciesAuthenticationPolicy `pulumi:"authenticationPolicies"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
@@ -56,7 +56,7 @@ type GetAuthenticationPoliciesResult struct {
 	On *GetAuthenticationPoliciesOn `pulumi:"on"`
 	// Filters the output with **case-sensitive** characters indicating the beginning of the object name.
 	StartsWith *string `pulumi:"startsWith"`
-	// (Default: `true`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+	// (Default: `true`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the describeOutput field. By default this value is set to true.
 	WithDescribe *bool `pulumi:"withDescribe"`
 }
 
@@ -77,7 +77,7 @@ type GetAuthenticationPoliciesOutputArgs struct {
 	On GetAuthenticationPoliciesOnPtrInput `pulumi:"on"`
 	// Filters the output with **case-sensitive** characters indicating the beginning of the object name.
 	StartsWith pulumi.StringPtrInput `pulumi:"startsWith"`
-	// (Default: `true`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+	// (Default: `true`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the describeOutput field. By default this value is set to true.
 	WithDescribe pulumi.BoolPtrInput `pulumi:"withDescribe"`
 }
 
@@ -100,7 +100,7 @@ func (o GetAuthenticationPoliciesResultOutput) ToGetAuthenticationPoliciesResult
 	return o
 }
 
-// Holds the aggregated output of all authentication policies details queries.
+// Holds the aggregated output of all authentication policy details queries.
 func (o GetAuthenticationPoliciesResultOutput) AuthenticationPolicies() GetAuthenticationPoliciesAuthenticationPolicyArrayOutput {
 	return o.ApplyT(func(v GetAuthenticationPoliciesResult) []GetAuthenticationPoliciesAuthenticationPolicy {
 		return v.AuthenticationPolicies
@@ -137,7 +137,7 @@ func (o GetAuthenticationPoliciesResultOutput) StartsWith() pulumi.StringPtrOutp
 	return o.ApplyT(func(v GetAuthenticationPoliciesResult) *string { return v.StartsWith }).(pulumi.StringPtrOutput)
 }
 
-// (Default: `true`) Runs DESC AUTHENTICATION POLICY for each service returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the description field. By default this value is set to true.
+// (Default: `true`) Runs DESC AUTHENTICATION POLICY for each authentication policy returned by SHOW AUTHENTICATION POLICIES. The output of describe is saved to the describeOutput field. By default this value is set to true.
 func (o GetAuthenticationPoliciesResultOutput) WithDescribe() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetAuthenticationPoliciesResult) *bool { return v.WithDescribe }).(pulumi.BoolPtrOutput)
 }

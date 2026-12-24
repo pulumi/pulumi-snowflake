@@ -15,7 +15,7 @@ namespace Pulumi.Snowflake
         /// &lt;!-- TODO(SNOW-1844996): Remove this note.--&gt;
         /// &gt; **Note** Field `WITH PRIVILEGES` is currently missing. It will be added in the future.
         /// 
-        /// Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+        /// Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `Schemas`.
         /// </summary>
         public static Task<GetSchemasResult> InvokeAsync(GetSchemasArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetSchemasResult>("snowflake:index/getSchemas:getSchemas", args ?? new GetSchemasArgs(), options.WithDefaults());
@@ -24,7 +24,7 @@ namespace Pulumi.Snowflake
         /// &lt;!-- TODO(SNOW-1844996): Remove this note.--&gt;
         /// &gt; **Note** Field `WITH PRIVILEGES` is currently missing. It will be added in the future.
         /// 
-        /// Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+        /// Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `Schemas`.
         /// </summary>
         public static Output<GetSchemasResult> Invoke(GetSchemasInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetSchemasResult>("snowflake:index/getSchemas:getSchemas", args ?? new GetSchemasInvokeArgs(), options.WithDefaults());
@@ -33,7 +33,7 @@ namespace Pulumi.Snowflake
         /// &lt;!-- TODO(SNOW-1844996): Remove this note.--&gt;
         /// &gt; **Note** Field `WITH PRIVILEGES` is currently missing. It will be added in the future.
         /// 
-        /// Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+        /// Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `Schemas`.
         /// </summary>
         public static Output<GetSchemasResult> Invoke(GetSchemasInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetSchemasResult>("snowflake:index/getSchemas:getSchemas", args ?? new GetSchemasInvokeArgs(), options.WithDefaults());
@@ -43,7 +43,7 @@ namespace Pulumi.Snowflake
     public sealed class GetSchemasArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// IN clause to filter the list of streamlits
+        /// IN clause to filter the list of objects
         /// </summary>
         [Input("in")]
         public Inputs.GetSchemasInArgs? In { get; set; }
@@ -67,13 +67,13 @@ namespace Pulumi.Snowflake
         public string? StartsWith { get; set; }
 
         /// <summary>
-        /// (Default: `True`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the description field. By default this value is set to true.
+        /// (Default: `True`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the DescribeOutput field. By default this value is set to true.
         /// </summary>
         [Input("withDescribe")]
         public bool? WithDescribe { get; set; }
 
         /// <summary>
-        /// (Default: `True`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+        /// (Default: `True`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
         /// </summary>
         [Input("withParameters")]
         public bool? WithParameters { get; set; }
@@ -87,7 +87,7 @@ namespace Pulumi.Snowflake
     public sealed class GetSchemasInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// IN clause to filter the list of streamlits
+        /// IN clause to filter the list of objects
         /// </summary>
         [Input("in")]
         public Input<Inputs.GetSchemasInInputArgs>? In { get; set; }
@@ -111,13 +111,13 @@ namespace Pulumi.Snowflake
         public Input<string>? StartsWith { get; set; }
 
         /// <summary>
-        /// (Default: `True`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the description field. By default this value is set to true.
+        /// (Default: `True`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the DescribeOutput field. By default this value is set to true.
         /// </summary>
         [Input("withDescribe")]
         public Input<bool>? WithDescribe { get; set; }
 
         /// <summary>
-        /// (Default: `True`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+        /// (Default: `True`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
         /// </summary>
         [Input("withParameters")]
         public Input<bool>? WithParameters { get; set; }
@@ -137,7 +137,7 @@ namespace Pulumi.Snowflake
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// IN clause to filter the list of streamlits
+        /// IN clause to filter the list of objects
         /// </summary>
         public readonly Outputs.GetSchemasInResult? In;
         /// <summary>
@@ -149,7 +149,7 @@ namespace Pulumi.Snowflake
         /// </summary>
         public readonly Outputs.GetSchemasLimitResult? Limit;
         /// <summary>
-        /// Holds the aggregated output of all SCHEMA details queries.
+        /// Holds the aggregated output of all schema details queries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSchemasSchemaResult> Schemas;
         /// <summary>
@@ -157,11 +157,11 @@ namespace Pulumi.Snowflake
         /// </summary>
         public readonly string? StartsWith;
         /// <summary>
-        /// (Default: `True`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the description field. By default this value is set to true.
+        /// (Default: `True`) Runs DESC SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the DescribeOutput field. By default this value is set to true.
         /// </summary>
         public readonly bool? WithDescribe;
         /// <summary>
-        /// (Default: `True`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of describe is saved to the parameters field as a map. By default this value is set to true.
+        /// (Default: `True`) Runs SHOW PARAMETERS FOR SCHEMA for each schema returned by SHOW SCHEMAS. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
         /// </summary>
         public readonly bool? WithParameters;
 

@@ -77,7 +77,7 @@ export class Pipe extends pulumi.CustomResource {
      */
     declare public readonly database: pulumi.Output<string>;
     /**
-     * Outputs the result of `DESCRIBE PIPE` for the given pipe.
+     * Holds the output of `DESCRIBE PIPE` for the given pipe.
      */
     declare public /*out*/ readonly describeOutputs: pulumi.Output<outputs.PipeDescribeOutput[]>;
     /**
@@ -125,7 +125,7 @@ export class Pipe extends pulumi.CustomResource {
      */
     declare public readonly schema: pulumi.Output<string>;
     /**
-     * Outputs the result of `SHOW PIPES` for the given pipe.
+     * Holds the output of `SHOW PIPES` for the given pipe.
      */
     declare public /*out*/ readonly showOutputs: pulumi.Output<outputs.PipeShowOutput[]>;
 
@@ -218,7 +218,7 @@ export interface PipeState {
      */
     database?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `DESCRIBE PIPE` for the given pipe.
+     * Holds the output of `DESCRIBE PIPE` for the given pipe.
      */
     describeOutputs?: pulumi.Input<pulumi.Input<inputs.PipeDescribeOutput>[] | undefined>;
     /**
@@ -266,7 +266,7 @@ export interface PipeState {
      */
     schema?: pulumi.Input<string | undefined>;
     /**
-     * Outputs the result of `SHOW PIPES` for the given pipe.
+     * Holds the output of `SHOW PIPES` for the given pipe.
      */
     showOutputs?: pulumi.Input<pulumi.Input<inputs.PipeShowOutput>[] | undefined>;
 }

@@ -14,15 +14,15 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class GetWarehousesWarehouseResult
     {
         /// <summary>
-        /// Holds the output of DESCRIBE WAREHOUSE.
+        /// Holds the output of `DESCRIBE WAREHOUSE` for the given warehouse.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetWarehousesWarehouseDescribeOutputResult> DescribeOutputs;
         /// <summary>
-        /// Holds the output of SHOW PARAMETERS FOR WAREHOUSE.
+        /// Holds the output of `SHOW PARAMETERS FOR WAREHOUSE` for the given warehouse.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetWarehousesWarehouseParameterResult> Parameters;
         /// <summary>
-        /// Holds the output of SHOW WAREHOUSES.
+        /// Holds the output of `SHOW WAREHOUSES` for the given warehouse.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetWarehousesWarehouseShowOutputResult> ShowOutputs;
 

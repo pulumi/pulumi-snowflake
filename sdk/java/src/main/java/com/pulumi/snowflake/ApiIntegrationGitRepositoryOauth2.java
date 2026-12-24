@@ -206,14 +206,14 @@ public class ApiIntegrationGitRepositoryOauth2 extends com.pulumi.resources.Cust
         return Codegen.optional(this.oauthAccessTokenValidity);
     }
     /**
-     * Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `readApi` | `readRepository` | `writeRepository`.
+     * Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
      * 
      */
     @Export(name="oauthAllowedScopes", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> oauthAllowedScopes;
 
     /**
-     * @return Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration. Valid values are (case-insensitive): `readApi` | `readRepository` | `writeRepository`.
+     * @return Specifies a list of scopes to use when making a request from the OAuth by a role with USAGE on the integration.
      * 
      */
     public Output<Optional<List<String>>> oauthAllowedScopes() {

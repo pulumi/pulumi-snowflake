@@ -12,6 +12,9 @@ namespace Pulumi.Snowflake.Inputs
 
     public sealed class CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationGetArgs : global::Pulumi.ResourceArgs
     {
+        [Input("sigv4ExternalId")]
+        public Input<string>? Sigv4ExternalId { get; set; }
+
         [Input("sigv4IamRole")]
         public Input<string>? Sigv4IamRole { get; set; }
 

@@ -31,7 +31,7 @@ namespace Pulumi.Snowflake.Inputs
         public string? ApplicationPackage { get; set; }
 
         /// <summary>
-        /// Returns records for the current database in use or for a specified database (db_name).
+        /// Returns records for the current database in use or for a specified database.
         /// </summary>
         [Input("database")]
         public string? Database { get; set; }

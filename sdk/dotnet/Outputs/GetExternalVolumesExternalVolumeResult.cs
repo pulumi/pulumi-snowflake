@@ -14,11 +14,11 @@ namespace Pulumi.Snowflake.Outputs
     public sealed class GetExternalVolumesExternalVolumeResult
     {
         /// <summary>
-        /// Holds the output of DESCRIBE EXTERNAL VOLUME.
+        /// Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetExternalVolumesExternalVolumeDescribeOutputResult> DescribeOutputs;
         /// <summary>
-        /// Holds the output of SHOW EXTERNAL VOLUMES.
+        /// Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetExternalVolumesExternalVolumeShowOutputResult> ShowOutputs;
 

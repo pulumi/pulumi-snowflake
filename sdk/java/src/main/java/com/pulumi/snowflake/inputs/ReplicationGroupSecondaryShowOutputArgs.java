@@ -52,6 +52,13 @@ public final class ReplicationGroupSecondaryShowOutputArgs extends com.pulumi.re
         return Optional.ofNullable(this.createdOn);
     }
 
+    @Import(name="errorIntegration")
+    private @Nullable Output<String> errorIntegration;
+
+    public Optional<Output<String>> errorIntegration() {
+        return Optional.ofNullable(this.errorIntegration);
+    }
+
     @Import(name="isListingAutoFulfillmentGroup")
     private @Nullable Output<Boolean> isListingAutoFulfillmentGroup;
 
@@ -64,6 +71,13 @@ public final class ReplicationGroupSecondaryShowOutputArgs extends com.pulumi.re
 
     public Optional<Output<Boolean>> isPrimary() {
         return Optional.ofNullable(this.isPrimary);
+    }
+
+    @Import(name="isPrimaryReadOnly")
+    private @Nullable Output<Boolean> isPrimaryReadOnly;
+
+    public Optional<Output<Boolean>> isPrimaryReadOnly() {
+        return Optional.ofNullable(this.isPrimaryReadOnly);
     }
 
     @Import(name="name")
@@ -99,13 +113,6 @@ public final class ReplicationGroupSecondaryShowOutputArgs extends com.pulumi.re
 
     public Optional<Output<String>> primary() {
         return Optional.ofNullable(this.primary);
-    }
-
-    @Import(name="readOnly")
-    private @Nullable Output<Boolean> readOnly;
-
-    public Optional<Output<Boolean>> readOnly() {
-        return Optional.ofNullable(this.readOnly);
     }
 
     @Import(name="regionGroup")
@@ -151,14 +158,15 @@ public final class ReplicationGroupSecondaryShowOutputArgs extends com.pulumi.re
         this.allowedAccounts = $.allowedAccounts;
         this.comment = $.comment;
         this.createdOn = $.createdOn;
+        this.errorIntegration = $.errorIntegration;
         this.isListingAutoFulfillmentGroup = $.isListingAutoFulfillmentGroup;
         this.isPrimary = $.isPrimary;
+        this.isPrimaryReadOnly = $.isPrimaryReadOnly;
         this.name = $.name;
         this.nextScheduledRefresh = $.nextScheduledRefresh;
         this.organizationName = $.organizationName;
         this.owner = $.owner;
         this.primary = $.primary;
-        this.readOnly = $.readOnly;
         this.regionGroup = $.regionGroup;
         this.replicationSchedule = $.replicationSchedule;
         this.secondaryState = $.secondaryState;
@@ -233,6 +241,15 @@ public final class ReplicationGroupSecondaryShowOutputArgs extends com.pulumi.re
             return createdOn(Output.of(createdOn));
         }
 
+        public Builder errorIntegration(@Nullable Output<String> errorIntegration) {
+            $.errorIntegration = errorIntegration;
+            return this;
+        }
+
+        public Builder errorIntegration(String errorIntegration) {
+            return errorIntegration(Output.of(errorIntegration));
+        }
+
         public Builder isListingAutoFulfillmentGroup(@Nullable Output<Boolean> isListingAutoFulfillmentGroup) {
             $.isListingAutoFulfillmentGroup = isListingAutoFulfillmentGroup;
             return this;
@@ -249,6 +266,15 @@ public final class ReplicationGroupSecondaryShowOutputArgs extends com.pulumi.re
 
         public Builder isPrimary(Boolean isPrimary) {
             return isPrimary(Output.of(isPrimary));
+        }
+
+        public Builder isPrimaryReadOnly(@Nullable Output<Boolean> isPrimaryReadOnly) {
+            $.isPrimaryReadOnly = isPrimaryReadOnly;
+            return this;
+        }
+
+        public Builder isPrimaryReadOnly(Boolean isPrimaryReadOnly) {
+            return isPrimaryReadOnly(Output.of(isPrimaryReadOnly));
         }
 
         public Builder name(@Nullable Output<String> name) {
@@ -294,15 +320,6 @@ public final class ReplicationGroupSecondaryShowOutputArgs extends com.pulumi.re
 
         public Builder primary(String primary) {
             return primary(Output.of(primary));
-        }
-
-        public Builder readOnly(@Nullable Output<Boolean> readOnly) {
-            $.readOnly = readOnly;
-            return this;
-        }
-
-        public Builder readOnly(Boolean readOnly) {
-            return readOnly(Output.of(readOnly));
         }
 
         public Builder regionGroup(@Nullable Output<String> regionGroup) {

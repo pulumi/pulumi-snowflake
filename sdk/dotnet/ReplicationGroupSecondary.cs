@@ -71,10 +71,10 @@ namespace Pulumi.Snowflake
         /// Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
         /// </summary>
         [Output("primary")]
-        public Output<string?> Primary { get; private set; } = null!;
+        public Output<string> Primary { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group secondary.
+        /// Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
         /// </summary>
         [Output("showOutputs")]
         public Output<ImmutableArray<Outputs.ReplicationGroupSecondaryShowOutput>> ShowOutputs { get; private set; } = null!;
@@ -87,7 +87,7 @@ namespace Pulumi.Snowflake
         /// <param name="name">The unique name of the resource</param>
         /// <param name="args">The arguments used to populate this resource's properties</param>
         /// <param name="options">A bag of options that control this resource's behavior</param>
-        public ReplicationGroupSecondary(string name, ReplicationGroupSecondaryArgs? args = null, CustomResourceOptions? options = null)
+        public ReplicationGroupSecondary(string name, ReplicationGroupSecondaryArgs args, CustomResourceOptions? options = null)
             : base("snowflake:index/replicationGroupSecondary:ReplicationGroupSecondary", name, args ?? new ReplicationGroupSecondaryArgs(), MakeResourceOptions(options, ""))
         {
         }
@@ -134,8 +134,8 @@ namespace Pulumi.Snowflake
         /// <summary>
         /// Primary replication group to replicate, as org.account.name. This is the AS REPLICA OF identifier.
         /// </summary>
-        [Input("primary")]
-        public Input<string>? Primary { get; set; }
+        [Input("primary", required: true)]
+        public Input<string> Primary { get; set; } = null!;
 
         public ReplicationGroupSecondaryArgs()
         {
@@ -173,7 +173,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.ReplicationGroupSecondaryShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group secondary.
+        /// Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
         /// </summary>
         public InputList<Inputs.ReplicationGroupSecondaryShowOutputGetArgs> ShowOutputs
         {

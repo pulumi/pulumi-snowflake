@@ -21,7 +21,7 @@ namespace Pulumi.Snowflake
     /// 
     /// &gt; **Shares with more than three accounts** `SHOW SHARES` lists at most three accounts of a share. For a share with more than three accounts, the provider reads the full list from the `SNOWFLAKE.ACCOUNT_USAGE.SHARES` view. This requires a warehouse in the connection (set a `DEFAULT_WAREHOUSE` for the user or specify a warehouse in the provider configuration) and `SELECT` on that view for the role used by the provider (for example through `IMPORTED PRIVILEGES` on the `SNOWFLAKE` database). The view can be up to 3 hours behind, so for up to 3 hours after accounts are added or removed outside the three listed by `SHOW SHARES`, a plan can still show them as changes; applying it does not alter the share. Without the warehouse or the privilege, the provider reports a warning and only the listed accounts are known.
     /// 
-    /// Resource used to manage share objects. For more information, check [share documentation](https://docs.snowflake.com/en/sql-reference/sql/create-share).
+    /// Resource used to manage shares. For more information, check [share documentation](https://docs.snowflake.com/en/sql-reference/sql/create-share).
     /// 
     /// ## Example Usage
     /// 
@@ -94,7 +94,7 @@ namespace Pulumi.Snowflake
         public Output<string?> Comment { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+        /// Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
         /// </summary>
         [Output("describeOutputs")]
         public Output<ImmutableArray<Outputs.ShareDescribeOutput>> DescribeOutputs { get; private set; } = null!;
@@ -118,7 +118,7 @@ namespace Pulumi.Snowflake
         public Output<string?> SecureObjectsOnly { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `SHOW SHARES` for the given share.
+        /// Holds the output of `SHOW SHARES` for the given share.
         /// </summary>
         [Output("showOutputs")]
         public Output<ImmutableArray<Outputs.ShareShowOutput>> ShowOutputs { get; private set; } = null!;
@@ -229,7 +229,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.ShareDescribeOutputGetArgs>? _describeOutputs;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
+        /// Holds the output of `DESCRIBE SHARE` for the given share. DESCRIBE SHARE returns a row for every object granted to the share, including the system objects that Snowflake adds to the shared database. In order to see the rows, the role must have a privilege on the share.
         /// </summary>
         public InputList<Inputs.ShareDescribeOutputGetArgs> DescribeOutputs
         {
@@ -259,7 +259,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.ShareShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Outputs the result of `SHOW SHARES` for the given share.
+        /// Holds the output of `SHOW SHARES` for the given share.
         /// </summary>
         public InputList<Inputs.ShareShowOutputGetArgs> ShowOutputs
         {

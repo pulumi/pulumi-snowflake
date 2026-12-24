@@ -118,7 +118,7 @@ namespace Pulumi.Snowflake
         /// </summary>
         public readonly Outputs.GetSharesLimitResult? Limit;
         /// <summary>
-        /// Holds the aggregated output of all shares details queries.
+        /// Holds the aggregated output of all share details queries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSharesShareResult> Shares;
         /// <summary>

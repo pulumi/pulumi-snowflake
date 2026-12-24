@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetExternalVolumesExternalVolume {
     /**
-     * @return Holds the output of DESCRIBE EXTERNAL VOLUME.
+     * @return Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume.
      * 
      */
     private List<GetExternalVolumesExternalVolumeDescribeOutput> describeOutputs;
     /**
-     * @return Holds the output of SHOW EXTERNAL VOLUMES.
+     * @return Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
      * 
      */
     private List<GetExternalVolumesExternalVolumeShowOutput> showOutputs;
 
     private GetExternalVolumesExternalVolume() {}
     /**
-     * @return Holds the output of DESCRIBE EXTERNAL VOLUME.
+     * @return Holds the output of `DESCRIBE EXTERNAL VOLUME` for the given external volume.
      * 
      */
     public List<GetExternalVolumesExternalVolumeDescribeOutput> describeOutputs() {
         return this.describeOutputs;
     }
     /**
-     * @return Holds the output of SHOW EXTERNAL VOLUMES.
+     * @return Holds the output of `SHOW EXTERNAL VOLUMES` for the given external volume.
      * 
      */
     public List<GetExternalVolumesExternalVolumeShowOutput> showOutputs() {

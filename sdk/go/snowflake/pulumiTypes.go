@@ -429,6 +429,260 @@ func (o AccountShowOutputArrayOutput) Index(i pulumi.IntInput) AccountShowOutput
 	}).(AccountShowOutputOutput)
 }
 
+type AggregationPolicyDescribeOutput struct {
+	Body       *string `pulumi:"body"`
+	Name       *string `pulumi:"name"`
+	ReturnType *string `pulumi:"returnType"`
+	Signature  *string `pulumi:"signature"`
+}
+
+// AggregationPolicyDescribeOutputInput is an input type that accepts AggregationPolicyDescribeOutputArgs and AggregationPolicyDescribeOutputOutput values.
+// You can construct a concrete instance of `AggregationPolicyDescribeOutputInput` via:
+//
+//	AggregationPolicyDescribeOutputArgs{...}
+type AggregationPolicyDescribeOutputInput interface {
+	pulumi.Input
+
+	ToAggregationPolicyDescribeOutputOutput() AggregationPolicyDescribeOutputOutput
+	ToAggregationPolicyDescribeOutputOutputWithContext(context.Context) AggregationPolicyDescribeOutputOutput
+}
+
+type AggregationPolicyDescribeOutputArgs struct {
+	Body       pulumi.StringPtrInput `pulumi:"body"`
+	Name       pulumi.StringPtrInput `pulumi:"name"`
+	ReturnType pulumi.StringPtrInput `pulumi:"returnType"`
+	Signature  pulumi.StringPtrInput `pulumi:"signature"`
+}
+
+func (AggregationPolicyDescribeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregationPolicyDescribeOutput)(nil)).Elem()
+}
+
+func (i AggregationPolicyDescribeOutputArgs) ToAggregationPolicyDescribeOutputOutput() AggregationPolicyDescribeOutputOutput {
+	return i.ToAggregationPolicyDescribeOutputOutputWithContext(context.Background())
+}
+
+func (i AggregationPolicyDescribeOutputArgs) ToAggregationPolicyDescribeOutputOutputWithContext(ctx context.Context) AggregationPolicyDescribeOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregationPolicyDescribeOutputOutput)
+}
+
+// AggregationPolicyDescribeOutputArrayInput is an input type that accepts AggregationPolicyDescribeOutputArray and AggregationPolicyDescribeOutputArrayOutput values.
+// You can construct a concrete instance of `AggregationPolicyDescribeOutputArrayInput` via:
+//
+//	AggregationPolicyDescribeOutputArray{ AggregationPolicyDescribeOutputArgs{...} }
+type AggregationPolicyDescribeOutputArrayInput interface {
+	pulumi.Input
+
+	ToAggregationPolicyDescribeOutputArrayOutput() AggregationPolicyDescribeOutputArrayOutput
+	ToAggregationPolicyDescribeOutputArrayOutputWithContext(context.Context) AggregationPolicyDescribeOutputArrayOutput
+}
+
+type AggregationPolicyDescribeOutputArray []AggregationPolicyDescribeOutputInput
+
+func (AggregationPolicyDescribeOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregationPolicyDescribeOutput)(nil)).Elem()
+}
+
+func (i AggregationPolicyDescribeOutputArray) ToAggregationPolicyDescribeOutputArrayOutput() AggregationPolicyDescribeOutputArrayOutput {
+	return i.ToAggregationPolicyDescribeOutputArrayOutputWithContext(context.Background())
+}
+
+func (i AggregationPolicyDescribeOutputArray) ToAggregationPolicyDescribeOutputArrayOutputWithContext(ctx context.Context) AggregationPolicyDescribeOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregationPolicyDescribeOutputArrayOutput)
+}
+
+type AggregationPolicyDescribeOutputOutput struct{ *pulumi.OutputState }
+
+func (AggregationPolicyDescribeOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregationPolicyDescribeOutput)(nil)).Elem()
+}
+
+func (o AggregationPolicyDescribeOutputOutput) ToAggregationPolicyDescribeOutputOutput() AggregationPolicyDescribeOutputOutput {
+	return o
+}
+
+func (o AggregationPolicyDescribeOutputOutput) ToAggregationPolicyDescribeOutputOutputWithContext(ctx context.Context) AggregationPolicyDescribeOutputOutput {
+	return o
+}
+
+func (o AggregationPolicyDescribeOutputOutput) Body() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregationPolicyDescribeOutput) *string { return v.Body }).(pulumi.StringPtrOutput)
+}
+
+func (o AggregationPolicyDescribeOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregationPolicyDescribeOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o AggregationPolicyDescribeOutputOutput) ReturnType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregationPolicyDescribeOutput) *string { return v.ReturnType }).(pulumi.StringPtrOutput)
+}
+
+func (o AggregationPolicyDescribeOutputOutput) Signature() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregationPolicyDescribeOutput) *string { return v.Signature }).(pulumi.StringPtrOutput)
+}
+
+type AggregationPolicyDescribeOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (AggregationPolicyDescribeOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregationPolicyDescribeOutput)(nil)).Elem()
+}
+
+func (o AggregationPolicyDescribeOutputArrayOutput) ToAggregationPolicyDescribeOutputArrayOutput() AggregationPolicyDescribeOutputArrayOutput {
+	return o
+}
+
+func (o AggregationPolicyDescribeOutputArrayOutput) ToAggregationPolicyDescribeOutputArrayOutputWithContext(ctx context.Context) AggregationPolicyDescribeOutputArrayOutput {
+	return o
+}
+
+func (o AggregationPolicyDescribeOutputArrayOutput) Index(i pulumi.IntInput) AggregationPolicyDescribeOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AggregationPolicyDescribeOutput {
+		return vs[0].([]AggregationPolicyDescribeOutput)[vs[1].(int)]
+	}).(AggregationPolicyDescribeOutputOutput)
+}
+
+type AggregationPolicyShowOutput struct {
+	Comment       *string `pulumi:"comment"`
+	CreatedOn     *string `pulumi:"createdOn"`
+	DatabaseName  *string `pulumi:"databaseName"`
+	Kind          *string `pulumi:"kind"`
+	Name          *string `pulumi:"name"`
+	Options       *string `pulumi:"options"`
+	Owner         *string `pulumi:"owner"`
+	OwnerRoleType *string `pulumi:"ownerRoleType"`
+	SchemaName    *string `pulumi:"schemaName"`
+}
+
+// AggregationPolicyShowOutputInput is an input type that accepts AggregationPolicyShowOutputArgs and AggregationPolicyShowOutputOutput values.
+// You can construct a concrete instance of `AggregationPolicyShowOutputInput` via:
+//
+//	AggregationPolicyShowOutputArgs{...}
+type AggregationPolicyShowOutputInput interface {
+	pulumi.Input
+
+	ToAggregationPolicyShowOutputOutput() AggregationPolicyShowOutputOutput
+	ToAggregationPolicyShowOutputOutputWithContext(context.Context) AggregationPolicyShowOutputOutput
+}
+
+type AggregationPolicyShowOutputArgs struct {
+	Comment       pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn     pulumi.StringPtrInput `pulumi:"createdOn"`
+	DatabaseName  pulumi.StringPtrInput `pulumi:"databaseName"`
+	Kind          pulumi.StringPtrInput `pulumi:"kind"`
+	Name          pulumi.StringPtrInput `pulumi:"name"`
+	Options       pulumi.StringPtrInput `pulumi:"options"`
+	Owner         pulumi.StringPtrInput `pulumi:"owner"`
+	OwnerRoleType pulumi.StringPtrInput `pulumi:"ownerRoleType"`
+	SchemaName    pulumi.StringPtrInput `pulumi:"schemaName"`
+}
+
+func (AggregationPolicyShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregationPolicyShowOutput)(nil)).Elem()
+}
+
+func (i AggregationPolicyShowOutputArgs) ToAggregationPolicyShowOutputOutput() AggregationPolicyShowOutputOutput {
+	return i.ToAggregationPolicyShowOutputOutputWithContext(context.Background())
+}
+
+func (i AggregationPolicyShowOutputArgs) ToAggregationPolicyShowOutputOutputWithContext(ctx context.Context) AggregationPolicyShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregationPolicyShowOutputOutput)
+}
+
+// AggregationPolicyShowOutputArrayInput is an input type that accepts AggregationPolicyShowOutputArray and AggregationPolicyShowOutputArrayOutput values.
+// You can construct a concrete instance of `AggregationPolicyShowOutputArrayInput` via:
+//
+//	AggregationPolicyShowOutputArray{ AggregationPolicyShowOutputArgs{...} }
+type AggregationPolicyShowOutputArrayInput interface {
+	pulumi.Input
+
+	ToAggregationPolicyShowOutputArrayOutput() AggregationPolicyShowOutputArrayOutput
+	ToAggregationPolicyShowOutputArrayOutputWithContext(context.Context) AggregationPolicyShowOutputArrayOutput
+}
+
+type AggregationPolicyShowOutputArray []AggregationPolicyShowOutputInput
+
+func (AggregationPolicyShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregationPolicyShowOutput)(nil)).Elem()
+}
+
+func (i AggregationPolicyShowOutputArray) ToAggregationPolicyShowOutputArrayOutput() AggregationPolicyShowOutputArrayOutput {
+	return i.ToAggregationPolicyShowOutputArrayOutputWithContext(context.Background())
+}
+
+func (i AggregationPolicyShowOutputArray) ToAggregationPolicyShowOutputArrayOutputWithContext(ctx context.Context) AggregationPolicyShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregationPolicyShowOutputArrayOutput)
+}
+
+type AggregationPolicyShowOutputOutput struct{ *pulumi.OutputState }
+
+func (AggregationPolicyShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregationPolicyShowOutput)(nil)).Elem()
+}
+
+func (o AggregationPolicyShowOutputOutput) ToAggregationPolicyShowOutputOutput() AggregationPolicyShowOutputOutput {
+	return o
+}
+
+func (o AggregationPolicyShowOutputOutput) ToAggregationPolicyShowOutputOutputWithContext(ctx context.Context) AggregationPolicyShowOutputOutput {
+	return o
+}
+
+func (o AggregationPolicyShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregationPolicyShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o AggregationPolicyShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregationPolicyShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o AggregationPolicyShowOutputOutput) DatabaseName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregationPolicyShowOutput) *string { return v.DatabaseName }).(pulumi.StringPtrOutput)
+}
+
+func (o AggregationPolicyShowOutputOutput) Kind() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregationPolicyShowOutput) *string { return v.Kind }).(pulumi.StringPtrOutput)
+}
+
+func (o AggregationPolicyShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregationPolicyShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o AggregationPolicyShowOutputOutput) Options() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregationPolicyShowOutput) *string { return v.Options }).(pulumi.StringPtrOutput)
+}
+
+func (o AggregationPolicyShowOutputOutput) Owner() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregationPolicyShowOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
+}
+
+func (o AggregationPolicyShowOutputOutput) OwnerRoleType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregationPolicyShowOutput) *string { return v.OwnerRoleType }).(pulumi.StringPtrOutput)
+}
+
+func (o AggregationPolicyShowOutputOutput) SchemaName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregationPolicyShowOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
+}
+
+type AggregationPolicyShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (AggregationPolicyShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregationPolicyShowOutput)(nil)).Elem()
+}
+
+func (o AggregationPolicyShowOutputArrayOutput) ToAggregationPolicyShowOutputArrayOutput() AggregationPolicyShowOutputArrayOutput {
+	return o
+}
+
+func (o AggregationPolicyShowOutputArrayOutput) ToAggregationPolicyShowOutputArrayOutputWithContext(ctx context.Context) AggregationPolicyShowOutputArrayOutput {
+	return o
+}
+
+func (o AggregationPolicyShowOutputArrayOutput) Index(i pulumi.IntInput) AggregationPolicyShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AggregationPolicyShowOutput {
+		return vs[0].([]AggregationPolicyShowOutput)[vs[1].(int)]
+	}).(AggregationPolicyShowOutputOutput)
+}
+
 type AlertAlertSchedule struct {
 	// Specifies the cron expression for the alert. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
 	Cron *AlertAlertScheduleCron `pulumi:"cron"`
@@ -9732,6 +9986,362 @@ func (o BackupPolicyShowOutputArrayOutput) Index(i pulumi.IntInput) BackupPolicy
 	}).(BackupPolicyShowOutputOutput)
 }
 
+type BackupSetDescribeOutput struct {
+	BackupPolicyDatabaseName *string `pulumi:"backupPolicyDatabaseName"`
+	BackupPolicyName         *string `pulumi:"backupPolicyName"`
+	BackupPolicySchemaName   *string `pulumi:"backupPolicySchemaName"`
+	BackupPolicyState        *string `pulumi:"backupPolicyState"`
+	Comment                  *string `pulumi:"comment"`
+	CreatedOn                *string `pulumi:"createdOn"`
+	DatabaseName             *string `pulumi:"databaseName"`
+	Name                     *string `pulumi:"name"`
+	ObjectDatabaseName       *string `pulumi:"objectDatabaseName"`
+	ObjectKind               *string `pulumi:"objectKind"`
+	ObjectName               *string `pulumi:"objectName"`
+	ObjectSchemaName         *string `pulumi:"objectSchemaName"`
+	OwnerRole                *string `pulumi:"ownerRole"`
+	OwnerRoleType            *string `pulumi:"ownerRoleType"`
+	SchemaName               *string `pulumi:"schemaName"`
+}
+
+// BackupSetDescribeOutputInput is an input type that accepts BackupSetDescribeOutputArgs and BackupSetDescribeOutputOutput values.
+// You can construct a concrete instance of `BackupSetDescribeOutputInput` via:
+//
+//	BackupSetDescribeOutputArgs{...}
+type BackupSetDescribeOutputInput interface {
+	pulumi.Input
+
+	ToBackupSetDescribeOutputOutput() BackupSetDescribeOutputOutput
+	ToBackupSetDescribeOutputOutputWithContext(context.Context) BackupSetDescribeOutputOutput
+}
+
+type BackupSetDescribeOutputArgs struct {
+	BackupPolicyDatabaseName pulumi.StringPtrInput `pulumi:"backupPolicyDatabaseName"`
+	BackupPolicyName         pulumi.StringPtrInput `pulumi:"backupPolicyName"`
+	BackupPolicySchemaName   pulumi.StringPtrInput `pulumi:"backupPolicySchemaName"`
+	BackupPolicyState        pulumi.StringPtrInput `pulumi:"backupPolicyState"`
+	Comment                  pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn                pulumi.StringPtrInput `pulumi:"createdOn"`
+	DatabaseName             pulumi.StringPtrInput `pulumi:"databaseName"`
+	Name                     pulumi.StringPtrInput `pulumi:"name"`
+	ObjectDatabaseName       pulumi.StringPtrInput `pulumi:"objectDatabaseName"`
+	ObjectKind               pulumi.StringPtrInput `pulumi:"objectKind"`
+	ObjectName               pulumi.StringPtrInput `pulumi:"objectName"`
+	ObjectSchemaName         pulumi.StringPtrInput `pulumi:"objectSchemaName"`
+	OwnerRole                pulumi.StringPtrInput `pulumi:"ownerRole"`
+	OwnerRoleType            pulumi.StringPtrInput `pulumi:"ownerRoleType"`
+	SchemaName               pulumi.StringPtrInput `pulumi:"schemaName"`
+}
+
+func (BackupSetDescribeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BackupSetDescribeOutput)(nil)).Elem()
+}
+
+func (i BackupSetDescribeOutputArgs) ToBackupSetDescribeOutputOutput() BackupSetDescribeOutputOutput {
+	return i.ToBackupSetDescribeOutputOutputWithContext(context.Background())
+}
+
+func (i BackupSetDescribeOutputArgs) ToBackupSetDescribeOutputOutputWithContext(ctx context.Context) BackupSetDescribeOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BackupSetDescribeOutputOutput)
+}
+
+// BackupSetDescribeOutputArrayInput is an input type that accepts BackupSetDescribeOutputArray and BackupSetDescribeOutputArrayOutput values.
+// You can construct a concrete instance of `BackupSetDescribeOutputArrayInput` via:
+//
+//	BackupSetDescribeOutputArray{ BackupSetDescribeOutputArgs{...} }
+type BackupSetDescribeOutputArrayInput interface {
+	pulumi.Input
+
+	ToBackupSetDescribeOutputArrayOutput() BackupSetDescribeOutputArrayOutput
+	ToBackupSetDescribeOutputArrayOutputWithContext(context.Context) BackupSetDescribeOutputArrayOutput
+}
+
+type BackupSetDescribeOutputArray []BackupSetDescribeOutputInput
+
+func (BackupSetDescribeOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BackupSetDescribeOutput)(nil)).Elem()
+}
+
+func (i BackupSetDescribeOutputArray) ToBackupSetDescribeOutputArrayOutput() BackupSetDescribeOutputArrayOutput {
+	return i.ToBackupSetDescribeOutputArrayOutputWithContext(context.Background())
+}
+
+func (i BackupSetDescribeOutputArray) ToBackupSetDescribeOutputArrayOutputWithContext(ctx context.Context) BackupSetDescribeOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BackupSetDescribeOutputArrayOutput)
+}
+
+type BackupSetDescribeOutputOutput struct{ *pulumi.OutputState }
+
+func (BackupSetDescribeOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BackupSetDescribeOutput)(nil)).Elem()
+}
+
+func (o BackupSetDescribeOutputOutput) ToBackupSetDescribeOutputOutput() BackupSetDescribeOutputOutput {
+	return o
+}
+
+func (o BackupSetDescribeOutputOutput) ToBackupSetDescribeOutputOutputWithContext(ctx context.Context) BackupSetDescribeOutputOutput {
+	return o
+}
+
+func (o BackupSetDescribeOutputOutput) BackupPolicyDatabaseName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetDescribeOutput) *string { return v.BackupPolicyDatabaseName }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetDescribeOutputOutput) BackupPolicyName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetDescribeOutput) *string { return v.BackupPolicyName }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetDescribeOutputOutput) BackupPolicySchemaName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetDescribeOutput) *string { return v.BackupPolicySchemaName }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetDescribeOutputOutput) BackupPolicyState() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetDescribeOutput) *string { return v.BackupPolicyState }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetDescribeOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetDescribeOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetDescribeOutputOutput) DatabaseName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetDescribeOutput) *string { return v.DatabaseName }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetDescribeOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetDescribeOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetDescribeOutputOutput) ObjectDatabaseName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetDescribeOutput) *string { return v.ObjectDatabaseName }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetDescribeOutputOutput) ObjectKind() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetDescribeOutput) *string { return v.ObjectKind }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetDescribeOutputOutput) ObjectName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetDescribeOutput) *string { return v.ObjectName }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetDescribeOutputOutput) ObjectSchemaName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetDescribeOutput) *string { return v.ObjectSchemaName }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetDescribeOutputOutput) OwnerRole() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetDescribeOutput) *string { return v.OwnerRole }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetDescribeOutputOutput) OwnerRoleType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetDescribeOutput) *string { return v.OwnerRoleType }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetDescribeOutputOutput) SchemaName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetDescribeOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
+}
+
+type BackupSetDescribeOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (BackupSetDescribeOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BackupSetDescribeOutput)(nil)).Elem()
+}
+
+func (o BackupSetDescribeOutputArrayOutput) ToBackupSetDescribeOutputArrayOutput() BackupSetDescribeOutputArrayOutput {
+	return o
+}
+
+func (o BackupSetDescribeOutputArrayOutput) ToBackupSetDescribeOutputArrayOutputWithContext(ctx context.Context) BackupSetDescribeOutputArrayOutput {
+	return o
+}
+
+func (o BackupSetDescribeOutputArrayOutput) Index(i pulumi.IntInput) BackupSetDescribeOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) BackupSetDescribeOutput {
+		return vs[0].([]BackupSetDescribeOutput)[vs[1].(int)]
+	}).(BackupSetDescribeOutputOutput)
+}
+
+type BackupSetShowOutput struct {
+	BackupPolicyDatabaseName *string `pulumi:"backupPolicyDatabaseName"`
+	BackupPolicyName         *string `pulumi:"backupPolicyName"`
+	BackupPolicySchemaName   *string `pulumi:"backupPolicySchemaName"`
+	BackupPolicyState        *string `pulumi:"backupPolicyState"`
+	Comment                  *string `pulumi:"comment"`
+	CreatedOn                *string `pulumi:"createdOn"`
+	DatabaseName             *string `pulumi:"databaseName"`
+	Name                     *string `pulumi:"name"`
+	ObjectDatabaseName       *string `pulumi:"objectDatabaseName"`
+	ObjectKind               *string `pulumi:"objectKind"`
+	ObjectName               *string `pulumi:"objectName"`
+	ObjectSchemaName         *string `pulumi:"objectSchemaName"`
+	OwnerRole                *string `pulumi:"ownerRole"`
+	OwnerRoleType            *string `pulumi:"ownerRoleType"`
+	SchemaName               *string `pulumi:"schemaName"`
+}
+
+// BackupSetShowOutputInput is an input type that accepts BackupSetShowOutputArgs and BackupSetShowOutputOutput values.
+// You can construct a concrete instance of `BackupSetShowOutputInput` via:
+//
+//	BackupSetShowOutputArgs{...}
+type BackupSetShowOutputInput interface {
+	pulumi.Input
+
+	ToBackupSetShowOutputOutput() BackupSetShowOutputOutput
+	ToBackupSetShowOutputOutputWithContext(context.Context) BackupSetShowOutputOutput
+}
+
+type BackupSetShowOutputArgs struct {
+	BackupPolicyDatabaseName pulumi.StringPtrInput `pulumi:"backupPolicyDatabaseName"`
+	BackupPolicyName         pulumi.StringPtrInput `pulumi:"backupPolicyName"`
+	BackupPolicySchemaName   pulumi.StringPtrInput `pulumi:"backupPolicySchemaName"`
+	BackupPolicyState        pulumi.StringPtrInput `pulumi:"backupPolicyState"`
+	Comment                  pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn                pulumi.StringPtrInput `pulumi:"createdOn"`
+	DatabaseName             pulumi.StringPtrInput `pulumi:"databaseName"`
+	Name                     pulumi.StringPtrInput `pulumi:"name"`
+	ObjectDatabaseName       pulumi.StringPtrInput `pulumi:"objectDatabaseName"`
+	ObjectKind               pulumi.StringPtrInput `pulumi:"objectKind"`
+	ObjectName               pulumi.StringPtrInput `pulumi:"objectName"`
+	ObjectSchemaName         pulumi.StringPtrInput `pulumi:"objectSchemaName"`
+	OwnerRole                pulumi.StringPtrInput `pulumi:"ownerRole"`
+	OwnerRoleType            pulumi.StringPtrInput `pulumi:"ownerRoleType"`
+	SchemaName               pulumi.StringPtrInput `pulumi:"schemaName"`
+}
+
+func (BackupSetShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BackupSetShowOutput)(nil)).Elem()
+}
+
+func (i BackupSetShowOutputArgs) ToBackupSetShowOutputOutput() BackupSetShowOutputOutput {
+	return i.ToBackupSetShowOutputOutputWithContext(context.Background())
+}
+
+func (i BackupSetShowOutputArgs) ToBackupSetShowOutputOutputWithContext(ctx context.Context) BackupSetShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BackupSetShowOutputOutput)
+}
+
+// BackupSetShowOutputArrayInput is an input type that accepts BackupSetShowOutputArray and BackupSetShowOutputArrayOutput values.
+// You can construct a concrete instance of `BackupSetShowOutputArrayInput` via:
+//
+//	BackupSetShowOutputArray{ BackupSetShowOutputArgs{...} }
+type BackupSetShowOutputArrayInput interface {
+	pulumi.Input
+
+	ToBackupSetShowOutputArrayOutput() BackupSetShowOutputArrayOutput
+	ToBackupSetShowOutputArrayOutputWithContext(context.Context) BackupSetShowOutputArrayOutput
+}
+
+type BackupSetShowOutputArray []BackupSetShowOutputInput
+
+func (BackupSetShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BackupSetShowOutput)(nil)).Elem()
+}
+
+func (i BackupSetShowOutputArray) ToBackupSetShowOutputArrayOutput() BackupSetShowOutputArrayOutput {
+	return i.ToBackupSetShowOutputArrayOutputWithContext(context.Background())
+}
+
+func (i BackupSetShowOutputArray) ToBackupSetShowOutputArrayOutputWithContext(ctx context.Context) BackupSetShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BackupSetShowOutputArrayOutput)
+}
+
+type BackupSetShowOutputOutput struct{ *pulumi.OutputState }
+
+func (BackupSetShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BackupSetShowOutput)(nil)).Elem()
+}
+
+func (o BackupSetShowOutputOutput) ToBackupSetShowOutputOutput() BackupSetShowOutputOutput {
+	return o
+}
+
+func (o BackupSetShowOutputOutput) ToBackupSetShowOutputOutputWithContext(ctx context.Context) BackupSetShowOutputOutput {
+	return o
+}
+
+func (o BackupSetShowOutputOutput) BackupPolicyDatabaseName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetShowOutput) *string { return v.BackupPolicyDatabaseName }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetShowOutputOutput) BackupPolicyName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetShowOutput) *string { return v.BackupPolicyName }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetShowOutputOutput) BackupPolicySchemaName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetShowOutput) *string { return v.BackupPolicySchemaName }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetShowOutputOutput) BackupPolicyState() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetShowOutput) *string { return v.BackupPolicyState }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetShowOutputOutput) DatabaseName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetShowOutput) *string { return v.DatabaseName }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetShowOutputOutput) ObjectDatabaseName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetShowOutput) *string { return v.ObjectDatabaseName }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetShowOutputOutput) ObjectKind() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetShowOutput) *string { return v.ObjectKind }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetShowOutputOutput) ObjectName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetShowOutput) *string { return v.ObjectName }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetShowOutputOutput) ObjectSchemaName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetShowOutput) *string { return v.ObjectSchemaName }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetShowOutputOutput) OwnerRole() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetShowOutput) *string { return v.OwnerRole }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetShowOutputOutput) OwnerRoleType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetShowOutput) *string { return v.OwnerRoleType }).(pulumi.StringPtrOutput)
+}
+
+func (o BackupSetShowOutputOutput) SchemaName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BackupSetShowOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
+}
+
+type BackupSetShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (BackupSetShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BackupSetShowOutput)(nil)).Elem()
+}
+
+func (o BackupSetShowOutputArrayOutput) ToBackupSetShowOutputArrayOutput() BackupSetShowOutputArrayOutput {
+	return o
+}
+
+func (o BackupSetShowOutputArrayOutput) ToBackupSetShowOutputArrayOutputWithContext(ctx context.Context) BackupSetShowOutputArrayOutput {
+	return o
+}
+
+func (o BackupSetShowOutputArrayOutput) Index(i pulumi.IntInput) BackupSetShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) BackupSetShowOutput {
+		return vs[0].([]BackupSetShowOutput)[vs[1].(int)]
+	}).(BackupSetShowOutputOutput)
+}
+
 type CatalogIntegrationAwsGlueDescribeOutput struct {
 	CatalogNamespace       *string `pulumi:"catalogNamespace"`
 	CatalogSource          *string `pulumi:"catalogSource"`
@@ -10154,6 +10764,7 @@ func (o CatalogIntegrationIcebergRestBearerRestAuthenticationPtrOutput) BearerTo
 }
 
 type CatalogIntegrationIcebergRestDescribeOutput struct {
+	ApiAwsIamUserArn          *string                                                               `pulumi:"apiAwsIamUserArn"`
 	BearerRestAuthentications []CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthentication `pulumi:"bearerRestAuthentications"`
 	CatalogNamespace          *string                                                               `pulumi:"catalogNamespace"`
 	CatalogSource             *string                                                               `pulumi:"catalogSource"`
@@ -10179,6 +10790,7 @@ type CatalogIntegrationIcebergRestDescribeOutputInput interface {
 }
 
 type CatalogIntegrationIcebergRestDescribeOutputArgs struct {
+	ApiAwsIamUserArn          pulumi.StringPtrInput                                                         `pulumi:"apiAwsIamUserArn"`
 	BearerRestAuthentications CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthenticationArrayInput `pulumi:"bearerRestAuthentications"`
 	CatalogNamespace          pulumi.StringPtrInput                                                         `pulumi:"catalogNamespace"`
 	CatalogSource             pulumi.StringPtrInput                                                         `pulumi:"catalogSource"`
@@ -10241,6 +10853,10 @@ func (o CatalogIntegrationIcebergRestDescribeOutputOutput) ToCatalogIntegrationI
 
 func (o CatalogIntegrationIcebergRestDescribeOutputOutput) ToCatalogIntegrationIcebergRestDescribeOutputOutputWithContext(ctx context.Context) CatalogIntegrationIcebergRestDescribeOutputOutput {
 	return o
+}
+
+func (o CatalogIntegrationIcebergRestDescribeOutputOutput) ApiAwsIamUserArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CatalogIntegrationIcebergRestDescribeOutput) *string { return v.ApiAwsIamUserArn }).(pulumi.StringPtrOutput)
 }
 
 func (o CatalogIntegrationIcebergRestDescribeOutputOutput) BearerRestAuthentications() CatalogIntegrationIcebergRestDescribeOutputBearerRestAuthenticationArrayOutput {
@@ -10634,6 +11250,7 @@ func (o CatalogIntegrationIcebergRestDescribeOutputRestConfigArrayOutput) Index(
 }
 
 type CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthentication struct {
+	Sigv4ExternalId    *string `pulumi:"sigv4ExternalId"`
 	Sigv4IamRole       *string `pulumi:"sigv4IamRole"`
 	Sigv4SigningRegion *string `pulumi:"sigv4SigningRegion"`
 }
@@ -10650,6 +11267,7 @@ type CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationInput int
 }
 
 type CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationArgs struct {
+	Sigv4ExternalId    pulumi.StringPtrInput `pulumi:"sigv4ExternalId"`
 	Sigv4IamRole       pulumi.StringPtrInput `pulumi:"sigv4IamRole"`
 	Sigv4SigningRegion pulumi.StringPtrInput `pulumi:"sigv4SigningRegion"`
 }
@@ -10703,6 +11321,12 @@ func (o CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationOutput
 
 func (o CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationOutput) ToCatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationOutputWithContext(ctx context.Context) CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationOutput {
 	return o
+}
+
+func (o CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationOutput) Sigv4ExternalId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthentication) *string {
+		return v.Sigv4ExternalId
+	}).(pulumi.StringPtrOutput)
 }
 
 func (o CatalogIntegrationIcebergRestDescribeOutputSigv4RestAuthenticationOutput) Sigv4IamRole() pulumi.StringPtrOutput {
@@ -11269,7 +11893,7 @@ func (o CatalogIntegrationIcebergRestShowOutputArrayOutput) Index(i pulumi.IntIn
 }
 
 type CatalogIntegrationIcebergRestSigv4RestAuthentication struct {
-	// Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+	// Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration.
 	Sigv4ExternalId *string `pulumi:"sigv4ExternalId"`
 	// Specifies the Amazon Resource Name (ARN) for an IAM role that has permission to access your REST API in API Gateway.
 	Sigv4IamRole string `pulumi:"sigv4IamRole"`
@@ -11289,7 +11913,7 @@ type CatalogIntegrationIcebergRestSigv4RestAuthenticationInput interface {
 }
 
 type CatalogIntegrationIcebergRestSigv4RestAuthenticationArgs struct {
-	// Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+	// Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration.
 	Sigv4ExternalId pulumi.StringPtrInput `pulumi:"sigv4ExternalId"`
 	// Specifies the Amazon Resource Name (ARN) for an IAM role that has permission to access your REST API in API Gateway.
 	Sigv4IamRole pulumi.StringInput `pulumi:"sigv4IamRole"`
@@ -11374,7 +11998,7 @@ func (o CatalogIntegrationIcebergRestSigv4RestAuthenticationOutput) ToCatalogInt
 	}).(CatalogIntegrationIcebergRestSigv4RestAuthenticationPtrOutput)
 }
 
-// Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+// Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration.
 func (o CatalogIntegrationIcebergRestSigv4RestAuthenticationOutput) Sigv4ExternalId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CatalogIntegrationIcebergRestSigv4RestAuthentication) *string { return v.Sigv4ExternalId }).(pulumi.StringPtrOutput)
 }
@@ -11413,7 +12037,7 @@ func (o CatalogIntegrationIcebergRestSigv4RestAuthenticationPtrOutput) Elem() Ca
 	}).(CatalogIntegrationIcebergRestSigv4RestAuthenticationOutput)
 }
 
-// Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
+// Specifies an external ID that Snowflake uses to establish a trust relationship with AWS. If you don’t specify this parameter, Snowflake automatically generates a unique external ID when you create a catalog integration.
 func (o CatalogIntegrationIcebergRestSigv4RestAuthenticationPtrOutput) Sigv4ExternalId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CatalogIntegrationIcebergRestSigv4RestAuthentication) *string {
 		if v == nil {
@@ -14440,6 +15064,532 @@ func (o CurrentOrganizationAccountShowOutputArrayOutput) Index(i pulumi.IntInput
 	}).(CurrentOrganizationAccountShowOutputOutput)
 }
 
+type DataMovementPolicyDescribeOutput struct {
+	AlertRules   []string `pulumi:"alertRules"`
+	Comment      *string  `pulumi:"comment"`
+	EnforceRules []string `pulumi:"enforceRules"`
+}
+
+// DataMovementPolicyDescribeOutputInput is an input type that accepts DataMovementPolicyDescribeOutputArgs and DataMovementPolicyDescribeOutputOutput values.
+// You can construct a concrete instance of `DataMovementPolicyDescribeOutputInput` via:
+//
+//	DataMovementPolicyDescribeOutputArgs{...}
+type DataMovementPolicyDescribeOutputInput interface {
+	pulumi.Input
+
+	ToDataMovementPolicyDescribeOutputOutput() DataMovementPolicyDescribeOutputOutput
+	ToDataMovementPolicyDescribeOutputOutputWithContext(context.Context) DataMovementPolicyDescribeOutputOutput
+}
+
+type DataMovementPolicyDescribeOutputArgs struct {
+	AlertRules   pulumi.StringArrayInput `pulumi:"alertRules"`
+	Comment      pulumi.StringPtrInput   `pulumi:"comment"`
+	EnforceRules pulumi.StringArrayInput `pulumi:"enforceRules"`
+}
+
+func (DataMovementPolicyDescribeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DataMovementPolicyDescribeOutput)(nil)).Elem()
+}
+
+func (i DataMovementPolicyDescribeOutputArgs) ToDataMovementPolicyDescribeOutputOutput() DataMovementPolicyDescribeOutputOutput {
+	return i.ToDataMovementPolicyDescribeOutputOutputWithContext(context.Background())
+}
+
+func (i DataMovementPolicyDescribeOutputArgs) ToDataMovementPolicyDescribeOutputOutputWithContext(ctx context.Context) DataMovementPolicyDescribeOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataMovementPolicyDescribeOutputOutput)
+}
+
+// DataMovementPolicyDescribeOutputArrayInput is an input type that accepts DataMovementPolicyDescribeOutputArray and DataMovementPolicyDescribeOutputArrayOutput values.
+// You can construct a concrete instance of `DataMovementPolicyDescribeOutputArrayInput` via:
+//
+//	DataMovementPolicyDescribeOutputArray{ DataMovementPolicyDescribeOutputArgs{...} }
+type DataMovementPolicyDescribeOutputArrayInput interface {
+	pulumi.Input
+
+	ToDataMovementPolicyDescribeOutputArrayOutput() DataMovementPolicyDescribeOutputArrayOutput
+	ToDataMovementPolicyDescribeOutputArrayOutputWithContext(context.Context) DataMovementPolicyDescribeOutputArrayOutput
+}
+
+type DataMovementPolicyDescribeOutputArray []DataMovementPolicyDescribeOutputInput
+
+func (DataMovementPolicyDescribeOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DataMovementPolicyDescribeOutput)(nil)).Elem()
+}
+
+func (i DataMovementPolicyDescribeOutputArray) ToDataMovementPolicyDescribeOutputArrayOutput() DataMovementPolicyDescribeOutputArrayOutput {
+	return i.ToDataMovementPolicyDescribeOutputArrayOutputWithContext(context.Background())
+}
+
+func (i DataMovementPolicyDescribeOutputArray) ToDataMovementPolicyDescribeOutputArrayOutputWithContext(ctx context.Context) DataMovementPolicyDescribeOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataMovementPolicyDescribeOutputArrayOutput)
+}
+
+type DataMovementPolicyDescribeOutputOutput struct{ *pulumi.OutputState }
+
+func (DataMovementPolicyDescribeOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DataMovementPolicyDescribeOutput)(nil)).Elem()
+}
+
+func (o DataMovementPolicyDescribeOutputOutput) ToDataMovementPolicyDescribeOutputOutput() DataMovementPolicyDescribeOutputOutput {
+	return o
+}
+
+func (o DataMovementPolicyDescribeOutputOutput) ToDataMovementPolicyDescribeOutputOutputWithContext(ctx context.Context) DataMovementPolicyDescribeOutputOutput {
+	return o
+}
+
+func (o DataMovementPolicyDescribeOutputOutput) AlertRules() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DataMovementPolicyDescribeOutput) []string { return v.AlertRules }).(pulumi.StringArrayOutput)
+}
+
+func (o DataMovementPolicyDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementPolicyDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementPolicyDescribeOutputOutput) EnforceRules() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DataMovementPolicyDescribeOutput) []string { return v.EnforceRules }).(pulumi.StringArrayOutput)
+}
+
+type DataMovementPolicyDescribeOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (DataMovementPolicyDescribeOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DataMovementPolicyDescribeOutput)(nil)).Elem()
+}
+
+func (o DataMovementPolicyDescribeOutputArrayOutput) ToDataMovementPolicyDescribeOutputArrayOutput() DataMovementPolicyDescribeOutputArrayOutput {
+	return o
+}
+
+func (o DataMovementPolicyDescribeOutputArrayOutput) ToDataMovementPolicyDescribeOutputArrayOutputWithContext(ctx context.Context) DataMovementPolicyDescribeOutputArrayOutput {
+	return o
+}
+
+func (o DataMovementPolicyDescribeOutputArrayOutput) Index(i pulumi.IntInput) DataMovementPolicyDescribeOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DataMovementPolicyDescribeOutput {
+		return vs[0].([]DataMovementPolicyDescribeOutput)[vs[1].(int)]
+	}).(DataMovementPolicyDescribeOutputOutput)
+}
+
+type DataMovementPolicyShowOutput struct {
+	Comment       *string `pulumi:"comment"`
+	CreatedOn     *string `pulumi:"createdOn"`
+	DatabaseName  *string `pulumi:"databaseName"`
+	Kind          *string `pulumi:"kind"`
+	Name          *string `pulumi:"name"`
+	Options       *string `pulumi:"options"`
+	Owner         *string `pulumi:"owner"`
+	OwnerRoleType *string `pulumi:"ownerRoleType"`
+	SchemaName    *string `pulumi:"schemaName"`
+}
+
+// DataMovementPolicyShowOutputInput is an input type that accepts DataMovementPolicyShowOutputArgs and DataMovementPolicyShowOutputOutput values.
+// You can construct a concrete instance of `DataMovementPolicyShowOutputInput` via:
+//
+//	DataMovementPolicyShowOutputArgs{...}
+type DataMovementPolicyShowOutputInput interface {
+	pulumi.Input
+
+	ToDataMovementPolicyShowOutputOutput() DataMovementPolicyShowOutputOutput
+	ToDataMovementPolicyShowOutputOutputWithContext(context.Context) DataMovementPolicyShowOutputOutput
+}
+
+type DataMovementPolicyShowOutputArgs struct {
+	Comment       pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn     pulumi.StringPtrInput `pulumi:"createdOn"`
+	DatabaseName  pulumi.StringPtrInput `pulumi:"databaseName"`
+	Kind          pulumi.StringPtrInput `pulumi:"kind"`
+	Name          pulumi.StringPtrInput `pulumi:"name"`
+	Options       pulumi.StringPtrInput `pulumi:"options"`
+	Owner         pulumi.StringPtrInput `pulumi:"owner"`
+	OwnerRoleType pulumi.StringPtrInput `pulumi:"ownerRoleType"`
+	SchemaName    pulumi.StringPtrInput `pulumi:"schemaName"`
+}
+
+func (DataMovementPolicyShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DataMovementPolicyShowOutput)(nil)).Elem()
+}
+
+func (i DataMovementPolicyShowOutputArgs) ToDataMovementPolicyShowOutputOutput() DataMovementPolicyShowOutputOutput {
+	return i.ToDataMovementPolicyShowOutputOutputWithContext(context.Background())
+}
+
+func (i DataMovementPolicyShowOutputArgs) ToDataMovementPolicyShowOutputOutputWithContext(ctx context.Context) DataMovementPolicyShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataMovementPolicyShowOutputOutput)
+}
+
+// DataMovementPolicyShowOutputArrayInput is an input type that accepts DataMovementPolicyShowOutputArray and DataMovementPolicyShowOutputArrayOutput values.
+// You can construct a concrete instance of `DataMovementPolicyShowOutputArrayInput` via:
+//
+//	DataMovementPolicyShowOutputArray{ DataMovementPolicyShowOutputArgs{...} }
+type DataMovementPolicyShowOutputArrayInput interface {
+	pulumi.Input
+
+	ToDataMovementPolicyShowOutputArrayOutput() DataMovementPolicyShowOutputArrayOutput
+	ToDataMovementPolicyShowOutputArrayOutputWithContext(context.Context) DataMovementPolicyShowOutputArrayOutput
+}
+
+type DataMovementPolicyShowOutputArray []DataMovementPolicyShowOutputInput
+
+func (DataMovementPolicyShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DataMovementPolicyShowOutput)(nil)).Elem()
+}
+
+func (i DataMovementPolicyShowOutputArray) ToDataMovementPolicyShowOutputArrayOutput() DataMovementPolicyShowOutputArrayOutput {
+	return i.ToDataMovementPolicyShowOutputArrayOutputWithContext(context.Background())
+}
+
+func (i DataMovementPolicyShowOutputArray) ToDataMovementPolicyShowOutputArrayOutputWithContext(ctx context.Context) DataMovementPolicyShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataMovementPolicyShowOutputArrayOutput)
+}
+
+type DataMovementPolicyShowOutputOutput struct{ *pulumi.OutputState }
+
+func (DataMovementPolicyShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DataMovementPolicyShowOutput)(nil)).Elem()
+}
+
+func (o DataMovementPolicyShowOutputOutput) ToDataMovementPolicyShowOutputOutput() DataMovementPolicyShowOutputOutput {
+	return o
+}
+
+func (o DataMovementPolicyShowOutputOutput) ToDataMovementPolicyShowOutputOutputWithContext(ctx context.Context) DataMovementPolicyShowOutputOutput {
+	return o
+}
+
+func (o DataMovementPolicyShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementPolicyShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementPolicyShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementPolicyShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementPolicyShowOutputOutput) DatabaseName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementPolicyShowOutput) *string { return v.DatabaseName }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementPolicyShowOutputOutput) Kind() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementPolicyShowOutput) *string { return v.Kind }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementPolicyShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementPolicyShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementPolicyShowOutputOutput) Options() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementPolicyShowOutput) *string { return v.Options }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementPolicyShowOutputOutput) Owner() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementPolicyShowOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementPolicyShowOutputOutput) OwnerRoleType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementPolicyShowOutput) *string { return v.OwnerRoleType }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementPolicyShowOutputOutput) SchemaName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementPolicyShowOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
+}
+
+type DataMovementPolicyShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (DataMovementPolicyShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DataMovementPolicyShowOutput)(nil)).Elem()
+}
+
+func (o DataMovementPolicyShowOutputArrayOutput) ToDataMovementPolicyShowOutputArrayOutput() DataMovementPolicyShowOutputArrayOutput {
+	return o
+}
+
+func (o DataMovementPolicyShowOutputArrayOutput) ToDataMovementPolicyShowOutputArrayOutputWithContext(ctx context.Context) DataMovementPolicyShowOutputArrayOutput {
+	return o
+}
+
+func (o DataMovementPolicyShowOutputArrayOutput) Index(i pulumi.IntInput) DataMovementPolicyShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DataMovementPolicyShowOutput {
+		return vs[0].([]DataMovementPolicyShowOutput)[vs[1].(int)]
+	}).(DataMovementPolicyShowOutputOutput)
+}
+
+type DataMovementRuleDescribeOutput struct {
+	Comment          *string `pulumi:"comment"`
+	CreatedOn        *string `pulumi:"createdOn"`
+	DatabaseName     *string `pulumi:"databaseName"`
+	MaxRowsBody      *string `pulumi:"maxRowsBody"`
+	MaxRowsSignature *string `pulumi:"maxRowsSignature"`
+	Name             *string `pulumi:"name"`
+	Owner            *string `pulumi:"owner"`
+	SchemaName       *string `pulumi:"schemaName"`
+	Type             *string `pulumi:"type"`
+}
+
+// DataMovementRuleDescribeOutputInput is an input type that accepts DataMovementRuleDescribeOutputArgs and DataMovementRuleDescribeOutputOutput values.
+// You can construct a concrete instance of `DataMovementRuleDescribeOutputInput` via:
+//
+//	DataMovementRuleDescribeOutputArgs{...}
+type DataMovementRuleDescribeOutputInput interface {
+	pulumi.Input
+
+	ToDataMovementRuleDescribeOutputOutput() DataMovementRuleDescribeOutputOutput
+	ToDataMovementRuleDescribeOutputOutputWithContext(context.Context) DataMovementRuleDescribeOutputOutput
+}
+
+type DataMovementRuleDescribeOutputArgs struct {
+	Comment          pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn        pulumi.StringPtrInput `pulumi:"createdOn"`
+	DatabaseName     pulumi.StringPtrInput `pulumi:"databaseName"`
+	MaxRowsBody      pulumi.StringPtrInput `pulumi:"maxRowsBody"`
+	MaxRowsSignature pulumi.StringPtrInput `pulumi:"maxRowsSignature"`
+	Name             pulumi.StringPtrInput `pulumi:"name"`
+	Owner            pulumi.StringPtrInput `pulumi:"owner"`
+	SchemaName       pulumi.StringPtrInput `pulumi:"schemaName"`
+	Type             pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (DataMovementRuleDescribeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DataMovementRuleDescribeOutput)(nil)).Elem()
+}
+
+func (i DataMovementRuleDescribeOutputArgs) ToDataMovementRuleDescribeOutputOutput() DataMovementRuleDescribeOutputOutput {
+	return i.ToDataMovementRuleDescribeOutputOutputWithContext(context.Background())
+}
+
+func (i DataMovementRuleDescribeOutputArgs) ToDataMovementRuleDescribeOutputOutputWithContext(ctx context.Context) DataMovementRuleDescribeOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataMovementRuleDescribeOutputOutput)
+}
+
+// DataMovementRuleDescribeOutputArrayInput is an input type that accepts DataMovementRuleDescribeOutputArray and DataMovementRuleDescribeOutputArrayOutput values.
+// You can construct a concrete instance of `DataMovementRuleDescribeOutputArrayInput` via:
+//
+//	DataMovementRuleDescribeOutputArray{ DataMovementRuleDescribeOutputArgs{...} }
+type DataMovementRuleDescribeOutputArrayInput interface {
+	pulumi.Input
+
+	ToDataMovementRuleDescribeOutputArrayOutput() DataMovementRuleDescribeOutputArrayOutput
+	ToDataMovementRuleDescribeOutputArrayOutputWithContext(context.Context) DataMovementRuleDescribeOutputArrayOutput
+}
+
+type DataMovementRuleDescribeOutputArray []DataMovementRuleDescribeOutputInput
+
+func (DataMovementRuleDescribeOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DataMovementRuleDescribeOutput)(nil)).Elem()
+}
+
+func (i DataMovementRuleDescribeOutputArray) ToDataMovementRuleDescribeOutputArrayOutput() DataMovementRuleDescribeOutputArrayOutput {
+	return i.ToDataMovementRuleDescribeOutputArrayOutputWithContext(context.Background())
+}
+
+func (i DataMovementRuleDescribeOutputArray) ToDataMovementRuleDescribeOutputArrayOutputWithContext(ctx context.Context) DataMovementRuleDescribeOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataMovementRuleDescribeOutputArrayOutput)
+}
+
+type DataMovementRuleDescribeOutputOutput struct{ *pulumi.OutputState }
+
+func (DataMovementRuleDescribeOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DataMovementRuleDescribeOutput)(nil)).Elem()
+}
+
+func (o DataMovementRuleDescribeOutputOutput) ToDataMovementRuleDescribeOutputOutput() DataMovementRuleDescribeOutputOutput {
+	return o
+}
+
+func (o DataMovementRuleDescribeOutputOutput) ToDataMovementRuleDescribeOutputOutputWithContext(ctx context.Context) DataMovementRuleDescribeOutputOutput {
+	return o
+}
+
+func (o DataMovementRuleDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementRuleDescribeOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleDescribeOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementRuleDescribeOutputOutput) DatabaseName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleDescribeOutput) *string { return v.DatabaseName }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementRuleDescribeOutputOutput) MaxRowsBody() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleDescribeOutput) *string { return v.MaxRowsBody }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementRuleDescribeOutputOutput) MaxRowsSignature() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleDescribeOutput) *string { return v.MaxRowsSignature }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementRuleDescribeOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleDescribeOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementRuleDescribeOutputOutput) Owner() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleDescribeOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementRuleDescribeOutputOutput) SchemaName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleDescribeOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementRuleDescribeOutputOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleDescribeOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type DataMovementRuleDescribeOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (DataMovementRuleDescribeOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DataMovementRuleDescribeOutput)(nil)).Elem()
+}
+
+func (o DataMovementRuleDescribeOutputArrayOutput) ToDataMovementRuleDescribeOutputArrayOutput() DataMovementRuleDescribeOutputArrayOutput {
+	return o
+}
+
+func (o DataMovementRuleDescribeOutputArrayOutput) ToDataMovementRuleDescribeOutputArrayOutputWithContext(ctx context.Context) DataMovementRuleDescribeOutputArrayOutput {
+	return o
+}
+
+func (o DataMovementRuleDescribeOutputArrayOutput) Index(i pulumi.IntInput) DataMovementRuleDescribeOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DataMovementRuleDescribeOutput {
+		return vs[0].([]DataMovementRuleDescribeOutput)[vs[1].(int)]
+	}).(DataMovementRuleDescribeOutputOutput)
+}
+
+type DataMovementRuleShowOutput struct {
+	Comment       *string `pulumi:"comment"`
+	CreatedOn     *string `pulumi:"createdOn"`
+	DatabaseName  *string `pulumi:"databaseName"`
+	Name          *string `pulumi:"name"`
+	Owner         *string `pulumi:"owner"`
+	OwnerRoleType *string `pulumi:"ownerRoleType"`
+	SchemaName    *string `pulumi:"schemaName"`
+	Type          *string `pulumi:"type"`
+}
+
+// DataMovementRuleShowOutputInput is an input type that accepts DataMovementRuleShowOutputArgs and DataMovementRuleShowOutputOutput values.
+// You can construct a concrete instance of `DataMovementRuleShowOutputInput` via:
+//
+//	DataMovementRuleShowOutputArgs{...}
+type DataMovementRuleShowOutputInput interface {
+	pulumi.Input
+
+	ToDataMovementRuleShowOutputOutput() DataMovementRuleShowOutputOutput
+	ToDataMovementRuleShowOutputOutputWithContext(context.Context) DataMovementRuleShowOutputOutput
+}
+
+type DataMovementRuleShowOutputArgs struct {
+	Comment       pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn     pulumi.StringPtrInput `pulumi:"createdOn"`
+	DatabaseName  pulumi.StringPtrInput `pulumi:"databaseName"`
+	Name          pulumi.StringPtrInput `pulumi:"name"`
+	Owner         pulumi.StringPtrInput `pulumi:"owner"`
+	OwnerRoleType pulumi.StringPtrInput `pulumi:"ownerRoleType"`
+	SchemaName    pulumi.StringPtrInput `pulumi:"schemaName"`
+	Type          pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (DataMovementRuleShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DataMovementRuleShowOutput)(nil)).Elem()
+}
+
+func (i DataMovementRuleShowOutputArgs) ToDataMovementRuleShowOutputOutput() DataMovementRuleShowOutputOutput {
+	return i.ToDataMovementRuleShowOutputOutputWithContext(context.Background())
+}
+
+func (i DataMovementRuleShowOutputArgs) ToDataMovementRuleShowOutputOutputWithContext(ctx context.Context) DataMovementRuleShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataMovementRuleShowOutputOutput)
+}
+
+// DataMovementRuleShowOutputArrayInput is an input type that accepts DataMovementRuleShowOutputArray and DataMovementRuleShowOutputArrayOutput values.
+// You can construct a concrete instance of `DataMovementRuleShowOutputArrayInput` via:
+//
+//	DataMovementRuleShowOutputArray{ DataMovementRuleShowOutputArgs{...} }
+type DataMovementRuleShowOutputArrayInput interface {
+	pulumi.Input
+
+	ToDataMovementRuleShowOutputArrayOutput() DataMovementRuleShowOutputArrayOutput
+	ToDataMovementRuleShowOutputArrayOutputWithContext(context.Context) DataMovementRuleShowOutputArrayOutput
+}
+
+type DataMovementRuleShowOutputArray []DataMovementRuleShowOutputInput
+
+func (DataMovementRuleShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DataMovementRuleShowOutput)(nil)).Elem()
+}
+
+func (i DataMovementRuleShowOutputArray) ToDataMovementRuleShowOutputArrayOutput() DataMovementRuleShowOutputArrayOutput {
+	return i.ToDataMovementRuleShowOutputArrayOutputWithContext(context.Background())
+}
+
+func (i DataMovementRuleShowOutputArray) ToDataMovementRuleShowOutputArrayOutputWithContext(ctx context.Context) DataMovementRuleShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataMovementRuleShowOutputArrayOutput)
+}
+
+type DataMovementRuleShowOutputOutput struct{ *pulumi.OutputState }
+
+func (DataMovementRuleShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DataMovementRuleShowOutput)(nil)).Elem()
+}
+
+func (o DataMovementRuleShowOutputOutput) ToDataMovementRuleShowOutputOutput() DataMovementRuleShowOutputOutput {
+	return o
+}
+
+func (o DataMovementRuleShowOutputOutput) ToDataMovementRuleShowOutputOutputWithContext(ctx context.Context) DataMovementRuleShowOutputOutput {
+	return o
+}
+
+func (o DataMovementRuleShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementRuleShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementRuleShowOutputOutput) DatabaseName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleShowOutput) *string { return v.DatabaseName }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementRuleShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementRuleShowOutputOutput) Owner() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleShowOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementRuleShowOutputOutput) OwnerRoleType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleShowOutput) *string { return v.OwnerRoleType }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementRuleShowOutputOutput) SchemaName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleShowOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
+}
+
+func (o DataMovementRuleShowOutputOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataMovementRuleShowOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type DataMovementRuleShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (DataMovementRuleShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DataMovementRuleShowOutput)(nil)).Elem()
+}
+
+func (o DataMovementRuleShowOutputArrayOutput) ToDataMovementRuleShowOutputArrayOutput() DataMovementRuleShowOutputArrayOutput {
+	return o
+}
+
+func (o DataMovementRuleShowOutputArrayOutput) ToDataMovementRuleShowOutputArrayOutputWithContext(ctx context.Context) DataMovementRuleShowOutputArrayOutput {
+	return o
+}
+
+func (o DataMovementRuleShowOutputArrayOutput) Index(i pulumi.IntInput) DataMovementRuleShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DataMovementRuleShowOutput {
+		return vs[0].([]DataMovementRuleShowOutput)[vs[1].(int)]
+	}).(DataMovementRuleShowOutputOutput)
+}
+
 type DatabaseParameter struct {
 	Catalogs                                []DatabaseParameterCatalog                                `pulumi:"catalogs"`
 	DataRetentionTimeInDays                 []DatabaseParameterDataRetentionTimeInDay                 `pulumi:"dataRetentionTimeInDays"`
@@ -14451,8 +15601,10 @@ type DatabaseParameter struct {
 	LogEventLevels                          []DatabaseParameterLogEventLevel                          `pulumi:"logEventLevels"`
 	LogLevels                               []DatabaseParameterLogLevel                               `pulumi:"logLevels"`
 	MaxDataExtensionTimeInDays              []DatabaseParameterMaxDataExtensionTimeInDay              `pulumi:"maxDataExtensionTimeInDays"`
+	MetricLevels                            []DatabaseParameterMetricLevel                            `pulumi:"metricLevels"`
 	QuotedIdentifiersIgnoreCases            []DatabaseParameterQuotedIdentifiersIgnoreCase            `pulumi:"quotedIdentifiersIgnoreCases"`
 	ReplaceInvalidCharacters                []DatabaseParameterReplaceInvalidCharacter                `pulumi:"replaceInvalidCharacters"`
+	ServiceCallerTokenValiditySecs          []DatabaseParameterServiceCallerTokenValiditySec          `pulumi:"serviceCallerTokenValiditySecs"`
 	StorageSerializationPolicies            []DatabaseParameterStorageSerializationPolicy             `pulumi:"storageSerializationPolicies"`
 	SuspendTaskAfterNumFailures             []DatabaseParameterSuspendTaskAfterNumFailure             `pulumi:"suspendTaskAfterNumFailures"`
 	TaskAutoRetryAttempts                   []DatabaseParameterTaskAutoRetryAttempt                   `pulumi:"taskAutoRetryAttempts"`
@@ -14484,8 +15636,10 @@ type DatabaseParameterArgs struct {
 	LogEventLevels                          DatabaseParameterLogEventLevelArrayInput                          `pulumi:"logEventLevels"`
 	LogLevels                               DatabaseParameterLogLevelArrayInput                               `pulumi:"logLevels"`
 	MaxDataExtensionTimeInDays              DatabaseParameterMaxDataExtensionTimeInDayArrayInput              `pulumi:"maxDataExtensionTimeInDays"`
+	MetricLevels                            DatabaseParameterMetricLevelArrayInput                            `pulumi:"metricLevels"`
 	QuotedIdentifiersIgnoreCases            DatabaseParameterQuotedIdentifiersIgnoreCaseArrayInput            `pulumi:"quotedIdentifiersIgnoreCases"`
 	ReplaceInvalidCharacters                DatabaseParameterReplaceInvalidCharacterArrayInput                `pulumi:"replaceInvalidCharacters"`
+	ServiceCallerTokenValiditySecs          DatabaseParameterServiceCallerTokenValiditySecArrayInput          `pulumi:"serviceCallerTokenValiditySecs"`
 	StorageSerializationPolicies            DatabaseParameterStorageSerializationPolicyArrayInput             `pulumi:"storageSerializationPolicies"`
 	SuspendTaskAfterNumFailures             DatabaseParameterSuspendTaskAfterNumFailureArrayInput             `pulumi:"suspendTaskAfterNumFailures"`
 	TaskAutoRetryAttempts                   DatabaseParameterTaskAutoRetryAttemptArrayInput                   `pulumi:"taskAutoRetryAttempts"`
@@ -14592,6 +15746,10 @@ func (o DatabaseParameterOutput) MaxDataExtensionTimeInDays() DatabaseParameterM
 	}).(DatabaseParameterMaxDataExtensionTimeInDayArrayOutput)
 }
 
+func (o DatabaseParameterOutput) MetricLevels() DatabaseParameterMetricLevelArrayOutput {
+	return o.ApplyT(func(v DatabaseParameter) []DatabaseParameterMetricLevel { return v.MetricLevels }).(DatabaseParameterMetricLevelArrayOutput)
+}
+
 func (o DatabaseParameterOutput) QuotedIdentifiersIgnoreCases() DatabaseParameterQuotedIdentifiersIgnoreCaseArrayOutput {
 	return o.ApplyT(func(v DatabaseParameter) []DatabaseParameterQuotedIdentifiersIgnoreCase {
 		return v.QuotedIdentifiersIgnoreCases
@@ -14602,6 +15760,12 @@ func (o DatabaseParameterOutput) ReplaceInvalidCharacters() DatabaseParameterRep
 	return o.ApplyT(func(v DatabaseParameter) []DatabaseParameterReplaceInvalidCharacter {
 		return v.ReplaceInvalidCharacters
 	}).(DatabaseParameterReplaceInvalidCharacterArrayOutput)
+}
+
+func (o DatabaseParameterOutput) ServiceCallerTokenValiditySecs() DatabaseParameterServiceCallerTokenValiditySecArrayOutput {
+	return o.ApplyT(func(v DatabaseParameter) []DatabaseParameterServiceCallerTokenValiditySec {
+		return v.ServiceCallerTokenValiditySecs
+	}).(DatabaseParameterServiceCallerTokenValiditySecArrayOutput)
 }
 
 func (o DatabaseParameterOutput) StorageSerializationPolicies() DatabaseParameterStorageSerializationPolicyArrayOutput {
@@ -15840,6 +17004,124 @@ func (o DatabaseParameterMaxDataExtensionTimeInDayArrayOutput) Index(i pulumi.In
 	}).(DatabaseParameterMaxDataExtensionTimeInDayOutput)
 }
 
+type DatabaseParameterMetricLevel struct {
+	Default     *string `pulumi:"default"`
+	Description *string `pulumi:"description"`
+	Key         *string `pulumi:"key"`
+	Level       *string `pulumi:"level"`
+	Value       *string `pulumi:"value"`
+}
+
+// DatabaseParameterMetricLevelInput is an input type that accepts DatabaseParameterMetricLevelArgs and DatabaseParameterMetricLevelOutput values.
+// You can construct a concrete instance of `DatabaseParameterMetricLevelInput` via:
+//
+//	DatabaseParameterMetricLevelArgs{...}
+type DatabaseParameterMetricLevelInput interface {
+	pulumi.Input
+
+	ToDatabaseParameterMetricLevelOutput() DatabaseParameterMetricLevelOutput
+	ToDatabaseParameterMetricLevelOutputWithContext(context.Context) DatabaseParameterMetricLevelOutput
+}
+
+type DatabaseParameterMetricLevelArgs struct {
+	Default     pulumi.StringPtrInput `pulumi:"default"`
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	Key         pulumi.StringPtrInput `pulumi:"key"`
+	Level       pulumi.StringPtrInput `pulumi:"level"`
+	Value       pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (DatabaseParameterMetricLevelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabaseParameterMetricLevel)(nil)).Elem()
+}
+
+func (i DatabaseParameterMetricLevelArgs) ToDatabaseParameterMetricLevelOutput() DatabaseParameterMetricLevelOutput {
+	return i.ToDatabaseParameterMetricLevelOutputWithContext(context.Background())
+}
+
+func (i DatabaseParameterMetricLevelArgs) ToDatabaseParameterMetricLevelOutputWithContext(ctx context.Context) DatabaseParameterMetricLevelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabaseParameterMetricLevelOutput)
+}
+
+// DatabaseParameterMetricLevelArrayInput is an input type that accepts DatabaseParameterMetricLevelArray and DatabaseParameterMetricLevelArrayOutput values.
+// You can construct a concrete instance of `DatabaseParameterMetricLevelArrayInput` via:
+//
+//	DatabaseParameterMetricLevelArray{ DatabaseParameterMetricLevelArgs{...} }
+type DatabaseParameterMetricLevelArrayInput interface {
+	pulumi.Input
+
+	ToDatabaseParameterMetricLevelArrayOutput() DatabaseParameterMetricLevelArrayOutput
+	ToDatabaseParameterMetricLevelArrayOutputWithContext(context.Context) DatabaseParameterMetricLevelArrayOutput
+}
+
+type DatabaseParameterMetricLevelArray []DatabaseParameterMetricLevelInput
+
+func (DatabaseParameterMetricLevelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DatabaseParameterMetricLevel)(nil)).Elem()
+}
+
+func (i DatabaseParameterMetricLevelArray) ToDatabaseParameterMetricLevelArrayOutput() DatabaseParameterMetricLevelArrayOutput {
+	return i.ToDatabaseParameterMetricLevelArrayOutputWithContext(context.Background())
+}
+
+func (i DatabaseParameterMetricLevelArray) ToDatabaseParameterMetricLevelArrayOutputWithContext(ctx context.Context) DatabaseParameterMetricLevelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabaseParameterMetricLevelArrayOutput)
+}
+
+type DatabaseParameterMetricLevelOutput struct{ *pulumi.OutputState }
+
+func (DatabaseParameterMetricLevelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabaseParameterMetricLevel)(nil)).Elem()
+}
+
+func (o DatabaseParameterMetricLevelOutput) ToDatabaseParameterMetricLevelOutput() DatabaseParameterMetricLevelOutput {
+	return o
+}
+
+func (o DatabaseParameterMetricLevelOutput) ToDatabaseParameterMetricLevelOutputWithContext(ctx context.Context) DatabaseParameterMetricLevelOutput {
+	return o
+}
+
+func (o DatabaseParameterMetricLevelOutput) Default() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseParameterMetricLevel) *string { return v.Default }).(pulumi.StringPtrOutput)
+}
+
+func (o DatabaseParameterMetricLevelOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseParameterMetricLevel) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+func (o DatabaseParameterMetricLevelOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseParameterMetricLevel) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+func (o DatabaseParameterMetricLevelOutput) Level() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseParameterMetricLevel) *string { return v.Level }).(pulumi.StringPtrOutput)
+}
+
+func (o DatabaseParameterMetricLevelOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseParameterMetricLevel) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type DatabaseParameterMetricLevelArrayOutput struct{ *pulumi.OutputState }
+
+func (DatabaseParameterMetricLevelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DatabaseParameterMetricLevel)(nil)).Elem()
+}
+
+func (o DatabaseParameterMetricLevelArrayOutput) ToDatabaseParameterMetricLevelArrayOutput() DatabaseParameterMetricLevelArrayOutput {
+	return o
+}
+
+func (o DatabaseParameterMetricLevelArrayOutput) ToDatabaseParameterMetricLevelArrayOutputWithContext(ctx context.Context) DatabaseParameterMetricLevelArrayOutput {
+	return o
+}
+
+func (o DatabaseParameterMetricLevelArrayOutput) Index(i pulumi.IntInput) DatabaseParameterMetricLevelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DatabaseParameterMetricLevel {
+		return vs[0].([]DatabaseParameterMetricLevel)[vs[1].(int)]
+	}).(DatabaseParameterMetricLevelOutput)
+}
+
 type DatabaseParameterQuotedIdentifiersIgnoreCase struct {
 	Default     *string `pulumi:"default"`
 	Description *string `pulumi:"description"`
@@ -16074,6 +17356,124 @@ func (o DatabaseParameterReplaceInvalidCharacterArrayOutput) Index(i pulumi.IntI
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DatabaseParameterReplaceInvalidCharacter {
 		return vs[0].([]DatabaseParameterReplaceInvalidCharacter)[vs[1].(int)]
 	}).(DatabaseParameterReplaceInvalidCharacterOutput)
+}
+
+type DatabaseParameterServiceCallerTokenValiditySec struct {
+	Default     *string `pulumi:"default"`
+	Description *string `pulumi:"description"`
+	Key         *string `pulumi:"key"`
+	Level       *string `pulumi:"level"`
+	Value       *string `pulumi:"value"`
+}
+
+// DatabaseParameterServiceCallerTokenValiditySecInput is an input type that accepts DatabaseParameterServiceCallerTokenValiditySecArgs and DatabaseParameterServiceCallerTokenValiditySecOutput values.
+// You can construct a concrete instance of `DatabaseParameterServiceCallerTokenValiditySecInput` via:
+//
+//	DatabaseParameterServiceCallerTokenValiditySecArgs{...}
+type DatabaseParameterServiceCallerTokenValiditySecInput interface {
+	pulumi.Input
+
+	ToDatabaseParameterServiceCallerTokenValiditySecOutput() DatabaseParameterServiceCallerTokenValiditySecOutput
+	ToDatabaseParameterServiceCallerTokenValiditySecOutputWithContext(context.Context) DatabaseParameterServiceCallerTokenValiditySecOutput
+}
+
+type DatabaseParameterServiceCallerTokenValiditySecArgs struct {
+	Default     pulumi.StringPtrInput `pulumi:"default"`
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	Key         pulumi.StringPtrInput `pulumi:"key"`
+	Level       pulumi.StringPtrInput `pulumi:"level"`
+	Value       pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (DatabaseParameterServiceCallerTokenValiditySecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabaseParameterServiceCallerTokenValiditySec)(nil)).Elem()
+}
+
+func (i DatabaseParameterServiceCallerTokenValiditySecArgs) ToDatabaseParameterServiceCallerTokenValiditySecOutput() DatabaseParameterServiceCallerTokenValiditySecOutput {
+	return i.ToDatabaseParameterServiceCallerTokenValiditySecOutputWithContext(context.Background())
+}
+
+func (i DatabaseParameterServiceCallerTokenValiditySecArgs) ToDatabaseParameterServiceCallerTokenValiditySecOutputWithContext(ctx context.Context) DatabaseParameterServiceCallerTokenValiditySecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabaseParameterServiceCallerTokenValiditySecOutput)
+}
+
+// DatabaseParameterServiceCallerTokenValiditySecArrayInput is an input type that accepts DatabaseParameterServiceCallerTokenValiditySecArray and DatabaseParameterServiceCallerTokenValiditySecArrayOutput values.
+// You can construct a concrete instance of `DatabaseParameterServiceCallerTokenValiditySecArrayInput` via:
+//
+//	DatabaseParameterServiceCallerTokenValiditySecArray{ DatabaseParameterServiceCallerTokenValiditySecArgs{...} }
+type DatabaseParameterServiceCallerTokenValiditySecArrayInput interface {
+	pulumi.Input
+
+	ToDatabaseParameterServiceCallerTokenValiditySecArrayOutput() DatabaseParameterServiceCallerTokenValiditySecArrayOutput
+	ToDatabaseParameterServiceCallerTokenValiditySecArrayOutputWithContext(context.Context) DatabaseParameterServiceCallerTokenValiditySecArrayOutput
+}
+
+type DatabaseParameterServiceCallerTokenValiditySecArray []DatabaseParameterServiceCallerTokenValiditySecInput
+
+func (DatabaseParameterServiceCallerTokenValiditySecArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DatabaseParameterServiceCallerTokenValiditySec)(nil)).Elem()
+}
+
+func (i DatabaseParameterServiceCallerTokenValiditySecArray) ToDatabaseParameterServiceCallerTokenValiditySecArrayOutput() DatabaseParameterServiceCallerTokenValiditySecArrayOutput {
+	return i.ToDatabaseParameterServiceCallerTokenValiditySecArrayOutputWithContext(context.Background())
+}
+
+func (i DatabaseParameterServiceCallerTokenValiditySecArray) ToDatabaseParameterServiceCallerTokenValiditySecArrayOutputWithContext(ctx context.Context) DatabaseParameterServiceCallerTokenValiditySecArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DatabaseParameterServiceCallerTokenValiditySecArrayOutput)
+}
+
+type DatabaseParameterServiceCallerTokenValiditySecOutput struct{ *pulumi.OutputState }
+
+func (DatabaseParameterServiceCallerTokenValiditySecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DatabaseParameterServiceCallerTokenValiditySec)(nil)).Elem()
+}
+
+func (o DatabaseParameterServiceCallerTokenValiditySecOutput) ToDatabaseParameterServiceCallerTokenValiditySecOutput() DatabaseParameterServiceCallerTokenValiditySecOutput {
+	return o
+}
+
+func (o DatabaseParameterServiceCallerTokenValiditySecOutput) ToDatabaseParameterServiceCallerTokenValiditySecOutputWithContext(ctx context.Context) DatabaseParameterServiceCallerTokenValiditySecOutput {
+	return o
+}
+
+func (o DatabaseParameterServiceCallerTokenValiditySecOutput) Default() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseParameterServiceCallerTokenValiditySec) *string { return v.Default }).(pulumi.StringPtrOutput)
+}
+
+func (o DatabaseParameterServiceCallerTokenValiditySecOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseParameterServiceCallerTokenValiditySec) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+func (o DatabaseParameterServiceCallerTokenValiditySecOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseParameterServiceCallerTokenValiditySec) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+func (o DatabaseParameterServiceCallerTokenValiditySecOutput) Level() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseParameterServiceCallerTokenValiditySec) *string { return v.Level }).(pulumi.StringPtrOutput)
+}
+
+func (o DatabaseParameterServiceCallerTokenValiditySecOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DatabaseParameterServiceCallerTokenValiditySec) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type DatabaseParameterServiceCallerTokenValiditySecArrayOutput struct{ *pulumi.OutputState }
+
+func (DatabaseParameterServiceCallerTokenValiditySecArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DatabaseParameterServiceCallerTokenValiditySec)(nil)).Elem()
+}
+
+func (o DatabaseParameterServiceCallerTokenValiditySecArrayOutput) ToDatabaseParameterServiceCallerTokenValiditySecArrayOutput() DatabaseParameterServiceCallerTokenValiditySecArrayOutput {
+	return o
+}
+
+func (o DatabaseParameterServiceCallerTokenValiditySecArrayOutput) ToDatabaseParameterServiceCallerTokenValiditySecArrayOutputWithContext(ctx context.Context) DatabaseParameterServiceCallerTokenValiditySecArrayOutput {
+	return o
+}
+
+func (o DatabaseParameterServiceCallerTokenValiditySecArrayOutput) Index(i pulumi.IntInput) DatabaseParameterServiceCallerTokenValiditySecOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DatabaseParameterServiceCallerTokenValiditySec {
+		return vs[0].([]DatabaseParameterServiceCallerTokenValiditySec)[vs[1].(int)]
+	}).(DatabaseParameterServiceCallerTokenValiditySecOutput)
 }
 
 type DatabaseParameterStorageSerializationPolicy struct {
@@ -17322,6 +18722,1744 @@ func (o DatabaseRoleShowOutputArrayOutput) Index(i pulumi.IntInput) DatabaseRole
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DatabaseRoleShowOutput {
 		return vs[0].([]DatabaseRoleShowOutput)[vs[1].(int)]
 	}).(DatabaseRoleShowOutputOutput)
+}
+
+type DbtProjectDescribeOutput struct {
+	AutoCompile                     *bool    `pulumi:"autoCompile"`
+	Comment                         *string  `pulumi:"comment"`
+	DbtSnowflakeVersion             *string  `pulumi:"dbtSnowflakeVersion"`
+	DbtVersion                      *string  `pulumi:"dbtVersion"`
+	DefaultEnvironment              *string  `pulumi:"defaultEnvironment"`
+	DefaultTarget                   *string  `pulumi:"defaultTarget"`
+	DefaultVersion                  *string  `pulumi:"defaultVersion"`
+	DefaultVersionAlias             *string  `pulumi:"defaultVersionAlias"`
+	DefaultVersionLocationUri       *string  `pulumi:"defaultVersionLocationUri"`
+	DefaultVersionName              *string  `pulumi:"defaultVersionName"`
+	DefaultVersionSourceLocationUri *string  `pulumi:"defaultVersionSourceLocationUri"`
+	DefaultWriteback                *bool    `pulumi:"defaultWriteback"`
+	ExternalAccessIntegrations      []string `pulumi:"externalAccessIntegrations"`
+	LastDeployedFrom                *string  `pulumi:"lastDeployedFrom"`
+	Name                            *string  `pulumi:"name"`
+	Owner                           *string  `pulumi:"owner"`
+}
+
+// DbtProjectDescribeOutputInput is an input type that accepts DbtProjectDescribeOutputArgs and DbtProjectDescribeOutputOutput values.
+// You can construct a concrete instance of `DbtProjectDescribeOutputInput` via:
+//
+//	DbtProjectDescribeOutputArgs{...}
+type DbtProjectDescribeOutputInput interface {
+	pulumi.Input
+
+	ToDbtProjectDescribeOutputOutput() DbtProjectDescribeOutputOutput
+	ToDbtProjectDescribeOutputOutputWithContext(context.Context) DbtProjectDescribeOutputOutput
+}
+
+type DbtProjectDescribeOutputArgs struct {
+	AutoCompile                     pulumi.BoolPtrInput     `pulumi:"autoCompile"`
+	Comment                         pulumi.StringPtrInput   `pulumi:"comment"`
+	DbtSnowflakeVersion             pulumi.StringPtrInput   `pulumi:"dbtSnowflakeVersion"`
+	DbtVersion                      pulumi.StringPtrInput   `pulumi:"dbtVersion"`
+	DefaultEnvironment              pulumi.StringPtrInput   `pulumi:"defaultEnvironment"`
+	DefaultTarget                   pulumi.StringPtrInput   `pulumi:"defaultTarget"`
+	DefaultVersion                  pulumi.StringPtrInput   `pulumi:"defaultVersion"`
+	DefaultVersionAlias             pulumi.StringPtrInput   `pulumi:"defaultVersionAlias"`
+	DefaultVersionLocationUri       pulumi.StringPtrInput   `pulumi:"defaultVersionLocationUri"`
+	DefaultVersionName              pulumi.StringPtrInput   `pulumi:"defaultVersionName"`
+	DefaultVersionSourceLocationUri pulumi.StringPtrInput   `pulumi:"defaultVersionSourceLocationUri"`
+	DefaultWriteback                pulumi.BoolPtrInput     `pulumi:"defaultWriteback"`
+	ExternalAccessIntegrations      pulumi.StringArrayInput `pulumi:"externalAccessIntegrations"`
+	LastDeployedFrom                pulumi.StringPtrInput   `pulumi:"lastDeployedFrom"`
+	Name                            pulumi.StringPtrInput   `pulumi:"name"`
+	Owner                           pulumi.StringPtrInput   `pulumi:"owner"`
+}
+
+func (DbtProjectDescribeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbtProjectDescribeOutput)(nil)).Elem()
+}
+
+func (i DbtProjectDescribeOutputArgs) ToDbtProjectDescribeOutputOutput() DbtProjectDescribeOutputOutput {
+	return i.ToDbtProjectDescribeOutputOutputWithContext(context.Background())
+}
+
+func (i DbtProjectDescribeOutputArgs) ToDbtProjectDescribeOutputOutputWithContext(ctx context.Context) DbtProjectDescribeOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectDescribeOutputOutput)
+}
+
+// DbtProjectDescribeOutputArrayInput is an input type that accepts DbtProjectDescribeOutputArray and DbtProjectDescribeOutputArrayOutput values.
+// You can construct a concrete instance of `DbtProjectDescribeOutputArrayInput` via:
+//
+//	DbtProjectDescribeOutputArray{ DbtProjectDescribeOutputArgs{...} }
+type DbtProjectDescribeOutputArrayInput interface {
+	pulumi.Input
+
+	ToDbtProjectDescribeOutputArrayOutput() DbtProjectDescribeOutputArrayOutput
+	ToDbtProjectDescribeOutputArrayOutputWithContext(context.Context) DbtProjectDescribeOutputArrayOutput
+}
+
+type DbtProjectDescribeOutputArray []DbtProjectDescribeOutputInput
+
+func (DbtProjectDescribeOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbtProjectDescribeOutput)(nil)).Elem()
+}
+
+func (i DbtProjectDescribeOutputArray) ToDbtProjectDescribeOutputArrayOutput() DbtProjectDescribeOutputArrayOutput {
+	return i.ToDbtProjectDescribeOutputArrayOutputWithContext(context.Background())
+}
+
+func (i DbtProjectDescribeOutputArray) ToDbtProjectDescribeOutputArrayOutputWithContext(ctx context.Context) DbtProjectDescribeOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectDescribeOutputArrayOutput)
+}
+
+type DbtProjectDescribeOutputOutput struct{ *pulumi.OutputState }
+
+func (DbtProjectDescribeOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbtProjectDescribeOutput)(nil)).Elem()
+}
+
+func (o DbtProjectDescribeOutputOutput) ToDbtProjectDescribeOutputOutput() DbtProjectDescribeOutputOutput {
+	return o
+}
+
+func (o DbtProjectDescribeOutputOutput) ToDbtProjectDescribeOutputOutputWithContext(ctx context.Context) DbtProjectDescribeOutputOutput {
+	return o
+}
+
+func (o DbtProjectDescribeOutputOutput) AutoCompile() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DbtProjectDescribeOutput) *bool { return v.AutoCompile }).(pulumi.BoolPtrOutput)
+}
+
+func (o DbtProjectDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectDescribeOutputOutput) DbtSnowflakeVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectDescribeOutput) *string { return v.DbtSnowflakeVersion }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectDescribeOutputOutput) DbtVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectDescribeOutput) *string { return v.DbtVersion }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectDescribeOutputOutput) DefaultEnvironment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectDescribeOutput) *string { return v.DefaultEnvironment }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectDescribeOutputOutput) DefaultTarget() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectDescribeOutput) *string { return v.DefaultTarget }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectDescribeOutputOutput) DefaultVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectDescribeOutput) *string { return v.DefaultVersion }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectDescribeOutputOutput) DefaultVersionAlias() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectDescribeOutput) *string { return v.DefaultVersionAlias }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectDescribeOutputOutput) DefaultVersionLocationUri() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectDescribeOutput) *string { return v.DefaultVersionLocationUri }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectDescribeOutputOutput) DefaultVersionName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectDescribeOutput) *string { return v.DefaultVersionName }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectDescribeOutputOutput) DefaultVersionSourceLocationUri() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectDescribeOutput) *string { return v.DefaultVersionSourceLocationUri }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectDescribeOutputOutput) DefaultWriteback() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DbtProjectDescribeOutput) *bool { return v.DefaultWriteback }).(pulumi.BoolPtrOutput)
+}
+
+func (o DbtProjectDescribeOutputOutput) ExternalAccessIntegrations() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DbtProjectDescribeOutput) []string { return v.ExternalAccessIntegrations }).(pulumi.StringArrayOutput)
+}
+
+func (o DbtProjectDescribeOutputOutput) LastDeployedFrom() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectDescribeOutput) *string { return v.LastDeployedFrom }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectDescribeOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectDescribeOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectDescribeOutputOutput) Owner() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectDescribeOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
+}
+
+type DbtProjectDescribeOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (DbtProjectDescribeOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbtProjectDescribeOutput)(nil)).Elem()
+}
+
+func (o DbtProjectDescribeOutputArrayOutput) ToDbtProjectDescribeOutputArrayOutput() DbtProjectDescribeOutputArrayOutput {
+	return o
+}
+
+func (o DbtProjectDescribeOutputArrayOutput) ToDbtProjectDescribeOutputArrayOutputWithContext(ctx context.Context) DbtProjectDescribeOutputArrayOutput {
+	return o
+}
+
+func (o DbtProjectDescribeOutputArrayOutput) Index(i pulumi.IntInput) DbtProjectDescribeOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DbtProjectDescribeOutput {
+		return vs[0].([]DbtProjectDescribeOutput)[vs[1].(int)]
+	}).(DbtProjectDescribeOutputOutput)
+}
+
+type DbtProjectFrom struct {
+	// Specifies an existing dbt project. (conflicts with `stage`, `gitRepository`, and `workspace`)
+	DbtProject *DbtProjectFromDbtProject `pulumi:"dbtProject"`
+	// Specifies a Git repository. (conflicts with `stage`, `workspace`, and `dbtProject`)
+	GitRepository *DbtProjectFromGitRepository `pulumi:"gitRepository"`
+	// Specifies an internal named stage. (conflicts with `gitRepository`, `workspace`, and `dbtProject`)
+	Stage *DbtProjectFromStage `pulumi:"stage"`
+	// Specifies a workspace. (conflicts with `stage`, `gitRepository`, and `dbtProject`)
+	Workspace *DbtProjectFromWorkspace `pulumi:"workspace"`
+}
+
+// DbtProjectFromInput is an input type that accepts DbtProjectFromArgs and DbtProjectFromOutput values.
+// You can construct a concrete instance of `DbtProjectFromInput` via:
+//
+//	DbtProjectFromArgs{...}
+type DbtProjectFromInput interface {
+	pulumi.Input
+
+	ToDbtProjectFromOutput() DbtProjectFromOutput
+	ToDbtProjectFromOutputWithContext(context.Context) DbtProjectFromOutput
+}
+
+type DbtProjectFromArgs struct {
+	// Specifies an existing dbt project. (conflicts with `stage`, `gitRepository`, and `workspace`)
+	DbtProject DbtProjectFromDbtProjectPtrInput `pulumi:"dbtProject"`
+	// Specifies a Git repository. (conflicts with `stage`, `workspace`, and `dbtProject`)
+	GitRepository DbtProjectFromGitRepositoryPtrInput `pulumi:"gitRepository"`
+	// Specifies an internal named stage. (conflicts with `gitRepository`, `workspace`, and `dbtProject`)
+	Stage DbtProjectFromStagePtrInput `pulumi:"stage"`
+	// Specifies a workspace. (conflicts with `stage`, `gitRepository`, and `dbtProject`)
+	Workspace DbtProjectFromWorkspacePtrInput `pulumi:"workspace"`
+}
+
+func (DbtProjectFromArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbtProjectFrom)(nil)).Elem()
+}
+
+func (i DbtProjectFromArgs) ToDbtProjectFromOutput() DbtProjectFromOutput {
+	return i.ToDbtProjectFromOutputWithContext(context.Background())
+}
+
+func (i DbtProjectFromArgs) ToDbtProjectFromOutputWithContext(ctx context.Context) DbtProjectFromOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectFromOutput)
+}
+
+func (i DbtProjectFromArgs) ToDbtProjectFromPtrOutput() DbtProjectFromPtrOutput {
+	return i.ToDbtProjectFromPtrOutputWithContext(context.Background())
+}
+
+func (i DbtProjectFromArgs) ToDbtProjectFromPtrOutputWithContext(ctx context.Context) DbtProjectFromPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectFromOutput).ToDbtProjectFromPtrOutputWithContext(ctx)
+}
+
+// DbtProjectFromPtrInput is an input type that accepts DbtProjectFromArgs, DbtProjectFromPtr and DbtProjectFromPtrOutput values.
+// You can construct a concrete instance of `DbtProjectFromPtrInput` via:
+//
+//	        DbtProjectFromArgs{...}
+//
+//	or:
+//
+//	        nil
+type DbtProjectFromPtrInput interface {
+	pulumi.Input
+
+	ToDbtProjectFromPtrOutput() DbtProjectFromPtrOutput
+	ToDbtProjectFromPtrOutputWithContext(context.Context) DbtProjectFromPtrOutput
+}
+
+type dbtProjectFromPtrType DbtProjectFromArgs
+
+func DbtProjectFromPtr(v *DbtProjectFromArgs) DbtProjectFromPtrInput {
+	return (*dbtProjectFromPtrType)(v)
+}
+
+func (*dbtProjectFromPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbtProjectFrom)(nil)).Elem()
+}
+
+func (i *dbtProjectFromPtrType) ToDbtProjectFromPtrOutput() DbtProjectFromPtrOutput {
+	return i.ToDbtProjectFromPtrOutputWithContext(context.Background())
+}
+
+func (i *dbtProjectFromPtrType) ToDbtProjectFromPtrOutputWithContext(ctx context.Context) DbtProjectFromPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectFromPtrOutput)
+}
+
+type DbtProjectFromOutput struct{ *pulumi.OutputState }
+
+func (DbtProjectFromOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbtProjectFrom)(nil)).Elem()
+}
+
+func (o DbtProjectFromOutput) ToDbtProjectFromOutput() DbtProjectFromOutput {
+	return o
+}
+
+func (o DbtProjectFromOutput) ToDbtProjectFromOutputWithContext(ctx context.Context) DbtProjectFromOutput {
+	return o
+}
+
+func (o DbtProjectFromOutput) ToDbtProjectFromPtrOutput() DbtProjectFromPtrOutput {
+	return o.ToDbtProjectFromPtrOutputWithContext(context.Background())
+}
+
+func (o DbtProjectFromOutput) ToDbtProjectFromPtrOutputWithContext(ctx context.Context) DbtProjectFromPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DbtProjectFrom) *DbtProjectFrom {
+		return &v
+	}).(DbtProjectFromPtrOutput)
+}
+
+// Specifies an existing dbt project. (conflicts with `stage`, `gitRepository`, and `workspace`)
+func (o DbtProjectFromOutput) DbtProject() DbtProjectFromDbtProjectPtrOutput {
+	return o.ApplyT(func(v DbtProjectFrom) *DbtProjectFromDbtProject { return v.DbtProject }).(DbtProjectFromDbtProjectPtrOutput)
+}
+
+// Specifies a Git repository. (conflicts with `stage`, `workspace`, and `dbtProject`)
+func (o DbtProjectFromOutput) GitRepository() DbtProjectFromGitRepositoryPtrOutput {
+	return o.ApplyT(func(v DbtProjectFrom) *DbtProjectFromGitRepository { return v.GitRepository }).(DbtProjectFromGitRepositoryPtrOutput)
+}
+
+// Specifies an internal named stage. (conflicts with `gitRepository`, `workspace`, and `dbtProject`)
+func (o DbtProjectFromOutput) Stage() DbtProjectFromStagePtrOutput {
+	return o.ApplyT(func(v DbtProjectFrom) *DbtProjectFromStage { return v.Stage }).(DbtProjectFromStagePtrOutput)
+}
+
+// Specifies a workspace. (conflicts with `stage`, `gitRepository`, and `dbtProject`)
+func (o DbtProjectFromOutput) Workspace() DbtProjectFromWorkspacePtrOutput {
+	return o.ApplyT(func(v DbtProjectFrom) *DbtProjectFromWorkspace { return v.Workspace }).(DbtProjectFromWorkspacePtrOutput)
+}
+
+type DbtProjectFromPtrOutput struct{ *pulumi.OutputState }
+
+func (DbtProjectFromPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbtProjectFrom)(nil)).Elem()
+}
+
+func (o DbtProjectFromPtrOutput) ToDbtProjectFromPtrOutput() DbtProjectFromPtrOutput {
+	return o
+}
+
+func (o DbtProjectFromPtrOutput) ToDbtProjectFromPtrOutputWithContext(ctx context.Context) DbtProjectFromPtrOutput {
+	return o
+}
+
+func (o DbtProjectFromPtrOutput) Elem() DbtProjectFromOutput {
+	return o.ApplyT(func(v *DbtProjectFrom) DbtProjectFrom {
+		if v != nil {
+			return *v
+		}
+		var ret DbtProjectFrom
+		return ret
+	}).(DbtProjectFromOutput)
+}
+
+// Specifies an existing dbt project. (conflicts with `stage`, `gitRepository`, and `workspace`)
+func (o DbtProjectFromPtrOutput) DbtProject() DbtProjectFromDbtProjectPtrOutput {
+	return o.ApplyT(func(v *DbtProjectFrom) *DbtProjectFromDbtProject {
+		if v == nil {
+			return nil
+		}
+		return v.DbtProject
+	}).(DbtProjectFromDbtProjectPtrOutput)
+}
+
+// Specifies a Git repository. (conflicts with `stage`, `workspace`, and `dbtProject`)
+func (o DbtProjectFromPtrOutput) GitRepository() DbtProjectFromGitRepositoryPtrOutput {
+	return o.ApplyT(func(v *DbtProjectFrom) *DbtProjectFromGitRepository {
+		if v == nil {
+			return nil
+		}
+		return v.GitRepository
+	}).(DbtProjectFromGitRepositoryPtrOutput)
+}
+
+// Specifies an internal named stage. (conflicts with `gitRepository`, `workspace`, and `dbtProject`)
+func (o DbtProjectFromPtrOutput) Stage() DbtProjectFromStagePtrOutput {
+	return o.ApplyT(func(v *DbtProjectFrom) *DbtProjectFromStage {
+		if v == nil {
+			return nil
+		}
+		return v.Stage
+	}).(DbtProjectFromStagePtrOutput)
+}
+
+// Specifies a workspace. (conflicts with `stage`, `gitRepository`, and `dbtProject`)
+func (o DbtProjectFromPtrOutput) Workspace() DbtProjectFromWorkspacePtrOutput {
+	return o.ApplyT(func(v *DbtProjectFrom) *DbtProjectFromWorkspace {
+		if v == nil {
+			return nil
+		}
+		return v.Workspace
+	}).(DbtProjectFromWorkspacePtrOutput)
+}
+
+type DbtProjectFromDbtProject struct {
+	// Identifier of the dbt project.
+	Id string `pulumi:"id"`
+	// Specifies the path to the dbt project in the version, without a slash at the beginning or at the end. When it is not set, the project is at the root.
+	Path *string `pulumi:"path"`
+	// Specifies the version of the dbt project: `live`, `last`, `head`, or a committed version like `version$1`. Snowflake replaces `head` with `live` and `last` with the last version at the time of the deployment, and the project does not follow later versions, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way.
+	Version string `pulumi:"version"`
+}
+
+// DbtProjectFromDbtProjectInput is an input type that accepts DbtProjectFromDbtProjectArgs and DbtProjectFromDbtProjectOutput values.
+// You can construct a concrete instance of `DbtProjectFromDbtProjectInput` via:
+//
+//	DbtProjectFromDbtProjectArgs{...}
+type DbtProjectFromDbtProjectInput interface {
+	pulumi.Input
+
+	ToDbtProjectFromDbtProjectOutput() DbtProjectFromDbtProjectOutput
+	ToDbtProjectFromDbtProjectOutputWithContext(context.Context) DbtProjectFromDbtProjectOutput
+}
+
+type DbtProjectFromDbtProjectArgs struct {
+	// Identifier of the dbt project.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Specifies the path to the dbt project in the version, without a slash at the beginning or at the end. When it is not set, the project is at the root.
+	Path pulumi.StringPtrInput `pulumi:"path"`
+	// Specifies the version of the dbt project: `live`, `last`, `head`, or a committed version like `version$1`. Snowflake replaces `head` with `live` and `last` with the last version at the time of the deployment, and the project does not follow later versions, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way.
+	Version pulumi.StringInput `pulumi:"version"`
+}
+
+func (DbtProjectFromDbtProjectArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbtProjectFromDbtProject)(nil)).Elem()
+}
+
+func (i DbtProjectFromDbtProjectArgs) ToDbtProjectFromDbtProjectOutput() DbtProjectFromDbtProjectOutput {
+	return i.ToDbtProjectFromDbtProjectOutputWithContext(context.Background())
+}
+
+func (i DbtProjectFromDbtProjectArgs) ToDbtProjectFromDbtProjectOutputWithContext(ctx context.Context) DbtProjectFromDbtProjectOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectFromDbtProjectOutput)
+}
+
+func (i DbtProjectFromDbtProjectArgs) ToDbtProjectFromDbtProjectPtrOutput() DbtProjectFromDbtProjectPtrOutput {
+	return i.ToDbtProjectFromDbtProjectPtrOutputWithContext(context.Background())
+}
+
+func (i DbtProjectFromDbtProjectArgs) ToDbtProjectFromDbtProjectPtrOutputWithContext(ctx context.Context) DbtProjectFromDbtProjectPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectFromDbtProjectOutput).ToDbtProjectFromDbtProjectPtrOutputWithContext(ctx)
+}
+
+// DbtProjectFromDbtProjectPtrInput is an input type that accepts DbtProjectFromDbtProjectArgs, DbtProjectFromDbtProjectPtr and DbtProjectFromDbtProjectPtrOutput values.
+// You can construct a concrete instance of `DbtProjectFromDbtProjectPtrInput` via:
+//
+//	        DbtProjectFromDbtProjectArgs{...}
+//
+//	or:
+//
+//	        nil
+type DbtProjectFromDbtProjectPtrInput interface {
+	pulumi.Input
+
+	ToDbtProjectFromDbtProjectPtrOutput() DbtProjectFromDbtProjectPtrOutput
+	ToDbtProjectFromDbtProjectPtrOutputWithContext(context.Context) DbtProjectFromDbtProjectPtrOutput
+}
+
+type dbtProjectFromDbtProjectPtrType DbtProjectFromDbtProjectArgs
+
+func DbtProjectFromDbtProjectPtr(v *DbtProjectFromDbtProjectArgs) DbtProjectFromDbtProjectPtrInput {
+	return (*dbtProjectFromDbtProjectPtrType)(v)
+}
+
+func (*dbtProjectFromDbtProjectPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbtProjectFromDbtProject)(nil)).Elem()
+}
+
+func (i *dbtProjectFromDbtProjectPtrType) ToDbtProjectFromDbtProjectPtrOutput() DbtProjectFromDbtProjectPtrOutput {
+	return i.ToDbtProjectFromDbtProjectPtrOutputWithContext(context.Background())
+}
+
+func (i *dbtProjectFromDbtProjectPtrType) ToDbtProjectFromDbtProjectPtrOutputWithContext(ctx context.Context) DbtProjectFromDbtProjectPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectFromDbtProjectPtrOutput)
+}
+
+type DbtProjectFromDbtProjectOutput struct{ *pulumi.OutputState }
+
+func (DbtProjectFromDbtProjectOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbtProjectFromDbtProject)(nil)).Elem()
+}
+
+func (o DbtProjectFromDbtProjectOutput) ToDbtProjectFromDbtProjectOutput() DbtProjectFromDbtProjectOutput {
+	return o
+}
+
+func (o DbtProjectFromDbtProjectOutput) ToDbtProjectFromDbtProjectOutputWithContext(ctx context.Context) DbtProjectFromDbtProjectOutput {
+	return o
+}
+
+func (o DbtProjectFromDbtProjectOutput) ToDbtProjectFromDbtProjectPtrOutput() DbtProjectFromDbtProjectPtrOutput {
+	return o.ToDbtProjectFromDbtProjectPtrOutputWithContext(context.Background())
+}
+
+func (o DbtProjectFromDbtProjectOutput) ToDbtProjectFromDbtProjectPtrOutputWithContext(ctx context.Context) DbtProjectFromDbtProjectPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DbtProjectFromDbtProject) *DbtProjectFromDbtProject {
+		return &v
+	}).(DbtProjectFromDbtProjectPtrOutput)
+}
+
+// Identifier of the dbt project.
+func (o DbtProjectFromDbtProjectOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v DbtProjectFromDbtProject) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Specifies the path to the dbt project in the version, without a slash at the beginning or at the end. When it is not set, the project is at the root.
+func (o DbtProjectFromDbtProjectOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectFromDbtProject) *string { return v.Path }).(pulumi.StringPtrOutput)
+}
+
+// Specifies the version of the dbt project: `live`, `last`, `head`, or a committed version like `version$1`. Snowflake replaces `head` with `live` and `last` with the last version at the time of the deployment, and the project does not follow later versions, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way.
+func (o DbtProjectFromDbtProjectOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v DbtProjectFromDbtProject) string { return v.Version }).(pulumi.StringOutput)
+}
+
+type DbtProjectFromDbtProjectPtrOutput struct{ *pulumi.OutputState }
+
+func (DbtProjectFromDbtProjectPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbtProjectFromDbtProject)(nil)).Elem()
+}
+
+func (o DbtProjectFromDbtProjectPtrOutput) ToDbtProjectFromDbtProjectPtrOutput() DbtProjectFromDbtProjectPtrOutput {
+	return o
+}
+
+func (o DbtProjectFromDbtProjectPtrOutput) ToDbtProjectFromDbtProjectPtrOutputWithContext(ctx context.Context) DbtProjectFromDbtProjectPtrOutput {
+	return o
+}
+
+func (o DbtProjectFromDbtProjectPtrOutput) Elem() DbtProjectFromDbtProjectOutput {
+	return o.ApplyT(func(v *DbtProjectFromDbtProject) DbtProjectFromDbtProject {
+		if v != nil {
+			return *v
+		}
+		var ret DbtProjectFromDbtProject
+		return ret
+	}).(DbtProjectFromDbtProjectOutput)
+}
+
+// Identifier of the dbt project.
+func (o DbtProjectFromDbtProjectPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbtProjectFromDbtProject) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies the path to the dbt project in the version, without a slash at the beginning or at the end. When it is not set, the project is at the root.
+func (o DbtProjectFromDbtProjectPtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbtProjectFromDbtProject) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies the version of the dbt project: `live`, `last`, `head`, or a committed version like `version$1`. Snowflake replaces `head` with `live` and `last` with the last version at the time of the deployment, and the project does not follow later versions, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way.
+func (o DbtProjectFromDbtProjectPtrOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbtProjectFromDbtProject) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Version
+	}).(pulumi.StringPtrOutput)
+}
+
+type DbtProjectFromGitRepository struct {
+	// Identifier of the Git repository.
+	Id string `pulumi:"id"`
+	// Specifies the branch and the path to the dbt project in the repository, without a slash at the beginning or at the end, for example `branches/main/dbt`. Snowflake accepts only a branch. A branch name with a slash has to be quoted: `branches/"feat/x"`.
+	Path string `pulumi:"path"`
+}
+
+// DbtProjectFromGitRepositoryInput is an input type that accepts DbtProjectFromGitRepositoryArgs and DbtProjectFromGitRepositoryOutput values.
+// You can construct a concrete instance of `DbtProjectFromGitRepositoryInput` via:
+//
+//	DbtProjectFromGitRepositoryArgs{...}
+type DbtProjectFromGitRepositoryInput interface {
+	pulumi.Input
+
+	ToDbtProjectFromGitRepositoryOutput() DbtProjectFromGitRepositoryOutput
+	ToDbtProjectFromGitRepositoryOutputWithContext(context.Context) DbtProjectFromGitRepositoryOutput
+}
+
+type DbtProjectFromGitRepositoryArgs struct {
+	// Identifier of the Git repository.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Specifies the branch and the path to the dbt project in the repository, without a slash at the beginning or at the end, for example `branches/main/dbt`. Snowflake accepts only a branch. A branch name with a slash has to be quoted: `branches/"feat/x"`.
+	Path pulumi.StringInput `pulumi:"path"`
+}
+
+func (DbtProjectFromGitRepositoryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbtProjectFromGitRepository)(nil)).Elem()
+}
+
+func (i DbtProjectFromGitRepositoryArgs) ToDbtProjectFromGitRepositoryOutput() DbtProjectFromGitRepositoryOutput {
+	return i.ToDbtProjectFromGitRepositoryOutputWithContext(context.Background())
+}
+
+func (i DbtProjectFromGitRepositoryArgs) ToDbtProjectFromGitRepositoryOutputWithContext(ctx context.Context) DbtProjectFromGitRepositoryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectFromGitRepositoryOutput)
+}
+
+func (i DbtProjectFromGitRepositoryArgs) ToDbtProjectFromGitRepositoryPtrOutput() DbtProjectFromGitRepositoryPtrOutput {
+	return i.ToDbtProjectFromGitRepositoryPtrOutputWithContext(context.Background())
+}
+
+func (i DbtProjectFromGitRepositoryArgs) ToDbtProjectFromGitRepositoryPtrOutputWithContext(ctx context.Context) DbtProjectFromGitRepositoryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectFromGitRepositoryOutput).ToDbtProjectFromGitRepositoryPtrOutputWithContext(ctx)
+}
+
+// DbtProjectFromGitRepositoryPtrInput is an input type that accepts DbtProjectFromGitRepositoryArgs, DbtProjectFromGitRepositoryPtr and DbtProjectFromGitRepositoryPtrOutput values.
+// You can construct a concrete instance of `DbtProjectFromGitRepositoryPtrInput` via:
+//
+//	        DbtProjectFromGitRepositoryArgs{...}
+//
+//	or:
+//
+//	        nil
+type DbtProjectFromGitRepositoryPtrInput interface {
+	pulumi.Input
+
+	ToDbtProjectFromGitRepositoryPtrOutput() DbtProjectFromGitRepositoryPtrOutput
+	ToDbtProjectFromGitRepositoryPtrOutputWithContext(context.Context) DbtProjectFromGitRepositoryPtrOutput
+}
+
+type dbtProjectFromGitRepositoryPtrType DbtProjectFromGitRepositoryArgs
+
+func DbtProjectFromGitRepositoryPtr(v *DbtProjectFromGitRepositoryArgs) DbtProjectFromGitRepositoryPtrInput {
+	return (*dbtProjectFromGitRepositoryPtrType)(v)
+}
+
+func (*dbtProjectFromGitRepositoryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbtProjectFromGitRepository)(nil)).Elem()
+}
+
+func (i *dbtProjectFromGitRepositoryPtrType) ToDbtProjectFromGitRepositoryPtrOutput() DbtProjectFromGitRepositoryPtrOutput {
+	return i.ToDbtProjectFromGitRepositoryPtrOutputWithContext(context.Background())
+}
+
+func (i *dbtProjectFromGitRepositoryPtrType) ToDbtProjectFromGitRepositoryPtrOutputWithContext(ctx context.Context) DbtProjectFromGitRepositoryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectFromGitRepositoryPtrOutput)
+}
+
+type DbtProjectFromGitRepositoryOutput struct{ *pulumi.OutputState }
+
+func (DbtProjectFromGitRepositoryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbtProjectFromGitRepository)(nil)).Elem()
+}
+
+func (o DbtProjectFromGitRepositoryOutput) ToDbtProjectFromGitRepositoryOutput() DbtProjectFromGitRepositoryOutput {
+	return o
+}
+
+func (o DbtProjectFromGitRepositoryOutput) ToDbtProjectFromGitRepositoryOutputWithContext(ctx context.Context) DbtProjectFromGitRepositoryOutput {
+	return o
+}
+
+func (o DbtProjectFromGitRepositoryOutput) ToDbtProjectFromGitRepositoryPtrOutput() DbtProjectFromGitRepositoryPtrOutput {
+	return o.ToDbtProjectFromGitRepositoryPtrOutputWithContext(context.Background())
+}
+
+func (o DbtProjectFromGitRepositoryOutput) ToDbtProjectFromGitRepositoryPtrOutputWithContext(ctx context.Context) DbtProjectFromGitRepositoryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DbtProjectFromGitRepository) *DbtProjectFromGitRepository {
+		return &v
+	}).(DbtProjectFromGitRepositoryPtrOutput)
+}
+
+// Identifier of the Git repository.
+func (o DbtProjectFromGitRepositoryOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v DbtProjectFromGitRepository) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Specifies the branch and the path to the dbt project in the repository, without a slash at the beginning or at the end, for example `branches/main/dbt`. Snowflake accepts only a branch. A branch name with a slash has to be quoted: `branches/"feat/x"`.
+func (o DbtProjectFromGitRepositoryOutput) Path() pulumi.StringOutput {
+	return o.ApplyT(func(v DbtProjectFromGitRepository) string { return v.Path }).(pulumi.StringOutput)
+}
+
+type DbtProjectFromGitRepositoryPtrOutput struct{ *pulumi.OutputState }
+
+func (DbtProjectFromGitRepositoryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbtProjectFromGitRepository)(nil)).Elem()
+}
+
+func (o DbtProjectFromGitRepositoryPtrOutput) ToDbtProjectFromGitRepositoryPtrOutput() DbtProjectFromGitRepositoryPtrOutput {
+	return o
+}
+
+func (o DbtProjectFromGitRepositoryPtrOutput) ToDbtProjectFromGitRepositoryPtrOutputWithContext(ctx context.Context) DbtProjectFromGitRepositoryPtrOutput {
+	return o
+}
+
+func (o DbtProjectFromGitRepositoryPtrOutput) Elem() DbtProjectFromGitRepositoryOutput {
+	return o.ApplyT(func(v *DbtProjectFromGitRepository) DbtProjectFromGitRepository {
+		if v != nil {
+			return *v
+		}
+		var ret DbtProjectFromGitRepository
+		return ret
+	}).(DbtProjectFromGitRepositoryOutput)
+}
+
+// Identifier of the Git repository.
+func (o DbtProjectFromGitRepositoryPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbtProjectFromGitRepository) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies the branch and the path to the dbt project in the repository, without a slash at the beginning or at the end, for example `branches/main/dbt`. Snowflake accepts only a branch. A branch name with a slash has to be quoted: `branches/"feat/x"`.
+func (o DbtProjectFromGitRepositoryPtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbtProjectFromGitRepository) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+type DbtProjectFromStage struct {
+	// Identifier of the stage.
+	Id string `pulumi:"id"`
+	// Specifies the path to the dbt project in the stage, without a slash at the beginning or at the end. When it is not set, the project is at the root of the stage.
+	Path *string `pulumi:"path"`
+}
+
+// DbtProjectFromStageInput is an input type that accepts DbtProjectFromStageArgs and DbtProjectFromStageOutput values.
+// You can construct a concrete instance of `DbtProjectFromStageInput` via:
+//
+//	DbtProjectFromStageArgs{...}
+type DbtProjectFromStageInput interface {
+	pulumi.Input
+
+	ToDbtProjectFromStageOutput() DbtProjectFromStageOutput
+	ToDbtProjectFromStageOutputWithContext(context.Context) DbtProjectFromStageOutput
+}
+
+type DbtProjectFromStageArgs struct {
+	// Identifier of the stage.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Specifies the path to the dbt project in the stage, without a slash at the beginning or at the end. When it is not set, the project is at the root of the stage.
+	Path pulumi.StringPtrInput `pulumi:"path"`
+}
+
+func (DbtProjectFromStageArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbtProjectFromStage)(nil)).Elem()
+}
+
+func (i DbtProjectFromStageArgs) ToDbtProjectFromStageOutput() DbtProjectFromStageOutput {
+	return i.ToDbtProjectFromStageOutputWithContext(context.Background())
+}
+
+func (i DbtProjectFromStageArgs) ToDbtProjectFromStageOutputWithContext(ctx context.Context) DbtProjectFromStageOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectFromStageOutput)
+}
+
+func (i DbtProjectFromStageArgs) ToDbtProjectFromStagePtrOutput() DbtProjectFromStagePtrOutput {
+	return i.ToDbtProjectFromStagePtrOutputWithContext(context.Background())
+}
+
+func (i DbtProjectFromStageArgs) ToDbtProjectFromStagePtrOutputWithContext(ctx context.Context) DbtProjectFromStagePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectFromStageOutput).ToDbtProjectFromStagePtrOutputWithContext(ctx)
+}
+
+// DbtProjectFromStagePtrInput is an input type that accepts DbtProjectFromStageArgs, DbtProjectFromStagePtr and DbtProjectFromStagePtrOutput values.
+// You can construct a concrete instance of `DbtProjectFromStagePtrInput` via:
+//
+//	        DbtProjectFromStageArgs{...}
+//
+//	or:
+//
+//	        nil
+type DbtProjectFromStagePtrInput interface {
+	pulumi.Input
+
+	ToDbtProjectFromStagePtrOutput() DbtProjectFromStagePtrOutput
+	ToDbtProjectFromStagePtrOutputWithContext(context.Context) DbtProjectFromStagePtrOutput
+}
+
+type dbtProjectFromStagePtrType DbtProjectFromStageArgs
+
+func DbtProjectFromStagePtr(v *DbtProjectFromStageArgs) DbtProjectFromStagePtrInput {
+	return (*dbtProjectFromStagePtrType)(v)
+}
+
+func (*dbtProjectFromStagePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbtProjectFromStage)(nil)).Elem()
+}
+
+func (i *dbtProjectFromStagePtrType) ToDbtProjectFromStagePtrOutput() DbtProjectFromStagePtrOutput {
+	return i.ToDbtProjectFromStagePtrOutputWithContext(context.Background())
+}
+
+func (i *dbtProjectFromStagePtrType) ToDbtProjectFromStagePtrOutputWithContext(ctx context.Context) DbtProjectFromStagePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectFromStagePtrOutput)
+}
+
+type DbtProjectFromStageOutput struct{ *pulumi.OutputState }
+
+func (DbtProjectFromStageOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbtProjectFromStage)(nil)).Elem()
+}
+
+func (o DbtProjectFromStageOutput) ToDbtProjectFromStageOutput() DbtProjectFromStageOutput {
+	return o
+}
+
+func (o DbtProjectFromStageOutput) ToDbtProjectFromStageOutputWithContext(ctx context.Context) DbtProjectFromStageOutput {
+	return o
+}
+
+func (o DbtProjectFromStageOutput) ToDbtProjectFromStagePtrOutput() DbtProjectFromStagePtrOutput {
+	return o.ToDbtProjectFromStagePtrOutputWithContext(context.Background())
+}
+
+func (o DbtProjectFromStageOutput) ToDbtProjectFromStagePtrOutputWithContext(ctx context.Context) DbtProjectFromStagePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DbtProjectFromStage) *DbtProjectFromStage {
+		return &v
+	}).(DbtProjectFromStagePtrOutput)
+}
+
+// Identifier of the stage.
+func (o DbtProjectFromStageOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v DbtProjectFromStage) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Specifies the path to the dbt project in the stage, without a slash at the beginning or at the end. When it is not set, the project is at the root of the stage.
+func (o DbtProjectFromStageOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectFromStage) *string { return v.Path }).(pulumi.StringPtrOutput)
+}
+
+type DbtProjectFromStagePtrOutput struct{ *pulumi.OutputState }
+
+func (DbtProjectFromStagePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbtProjectFromStage)(nil)).Elem()
+}
+
+func (o DbtProjectFromStagePtrOutput) ToDbtProjectFromStagePtrOutput() DbtProjectFromStagePtrOutput {
+	return o
+}
+
+func (o DbtProjectFromStagePtrOutput) ToDbtProjectFromStagePtrOutputWithContext(ctx context.Context) DbtProjectFromStagePtrOutput {
+	return o
+}
+
+func (o DbtProjectFromStagePtrOutput) Elem() DbtProjectFromStageOutput {
+	return o.ApplyT(func(v *DbtProjectFromStage) DbtProjectFromStage {
+		if v != nil {
+			return *v
+		}
+		var ret DbtProjectFromStage
+		return ret
+	}).(DbtProjectFromStageOutput)
+}
+
+// Identifier of the stage.
+func (o DbtProjectFromStagePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbtProjectFromStage) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies the path to the dbt project in the stage, without a slash at the beginning or at the end. When it is not set, the project is at the root of the stage.
+func (o DbtProjectFromStagePtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbtProjectFromStage) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+type DbtProjectFromWorkspace struct {
+	// Identifier of the workspace.
+	Id string `pulumi:"id"`
+	// Specifies the path to the dbt project in the workspace, without a slash at the beginning or at the end. When it is not set, the project is at the root of the workspace.
+	Path *string `pulumi:"path"`
+	// Specifies the version of the workspace: `head`, `last`, `live`, or a committed version like `version$2`. `head` is the live version when the workspace has one, and the last committed version otherwise. `last` is the last committed version. Snowflake deploys the project from the version that `head` or `last` resolves to at that moment, and the project does not follow later commits, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way. `live` is the version that is being edited, and it has no number: the project keeps the location `live` after the live version is committed or aborted, so it does not show whether the project matches the live version now.
+	Version string `pulumi:"version"`
+}
+
+// DbtProjectFromWorkspaceInput is an input type that accepts DbtProjectFromWorkspaceArgs and DbtProjectFromWorkspaceOutput values.
+// You can construct a concrete instance of `DbtProjectFromWorkspaceInput` via:
+//
+//	DbtProjectFromWorkspaceArgs{...}
+type DbtProjectFromWorkspaceInput interface {
+	pulumi.Input
+
+	ToDbtProjectFromWorkspaceOutput() DbtProjectFromWorkspaceOutput
+	ToDbtProjectFromWorkspaceOutputWithContext(context.Context) DbtProjectFromWorkspaceOutput
+}
+
+type DbtProjectFromWorkspaceArgs struct {
+	// Identifier of the workspace.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Specifies the path to the dbt project in the workspace, without a slash at the beginning or at the end. When it is not set, the project is at the root of the workspace.
+	Path pulumi.StringPtrInput `pulumi:"path"`
+	// Specifies the version of the workspace: `head`, `last`, `live`, or a committed version like `version$2`. `head` is the live version when the workspace has one, and the last committed version otherwise. `last` is the last committed version. Snowflake deploys the project from the version that `head` or `last` resolves to at that moment, and the project does not follow later commits, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way. `live` is the version that is being edited, and it has no number: the project keeps the location `live` after the live version is committed or aborted, so it does not show whether the project matches the live version now.
+	Version pulumi.StringInput `pulumi:"version"`
+}
+
+func (DbtProjectFromWorkspaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbtProjectFromWorkspace)(nil)).Elem()
+}
+
+func (i DbtProjectFromWorkspaceArgs) ToDbtProjectFromWorkspaceOutput() DbtProjectFromWorkspaceOutput {
+	return i.ToDbtProjectFromWorkspaceOutputWithContext(context.Background())
+}
+
+func (i DbtProjectFromWorkspaceArgs) ToDbtProjectFromWorkspaceOutputWithContext(ctx context.Context) DbtProjectFromWorkspaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectFromWorkspaceOutput)
+}
+
+func (i DbtProjectFromWorkspaceArgs) ToDbtProjectFromWorkspacePtrOutput() DbtProjectFromWorkspacePtrOutput {
+	return i.ToDbtProjectFromWorkspacePtrOutputWithContext(context.Background())
+}
+
+func (i DbtProjectFromWorkspaceArgs) ToDbtProjectFromWorkspacePtrOutputWithContext(ctx context.Context) DbtProjectFromWorkspacePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectFromWorkspaceOutput).ToDbtProjectFromWorkspacePtrOutputWithContext(ctx)
+}
+
+// DbtProjectFromWorkspacePtrInput is an input type that accepts DbtProjectFromWorkspaceArgs, DbtProjectFromWorkspacePtr and DbtProjectFromWorkspacePtrOutput values.
+// You can construct a concrete instance of `DbtProjectFromWorkspacePtrInput` via:
+//
+//	        DbtProjectFromWorkspaceArgs{...}
+//
+//	or:
+//
+//	        nil
+type DbtProjectFromWorkspacePtrInput interface {
+	pulumi.Input
+
+	ToDbtProjectFromWorkspacePtrOutput() DbtProjectFromWorkspacePtrOutput
+	ToDbtProjectFromWorkspacePtrOutputWithContext(context.Context) DbtProjectFromWorkspacePtrOutput
+}
+
+type dbtProjectFromWorkspacePtrType DbtProjectFromWorkspaceArgs
+
+func DbtProjectFromWorkspacePtr(v *DbtProjectFromWorkspaceArgs) DbtProjectFromWorkspacePtrInput {
+	return (*dbtProjectFromWorkspacePtrType)(v)
+}
+
+func (*dbtProjectFromWorkspacePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbtProjectFromWorkspace)(nil)).Elem()
+}
+
+func (i *dbtProjectFromWorkspacePtrType) ToDbtProjectFromWorkspacePtrOutput() DbtProjectFromWorkspacePtrOutput {
+	return i.ToDbtProjectFromWorkspacePtrOutputWithContext(context.Background())
+}
+
+func (i *dbtProjectFromWorkspacePtrType) ToDbtProjectFromWorkspacePtrOutputWithContext(ctx context.Context) DbtProjectFromWorkspacePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectFromWorkspacePtrOutput)
+}
+
+type DbtProjectFromWorkspaceOutput struct{ *pulumi.OutputState }
+
+func (DbtProjectFromWorkspaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbtProjectFromWorkspace)(nil)).Elem()
+}
+
+func (o DbtProjectFromWorkspaceOutput) ToDbtProjectFromWorkspaceOutput() DbtProjectFromWorkspaceOutput {
+	return o
+}
+
+func (o DbtProjectFromWorkspaceOutput) ToDbtProjectFromWorkspaceOutputWithContext(ctx context.Context) DbtProjectFromWorkspaceOutput {
+	return o
+}
+
+func (o DbtProjectFromWorkspaceOutput) ToDbtProjectFromWorkspacePtrOutput() DbtProjectFromWorkspacePtrOutput {
+	return o.ToDbtProjectFromWorkspacePtrOutputWithContext(context.Background())
+}
+
+func (o DbtProjectFromWorkspaceOutput) ToDbtProjectFromWorkspacePtrOutputWithContext(ctx context.Context) DbtProjectFromWorkspacePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DbtProjectFromWorkspace) *DbtProjectFromWorkspace {
+		return &v
+	}).(DbtProjectFromWorkspacePtrOutput)
+}
+
+// Identifier of the workspace.
+func (o DbtProjectFromWorkspaceOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v DbtProjectFromWorkspace) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Specifies the path to the dbt project in the workspace, without a slash at the beginning or at the end. When it is not set, the project is at the root of the workspace.
+func (o DbtProjectFromWorkspaceOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectFromWorkspace) *string { return v.Path }).(pulumi.StringPtrOutput)
+}
+
+// Specifies the version of the workspace: `head`, `last`, `live`, or a committed version like `version$2`. `head` is the live version when the workspace has one, and the last committed version otherwise. `last` is the last committed version. Snowflake deploys the project from the version that `head` or `last` resolves to at that moment, and the project does not follow later commits, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way. `live` is the version that is being edited, and it has no number: the project keeps the location `live` after the live version is committed or aborted, so it does not show whether the project matches the live version now.
+func (o DbtProjectFromWorkspaceOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v DbtProjectFromWorkspace) string { return v.Version }).(pulumi.StringOutput)
+}
+
+type DbtProjectFromWorkspacePtrOutput struct{ *pulumi.OutputState }
+
+func (DbtProjectFromWorkspacePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbtProjectFromWorkspace)(nil)).Elem()
+}
+
+func (o DbtProjectFromWorkspacePtrOutput) ToDbtProjectFromWorkspacePtrOutput() DbtProjectFromWorkspacePtrOutput {
+	return o
+}
+
+func (o DbtProjectFromWorkspacePtrOutput) ToDbtProjectFromWorkspacePtrOutputWithContext(ctx context.Context) DbtProjectFromWorkspacePtrOutput {
+	return o
+}
+
+func (o DbtProjectFromWorkspacePtrOutput) Elem() DbtProjectFromWorkspaceOutput {
+	return o.ApplyT(func(v *DbtProjectFromWorkspace) DbtProjectFromWorkspace {
+		if v != nil {
+			return *v
+		}
+		var ret DbtProjectFromWorkspace
+		return ret
+	}).(DbtProjectFromWorkspaceOutput)
+}
+
+// Identifier of the workspace.
+func (o DbtProjectFromWorkspacePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbtProjectFromWorkspace) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies the path to the dbt project in the workspace, without a slash at the beginning or at the end. When it is not set, the project is at the root of the workspace.
+func (o DbtProjectFromWorkspacePtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbtProjectFromWorkspace) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies the version of the workspace: `head`, `last`, `live`, or a committed version like `version$2`. `head` is the live version when the workspace has one, and the last committed version otherwise. `last` is the last committed version. Snowflake deploys the project from the version that `head` or `last` resolves to at that moment, and the project does not follow later commits, so the plan stays empty until the configuration changes. To deploy a newer version, set its number, or change `head` to `last` or the other way. `live` is the version that is being edited, and it has no number: the project keeps the location `live` after the live version is committed or aborted, so it does not show whether the project matches the live version now.
+func (o DbtProjectFromWorkspacePtrOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbtProjectFromWorkspace) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Version
+	}).(pulumi.StringPtrOutput)
+}
+
+type DbtProjectShowOutput struct {
+	AutoCompile                     *bool    `pulumi:"autoCompile"`
+	Comment                         *string  `pulumi:"comment"`
+	CreatedOn                       *string  `pulumi:"createdOn"`
+	DatabaseName                    *string  `pulumi:"databaseName"`
+	DbtSnowflakeVersion             *string  `pulumi:"dbtSnowflakeVersion"`
+	DbtVersion                      *string  `pulumi:"dbtVersion"`
+	DefaultEnvironment              *string  `pulumi:"defaultEnvironment"`
+	DefaultTarget                   *string  `pulumi:"defaultTarget"`
+	DefaultVersion                  *string  `pulumi:"defaultVersion"`
+	DefaultVersionAlias             *string  `pulumi:"defaultVersionAlias"`
+	DefaultVersionLocationUri       *string  `pulumi:"defaultVersionLocationUri"`
+	DefaultVersionName              *string  `pulumi:"defaultVersionName"`
+	DefaultVersionSourceLocationUri *string  `pulumi:"defaultVersionSourceLocationUri"`
+	DefaultWriteback                *bool    `pulumi:"defaultWriteback"`
+	ExternalAccessIntegrations      []string `pulumi:"externalAccessIntegrations"`
+	LastDeployedFrom                *string  `pulumi:"lastDeployedFrom"`
+	Name                            *string  `pulumi:"name"`
+	Owner                           *string  `pulumi:"owner"`
+	SchemaName                      *string  `pulumi:"schemaName"`
+	UpdatedOn                       *string  `pulumi:"updatedOn"`
+}
+
+// DbtProjectShowOutputInput is an input type that accepts DbtProjectShowOutputArgs and DbtProjectShowOutputOutput values.
+// You can construct a concrete instance of `DbtProjectShowOutputInput` via:
+//
+//	DbtProjectShowOutputArgs{...}
+type DbtProjectShowOutputInput interface {
+	pulumi.Input
+
+	ToDbtProjectShowOutputOutput() DbtProjectShowOutputOutput
+	ToDbtProjectShowOutputOutputWithContext(context.Context) DbtProjectShowOutputOutput
+}
+
+type DbtProjectShowOutputArgs struct {
+	AutoCompile                     pulumi.BoolPtrInput     `pulumi:"autoCompile"`
+	Comment                         pulumi.StringPtrInput   `pulumi:"comment"`
+	CreatedOn                       pulumi.StringPtrInput   `pulumi:"createdOn"`
+	DatabaseName                    pulumi.StringPtrInput   `pulumi:"databaseName"`
+	DbtSnowflakeVersion             pulumi.StringPtrInput   `pulumi:"dbtSnowflakeVersion"`
+	DbtVersion                      pulumi.StringPtrInput   `pulumi:"dbtVersion"`
+	DefaultEnvironment              pulumi.StringPtrInput   `pulumi:"defaultEnvironment"`
+	DefaultTarget                   pulumi.StringPtrInput   `pulumi:"defaultTarget"`
+	DefaultVersion                  pulumi.StringPtrInput   `pulumi:"defaultVersion"`
+	DefaultVersionAlias             pulumi.StringPtrInput   `pulumi:"defaultVersionAlias"`
+	DefaultVersionLocationUri       pulumi.StringPtrInput   `pulumi:"defaultVersionLocationUri"`
+	DefaultVersionName              pulumi.StringPtrInput   `pulumi:"defaultVersionName"`
+	DefaultVersionSourceLocationUri pulumi.StringPtrInput   `pulumi:"defaultVersionSourceLocationUri"`
+	DefaultWriteback                pulumi.BoolPtrInput     `pulumi:"defaultWriteback"`
+	ExternalAccessIntegrations      pulumi.StringArrayInput `pulumi:"externalAccessIntegrations"`
+	LastDeployedFrom                pulumi.StringPtrInput   `pulumi:"lastDeployedFrom"`
+	Name                            pulumi.StringPtrInput   `pulumi:"name"`
+	Owner                           pulumi.StringPtrInput   `pulumi:"owner"`
+	SchemaName                      pulumi.StringPtrInput   `pulumi:"schemaName"`
+	UpdatedOn                       pulumi.StringPtrInput   `pulumi:"updatedOn"`
+}
+
+func (DbtProjectShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbtProjectShowOutput)(nil)).Elem()
+}
+
+func (i DbtProjectShowOutputArgs) ToDbtProjectShowOutputOutput() DbtProjectShowOutputOutput {
+	return i.ToDbtProjectShowOutputOutputWithContext(context.Background())
+}
+
+func (i DbtProjectShowOutputArgs) ToDbtProjectShowOutputOutputWithContext(ctx context.Context) DbtProjectShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectShowOutputOutput)
+}
+
+// DbtProjectShowOutputArrayInput is an input type that accepts DbtProjectShowOutputArray and DbtProjectShowOutputArrayOutput values.
+// You can construct a concrete instance of `DbtProjectShowOutputArrayInput` via:
+//
+//	DbtProjectShowOutputArray{ DbtProjectShowOutputArgs{...} }
+type DbtProjectShowOutputArrayInput interface {
+	pulumi.Input
+
+	ToDbtProjectShowOutputArrayOutput() DbtProjectShowOutputArrayOutput
+	ToDbtProjectShowOutputArrayOutputWithContext(context.Context) DbtProjectShowOutputArrayOutput
+}
+
+type DbtProjectShowOutputArray []DbtProjectShowOutputInput
+
+func (DbtProjectShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbtProjectShowOutput)(nil)).Elem()
+}
+
+func (i DbtProjectShowOutputArray) ToDbtProjectShowOutputArrayOutput() DbtProjectShowOutputArrayOutput {
+	return i.ToDbtProjectShowOutputArrayOutputWithContext(context.Background())
+}
+
+func (i DbtProjectShowOutputArray) ToDbtProjectShowOutputArrayOutputWithContext(ctx context.Context) DbtProjectShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbtProjectShowOutputArrayOutput)
+}
+
+type DbtProjectShowOutputOutput struct{ *pulumi.OutputState }
+
+func (DbtProjectShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbtProjectShowOutput)(nil)).Elem()
+}
+
+func (o DbtProjectShowOutputOutput) ToDbtProjectShowOutputOutput() DbtProjectShowOutputOutput {
+	return o
+}
+
+func (o DbtProjectShowOutputOutput) ToDbtProjectShowOutputOutputWithContext(ctx context.Context) DbtProjectShowOutputOutput {
+	return o
+}
+
+func (o DbtProjectShowOutputOutput) AutoCompile() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *bool { return v.AutoCompile }).(pulumi.BoolPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) DatabaseName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.DatabaseName }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) DbtSnowflakeVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.DbtSnowflakeVersion }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) DbtVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.DbtVersion }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) DefaultEnvironment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.DefaultEnvironment }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) DefaultTarget() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.DefaultTarget }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) DefaultVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.DefaultVersion }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) DefaultVersionAlias() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.DefaultVersionAlias }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) DefaultVersionLocationUri() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.DefaultVersionLocationUri }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) DefaultVersionName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.DefaultVersionName }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) DefaultVersionSourceLocationUri() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.DefaultVersionSourceLocationUri }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) DefaultWriteback() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *bool { return v.DefaultWriteback }).(pulumi.BoolPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) ExternalAccessIntegrations() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) []string { return v.ExternalAccessIntegrations }).(pulumi.StringArrayOutput)
+}
+
+func (o DbtProjectShowOutputOutput) LastDeployedFrom() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.LastDeployedFrom }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) Owner() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) SchemaName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
+}
+
+func (o DbtProjectShowOutputOutput) UpdatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbtProjectShowOutput) *string { return v.UpdatedOn }).(pulumi.StringPtrOutput)
+}
+
+type DbtProjectShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (DbtProjectShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbtProjectShowOutput)(nil)).Elem()
+}
+
+func (o DbtProjectShowOutputArrayOutput) ToDbtProjectShowOutputArrayOutput() DbtProjectShowOutputArrayOutput {
+	return o
+}
+
+func (o DbtProjectShowOutputArrayOutput) ToDbtProjectShowOutputArrayOutputWithContext(ctx context.Context) DbtProjectShowOutputArrayOutput {
+	return o
+}
+
+func (o DbtProjectShowOutputArrayOutput) Index(i pulumi.IntInput) DbtProjectShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DbtProjectShowOutput {
+		return vs[0].([]DbtProjectShowOutput)[vs[1].(int)]
+	}).(DbtProjectShowOutputOutput)
+}
+
+type DcmProjectDescribeOutput struct {
+	Comment                     *string `pulumi:"comment"`
+	CreatedOn                   *string `pulumi:"createdOn"`
+	LastExecutedDeploymentAlias *string `pulumi:"lastExecutedDeploymentAlias"`
+	LastExecutedDeploymentName  *string `pulumi:"lastExecutedDeploymentName"`
+	LastExecutedDeploymentPath  *string `pulumi:"lastExecutedDeploymentPath"`
+	LastExecutedDeploymentTime  *string `pulumi:"lastExecutedDeploymentTime"`
+	LastExecutedSourcePath      *string `pulumi:"lastExecutedSourcePath"`
+	Name                        *string `pulumi:"name"`
+	Owner                       *string `pulumi:"owner"`
+}
+
+// DcmProjectDescribeOutputInput is an input type that accepts DcmProjectDescribeOutputArgs and DcmProjectDescribeOutputOutput values.
+// You can construct a concrete instance of `DcmProjectDescribeOutputInput` via:
+//
+//	DcmProjectDescribeOutputArgs{...}
+type DcmProjectDescribeOutputInput interface {
+	pulumi.Input
+
+	ToDcmProjectDescribeOutputOutput() DcmProjectDescribeOutputOutput
+	ToDcmProjectDescribeOutputOutputWithContext(context.Context) DcmProjectDescribeOutputOutput
+}
+
+type DcmProjectDescribeOutputArgs struct {
+	Comment                     pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn                   pulumi.StringPtrInput `pulumi:"createdOn"`
+	LastExecutedDeploymentAlias pulumi.StringPtrInput `pulumi:"lastExecutedDeploymentAlias"`
+	LastExecutedDeploymentName  pulumi.StringPtrInput `pulumi:"lastExecutedDeploymentName"`
+	LastExecutedDeploymentPath  pulumi.StringPtrInput `pulumi:"lastExecutedDeploymentPath"`
+	LastExecutedDeploymentTime  pulumi.StringPtrInput `pulumi:"lastExecutedDeploymentTime"`
+	LastExecutedSourcePath      pulumi.StringPtrInput `pulumi:"lastExecutedSourcePath"`
+	Name                        pulumi.StringPtrInput `pulumi:"name"`
+	Owner                       pulumi.StringPtrInput `pulumi:"owner"`
+}
+
+func (DcmProjectDescribeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DcmProjectDescribeOutput)(nil)).Elem()
+}
+
+func (i DcmProjectDescribeOutputArgs) ToDcmProjectDescribeOutputOutput() DcmProjectDescribeOutputOutput {
+	return i.ToDcmProjectDescribeOutputOutputWithContext(context.Background())
+}
+
+func (i DcmProjectDescribeOutputArgs) ToDcmProjectDescribeOutputOutputWithContext(ctx context.Context) DcmProjectDescribeOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DcmProjectDescribeOutputOutput)
+}
+
+// DcmProjectDescribeOutputArrayInput is an input type that accepts DcmProjectDescribeOutputArray and DcmProjectDescribeOutputArrayOutput values.
+// You can construct a concrete instance of `DcmProjectDescribeOutputArrayInput` via:
+//
+//	DcmProjectDescribeOutputArray{ DcmProjectDescribeOutputArgs{...} }
+type DcmProjectDescribeOutputArrayInput interface {
+	pulumi.Input
+
+	ToDcmProjectDescribeOutputArrayOutput() DcmProjectDescribeOutputArrayOutput
+	ToDcmProjectDescribeOutputArrayOutputWithContext(context.Context) DcmProjectDescribeOutputArrayOutput
+}
+
+type DcmProjectDescribeOutputArray []DcmProjectDescribeOutputInput
+
+func (DcmProjectDescribeOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DcmProjectDescribeOutput)(nil)).Elem()
+}
+
+func (i DcmProjectDescribeOutputArray) ToDcmProjectDescribeOutputArrayOutput() DcmProjectDescribeOutputArrayOutput {
+	return i.ToDcmProjectDescribeOutputArrayOutputWithContext(context.Background())
+}
+
+func (i DcmProjectDescribeOutputArray) ToDcmProjectDescribeOutputArrayOutputWithContext(ctx context.Context) DcmProjectDescribeOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DcmProjectDescribeOutputArrayOutput)
+}
+
+type DcmProjectDescribeOutputOutput struct{ *pulumi.OutputState }
+
+func (DcmProjectDescribeOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DcmProjectDescribeOutput)(nil)).Elem()
+}
+
+func (o DcmProjectDescribeOutputOutput) ToDcmProjectDescribeOutputOutput() DcmProjectDescribeOutputOutput {
+	return o
+}
+
+func (o DcmProjectDescribeOutputOutput) ToDcmProjectDescribeOutputOutputWithContext(ctx context.Context) DcmProjectDescribeOutputOutput {
+	return o
+}
+
+func (o DcmProjectDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectDescribeOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectDescribeOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectDescribeOutputOutput) LastExecutedDeploymentAlias() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectDescribeOutput) *string { return v.LastExecutedDeploymentAlias }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectDescribeOutputOutput) LastExecutedDeploymentName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectDescribeOutput) *string { return v.LastExecutedDeploymentName }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectDescribeOutputOutput) LastExecutedDeploymentPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectDescribeOutput) *string { return v.LastExecutedDeploymentPath }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectDescribeOutputOutput) LastExecutedDeploymentTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectDescribeOutput) *string { return v.LastExecutedDeploymentTime }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectDescribeOutputOutput) LastExecutedSourcePath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectDescribeOutput) *string { return v.LastExecutedSourcePath }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectDescribeOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectDescribeOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectDescribeOutputOutput) Owner() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectDescribeOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
+}
+
+type DcmProjectDescribeOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (DcmProjectDescribeOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DcmProjectDescribeOutput)(nil)).Elem()
+}
+
+func (o DcmProjectDescribeOutputArrayOutput) ToDcmProjectDescribeOutputArrayOutput() DcmProjectDescribeOutputArrayOutput {
+	return o
+}
+
+func (o DcmProjectDescribeOutputArrayOutput) ToDcmProjectDescribeOutputArrayOutputWithContext(ctx context.Context) DcmProjectDescribeOutputArrayOutput {
+	return o
+}
+
+func (o DcmProjectDescribeOutputArrayOutput) Index(i pulumi.IntInput) DcmProjectDescribeOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DcmProjectDescribeOutput {
+		return vs[0].([]DcmProjectDescribeOutput)[vs[1].(int)]
+	}).(DcmProjectDescribeOutputOutput)
+}
+
+type DcmProjectParameter struct {
+	LogLevels []DcmProjectParameterLogLevel `pulumi:"logLevels"`
+}
+
+// DcmProjectParameterInput is an input type that accepts DcmProjectParameterArgs and DcmProjectParameterOutput values.
+// You can construct a concrete instance of `DcmProjectParameterInput` via:
+//
+//	DcmProjectParameterArgs{...}
+type DcmProjectParameterInput interface {
+	pulumi.Input
+
+	ToDcmProjectParameterOutput() DcmProjectParameterOutput
+	ToDcmProjectParameterOutputWithContext(context.Context) DcmProjectParameterOutput
+}
+
+type DcmProjectParameterArgs struct {
+	LogLevels DcmProjectParameterLogLevelArrayInput `pulumi:"logLevels"`
+}
+
+func (DcmProjectParameterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DcmProjectParameter)(nil)).Elem()
+}
+
+func (i DcmProjectParameterArgs) ToDcmProjectParameterOutput() DcmProjectParameterOutput {
+	return i.ToDcmProjectParameterOutputWithContext(context.Background())
+}
+
+func (i DcmProjectParameterArgs) ToDcmProjectParameterOutputWithContext(ctx context.Context) DcmProjectParameterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DcmProjectParameterOutput)
+}
+
+// DcmProjectParameterArrayInput is an input type that accepts DcmProjectParameterArray and DcmProjectParameterArrayOutput values.
+// You can construct a concrete instance of `DcmProjectParameterArrayInput` via:
+//
+//	DcmProjectParameterArray{ DcmProjectParameterArgs{...} }
+type DcmProjectParameterArrayInput interface {
+	pulumi.Input
+
+	ToDcmProjectParameterArrayOutput() DcmProjectParameterArrayOutput
+	ToDcmProjectParameterArrayOutputWithContext(context.Context) DcmProjectParameterArrayOutput
+}
+
+type DcmProjectParameterArray []DcmProjectParameterInput
+
+func (DcmProjectParameterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DcmProjectParameter)(nil)).Elem()
+}
+
+func (i DcmProjectParameterArray) ToDcmProjectParameterArrayOutput() DcmProjectParameterArrayOutput {
+	return i.ToDcmProjectParameterArrayOutputWithContext(context.Background())
+}
+
+func (i DcmProjectParameterArray) ToDcmProjectParameterArrayOutputWithContext(ctx context.Context) DcmProjectParameterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DcmProjectParameterArrayOutput)
+}
+
+type DcmProjectParameterOutput struct{ *pulumi.OutputState }
+
+func (DcmProjectParameterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DcmProjectParameter)(nil)).Elem()
+}
+
+func (o DcmProjectParameterOutput) ToDcmProjectParameterOutput() DcmProjectParameterOutput {
+	return o
+}
+
+func (o DcmProjectParameterOutput) ToDcmProjectParameterOutputWithContext(ctx context.Context) DcmProjectParameterOutput {
+	return o
+}
+
+func (o DcmProjectParameterOutput) LogLevels() DcmProjectParameterLogLevelArrayOutput {
+	return o.ApplyT(func(v DcmProjectParameter) []DcmProjectParameterLogLevel { return v.LogLevels }).(DcmProjectParameterLogLevelArrayOutput)
+}
+
+type DcmProjectParameterArrayOutput struct{ *pulumi.OutputState }
+
+func (DcmProjectParameterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DcmProjectParameter)(nil)).Elem()
+}
+
+func (o DcmProjectParameterArrayOutput) ToDcmProjectParameterArrayOutput() DcmProjectParameterArrayOutput {
+	return o
+}
+
+func (o DcmProjectParameterArrayOutput) ToDcmProjectParameterArrayOutputWithContext(ctx context.Context) DcmProjectParameterArrayOutput {
+	return o
+}
+
+func (o DcmProjectParameterArrayOutput) Index(i pulumi.IntInput) DcmProjectParameterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DcmProjectParameter {
+		return vs[0].([]DcmProjectParameter)[vs[1].(int)]
+	}).(DcmProjectParameterOutput)
+}
+
+type DcmProjectParameterLogLevel struct {
+	Default     *string `pulumi:"default"`
+	Description *string `pulumi:"description"`
+	Key         *string `pulumi:"key"`
+	Level       *string `pulumi:"level"`
+	Value       *string `pulumi:"value"`
+}
+
+// DcmProjectParameterLogLevelInput is an input type that accepts DcmProjectParameterLogLevelArgs and DcmProjectParameterLogLevelOutput values.
+// You can construct a concrete instance of `DcmProjectParameterLogLevelInput` via:
+//
+//	DcmProjectParameterLogLevelArgs{...}
+type DcmProjectParameterLogLevelInput interface {
+	pulumi.Input
+
+	ToDcmProjectParameterLogLevelOutput() DcmProjectParameterLogLevelOutput
+	ToDcmProjectParameterLogLevelOutputWithContext(context.Context) DcmProjectParameterLogLevelOutput
+}
+
+type DcmProjectParameterLogLevelArgs struct {
+	Default     pulumi.StringPtrInput `pulumi:"default"`
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	Key         pulumi.StringPtrInput `pulumi:"key"`
+	Level       pulumi.StringPtrInput `pulumi:"level"`
+	Value       pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (DcmProjectParameterLogLevelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DcmProjectParameterLogLevel)(nil)).Elem()
+}
+
+func (i DcmProjectParameterLogLevelArgs) ToDcmProjectParameterLogLevelOutput() DcmProjectParameterLogLevelOutput {
+	return i.ToDcmProjectParameterLogLevelOutputWithContext(context.Background())
+}
+
+func (i DcmProjectParameterLogLevelArgs) ToDcmProjectParameterLogLevelOutputWithContext(ctx context.Context) DcmProjectParameterLogLevelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DcmProjectParameterLogLevelOutput)
+}
+
+// DcmProjectParameterLogLevelArrayInput is an input type that accepts DcmProjectParameterLogLevelArray and DcmProjectParameterLogLevelArrayOutput values.
+// You can construct a concrete instance of `DcmProjectParameterLogLevelArrayInput` via:
+//
+//	DcmProjectParameterLogLevelArray{ DcmProjectParameterLogLevelArgs{...} }
+type DcmProjectParameterLogLevelArrayInput interface {
+	pulumi.Input
+
+	ToDcmProjectParameterLogLevelArrayOutput() DcmProjectParameterLogLevelArrayOutput
+	ToDcmProjectParameterLogLevelArrayOutputWithContext(context.Context) DcmProjectParameterLogLevelArrayOutput
+}
+
+type DcmProjectParameterLogLevelArray []DcmProjectParameterLogLevelInput
+
+func (DcmProjectParameterLogLevelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DcmProjectParameterLogLevel)(nil)).Elem()
+}
+
+func (i DcmProjectParameterLogLevelArray) ToDcmProjectParameterLogLevelArrayOutput() DcmProjectParameterLogLevelArrayOutput {
+	return i.ToDcmProjectParameterLogLevelArrayOutputWithContext(context.Background())
+}
+
+func (i DcmProjectParameterLogLevelArray) ToDcmProjectParameterLogLevelArrayOutputWithContext(ctx context.Context) DcmProjectParameterLogLevelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DcmProjectParameterLogLevelArrayOutput)
+}
+
+type DcmProjectParameterLogLevelOutput struct{ *pulumi.OutputState }
+
+func (DcmProjectParameterLogLevelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DcmProjectParameterLogLevel)(nil)).Elem()
+}
+
+func (o DcmProjectParameterLogLevelOutput) ToDcmProjectParameterLogLevelOutput() DcmProjectParameterLogLevelOutput {
+	return o
+}
+
+func (o DcmProjectParameterLogLevelOutput) ToDcmProjectParameterLogLevelOutputWithContext(ctx context.Context) DcmProjectParameterLogLevelOutput {
+	return o
+}
+
+func (o DcmProjectParameterLogLevelOutput) Default() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectParameterLogLevel) *string { return v.Default }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectParameterLogLevelOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectParameterLogLevel) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectParameterLogLevelOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectParameterLogLevel) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectParameterLogLevelOutput) Level() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectParameterLogLevel) *string { return v.Level }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectParameterLogLevelOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectParameterLogLevel) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type DcmProjectParameterLogLevelArrayOutput struct{ *pulumi.OutputState }
+
+func (DcmProjectParameterLogLevelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DcmProjectParameterLogLevel)(nil)).Elem()
+}
+
+func (o DcmProjectParameterLogLevelArrayOutput) ToDcmProjectParameterLogLevelArrayOutput() DcmProjectParameterLogLevelArrayOutput {
+	return o
+}
+
+func (o DcmProjectParameterLogLevelArrayOutput) ToDcmProjectParameterLogLevelArrayOutputWithContext(ctx context.Context) DcmProjectParameterLogLevelArrayOutput {
+	return o
+}
+
+func (o DcmProjectParameterLogLevelArrayOutput) Index(i pulumi.IntInput) DcmProjectParameterLogLevelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DcmProjectParameterLogLevel {
+		return vs[0].([]DcmProjectParameterLogLevel)[vs[1].(int)]
+	}).(DcmProjectParameterLogLevelOutput)
+}
+
+type DcmProjectShowOutput struct {
+	Comment                    *string `pulumi:"comment"`
+	CreatedOn                  *string `pulumi:"createdOn"`
+	DatabaseName               *string `pulumi:"databaseName"`
+	Kind                       *string `pulumi:"kind"`
+	LastExecutedDeploymentTime *string `pulumi:"lastExecutedDeploymentTime"`
+	Name                       *string `pulumi:"name"`
+	Owner                      *string `pulumi:"owner"`
+	SchemaName                 *string `pulumi:"schemaName"`
+}
+
+// DcmProjectShowOutputInput is an input type that accepts DcmProjectShowOutputArgs and DcmProjectShowOutputOutput values.
+// You can construct a concrete instance of `DcmProjectShowOutputInput` via:
+//
+//	DcmProjectShowOutputArgs{...}
+type DcmProjectShowOutputInput interface {
+	pulumi.Input
+
+	ToDcmProjectShowOutputOutput() DcmProjectShowOutputOutput
+	ToDcmProjectShowOutputOutputWithContext(context.Context) DcmProjectShowOutputOutput
+}
+
+type DcmProjectShowOutputArgs struct {
+	Comment                    pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn                  pulumi.StringPtrInput `pulumi:"createdOn"`
+	DatabaseName               pulumi.StringPtrInput `pulumi:"databaseName"`
+	Kind                       pulumi.StringPtrInput `pulumi:"kind"`
+	LastExecutedDeploymentTime pulumi.StringPtrInput `pulumi:"lastExecutedDeploymentTime"`
+	Name                       pulumi.StringPtrInput `pulumi:"name"`
+	Owner                      pulumi.StringPtrInput `pulumi:"owner"`
+	SchemaName                 pulumi.StringPtrInput `pulumi:"schemaName"`
+}
+
+func (DcmProjectShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DcmProjectShowOutput)(nil)).Elem()
+}
+
+func (i DcmProjectShowOutputArgs) ToDcmProjectShowOutputOutput() DcmProjectShowOutputOutput {
+	return i.ToDcmProjectShowOutputOutputWithContext(context.Background())
+}
+
+func (i DcmProjectShowOutputArgs) ToDcmProjectShowOutputOutputWithContext(ctx context.Context) DcmProjectShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DcmProjectShowOutputOutput)
+}
+
+// DcmProjectShowOutputArrayInput is an input type that accepts DcmProjectShowOutputArray and DcmProjectShowOutputArrayOutput values.
+// You can construct a concrete instance of `DcmProjectShowOutputArrayInput` via:
+//
+//	DcmProjectShowOutputArray{ DcmProjectShowOutputArgs{...} }
+type DcmProjectShowOutputArrayInput interface {
+	pulumi.Input
+
+	ToDcmProjectShowOutputArrayOutput() DcmProjectShowOutputArrayOutput
+	ToDcmProjectShowOutputArrayOutputWithContext(context.Context) DcmProjectShowOutputArrayOutput
+}
+
+type DcmProjectShowOutputArray []DcmProjectShowOutputInput
+
+func (DcmProjectShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DcmProjectShowOutput)(nil)).Elem()
+}
+
+func (i DcmProjectShowOutputArray) ToDcmProjectShowOutputArrayOutput() DcmProjectShowOutputArrayOutput {
+	return i.ToDcmProjectShowOutputArrayOutputWithContext(context.Background())
+}
+
+func (i DcmProjectShowOutputArray) ToDcmProjectShowOutputArrayOutputWithContext(ctx context.Context) DcmProjectShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DcmProjectShowOutputArrayOutput)
+}
+
+type DcmProjectShowOutputOutput struct{ *pulumi.OutputState }
+
+func (DcmProjectShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DcmProjectShowOutput)(nil)).Elem()
+}
+
+func (o DcmProjectShowOutputOutput) ToDcmProjectShowOutputOutput() DcmProjectShowOutputOutput {
+	return o
+}
+
+func (o DcmProjectShowOutputOutput) ToDcmProjectShowOutputOutputWithContext(ctx context.Context) DcmProjectShowOutputOutput {
+	return o
+}
+
+func (o DcmProjectShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectShowOutputOutput) DatabaseName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectShowOutput) *string { return v.DatabaseName }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectShowOutputOutput) Kind() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectShowOutput) *string { return v.Kind }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectShowOutputOutput) LastExecutedDeploymentTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectShowOutput) *string { return v.LastExecutedDeploymentTime }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectShowOutputOutput) Owner() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectShowOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
+}
+
+func (o DcmProjectShowOutputOutput) SchemaName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DcmProjectShowOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
+}
+
+type DcmProjectShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (DcmProjectShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DcmProjectShowOutput)(nil)).Elem()
+}
+
+func (o DcmProjectShowOutputArrayOutput) ToDcmProjectShowOutputArrayOutput() DcmProjectShowOutputArrayOutput {
+	return o
+}
+
+func (o DcmProjectShowOutputArrayOutput) ToDcmProjectShowOutputArrayOutputWithContext(ctx context.Context) DcmProjectShowOutputArrayOutput {
+	return o
+}
+
+func (o DcmProjectShowOutputArrayOutput) Index(i pulumi.IntInput) DcmProjectShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DcmProjectShowOutput {
+		return vs[0].([]DcmProjectShowOutput)[vs[1].(int)]
+	}).(DcmProjectShowOutputOutput)
 }
 
 type DynamicTableTargetLag struct {
@@ -21569,491 +24707,456 @@ func (o ExternalVolumeStorageLocationArrayOutput) Index(i pulumi.IntInput) Exter
 	}).(ExternalVolumeStorageLocationOutput)
 }
 
-type FailoverGroupFromReplica struct {
-	// Identifier for the primary failover group in the source account.
-	Name string `pulumi:"name"`
-	// Name of your Snowflake organization.
-	OrganizationName string `pulumi:"organizationName"`
-	// Source account from which you are enabling replication and failover of the specified objects.
-	SourceAccountName string `pulumi:"sourceAccountName"`
+type FailoverGroupSecondaryShowOutput struct {
+	AccountLocator                *string  `pulumi:"accountLocator"`
+	AccountName                   *string  `pulumi:"accountName"`
+	AllowedAccounts               []string `pulumi:"allowedAccounts"`
+	AllowedIntegrationTypes       []string `pulumi:"allowedIntegrationTypes"`
+	Comment                       *string  `pulumi:"comment"`
+	CreatedOn                     *string  `pulumi:"createdOn"`
+	ErrorIntegration              *string  `pulumi:"errorIntegration"`
+	IsListingAutoFulfillmentGroup *bool    `pulumi:"isListingAutoFulfillmentGroup"`
+	IsOptimizedRefreshEnabled     *bool    `pulumi:"isOptimizedRefreshEnabled"`
+	IsPrimary                     *bool    `pulumi:"isPrimary"`
+	IsPrimaryReadOnly             *bool    `pulumi:"isPrimaryReadOnly"`
+	Name                          *string  `pulumi:"name"`
+	NextScheduledRefresh          *string  `pulumi:"nextScheduledRefresh"`
+	ObjectTypes                   []string `pulumi:"objectTypes"`
+	OrganizationName              *string  `pulumi:"organizationName"`
+	Owner                         *string  `pulumi:"owner"`
+	Primary                       *string  `pulumi:"primary"`
+	RegionGroup                   *string  `pulumi:"regionGroup"`
+	ReplicationSchedule           *string  `pulumi:"replicationSchedule"`
+	RpoAssurance                  *bool    `pulumi:"rpoAssurance"`
+	SecondaryState                *string  `pulumi:"secondaryState"`
+	SnowflakeRegion               *string  `pulumi:"snowflakeRegion"`
+	Type                          *string  `pulumi:"type"`
 }
 
-// FailoverGroupFromReplicaInput is an input type that accepts FailoverGroupFromReplicaArgs and FailoverGroupFromReplicaOutput values.
-// You can construct a concrete instance of `FailoverGroupFromReplicaInput` via:
+// FailoverGroupSecondaryShowOutputInput is an input type that accepts FailoverGroupSecondaryShowOutputArgs and FailoverGroupSecondaryShowOutputOutput values.
+// You can construct a concrete instance of `FailoverGroupSecondaryShowOutputInput` via:
 //
-//	FailoverGroupFromReplicaArgs{...}
-type FailoverGroupFromReplicaInput interface {
+//	FailoverGroupSecondaryShowOutputArgs{...}
+type FailoverGroupSecondaryShowOutputInput interface {
 	pulumi.Input
 
-	ToFailoverGroupFromReplicaOutput() FailoverGroupFromReplicaOutput
-	ToFailoverGroupFromReplicaOutputWithContext(context.Context) FailoverGroupFromReplicaOutput
+	ToFailoverGroupSecondaryShowOutputOutput() FailoverGroupSecondaryShowOutputOutput
+	ToFailoverGroupSecondaryShowOutputOutputWithContext(context.Context) FailoverGroupSecondaryShowOutputOutput
 }
 
-type FailoverGroupFromReplicaArgs struct {
-	// Identifier for the primary failover group in the source account.
-	Name pulumi.StringInput `pulumi:"name"`
-	// Name of your Snowflake organization.
-	OrganizationName pulumi.StringInput `pulumi:"organizationName"`
-	// Source account from which you are enabling replication and failover of the specified objects.
-	SourceAccountName pulumi.StringInput `pulumi:"sourceAccountName"`
+type FailoverGroupSecondaryShowOutputArgs struct {
+	AccountLocator                pulumi.StringPtrInput   `pulumi:"accountLocator"`
+	AccountName                   pulumi.StringPtrInput   `pulumi:"accountName"`
+	AllowedAccounts               pulumi.StringArrayInput `pulumi:"allowedAccounts"`
+	AllowedIntegrationTypes       pulumi.StringArrayInput `pulumi:"allowedIntegrationTypes"`
+	Comment                       pulumi.StringPtrInput   `pulumi:"comment"`
+	CreatedOn                     pulumi.StringPtrInput   `pulumi:"createdOn"`
+	ErrorIntegration              pulumi.StringPtrInput   `pulumi:"errorIntegration"`
+	IsListingAutoFulfillmentGroup pulumi.BoolPtrInput     `pulumi:"isListingAutoFulfillmentGroup"`
+	IsOptimizedRefreshEnabled     pulumi.BoolPtrInput     `pulumi:"isOptimizedRefreshEnabled"`
+	IsPrimary                     pulumi.BoolPtrInput     `pulumi:"isPrimary"`
+	IsPrimaryReadOnly             pulumi.BoolPtrInput     `pulumi:"isPrimaryReadOnly"`
+	Name                          pulumi.StringPtrInput   `pulumi:"name"`
+	NextScheduledRefresh          pulumi.StringPtrInput   `pulumi:"nextScheduledRefresh"`
+	ObjectTypes                   pulumi.StringArrayInput `pulumi:"objectTypes"`
+	OrganizationName              pulumi.StringPtrInput   `pulumi:"organizationName"`
+	Owner                         pulumi.StringPtrInput   `pulumi:"owner"`
+	Primary                       pulumi.StringPtrInput   `pulumi:"primary"`
+	RegionGroup                   pulumi.StringPtrInput   `pulumi:"regionGroup"`
+	ReplicationSchedule           pulumi.StringPtrInput   `pulumi:"replicationSchedule"`
+	RpoAssurance                  pulumi.BoolPtrInput     `pulumi:"rpoAssurance"`
+	SecondaryState                pulumi.StringPtrInput   `pulumi:"secondaryState"`
+	SnowflakeRegion               pulumi.StringPtrInput   `pulumi:"snowflakeRegion"`
+	Type                          pulumi.StringPtrInput   `pulumi:"type"`
 }
 
-func (FailoverGroupFromReplicaArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*FailoverGroupFromReplica)(nil)).Elem()
+func (FailoverGroupSecondaryShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FailoverGroupSecondaryShowOutput)(nil)).Elem()
 }
 
-func (i FailoverGroupFromReplicaArgs) ToFailoverGroupFromReplicaOutput() FailoverGroupFromReplicaOutput {
-	return i.ToFailoverGroupFromReplicaOutputWithContext(context.Background())
+func (i FailoverGroupSecondaryShowOutputArgs) ToFailoverGroupSecondaryShowOutputOutput() FailoverGroupSecondaryShowOutputOutput {
+	return i.ToFailoverGroupSecondaryShowOutputOutputWithContext(context.Background())
 }
 
-func (i FailoverGroupFromReplicaArgs) ToFailoverGroupFromReplicaOutputWithContext(ctx context.Context) FailoverGroupFromReplicaOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(FailoverGroupFromReplicaOutput)
+func (i FailoverGroupSecondaryShowOutputArgs) ToFailoverGroupSecondaryShowOutputOutputWithContext(ctx context.Context) FailoverGroupSecondaryShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FailoverGroupSecondaryShowOutputOutput)
 }
 
-func (i FailoverGroupFromReplicaArgs) ToFailoverGroupFromReplicaPtrOutput() FailoverGroupFromReplicaPtrOutput {
-	return i.ToFailoverGroupFromReplicaPtrOutputWithContext(context.Background())
-}
-
-func (i FailoverGroupFromReplicaArgs) ToFailoverGroupFromReplicaPtrOutputWithContext(ctx context.Context) FailoverGroupFromReplicaPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(FailoverGroupFromReplicaOutput).ToFailoverGroupFromReplicaPtrOutputWithContext(ctx)
-}
-
-// FailoverGroupFromReplicaPtrInput is an input type that accepts FailoverGroupFromReplicaArgs, FailoverGroupFromReplicaPtr and FailoverGroupFromReplicaPtrOutput values.
-// You can construct a concrete instance of `FailoverGroupFromReplicaPtrInput` via:
+// FailoverGroupSecondaryShowOutputArrayInput is an input type that accepts FailoverGroupSecondaryShowOutputArray and FailoverGroupSecondaryShowOutputArrayOutput values.
+// You can construct a concrete instance of `FailoverGroupSecondaryShowOutputArrayInput` via:
 //
-//	        FailoverGroupFromReplicaArgs{...}
-//
-//	or:
-//
-//	        nil
-type FailoverGroupFromReplicaPtrInput interface {
+//	FailoverGroupSecondaryShowOutputArray{ FailoverGroupSecondaryShowOutputArgs{...} }
+type FailoverGroupSecondaryShowOutputArrayInput interface {
 	pulumi.Input
 
-	ToFailoverGroupFromReplicaPtrOutput() FailoverGroupFromReplicaPtrOutput
-	ToFailoverGroupFromReplicaPtrOutputWithContext(context.Context) FailoverGroupFromReplicaPtrOutput
+	ToFailoverGroupSecondaryShowOutputArrayOutput() FailoverGroupSecondaryShowOutputArrayOutput
+	ToFailoverGroupSecondaryShowOutputArrayOutputWithContext(context.Context) FailoverGroupSecondaryShowOutputArrayOutput
 }
 
-type failoverGroupFromReplicaPtrType FailoverGroupFromReplicaArgs
+type FailoverGroupSecondaryShowOutputArray []FailoverGroupSecondaryShowOutputInput
 
-func FailoverGroupFromReplicaPtr(v *FailoverGroupFromReplicaArgs) FailoverGroupFromReplicaPtrInput {
-	return (*failoverGroupFromReplicaPtrType)(v)
+func (FailoverGroupSecondaryShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FailoverGroupSecondaryShowOutput)(nil)).Elem()
 }
 
-func (*failoverGroupFromReplicaPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**FailoverGroupFromReplica)(nil)).Elem()
+func (i FailoverGroupSecondaryShowOutputArray) ToFailoverGroupSecondaryShowOutputArrayOutput() FailoverGroupSecondaryShowOutputArrayOutput {
+	return i.ToFailoverGroupSecondaryShowOutputArrayOutputWithContext(context.Background())
 }
 
-func (i *failoverGroupFromReplicaPtrType) ToFailoverGroupFromReplicaPtrOutput() FailoverGroupFromReplicaPtrOutput {
-	return i.ToFailoverGroupFromReplicaPtrOutputWithContext(context.Background())
+func (i FailoverGroupSecondaryShowOutputArray) ToFailoverGroupSecondaryShowOutputArrayOutputWithContext(ctx context.Context) FailoverGroupSecondaryShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FailoverGroupSecondaryShowOutputArrayOutput)
 }
 
-func (i *failoverGroupFromReplicaPtrType) ToFailoverGroupFromReplicaPtrOutputWithContext(ctx context.Context) FailoverGroupFromReplicaPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(FailoverGroupFromReplicaPtrOutput)
+type FailoverGroupSecondaryShowOutputOutput struct{ *pulumi.OutputState }
+
+func (FailoverGroupSecondaryShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FailoverGroupSecondaryShowOutput)(nil)).Elem()
 }
 
-type FailoverGroupFromReplicaOutput struct{ *pulumi.OutputState }
-
-func (FailoverGroupFromReplicaOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*FailoverGroupFromReplica)(nil)).Elem()
-}
-
-func (o FailoverGroupFromReplicaOutput) ToFailoverGroupFromReplicaOutput() FailoverGroupFromReplicaOutput {
+func (o FailoverGroupSecondaryShowOutputOutput) ToFailoverGroupSecondaryShowOutputOutput() FailoverGroupSecondaryShowOutputOutput {
 	return o
 }
 
-func (o FailoverGroupFromReplicaOutput) ToFailoverGroupFromReplicaOutputWithContext(ctx context.Context) FailoverGroupFromReplicaOutput {
+func (o FailoverGroupSecondaryShowOutputOutput) ToFailoverGroupSecondaryShowOutputOutputWithContext(ctx context.Context) FailoverGroupSecondaryShowOutputOutput {
 	return o
 }
 
-func (o FailoverGroupFromReplicaOutput) ToFailoverGroupFromReplicaPtrOutput() FailoverGroupFromReplicaPtrOutput {
-	return o.ToFailoverGroupFromReplicaPtrOutputWithContext(context.Background())
+func (o FailoverGroupSecondaryShowOutputOutput) AccountLocator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *string { return v.AccountLocator }).(pulumi.StringPtrOutput)
 }
 
-func (o FailoverGroupFromReplicaOutput) ToFailoverGroupFromReplicaPtrOutputWithContext(ctx context.Context) FailoverGroupFromReplicaPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v FailoverGroupFromReplica) *FailoverGroupFromReplica {
-		return &v
-	}).(FailoverGroupFromReplicaPtrOutput)
+func (o FailoverGroupSecondaryShowOutputOutput) AccountName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *string { return v.AccountName }).(pulumi.StringPtrOutput)
 }
 
-// Identifier for the primary failover group in the source account.
-func (o FailoverGroupFromReplicaOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v FailoverGroupFromReplica) string { return v.Name }).(pulumi.StringOutput)
+func (o FailoverGroupSecondaryShowOutputOutput) AllowedAccounts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) []string { return v.AllowedAccounts }).(pulumi.StringArrayOutput)
 }
 
-// Name of your Snowflake organization.
-func (o FailoverGroupFromReplicaOutput) OrganizationName() pulumi.StringOutput {
-	return o.ApplyT(func(v FailoverGroupFromReplica) string { return v.OrganizationName }).(pulumi.StringOutput)
+func (o FailoverGroupSecondaryShowOutputOutput) AllowedIntegrationTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) []string { return v.AllowedIntegrationTypes }).(pulumi.StringArrayOutput)
 }
 
-// Source account from which you are enabling replication and failover of the specified objects.
-func (o FailoverGroupFromReplicaOutput) SourceAccountName() pulumi.StringOutput {
-	return o.ApplyT(func(v FailoverGroupFromReplica) string { return v.SourceAccountName }).(pulumi.StringOutput)
+func (o FailoverGroupSecondaryShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
-type FailoverGroupFromReplicaPtrOutput struct{ *pulumi.OutputState }
-
-func (FailoverGroupFromReplicaPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**FailoverGroupFromReplica)(nil)).Elem()
+func (o FailoverGroupSecondaryShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
 }
 
-func (o FailoverGroupFromReplicaPtrOutput) ToFailoverGroupFromReplicaPtrOutput() FailoverGroupFromReplicaPtrOutput {
+func (o FailoverGroupSecondaryShowOutputOutput) ErrorIntegration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *string { return v.ErrorIntegration }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupSecondaryShowOutputOutput) IsListingAutoFulfillmentGroup() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *bool { return v.IsListingAutoFulfillmentGroup }).(pulumi.BoolPtrOutput)
+}
+
+func (o FailoverGroupSecondaryShowOutputOutput) IsOptimizedRefreshEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *bool { return v.IsOptimizedRefreshEnabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o FailoverGroupSecondaryShowOutputOutput) IsPrimary() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *bool { return v.IsPrimary }).(pulumi.BoolPtrOutput)
+}
+
+func (o FailoverGroupSecondaryShowOutputOutput) IsPrimaryReadOnly() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *bool { return v.IsPrimaryReadOnly }).(pulumi.BoolPtrOutput)
+}
+
+func (o FailoverGroupSecondaryShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupSecondaryShowOutputOutput) NextScheduledRefresh() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *string { return v.NextScheduledRefresh }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupSecondaryShowOutputOutput) ObjectTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) []string { return v.ObjectTypes }).(pulumi.StringArrayOutput)
+}
+
+func (o FailoverGroupSecondaryShowOutputOutput) OrganizationName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *string { return v.OrganizationName }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupSecondaryShowOutputOutput) Owner() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupSecondaryShowOutputOutput) Primary() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *string { return v.Primary }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupSecondaryShowOutputOutput) RegionGroup() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *string { return v.RegionGroup }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupSecondaryShowOutputOutput) ReplicationSchedule() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *string { return v.ReplicationSchedule }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupSecondaryShowOutputOutput) RpoAssurance() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *bool { return v.RpoAssurance }).(pulumi.BoolPtrOutput)
+}
+
+func (o FailoverGroupSecondaryShowOutputOutput) SecondaryState() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *string { return v.SecondaryState }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupSecondaryShowOutputOutput) SnowflakeRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *string { return v.SnowflakeRegion }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupSecondaryShowOutputOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupSecondaryShowOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type FailoverGroupSecondaryShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (FailoverGroupSecondaryShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FailoverGroupSecondaryShowOutput)(nil)).Elem()
+}
+
+func (o FailoverGroupSecondaryShowOutputArrayOutput) ToFailoverGroupSecondaryShowOutputArrayOutput() FailoverGroupSecondaryShowOutputArrayOutput {
 	return o
 }
 
-func (o FailoverGroupFromReplicaPtrOutput) ToFailoverGroupFromReplicaPtrOutputWithContext(ctx context.Context) FailoverGroupFromReplicaPtrOutput {
+func (o FailoverGroupSecondaryShowOutputArrayOutput) ToFailoverGroupSecondaryShowOutputArrayOutputWithContext(ctx context.Context) FailoverGroupSecondaryShowOutputArrayOutput {
 	return o
 }
 
-func (o FailoverGroupFromReplicaPtrOutput) Elem() FailoverGroupFromReplicaOutput {
-	return o.ApplyT(func(v *FailoverGroupFromReplica) FailoverGroupFromReplica {
-		if v != nil {
-			return *v
-		}
-		var ret FailoverGroupFromReplica
-		return ret
-	}).(FailoverGroupFromReplicaOutput)
+func (o FailoverGroupSecondaryShowOutputArrayOutput) Index(i pulumi.IntInput) FailoverGroupSecondaryShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) FailoverGroupSecondaryShowOutput {
+		return vs[0].([]FailoverGroupSecondaryShowOutput)[vs[1].(int)]
+	}).(FailoverGroupSecondaryShowOutputOutput)
 }
 
-// Identifier for the primary failover group in the source account.
-func (o FailoverGroupFromReplicaPtrOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *FailoverGroupFromReplica) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Name
-	}).(pulumi.StringPtrOutput)
+type FailoverGroupShowOutput struct {
+	AccountLocator                *string  `pulumi:"accountLocator"`
+	AccountName                   *string  `pulumi:"accountName"`
+	AllowedAccounts               []string `pulumi:"allowedAccounts"`
+	AllowedIntegrationTypes       []string `pulumi:"allowedIntegrationTypes"`
+	Comment                       *string  `pulumi:"comment"`
+	CreatedOn                     *string  `pulumi:"createdOn"`
+	ErrorIntegration              *string  `pulumi:"errorIntegration"`
+	IsListingAutoFulfillmentGroup *bool    `pulumi:"isListingAutoFulfillmentGroup"`
+	IsOptimizedRefreshEnabled     *bool    `pulumi:"isOptimizedRefreshEnabled"`
+	IsPrimary                     *bool    `pulumi:"isPrimary"`
+	IsPrimaryReadOnly             *bool    `pulumi:"isPrimaryReadOnly"`
+	Name                          *string  `pulumi:"name"`
+	NextScheduledRefresh          *string  `pulumi:"nextScheduledRefresh"`
+	ObjectTypes                   []string `pulumi:"objectTypes"`
+	OrganizationName              *string  `pulumi:"organizationName"`
+	Owner                         *string  `pulumi:"owner"`
+	Primary                       *string  `pulumi:"primary"`
+	RegionGroup                   *string  `pulumi:"regionGroup"`
+	ReplicationSchedule           *string  `pulumi:"replicationSchedule"`
+	RpoAssurance                  *bool    `pulumi:"rpoAssurance"`
+	SecondaryState                *string  `pulumi:"secondaryState"`
+	SnowflakeRegion               *string  `pulumi:"snowflakeRegion"`
+	Type                          *string  `pulumi:"type"`
 }
 
-// Name of your Snowflake organization.
-func (o FailoverGroupFromReplicaPtrOutput) OrganizationName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *FailoverGroupFromReplica) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.OrganizationName
-	}).(pulumi.StringPtrOutput)
-}
-
-// Source account from which you are enabling replication and failover of the specified objects.
-func (o FailoverGroupFromReplicaPtrOutput) SourceAccountName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *FailoverGroupFromReplica) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.SourceAccountName
-	}).(pulumi.StringPtrOutput)
-}
-
-type FailoverGroupReplicationSchedule struct {
-	// Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-	Cron *FailoverGroupReplicationScheduleCron `pulumi:"cron"`
-	// Specifies the interval in minutes for the replication schedule. The interval must be greater than 0 and less than 1440 (24 hours).
-	Interval *int `pulumi:"interval"`
-}
-
-// FailoverGroupReplicationScheduleInput is an input type that accepts FailoverGroupReplicationScheduleArgs and FailoverGroupReplicationScheduleOutput values.
-// You can construct a concrete instance of `FailoverGroupReplicationScheduleInput` via:
+// FailoverGroupShowOutputInput is an input type that accepts FailoverGroupShowOutputArgs and FailoverGroupShowOutputOutput values.
+// You can construct a concrete instance of `FailoverGroupShowOutputInput` via:
 //
-//	FailoverGroupReplicationScheduleArgs{...}
-type FailoverGroupReplicationScheduleInput interface {
+//	FailoverGroupShowOutputArgs{...}
+type FailoverGroupShowOutputInput interface {
 	pulumi.Input
 
-	ToFailoverGroupReplicationScheduleOutput() FailoverGroupReplicationScheduleOutput
-	ToFailoverGroupReplicationScheduleOutputWithContext(context.Context) FailoverGroupReplicationScheduleOutput
+	ToFailoverGroupShowOutputOutput() FailoverGroupShowOutputOutput
+	ToFailoverGroupShowOutputOutputWithContext(context.Context) FailoverGroupShowOutputOutput
 }
 
-type FailoverGroupReplicationScheduleArgs struct {
-	// Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-	Cron FailoverGroupReplicationScheduleCronPtrInput `pulumi:"cron"`
-	// Specifies the interval in minutes for the replication schedule. The interval must be greater than 0 and less than 1440 (24 hours).
-	Interval pulumi.IntPtrInput `pulumi:"interval"`
+type FailoverGroupShowOutputArgs struct {
+	AccountLocator                pulumi.StringPtrInput   `pulumi:"accountLocator"`
+	AccountName                   pulumi.StringPtrInput   `pulumi:"accountName"`
+	AllowedAccounts               pulumi.StringArrayInput `pulumi:"allowedAccounts"`
+	AllowedIntegrationTypes       pulumi.StringArrayInput `pulumi:"allowedIntegrationTypes"`
+	Comment                       pulumi.StringPtrInput   `pulumi:"comment"`
+	CreatedOn                     pulumi.StringPtrInput   `pulumi:"createdOn"`
+	ErrorIntegration              pulumi.StringPtrInput   `pulumi:"errorIntegration"`
+	IsListingAutoFulfillmentGroup pulumi.BoolPtrInput     `pulumi:"isListingAutoFulfillmentGroup"`
+	IsOptimizedRefreshEnabled     pulumi.BoolPtrInput     `pulumi:"isOptimizedRefreshEnabled"`
+	IsPrimary                     pulumi.BoolPtrInput     `pulumi:"isPrimary"`
+	IsPrimaryReadOnly             pulumi.BoolPtrInput     `pulumi:"isPrimaryReadOnly"`
+	Name                          pulumi.StringPtrInput   `pulumi:"name"`
+	NextScheduledRefresh          pulumi.StringPtrInput   `pulumi:"nextScheduledRefresh"`
+	ObjectTypes                   pulumi.StringArrayInput `pulumi:"objectTypes"`
+	OrganizationName              pulumi.StringPtrInput   `pulumi:"organizationName"`
+	Owner                         pulumi.StringPtrInput   `pulumi:"owner"`
+	Primary                       pulumi.StringPtrInput   `pulumi:"primary"`
+	RegionGroup                   pulumi.StringPtrInput   `pulumi:"regionGroup"`
+	ReplicationSchedule           pulumi.StringPtrInput   `pulumi:"replicationSchedule"`
+	RpoAssurance                  pulumi.BoolPtrInput     `pulumi:"rpoAssurance"`
+	SecondaryState                pulumi.StringPtrInput   `pulumi:"secondaryState"`
+	SnowflakeRegion               pulumi.StringPtrInput   `pulumi:"snowflakeRegion"`
+	Type                          pulumi.StringPtrInput   `pulumi:"type"`
 }
 
-func (FailoverGroupReplicationScheduleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*FailoverGroupReplicationSchedule)(nil)).Elem()
+func (FailoverGroupShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FailoverGroupShowOutput)(nil)).Elem()
 }
 
-func (i FailoverGroupReplicationScheduleArgs) ToFailoverGroupReplicationScheduleOutput() FailoverGroupReplicationScheduleOutput {
-	return i.ToFailoverGroupReplicationScheduleOutputWithContext(context.Background())
+func (i FailoverGroupShowOutputArgs) ToFailoverGroupShowOutputOutput() FailoverGroupShowOutputOutput {
+	return i.ToFailoverGroupShowOutputOutputWithContext(context.Background())
 }
 
-func (i FailoverGroupReplicationScheduleArgs) ToFailoverGroupReplicationScheduleOutputWithContext(ctx context.Context) FailoverGroupReplicationScheduleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(FailoverGroupReplicationScheduleOutput)
+func (i FailoverGroupShowOutputArgs) ToFailoverGroupShowOutputOutputWithContext(ctx context.Context) FailoverGroupShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FailoverGroupShowOutputOutput)
 }
 
-func (i FailoverGroupReplicationScheduleArgs) ToFailoverGroupReplicationSchedulePtrOutput() FailoverGroupReplicationSchedulePtrOutput {
-	return i.ToFailoverGroupReplicationSchedulePtrOutputWithContext(context.Background())
-}
-
-func (i FailoverGroupReplicationScheduleArgs) ToFailoverGroupReplicationSchedulePtrOutputWithContext(ctx context.Context) FailoverGroupReplicationSchedulePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(FailoverGroupReplicationScheduleOutput).ToFailoverGroupReplicationSchedulePtrOutputWithContext(ctx)
-}
-
-// FailoverGroupReplicationSchedulePtrInput is an input type that accepts FailoverGroupReplicationScheduleArgs, FailoverGroupReplicationSchedulePtr and FailoverGroupReplicationSchedulePtrOutput values.
-// You can construct a concrete instance of `FailoverGroupReplicationSchedulePtrInput` via:
+// FailoverGroupShowOutputArrayInput is an input type that accepts FailoverGroupShowOutputArray and FailoverGroupShowOutputArrayOutput values.
+// You can construct a concrete instance of `FailoverGroupShowOutputArrayInput` via:
 //
-//	        FailoverGroupReplicationScheduleArgs{...}
-//
-//	or:
-//
-//	        nil
-type FailoverGroupReplicationSchedulePtrInput interface {
+//	FailoverGroupShowOutputArray{ FailoverGroupShowOutputArgs{...} }
+type FailoverGroupShowOutputArrayInput interface {
 	pulumi.Input
 
-	ToFailoverGroupReplicationSchedulePtrOutput() FailoverGroupReplicationSchedulePtrOutput
-	ToFailoverGroupReplicationSchedulePtrOutputWithContext(context.Context) FailoverGroupReplicationSchedulePtrOutput
+	ToFailoverGroupShowOutputArrayOutput() FailoverGroupShowOutputArrayOutput
+	ToFailoverGroupShowOutputArrayOutputWithContext(context.Context) FailoverGroupShowOutputArrayOutput
 }
 
-type failoverGroupReplicationSchedulePtrType FailoverGroupReplicationScheduleArgs
+type FailoverGroupShowOutputArray []FailoverGroupShowOutputInput
 
-func FailoverGroupReplicationSchedulePtr(v *FailoverGroupReplicationScheduleArgs) FailoverGroupReplicationSchedulePtrInput {
-	return (*failoverGroupReplicationSchedulePtrType)(v)
+func (FailoverGroupShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FailoverGroupShowOutput)(nil)).Elem()
 }
 
-func (*failoverGroupReplicationSchedulePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**FailoverGroupReplicationSchedule)(nil)).Elem()
+func (i FailoverGroupShowOutputArray) ToFailoverGroupShowOutputArrayOutput() FailoverGroupShowOutputArrayOutput {
+	return i.ToFailoverGroupShowOutputArrayOutputWithContext(context.Background())
 }
 
-func (i *failoverGroupReplicationSchedulePtrType) ToFailoverGroupReplicationSchedulePtrOutput() FailoverGroupReplicationSchedulePtrOutput {
-	return i.ToFailoverGroupReplicationSchedulePtrOutputWithContext(context.Background())
+func (i FailoverGroupShowOutputArray) ToFailoverGroupShowOutputArrayOutputWithContext(ctx context.Context) FailoverGroupShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FailoverGroupShowOutputArrayOutput)
 }
 
-func (i *failoverGroupReplicationSchedulePtrType) ToFailoverGroupReplicationSchedulePtrOutputWithContext(ctx context.Context) FailoverGroupReplicationSchedulePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(FailoverGroupReplicationSchedulePtrOutput)
+type FailoverGroupShowOutputOutput struct{ *pulumi.OutputState }
+
+func (FailoverGroupShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FailoverGroupShowOutput)(nil)).Elem()
 }
 
-type FailoverGroupReplicationScheduleOutput struct{ *pulumi.OutputState }
-
-func (FailoverGroupReplicationScheduleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*FailoverGroupReplicationSchedule)(nil)).Elem()
-}
-
-func (o FailoverGroupReplicationScheduleOutput) ToFailoverGroupReplicationScheduleOutput() FailoverGroupReplicationScheduleOutput {
+func (o FailoverGroupShowOutputOutput) ToFailoverGroupShowOutputOutput() FailoverGroupShowOutputOutput {
 	return o
 }
 
-func (o FailoverGroupReplicationScheduleOutput) ToFailoverGroupReplicationScheduleOutputWithContext(ctx context.Context) FailoverGroupReplicationScheduleOutput {
+func (o FailoverGroupShowOutputOutput) ToFailoverGroupShowOutputOutputWithContext(ctx context.Context) FailoverGroupShowOutputOutput {
 	return o
 }
 
-func (o FailoverGroupReplicationScheduleOutput) ToFailoverGroupReplicationSchedulePtrOutput() FailoverGroupReplicationSchedulePtrOutput {
-	return o.ToFailoverGroupReplicationSchedulePtrOutputWithContext(context.Background())
+func (o FailoverGroupShowOutputOutput) AccountLocator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *string { return v.AccountLocator }).(pulumi.StringPtrOutput)
 }
 
-func (o FailoverGroupReplicationScheduleOutput) ToFailoverGroupReplicationSchedulePtrOutputWithContext(ctx context.Context) FailoverGroupReplicationSchedulePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v FailoverGroupReplicationSchedule) *FailoverGroupReplicationSchedule {
-		return &v
-	}).(FailoverGroupReplicationSchedulePtrOutput)
+func (o FailoverGroupShowOutputOutput) AccountName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *string { return v.AccountName }).(pulumi.StringPtrOutput)
 }
 
-// Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-func (o FailoverGroupReplicationScheduleOutput) Cron() FailoverGroupReplicationScheduleCronPtrOutput {
-	return o.ApplyT(func(v FailoverGroupReplicationSchedule) *FailoverGroupReplicationScheduleCron { return v.Cron }).(FailoverGroupReplicationScheduleCronPtrOutput)
+func (o FailoverGroupShowOutputOutput) AllowedAccounts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) []string { return v.AllowedAccounts }).(pulumi.StringArrayOutput)
 }
 
-// Specifies the interval in minutes for the replication schedule. The interval must be greater than 0 and less than 1440 (24 hours).
-func (o FailoverGroupReplicationScheduleOutput) Interval() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v FailoverGroupReplicationSchedule) *int { return v.Interval }).(pulumi.IntPtrOutput)
+func (o FailoverGroupShowOutputOutput) AllowedIntegrationTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) []string { return v.AllowedIntegrationTypes }).(pulumi.StringArrayOutput)
 }
 
-type FailoverGroupReplicationSchedulePtrOutput struct{ *pulumi.OutputState }
-
-func (FailoverGroupReplicationSchedulePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**FailoverGroupReplicationSchedule)(nil)).Elem()
+func (o FailoverGroupShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
-func (o FailoverGroupReplicationSchedulePtrOutput) ToFailoverGroupReplicationSchedulePtrOutput() FailoverGroupReplicationSchedulePtrOutput {
+func (o FailoverGroupShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) ErrorIntegration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *string { return v.ErrorIntegration }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) IsListingAutoFulfillmentGroup() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *bool { return v.IsListingAutoFulfillmentGroup }).(pulumi.BoolPtrOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) IsOptimizedRefreshEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *bool { return v.IsOptimizedRefreshEnabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) IsPrimary() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *bool { return v.IsPrimary }).(pulumi.BoolPtrOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) IsPrimaryReadOnly() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *bool { return v.IsPrimaryReadOnly }).(pulumi.BoolPtrOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) NextScheduledRefresh() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *string { return v.NextScheduledRefresh }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) ObjectTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) []string { return v.ObjectTypes }).(pulumi.StringArrayOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) OrganizationName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *string { return v.OrganizationName }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) Owner() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) Primary() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *string { return v.Primary }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) RegionGroup() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *string { return v.RegionGroup }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) ReplicationSchedule() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *string { return v.ReplicationSchedule }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) RpoAssurance() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *bool { return v.RpoAssurance }).(pulumi.BoolPtrOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) SecondaryState() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *string { return v.SecondaryState }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) SnowflakeRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *string { return v.SnowflakeRegion }).(pulumi.StringPtrOutput)
+}
+
+func (o FailoverGroupShowOutputOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FailoverGroupShowOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type FailoverGroupShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (FailoverGroupShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FailoverGroupShowOutput)(nil)).Elem()
+}
+
+func (o FailoverGroupShowOutputArrayOutput) ToFailoverGroupShowOutputArrayOutput() FailoverGroupShowOutputArrayOutput {
 	return o
 }
 
-func (o FailoverGroupReplicationSchedulePtrOutput) ToFailoverGroupReplicationSchedulePtrOutputWithContext(ctx context.Context) FailoverGroupReplicationSchedulePtrOutput {
+func (o FailoverGroupShowOutputArrayOutput) ToFailoverGroupShowOutputArrayOutputWithContext(ctx context.Context) FailoverGroupShowOutputArrayOutput {
 	return o
 }
 
-func (o FailoverGroupReplicationSchedulePtrOutput) Elem() FailoverGroupReplicationScheduleOutput {
-	return o.ApplyT(func(v *FailoverGroupReplicationSchedule) FailoverGroupReplicationSchedule {
-		if v != nil {
-			return *v
-		}
-		var ret FailoverGroupReplicationSchedule
-		return ret
-	}).(FailoverGroupReplicationScheduleOutput)
-}
-
-// Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-func (o FailoverGroupReplicationSchedulePtrOutput) Cron() FailoverGroupReplicationScheduleCronPtrOutput {
-	return o.ApplyT(func(v *FailoverGroupReplicationSchedule) *FailoverGroupReplicationScheduleCron {
-		if v == nil {
-			return nil
-		}
-		return v.Cron
-	}).(FailoverGroupReplicationScheduleCronPtrOutput)
-}
-
-// Specifies the interval in minutes for the replication schedule. The interval must be greater than 0 and less than 1440 (24 hours).
-func (o FailoverGroupReplicationSchedulePtrOutput) Interval() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *FailoverGroupReplicationSchedule) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Interval
-	}).(pulumi.IntPtrOutput)
-}
-
-type FailoverGroupReplicationScheduleCron struct {
-	// Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-	Expression string `pulumi:"expression"`
-	// Specifies the time zone for secondary group refresh.
-	TimeZone string `pulumi:"timeZone"`
-}
-
-// FailoverGroupReplicationScheduleCronInput is an input type that accepts FailoverGroupReplicationScheduleCronArgs and FailoverGroupReplicationScheduleCronOutput values.
-// You can construct a concrete instance of `FailoverGroupReplicationScheduleCronInput` via:
-//
-//	FailoverGroupReplicationScheduleCronArgs{...}
-type FailoverGroupReplicationScheduleCronInput interface {
-	pulumi.Input
-
-	ToFailoverGroupReplicationScheduleCronOutput() FailoverGroupReplicationScheduleCronOutput
-	ToFailoverGroupReplicationScheduleCronOutputWithContext(context.Context) FailoverGroupReplicationScheduleCronOutput
-}
-
-type FailoverGroupReplicationScheduleCronArgs struct {
-	// Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-	Expression pulumi.StringInput `pulumi:"expression"`
-	// Specifies the time zone for secondary group refresh.
-	TimeZone pulumi.StringInput `pulumi:"timeZone"`
-}
-
-func (FailoverGroupReplicationScheduleCronArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*FailoverGroupReplicationScheduleCron)(nil)).Elem()
-}
-
-func (i FailoverGroupReplicationScheduleCronArgs) ToFailoverGroupReplicationScheduleCronOutput() FailoverGroupReplicationScheduleCronOutput {
-	return i.ToFailoverGroupReplicationScheduleCronOutputWithContext(context.Background())
-}
-
-func (i FailoverGroupReplicationScheduleCronArgs) ToFailoverGroupReplicationScheduleCronOutputWithContext(ctx context.Context) FailoverGroupReplicationScheduleCronOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(FailoverGroupReplicationScheduleCronOutput)
-}
-
-func (i FailoverGroupReplicationScheduleCronArgs) ToFailoverGroupReplicationScheduleCronPtrOutput() FailoverGroupReplicationScheduleCronPtrOutput {
-	return i.ToFailoverGroupReplicationScheduleCronPtrOutputWithContext(context.Background())
-}
-
-func (i FailoverGroupReplicationScheduleCronArgs) ToFailoverGroupReplicationScheduleCronPtrOutputWithContext(ctx context.Context) FailoverGroupReplicationScheduleCronPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(FailoverGroupReplicationScheduleCronOutput).ToFailoverGroupReplicationScheduleCronPtrOutputWithContext(ctx)
-}
-
-// FailoverGroupReplicationScheduleCronPtrInput is an input type that accepts FailoverGroupReplicationScheduleCronArgs, FailoverGroupReplicationScheduleCronPtr and FailoverGroupReplicationScheduleCronPtrOutput values.
-// You can construct a concrete instance of `FailoverGroupReplicationScheduleCronPtrInput` via:
-//
-//	        FailoverGroupReplicationScheduleCronArgs{...}
-//
-//	or:
-//
-//	        nil
-type FailoverGroupReplicationScheduleCronPtrInput interface {
-	pulumi.Input
-
-	ToFailoverGroupReplicationScheduleCronPtrOutput() FailoverGroupReplicationScheduleCronPtrOutput
-	ToFailoverGroupReplicationScheduleCronPtrOutputWithContext(context.Context) FailoverGroupReplicationScheduleCronPtrOutput
-}
-
-type failoverGroupReplicationScheduleCronPtrType FailoverGroupReplicationScheduleCronArgs
-
-func FailoverGroupReplicationScheduleCronPtr(v *FailoverGroupReplicationScheduleCronArgs) FailoverGroupReplicationScheduleCronPtrInput {
-	return (*failoverGroupReplicationScheduleCronPtrType)(v)
-}
-
-func (*failoverGroupReplicationScheduleCronPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**FailoverGroupReplicationScheduleCron)(nil)).Elem()
-}
-
-func (i *failoverGroupReplicationScheduleCronPtrType) ToFailoverGroupReplicationScheduleCronPtrOutput() FailoverGroupReplicationScheduleCronPtrOutput {
-	return i.ToFailoverGroupReplicationScheduleCronPtrOutputWithContext(context.Background())
-}
-
-func (i *failoverGroupReplicationScheduleCronPtrType) ToFailoverGroupReplicationScheduleCronPtrOutputWithContext(ctx context.Context) FailoverGroupReplicationScheduleCronPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(FailoverGroupReplicationScheduleCronPtrOutput)
-}
-
-type FailoverGroupReplicationScheduleCronOutput struct{ *pulumi.OutputState }
-
-func (FailoverGroupReplicationScheduleCronOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*FailoverGroupReplicationScheduleCron)(nil)).Elem()
-}
-
-func (o FailoverGroupReplicationScheduleCronOutput) ToFailoverGroupReplicationScheduleCronOutput() FailoverGroupReplicationScheduleCronOutput {
-	return o
-}
-
-func (o FailoverGroupReplicationScheduleCronOutput) ToFailoverGroupReplicationScheduleCronOutputWithContext(ctx context.Context) FailoverGroupReplicationScheduleCronOutput {
-	return o
-}
-
-func (o FailoverGroupReplicationScheduleCronOutput) ToFailoverGroupReplicationScheduleCronPtrOutput() FailoverGroupReplicationScheduleCronPtrOutput {
-	return o.ToFailoverGroupReplicationScheduleCronPtrOutputWithContext(context.Background())
-}
-
-func (o FailoverGroupReplicationScheduleCronOutput) ToFailoverGroupReplicationScheduleCronPtrOutputWithContext(ctx context.Context) FailoverGroupReplicationScheduleCronPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v FailoverGroupReplicationScheduleCron) *FailoverGroupReplicationScheduleCron {
-		return &v
-	}).(FailoverGroupReplicationScheduleCronPtrOutput)
-}
-
-// Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-func (o FailoverGroupReplicationScheduleCronOutput) Expression() pulumi.StringOutput {
-	return o.ApplyT(func(v FailoverGroupReplicationScheduleCron) string { return v.Expression }).(pulumi.StringOutput)
-}
-
-// Specifies the time zone for secondary group refresh.
-func (o FailoverGroupReplicationScheduleCronOutput) TimeZone() pulumi.StringOutput {
-	return o.ApplyT(func(v FailoverGroupReplicationScheduleCron) string { return v.TimeZone }).(pulumi.StringOutput)
-}
-
-type FailoverGroupReplicationScheduleCronPtrOutput struct{ *pulumi.OutputState }
-
-func (FailoverGroupReplicationScheduleCronPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**FailoverGroupReplicationScheduleCron)(nil)).Elem()
-}
-
-func (o FailoverGroupReplicationScheduleCronPtrOutput) ToFailoverGroupReplicationScheduleCronPtrOutput() FailoverGroupReplicationScheduleCronPtrOutput {
-	return o
-}
-
-func (o FailoverGroupReplicationScheduleCronPtrOutput) ToFailoverGroupReplicationScheduleCronPtrOutputWithContext(ctx context.Context) FailoverGroupReplicationScheduleCronPtrOutput {
-	return o
-}
-
-func (o FailoverGroupReplicationScheduleCronPtrOutput) Elem() FailoverGroupReplicationScheduleCronOutput {
-	return o.ApplyT(func(v *FailoverGroupReplicationScheduleCron) FailoverGroupReplicationScheduleCron {
-		if v != nil {
-			return *v
-		}
-		var ret FailoverGroupReplicationScheduleCron
-		return ret
-	}).(FailoverGroupReplicationScheduleCronOutput)
-}
-
-// Specifies the cron expression for the replication schedule. The cron expression must be in the following format: "minute hour day-of-month month day-of-week". The following values are supported: minute: 0-59 hour: 0-23 day-of-month: 1-31 month: 1-12 day-of-week: 0-6 (0 is Sunday)
-func (o FailoverGroupReplicationScheduleCronPtrOutput) Expression() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *FailoverGroupReplicationScheduleCron) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Expression
-	}).(pulumi.StringPtrOutput)
-}
-
-// Specifies the time zone for secondary group refresh.
-func (o FailoverGroupReplicationScheduleCronPtrOutput) TimeZone() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *FailoverGroupReplicationScheduleCron) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.TimeZone
-	}).(pulumi.StringPtrOutput)
+func (o FailoverGroupShowOutputArrayOutput) Index(i pulumi.IntInput) FailoverGroupShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) FailoverGroupShowOutput {
+		return vs[0].([]FailoverGroupShowOutput)[vs[1].(int)]
+	}).(FailoverGroupShowOutputOutput)
 }
 
 type FileFormatAvroDescribeOutput struct {
@@ -30840,7 +33943,7 @@ func (o GrantOwnershipOnFuturePtrOutput) ObjectTypePlural() pulumi.StringPtrOutp
 }
 
 type GrantPrivilegesToAccountRoleOnAccountObject struct {
-	// Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+	// Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 	Inherited *GrantPrivilegesToAccountRoleOnAccountObjectInherited `pulumi:"inherited"`
 	// The fully qualified name of the object on which privileges will be granted.
 	ObjectName *string `pulumi:"objectName"`
@@ -30860,7 +33963,7 @@ type GrantPrivilegesToAccountRoleOnAccountObjectInput interface {
 }
 
 type GrantPrivilegesToAccountRoleOnAccountObjectArgs struct {
-	// Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+	// Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 	Inherited GrantPrivilegesToAccountRoleOnAccountObjectInheritedPtrInput `pulumi:"inherited"`
 	// The fully qualified name of the object on which privileges will be granted.
 	ObjectName pulumi.StringPtrInput `pulumi:"objectName"`
@@ -30945,7 +34048,7 @@ func (o GrantPrivilegesToAccountRoleOnAccountObjectOutput) ToGrantPrivilegesToAc
 	}).(GrantPrivilegesToAccountRoleOnAccountObjectPtrOutput)
 }
 
-// Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+// Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 func (o GrantPrivilegesToAccountRoleOnAccountObjectOutput) Inherited() GrantPrivilegesToAccountRoleOnAccountObjectInheritedPtrOutput {
 	return o.ApplyT(func(v GrantPrivilegesToAccountRoleOnAccountObject) *GrantPrivilegesToAccountRoleOnAccountObjectInherited {
 		return v.Inherited
@@ -30986,7 +34089,7 @@ func (o GrantPrivilegesToAccountRoleOnAccountObjectPtrOutput) Elem() GrantPrivil
 	}).(GrantPrivilegesToAccountRoleOnAccountObjectOutput)
 }
 
-// Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+// Configures an inherited privilege to be granted on all current and future account objects of a given type in the account. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 func (o GrantPrivilegesToAccountRoleOnAccountObjectPtrOutput) Inherited() GrantPrivilegesToAccountRoleOnAccountObjectInheritedPtrOutput {
 	return o.ApplyT(func(v *GrantPrivilegesToAccountRoleOnAccountObject) *GrantPrivilegesToAccountRoleOnAccountObjectInherited {
 		if v == nil {
@@ -31158,7 +34261,7 @@ type GrantPrivilegesToAccountRoleOnSchema struct {
 	AllSchemasInDatabase *string `pulumi:"allSchemasInDatabase"`
 	// The fully qualified name of the database.
 	FutureSchemasInDatabase *string `pulumi:"futureSchemasInDatabase"`
-	// Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+	// Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 	Inherited *GrantPrivilegesToAccountRoleOnSchemaInherited `pulumi:"inherited"`
 	// The fully qualified name of the schema.
 	SchemaName *string `pulumi:"schemaName"`
@@ -31180,7 +34283,7 @@ type GrantPrivilegesToAccountRoleOnSchemaArgs struct {
 	AllSchemasInDatabase pulumi.StringPtrInput `pulumi:"allSchemasInDatabase"`
 	// The fully qualified name of the database.
 	FutureSchemasInDatabase pulumi.StringPtrInput `pulumi:"futureSchemasInDatabase"`
-	// Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+	// Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 	Inherited GrantPrivilegesToAccountRoleOnSchemaInheritedPtrInput `pulumi:"inherited"`
 	// The fully qualified name of the schema.
 	SchemaName pulumi.StringPtrInput `pulumi:"schemaName"`
@@ -31273,7 +34376,7 @@ func (o GrantPrivilegesToAccountRoleOnSchemaOutput) FutureSchemasInDatabase() pu
 	return o.ApplyT(func(v GrantPrivilegesToAccountRoleOnSchema) *string { return v.FutureSchemasInDatabase }).(pulumi.StringPtrOutput)
 }
 
-// Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+// Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 func (o GrantPrivilegesToAccountRoleOnSchemaOutput) Inherited() GrantPrivilegesToAccountRoleOnSchemaInheritedPtrOutput {
 	return o.ApplyT(func(v GrantPrivilegesToAccountRoleOnSchema) *GrantPrivilegesToAccountRoleOnSchemaInherited {
 		return v.Inherited
@@ -31329,7 +34432,7 @@ func (o GrantPrivilegesToAccountRoleOnSchemaPtrOutput) FutureSchemasInDatabase()
 	}).(pulumi.StringPtrOutput)
 }
 
-// Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+// Configures an inherited privilege to be granted on all current and future schemas in either the account or a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 func (o GrantPrivilegesToAccountRoleOnSchemaPtrOutput) Inherited() GrantPrivilegesToAccountRoleOnSchemaInheritedPtrOutput {
 	return o.ApplyT(func(v *GrantPrivilegesToAccountRoleOnSchema) *GrantPrivilegesToAccountRoleOnSchemaInherited {
 		if v == nil {
@@ -31510,7 +34613,7 @@ type GrantPrivilegesToAccountRoleOnSchemaObject struct {
 	All *GrantPrivilegesToAccountRoleOnSchemaObjectAll `pulumi:"all"`
 	// Configures the privilege to be granted on future objects in either a database or schema.
 	Future *GrantPrivilegesToAccountRoleOnSchemaObjectFuture `pulumi:"future"`
-	// Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+	// Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 	Inherited *GrantPrivilegesToAccountRoleOnSchemaObjectInherited `pulumi:"inherited"`
 	// The fully qualified name of the object on which privileges will be granted.
 	ObjectName *string `pulumi:"objectName"`
@@ -31534,7 +34637,7 @@ type GrantPrivilegesToAccountRoleOnSchemaObjectArgs struct {
 	All GrantPrivilegesToAccountRoleOnSchemaObjectAllPtrInput `pulumi:"all"`
 	// Configures the privilege to be granted on future objects in either a database or schema.
 	Future GrantPrivilegesToAccountRoleOnSchemaObjectFuturePtrInput `pulumi:"future"`
-	// Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+	// Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 	Inherited GrantPrivilegesToAccountRoleOnSchemaObjectInheritedPtrInput `pulumi:"inherited"`
 	// The fully qualified name of the object on which privileges will be granted.
 	ObjectName pulumi.StringPtrInput `pulumi:"objectName"`
@@ -31633,7 +34736,7 @@ func (o GrantPrivilegesToAccountRoleOnSchemaObjectOutput) Future() GrantPrivileg
 	}).(GrantPrivilegesToAccountRoleOnSchemaObjectFuturePtrOutput)
 }
 
-// Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+// Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 func (o GrantPrivilegesToAccountRoleOnSchemaObjectOutput) Inherited() GrantPrivilegesToAccountRoleOnSchemaObjectInheritedPtrOutput {
 	return o.ApplyT(func(v GrantPrivilegesToAccountRoleOnSchemaObject) *GrantPrivilegesToAccountRoleOnSchemaObjectInherited {
 		return v.Inherited
@@ -31694,7 +34797,7 @@ func (o GrantPrivilegesToAccountRoleOnSchemaObjectPtrOutput) Future() GrantPrivi
 	}).(GrantPrivilegesToAccountRoleOnSchemaObjectFuturePtrOutput)
 }
 
-// Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+// Configures an inherited privilege to be granted on all current and future objects of a given type in the account, a database, or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 func (o GrantPrivilegesToAccountRoleOnSchemaObjectPtrOutput) Inherited() GrantPrivilegesToAccountRoleOnSchemaObjectInheritedPtrOutput {
 	return o.ApplyT(func(v *GrantPrivilegesToAccountRoleOnSchemaObject) *GrantPrivilegesToAccountRoleOnSchemaObjectInherited {
 		if v == nil {
@@ -32257,7 +35360,7 @@ type GrantPrivilegesToDatabaseRoleOnSchema struct {
 	AllSchemasInDatabase *string `pulumi:"allSchemasInDatabase"`
 	// The fully qualified name of the database.
 	FutureSchemasInDatabase *string `pulumi:"futureSchemasInDatabase"`
-	// Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+	// Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 	Inherited *string `pulumi:"inherited"`
 	// The fully qualified name of the schema.
 	SchemaName *string `pulumi:"schemaName"`
@@ -32279,7 +35382,7 @@ type GrantPrivilegesToDatabaseRoleOnSchemaArgs struct {
 	AllSchemasInDatabase pulumi.StringPtrInput `pulumi:"allSchemasInDatabase"`
 	// The fully qualified name of the database.
 	FutureSchemasInDatabase pulumi.StringPtrInput `pulumi:"futureSchemasInDatabase"`
-	// Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+	// Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 	Inherited pulumi.StringPtrInput `pulumi:"inherited"`
 	// The fully qualified name of the schema.
 	SchemaName pulumi.StringPtrInput `pulumi:"schemaName"`
@@ -32372,7 +35475,7 @@ func (o GrantPrivilegesToDatabaseRoleOnSchemaOutput) FutureSchemasInDatabase() p
 	return o.ApplyT(func(v GrantPrivilegesToDatabaseRoleOnSchema) *string { return v.FutureSchemasInDatabase }).(pulumi.StringPtrOutput)
 }
 
-// Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+// Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 func (o GrantPrivilegesToDatabaseRoleOnSchemaOutput) Inherited() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GrantPrivilegesToDatabaseRoleOnSchema) *string { return v.Inherited }).(pulumi.StringPtrOutput)
 }
@@ -32426,7 +35529,7 @@ func (o GrantPrivilegesToDatabaseRoleOnSchemaPtrOutput) FutureSchemasInDatabase(
 	}).(pulumi.StringPtrOutput)
 }
 
-// Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+// Configures an inherited privilege to be granted on all current and future schemas in a database. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 func (o GrantPrivilegesToDatabaseRoleOnSchemaPtrOutput) Inherited() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GrantPrivilegesToDatabaseRoleOnSchema) *string {
 		if v == nil {
@@ -32451,7 +35554,7 @@ type GrantPrivilegesToDatabaseRoleOnSchemaObject struct {
 	All *GrantPrivilegesToDatabaseRoleOnSchemaObjectAll `pulumi:"all"`
 	// Configures the privilege to be granted on future objects in either a database or schema.
 	Future *GrantPrivilegesToDatabaseRoleOnSchemaObjectFuture `pulumi:"future"`
-	// Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+	// Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 	Inherited *GrantPrivilegesToDatabaseRoleOnSchemaObjectInherited `pulumi:"inherited"`
 	// The fully qualified name of the object on which privileges will be granted.
 	ObjectName *string `pulumi:"objectName"`
@@ -32475,7 +35578,7 @@ type GrantPrivilegesToDatabaseRoleOnSchemaObjectArgs struct {
 	All GrantPrivilegesToDatabaseRoleOnSchemaObjectAllPtrInput `pulumi:"all"`
 	// Configures the privilege to be granted on future objects in either a database or schema.
 	Future GrantPrivilegesToDatabaseRoleOnSchemaObjectFuturePtrInput `pulumi:"future"`
-	// Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+	// Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 	Inherited GrantPrivilegesToDatabaseRoleOnSchemaObjectInheritedPtrInput `pulumi:"inherited"`
 	// The fully qualified name of the object on which privileges will be granted.
 	ObjectName pulumi.StringPtrInput `pulumi:"objectName"`
@@ -32574,7 +35677,7 @@ func (o GrantPrivilegesToDatabaseRoleOnSchemaObjectOutput) Future() GrantPrivile
 	}).(GrantPrivilegesToDatabaseRoleOnSchemaObjectFuturePtrOutput)
 }
 
-// Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+// Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 func (o GrantPrivilegesToDatabaseRoleOnSchemaObjectOutput) Inherited() GrantPrivilegesToDatabaseRoleOnSchemaObjectInheritedPtrOutput {
 	return o.ApplyT(func(v GrantPrivilegesToDatabaseRoleOnSchemaObject) *GrantPrivilegesToDatabaseRoleOnSchemaObjectInherited {
 		return v.Inherited
@@ -32635,7 +35738,7 @@ func (o GrantPrivilegesToDatabaseRoleOnSchemaObjectPtrOutput) Future() GrantPriv
 	}).(GrantPrivilegesToDatabaseRoleOnSchemaObjectFuturePtrOutput)
 }
 
-// Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details. This field is enabled by default as part of the `INHERITED_GRANTS` experimental feature. You can opt out by listing `INHERITED_GRANTS` in `experimentalFeaturesDisabled` in the provider block. This experiment will be promoted in v2.23.0 or v2.24.0.
+// Configures an inherited privilege to be granted on all current and future objects of a given type in a database or a schema. See [Inherited grants](https://docs.snowflake.com/en/user-guide/inherited-grants-using) for more details.
 func (o GrantPrivilegesToDatabaseRoleOnSchemaObjectPtrOutput) Inherited() GrantPrivilegesToDatabaseRoleOnSchemaObjectInheritedPtrOutput {
 	return o.ApplyT(func(v *GrantPrivilegesToDatabaseRoleOnSchemaObject) *GrantPrivilegesToDatabaseRoleOnSchemaObjectInherited {
 		if v == nil {
@@ -44958,6 +48061,260 @@ func (o JobServiceShowOutputArrayOutput) Index(i pulumi.IntInput) JobServiceShow
 	}).(JobServiceShowOutputOutput)
 }
 
+type JoinPolicyDescribeOutput struct {
+	Body       *string `pulumi:"body"`
+	Name       *string `pulumi:"name"`
+	ReturnType *string `pulumi:"returnType"`
+	Signature  *string `pulumi:"signature"`
+}
+
+// JoinPolicyDescribeOutputInput is an input type that accepts JoinPolicyDescribeOutputArgs and JoinPolicyDescribeOutputOutput values.
+// You can construct a concrete instance of `JoinPolicyDescribeOutputInput` via:
+//
+//	JoinPolicyDescribeOutputArgs{...}
+type JoinPolicyDescribeOutputInput interface {
+	pulumi.Input
+
+	ToJoinPolicyDescribeOutputOutput() JoinPolicyDescribeOutputOutput
+	ToJoinPolicyDescribeOutputOutputWithContext(context.Context) JoinPolicyDescribeOutputOutput
+}
+
+type JoinPolicyDescribeOutputArgs struct {
+	Body       pulumi.StringPtrInput `pulumi:"body"`
+	Name       pulumi.StringPtrInput `pulumi:"name"`
+	ReturnType pulumi.StringPtrInput `pulumi:"returnType"`
+	Signature  pulumi.StringPtrInput `pulumi:"signature"`
+}
+
+func (JoinPolicyDescribeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*JoinPolicyDescribeOutput)(nil)).Elem()
+}
+
+func (i JoinPolicyDescribeOutputArgs) ToJoinPolicyDescribeOutputOutput() JoinPolicyDescribeOutputOutput {
+	return i.ToJoinPolicyDescribeOutputOutputWithContext(context.Background())
+}
+
+func (i JoinPolicyDescribeOutputArgs) ToJoinPolicyDescribeOutputOutputWithContext(ctx context.Context) JoinPolicyDescribeOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(JoinPolicyDescribeOutputOutput)
+}
+
+// JoinPolicyDescribeOutputArrayInput is an input type that accepts JoinPolicyDescribeOutputArray and JoinPolicyDescribeOutputArrayOutput values.
+// You can construct a concrete instance of `JoinPolicyDescribeOutputArrayInput` via:
+//
+//	JoinPolicyDescribeOutputArray{ JoinPolicyDescribeOutputArgs{...} }
+type JoinPolicyDescribeOutputArrayInput interface {
+	pulumi.Input
+
+	ToJoinPolicyDescribeOutputArrayOutput() JoinPolicyDescribeOutputArrayOutput
+	ToJoinPolicyDescribeOutputArrayOutputWithContext(context.Context) JoinPolicyDescribeOutputArrayOutput
+}
+
+type JoinPolicyDescribeOutputArray []JoinPolicyDescribeOutputInput
+
+func (JoinPolicyDescribeOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]JoinPolicyDescribeOutput)(nil)).Elem()
+}
+
+func (i JoinPolicyDescribeOutputArray) ToJoinPolicyDescribeOutputArrayOutput() JoinPolicyDescribeOutputArrayOutput {
+	return i.ToJoinPolicyDescribeOutputArrayOutputWithContext(context.Background())
+}
+
+func (i JoinPolicyDescribeOutputArray) ToJoinPolicyDescribeOutputArrayOutputWithContext(ctx context.Context) JoinPolicyDescribeOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(JoinPolicyDescribeOutputArrayOutput)
+}
+
+type JoinPolicyDescribeOutputOutput struct{ *pulumi.OutputState }
+
+func (JoinPolicyDescribeOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*JoinPolicyDescribeOutput)(nil)).Elem()
+}
+
+func (o JoinPolicyDescribeOutputOutput) ToJoinPolicyDescribeOutputOutput() JoinPolicyDescribeOutputOutput {
+	return o
+}
+
+func (o JoinPolicyDescribeOutputOutput) ToJoinPolicyDescribeOutputOutputWithContext(ctx context.Context) JoinPolicyDescribeOutputOutput {
+	return o
+}
+
+func (o JoinPolicyDescribeOutputOutput) Body() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v JoinPolicyDescribeOutput) *string { return v.Body }).(pulumi.StringPtrOutput)
+}
+
+func (o JoinPolicyDescribeOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v JoinPolicyDescribeOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o JoinPolicyDescribeOutputOutput) ReturnType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v JoinPolicyDescribeOutput) *string { return v.ReturnType }).(pulumi.StringPtrOutput)
+}
+
+func (o JoinPolicyDescribeOutputOutput) Signature() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v JoinPolicyDescribeOutput) *string { return v.Signature }).(pulumi.StringPtrOutput)
+}
+
+type JoinPolicyDescribeOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (JoinPolicyDescribeOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]JoinPolicyDescribeOutput)(nil)).Elem()
+}
+
+func (o JoinPolicyDescribeOutputArrayOutput) ToJoinPolicyDescribeOutputArrayOutput() JoinPolicyDescribeOutputArrayOutput {
+	return o
+}
+
+func (o JoinPolicyDescribeOutputArrayOutput) ToJoinPolicyDescribeOutputArrayOutputWithContext(ctx context.Context) JoinPolicyDescribeOutputArrayOutput {
+	return o
+}
+
+func (o JoinPolicyDescribeOutputArrayOutput) Index(i pulumi.IntInput) JoinPolicyDescribeOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) JoinPolicyDescribeOutput {
+		return vs[0].([]JoinPolicyDescribeOutput)[vs[1].(int)]
+	}).(JoinPolicyDescribeOutputOutput)
+}
+
+type JoinPolicyShowOutput struct {
+	Comment       *string `pulumi:"comment"`
+	CreatedOn     *string `pulumi:"createdOn"`
+	DatabaseName  *string `pulumi:"databaseName"`
+	Kind          *string `pulumi:"kind"`
+	Name          *string `pulumi:"name"`
+	Options       *string `pulumi:"options"`
+	Owner         *string `pulumi:"owner"`
+	OwnerRoleType *string `pulumi:"ownerRoleType"`
+	SchemaName    *string `pulumi:"schemaName"`
+}
+
+// JoinPolicyShowOutputInput is an input type that accepts JoinPolicyShowOutputArgs and JoinPolicyShowOutputOutput values.
+// You can construct a concrete instance of `JoinPolicyShowOutputInput` via:
+//
+//	JoinPolicyShowOutputArgs{...}
+type JoinPolicyShowOutputInput interface {
+	pulumi.Input
+
+	ToJoinPolicyShowOutputOutput() JoinPolicyShowOutputOutput
+	ToJoinPolicyShowOutputOutputWithContext(context.Context) JoinPolicyShowOutputOutput
+}
+
+type JoinPolicyShowOutputArgs struct {
+	Comment       pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn     pulumi.StringPtrInput `pulumi:"createdOn"`
+	DatabaseName  pulumi.StringPtrInput `pulumi:"databaseName"`
+	Kind          pulumi.StringPtrInput `pulumi:"kind"`
+	Name          pulumi.StringPtrInput `pulumi:"name"`
+	Options       pulumi.StringPtrInput `pulumi:"options"`
+	Owner         pulumi.StringPtrInput `pulumi:"owner"`
+	OwnerRoleType pulumi.StringPtrInput `pulumi:"ownerRoleType"`
+	SchemaName    pulumi.StringPtrInput `pulumi:"schemaName"`
+}
+
+func (JoinPolicyShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*JoinPolicyShowOutput)(nil)).Elem()
+}
+
+func (i JoinPolicyShowOutputArgs) ToJoinPolicyShowOutputOutput() JoinPolicyShowOutputOutput {
+	return i.ToJoinPolicyShowOutputOutputWithContext(context.Background())
+}
+
+func (i JoinPolicyShowOutputArgs) ToJoinPolicyShowOutputOutputWithContext(ctx context.Context) JoinPolicyShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(JoinPolicyShowOutputOutput)
+}
+
+// JoinPolicyShowOutputArrayInput is an input type that accepts JoinPolicyShowOutputArray and JoinPolicyShowOutputArrayOutput values.
+// You can construct a concrete instance of `JoinPolicyShowOutputArrayInput` via:
+//
+//	JoinPolicyShowOutputArray{ JoinPolicyShowOutputArgs{...} }
+type JoinPolicyShowOutputArrayInput interface {
+	pulumi.Input
+
+	ToJoinPolicyShowOutputArrayOutput() JoinPolicyShowOutputArrayOutput
+	ToJoinPolicyShowOutputArrayOutputWithContext(context.Context) JoinPolicyShowOutputArrayOutput
+}
+
+type JoinPolicyShowOutputArray []JoinPolicyShowOutputInput
+
+func (JoinPolicyShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]JoinPolicyShowOutput)(nil)).Elem()
+}
+
+func (i JoinPolicyShowOutputArray) ToJoinPolicyShowOutputArrayOutput() JoinPolicyShowOutputArrayOutput {
+	return i.ToJoinPolicyShowOutputArrayOutputWithContext(context.Background())
+}
+
+func (i JoinPolicyShowOutputArray) ToJoinPolicyShowOutputArrayOutputWithContext(ctx context.Context) JoinPolicyShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(JoinPolicyShowOutputArrayOutput)
+}
+
+type JoinPolicyShowOutputOutput struct{ *pulumi.OutputState }
+
+func (JoinPolicyShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*JoinPolicyShowOutput)(nil)).Elem()
+}
+
+func (o JoinPolicyShowOutputOutput) ToJoinPolicyShowOutputOutput() JoinPolicyShowOutputOutput {
+	return o
+}
+
+func (o JoinPolicyShowOutputOutput) ToJoinPolicyShowOutputOutputWithContext(ctx context.Context) JoinPolicyShowOutputOutput {
+	return o
+}
+
+func (o JoinPolicyShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v JoinPolicyShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o JoinPolicyShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v JoinPolicyShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o JoinPolicyShowOutputOutput) DatabaseName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v JoinPolicyShowOutput) *string { return v.DatabaseName }).(pulumi.StringPtrOutput)
+}
+
+func (o JoinPolicyShowOutputOutput) Kind() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v JoinPolicyShowOutput) *string { return v.Kind }).(pulumi.StringPtrOutput)
+}
+
+func (o JoinPolicyShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v JoinPolicyShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o JoinPolicyShowOutputOutput) Options() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v JoinPolicyShowOutput) *string { return v.Options }).(pulumi.StringPtrOutput)
+}
+
+func (o JoinPolicyShowOutputOutput) Owner() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v JoinPolicyShowOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
+}
+
+func (o JoinPolicyShowOutputOutput) OwnerRoleType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v JoinPolicyShowOutput) *string { return v.OwnerRoleType }).(pulumi.StringPtrOutput)
+}
+
+func (o JoinPolicyShowOutputOutput) SchemaName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v JoinPolicyShowOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
+}
+
+type JoinPolicyShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (JoinPolicyShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]JoinPolicyShowOutput)(nil)).Elem()
+}
+
+func (o JoinPolicyShowOutputArrayOutput) ToJoinPolicyShowOutputArrayOutput() JoinPolicyShowOutputArrayOutput {
+	return o
+}
+
+func (o JoinPolicyShowOutputArrayOutput) ToJoinPolicyShowOutputArrayOutputWithContext(ctx context.Context) JoinPolicyShowOutputArrayOutput {
+	return o
+}
+
+func (o JoinPolicyShowOutputArrayOutput) Index(i pulumi.IntInput) JoinPolicyShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) JoinPolicyShowOutput {
+		return vs[0].([]JoinPolicyShowOutput)[vs[1].(int)]
+	}).(JoinPolicyShowOutputOutput)
+}
+
 type LegacyServiceUserDefaultWorkloadIdentity struct {
 	// AWS workload identity configuration.
 	Aws *LegacyServiceUserDefaultWorkloadIdentityAws `pulumi:"aws"`
@@ -55276,10 +58633,282 @@ func (o ListingShowOutputArrayOutput) Index(i pulumi.IntInput) ListingShowOutput
 	}).(ListingShowOutputOutput)
 }
 
+type MaintenancePolicyDescribeOutput struct {
+	Comment       *string `pulumi:"comment"`
+	CreatedOn     *string `pulumi:"createdOn"`
+	Name          *string `pulumi:"name"`
+	Owner         *string `pulumi:"owner"`
+	OwnerRoleType *string `pulumi:"ownerRoleType"`
+	Schedule      *string `pulumi:"schedule"`
+}
+
+// MaintenancePolicyDescribeOutputInput is an input type that accepts MaintenancePolicyDescribeOutputArgs and MaintenancePolicyDescribeOutputOutput values.
+// You can construct a concrete instance of `MaintenancePolicyDescribeOutputInput` via:
+//
+//	MaintenancePolicyDescribeOutputArgs{...}
+type MaintenancePolicyDescribeOutputInput interface {
+	pulumi.Input
+
+	ToMaintenancePolicyDescribeOutputOutput() MaintenancePolicyDescribeOutputOutput
+	ToMaintenancePolicyDescribeOutputOutputWithContext(context.Context) MaintenancePolicyDescribeOutputOutput
+}
+
+type MaintenancePolicyDescribeOutputArgs struct {
+	Comment       pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn     pulumi.StringPtrInput `pulumi:"createdOn"`
+	Name          pulumi.StringPtrInput `pulumi:"name"`
+	Owner         pulumi.StringPtrInput `pulumi:"owner"`
+	OwnerRoleType pulumi.StringPtrInput `pulumi:"ownerRoleType"`
+	Schedule      pulumi.StringPtrInput `pulumi:"schedule"`
+}
+
+func (MaintenancePolicyDescribeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MaintenancePolicyDescribeOutput)(nil)).Elem()
+}
+
+func (i MaintenancePolicyDescribeOutputArgs) ToMaintenancePolicyDescribeOutputOutput() MaintenancePolicyDescribeOutputOutput {
+	return i.ToMaintenancePolicyDescribeOutputOutputWithContext(context.Background())
+}
+
+func (i MaintenancePolicyDescribeOutputArgs) ToMaintenancePolicyDescribeOutputOutputWithContext(ctx context.Context) MaintenancePolicyDescribeOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MaintenancePolicyDescribeOutputOutput)
+}
+
+// MaintenancePolicyDescribeOutputArrayInput is an input type that accepts MaintenancePolicyDescribeOutputArray and MaintenancePolicyDescribeOutputArrayOutput values.
+// You can construct a concrete instance of `MaintenancePolicyDescribeOutputArrayInput` via:
+//
+//	MaintenancePolicyDescribeOutputArray{ MaintenancePolicyDescribeOutputArgs{...} }
+type MaintenancePolicyDescribeOutputArrayInput interface {
+	pulumi.Input
+
+	ToMaintenancePolicyDescribeOutputArrayOutput() MaintenancePolicyDescribeOutputArrayOutput
+	ToMaintenancePolicyDescribeOutputArrayOutputWithContext(context.Context) MaintenancePolicyDescribeOutputArrayOutput
+}
+
+type MaintenancePolicyDescribeOutputArray []MaintenancePolicyDescribeOutputInput
+
+func (MaintenancePolicyDescribeOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MaintenancePolicyDescribeOutput)(nil)).Elem()
+}
+
+func (i MaintenancePolicyDescribeOutputArray) ToMaintenancePolicyDescribeOutputArrayOutput() MaintenancePolicyDescribeOutputArrayOutput {
+	return i.ToMaintenancePolicyDescribeOutputArrayOutputWithContext(context.Background())
+}
+
+func (i MaintenancePolicyDescribeOutputArray) ToMaintenancePolicyDescribeOutputArrayOutputWithContext(ctx context.Context) MaintenancePolicyDescribeOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MaintenancePolicyDescribeOutputArrayOutput)
+}
+
+type MaintenancePolicyDescribeOutputOutput struct{ *pulumi.OutputState }
+
+func (MaintenancePolicyDescribeOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MaintenancePolicyDescribeOutput)(nil)).Elem()
+}
+
+func (o MaintenancePolicyDescribeOutputOutput) ToMaintenancePolicyDescribeOutputOutput() MaintenancePolicyDescribeOutputOutput {
+	return o
+}
+
+func (o MaintenancePolicyDescribeOutputOutput) ToMaintenancePolicyDescribeOutputOutputWithContext(ctx context.Context) MaintenancePolicyDescribeOutputOutput {
+	return o
+}
+
+func (o MaintenancePolicyDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintenancePolicyDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o MaintenancePolicyDescribeOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintenancePolicyDescribeOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o MaintenancePolicyDescribeOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintenancePolicyDescribeOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o MaintenancePolicyDescribeOutputOutput) Owner() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintenancePolicyDescribeOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
+}
+
+func (o MaintenancePolicyDescribeOutputOutput) OwnerRoleType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintenancePolicyDescribeOutput) *string { return v.OwnerRoleType }).(pulumi.StringPtrOutput)
+}
+
+func (o MaintenancePolicyDescribeOutputOutput) Schedule() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintenancePolicyDescribeOutput) *string { return v.Schedule }).(pulumi.StringPtrOutput)
+}
+
+type MaintenancePolicyDescribeOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (MaintenancePolicyDescribeOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MaintenancePolicyDescribeOutput)(nil)).Elem()
+}
+
+func (o MaintenancePolicyDescribeOutputArrayOutput) ToMaintenancePolicyDescribeOutputArrayOutput() MaintenancePolicyDescribeOutputArrayOutput {
+	return o
+}
+
+func (o MaintenancePolicyDescribeOutputArrayOutput) ToMaintenancePolicyDescribeOutputArrayOutputWithContext(ctx context.Context) MaintenancePolicyDescribeOutputArrayOutput {
+	return o
+}
+
+func (o MaintenancePolicyDescribeOutputArrayOutput) Index(i pulumi.IntInput) MaintenancePolicyDescribeOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) MaintenancePolicyDescribeOutput {
+		return vs[0].([]MaintenancePolicyDescribeOutput)[vs[1].(int)]
+	}).(MaintenancePolicyDescribeOutputOutput)
+}
+
+type MaintenancePolicyShowOutput struct {
+	Comment       *string `pulumi:"comment"`
+	CreatedOn     *string `pulumi:"createdOn"`
+	DatabaseName  *string `pulumi:"databaseName"`
+	Kind          *string `pulumi:"kind"`
+	Name          *string `pulumi:"name"`
+	Options       *string `pulumi:"options"`
+	Owner         *string `pulumi:"owner"`
+	OwnerRoleType *string `pulumi:"ownerRoleType"`
+	SchemaName    *string `pulumi:"schemaName"`
+	SetOn         *string `pulumi:"setOn"`
+}
+
+// MaintenancePolicyShowOutputInput is an input type that accepts MaintenancePolicyShowOutputArgs and MaintenancePolicyShowOutputOutput values.
+// You can construct a concrete instance of `MaintenancePolicyShowOutputInput` via:
+//
+//	MaintenancePolicyShowOutputArgs{...}
+type MaintenancePolicyShowOutputInput interface {
+	pulumi.Input
+
+	ToMaintenancePolicyShowOutputOutput() MaintenancePolicyShowOutputOutput
+	ToMaintenancePolicyShowOutputOutputWithContext(context.Context) MaintenancePolicyShowOutputOutput
+}
+
+type MaintenancePolicyShowOutputArgs struct {
+	Comment       pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn     pulumi.StringPtrInput `pulumi:"createdOn"`
+	DatabaseName  pulumi.StringPtrInput `pulumi:"databaseName"`
+	Kind          pulumi.StringPtrInput `pulumi:"kind"`
+	Name          pulumi.StringPtrInput `pulumi:"name"`
+	Options       pulumi.StringPtrInput `pulumi:"options"`
+	Owner         pulumi.StringPtrInput `pulumi:"owner"`
+	OwnerRoleType pulumi.StringPtrInput `pulumi:"ownerRoleType"`
+	SchemaName    pulumi.StringPtrInput `pulumi:"schemaName"`
+	SetOn         pulumi.StringPtrInput `pulumi:"setOn"`
+}
+
+func (MaintenancePolicyShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MaintenancePolicyShowOutput)(nil)).Elem()
+}
+
+func (i MaintenancePolicyShowOutputArgs) ToMaintenancePolicyShowOutputOutput() MaintenancePolicyShowOutputOutput {
+	return i.ToMaintenancePolicyShowOutputOutputWithContext(context.Background())
+}
+
+func (i MaintenancePolicyShowOutputArgs) ToMaintenancePolicyShowOutputOutputWithContext(ctx context.Context) MaintenancePolicyShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MaintenancePolicyShowOutputOutput)
+}
+
+// MaintenancePolicyShowOutputArrayInput is an input type that accepts MaintenancePolicyShowOutputArray and MaintenancePolicyShowOutputArrayOutput values.
+// You can construct a concrete instance of `MaintenancePolicyShowOutputArrayInput` via:
+//
+//	MaintenancePolicyShowOutputArray{ MaintenancePolicyShowOutputArgs{...} }
+type MaintenancePolicyShowOutputArrayInput interface {
+	pulumi.Input
+
+	ToMaintenancePolicyShowOutputArrayOutput() MaintenancePolicyShowOutputArrayOutput
+	ToMaintenancePolicyShowOutputArrayOutputWithContext(context.Context) MaintenancePolicyShowOutputArrayOutput
+}
+
+type MaintenancePolicyShowOutputArray []MaintenancePolicyShowOutputInput
+
+func (MaintenancePolicyShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MaintenancePolicyShowOutput)(nil)).Elem()
+}
+
+func (i MaintenancePolicyShowOutputArray) ToMaintenancePolicyShowOutputArrayOutput() MaintenancePolicyShowOutputArrayOutput {
+	return i.ToMaintenancePolicyShowOutputArrayOutputWithContext(context.Background())
+}
+
+func (i MaintenancePolicyShowOutputArray) ToMaintenancePolicyShowOutputArrayOutputWithContext(ctx context.Context) MaintenancePolicyShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MaintenancePolicyShowOutputArrayOutput)
+}
+
+type MaintenancePolicyShowOutputOutput struct{ *pulumi.OutputState }
+
+func (MaintenancePolicyShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MaintenancePolicyShowOutput)(nil)).Elem()
+}
+
+func (o MaintenancePolicyShowOutputOutput) ToMaintenancePolicyShowOutputOutput() MaintenancePolicyShowOutputOutput {
+	return o
+}
+
+func (o MaintenancePolicyShowOutputOutput) ToMaintenancePolicyShowOutputOutputWithContext(ctx context.Context) MaintenancePolicyShowOutputOutput {
+	return o
+}
+
+func (o MaintenancePolicyShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintenancePolicyShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o MaintenancePolicyShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintenancePolicyShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o MaintenancePolicyShowOutputOutput) DatabaseName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintenancePolicyShowOutput) *string { return v.DatabaseName }).(pulumi.StringPtrOutput)
+}
+
+func (o MaintenancePolicyShowOutputOutput) Kind() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintenancePolicyShowOutput) *string { return v.Kind }).(pulumi.StringPtrOutput)
+}
+
+func (o MaintenancePolicyShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintenancePolicyShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o MaintenancePolicyShowOutputOutput) Options() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintenancePolicyShowOutput) *string { return v.Options }).(pulumi.StringPtrOutput)
+}
+
+func (o MaintenancePolicyShowOutputOutput) Owner() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintenancePolicyShowOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
+}
+
+func (o MaintenancePolicyShowOutputOutput) OwnerRoleType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintenancePolicyShowOutput) *string { return v.OwnerRoleType }).(pulumi.StringPtrOutput)
+}
+
+func (o MaintenancePolicyShowOutputOutput) SchemaName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintenancePolicyShowOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
+}
+
+func (o MaintenancePolicyShowOutputOutput) SetOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MaintenancePolicyShowOutput) *string { return v.SetOn }).(pulumi.StringPtrOutput)
+}
+
+type MaintenancePolicyShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (MaintenancePolicyShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MaintenancePolicyShowOutput)(nil)).Elem()
+}
+
+func (o MaintenancePolicyShowOutputArrayOutput) ToMaintenancePolicyShowOutputArrayOutput() MaintenancePolicyShowOutputArrayOutput {
+	return o
+}
+
+func (o MaintenancePolicyShowOutputArrayOutput) ToMaintenancePolicyShowOutputArrayOutputWithContext(ctx context.Context) MaintenancePolicyShowOutputArrayOutput {
+	return o
+}
+
+func (o MaintenancePolicyShowOutputArrayOutput) Index(i pulumi.IntInput) MaintenancePolicyShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) MaintenancePolicyShowOutput {
+		return vs[0].([]MaintenancePolicyShowOutput)[vs[1].(int)]
+	}).(MaintenancePolicyShowOutputOutput)
+}
+
 type MaskingPolicyArgument struct {
 	// The argument name
 	Name string `pulumi:"name"`
-	// The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+	// The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
 	Type string `pulumi:"type"`
 }
 
@@ -55297,7 +58926,7 @@ type MaskingPolicyArgumentInput interface {
 type MaskingPolicyArgumentArgs struct {
 	// The argument name
 	Name pulumi.StringInput `pulumi:"name"`
-	// The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+	// The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -55357,7 +58986,7 @@ func (o MaskingPolicyArgumentOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v MaskingPolicyArgument) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The argument type. VECTOR data types are not yet supported. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
+// The argument type. For more information about data types, check [Snowflake docs](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
 func (o MaskingPolicyArgumentOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v MaskingPolicyArgument) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -57160,6 +60789,2527 @@ func (o NotebookShowOutputArrayOutput) Index(i pulumi.IntInput) NotebookShowOutp
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotebookShowOutput {
 		return vs[0].([]NotebookShowOutput)[vs[1].(int)]
 	}).(NotebookShowOutputOutput)
+}
+
+type NotificationIntegrationEmailDescribeOutput struct {
+	AllowedRecipients []string `pulumi:"allowedRecipients"`
+	Comment           *string  `pulumi:"comment"`
+	DefaultRecipients []string `pulumi:"defaultRecipients"`
+	DefaultSubject    *string  `pulumi:"defaultSubject"`
+	Direction         *string  `pulumi:"direction"`
+	Enabled           *bool    `pulumi:"enabled"`
+	Id                *string  `pulumi:"id"`
+}
+
+// NotificationIntegrationEmailDescribeOutputInput is an input type that accepts NotificationIntegrationEmailDescribeOutputArgs and NotificationIntegrationEmailDescribeOutputOutput values.
+// You can construct a concrete instance of `NotificationIntegrationEmailDescribeOutputInput` via:
+//
+//	NotificationIntegrationEmailDescribeOutputArgs{...}
+type NotificationIntegrationEmailDescribeOutputInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationEmailDescribeOutputOutput() NotificationIntegrationEmailDescribeOutputOutput
+	ToNotificationIntegrationEmailDescribeOutputOutputWithContext(context.Context) NotificationIntegrationEmailDescribeOutputOutput
+}
+
+type NotificationIntegrationEmailDescribeOutputArgs struct {
+	AllowedRecipients pulumi.StringArrayInput `pulumi:"allowedRecipients"`
+	Comment           pulumi.StringPtrInput   `pulumi:"comment"`
+	DefaultRecipients pulumi.StringArrayInput `pulumi:"defaultRecipients"`
+	DefaultSubject    pulumi.StringPtrInput   `pulumi:"defaultSubject"`
+	Direction         pulumi.StringPtrInput   `pulumi:"direction"`
+	Enabled           pulumi.BoolPtrInput     `pulumi:"enabled"`
+	Id                pulumi.StringPtrInput   `pulumi:"id"`
+}
+
+func (NotificationIntegrationEmailDescribeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationEmailDescribeOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationEmailDescribeOutputArgs) ToNotificationIntegrationEmailDescribeOutputOutput() NotificationIntegrationEmailDescribeOutputOutput {
+	return i.ToNotificationIntegrationEmailDescribeOutputOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationEmailDescribeOutputArgs) ToNotificationIntegrationEmailDescribeOutputOutputWithContext(ctx context.Context) NotificationIntegrationEmailDescribeOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationEmailDescribeOutputOutput)
+}
+
+// NotificationIntegrationEmailDescribeOutputArrayInput is an input type that accepts NotificationIntegrationEmailDescribeOutputArray and NotificationIntegrationEmailDescribeOutputArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationEmailDescribeOutputArrayInput` via:
+//
+//	NotificationIntegrationEmailDescribeOutputArray{ NotificationIntegrationEmailDescribeOutputArgs{...} }
+type NotificationIntegrationEmailDescribeOutputArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationEmailDescribeOutputArrayOutput() NotificationIntegrationEmailDescribeOutputArrayOutput
+	ToNotificationIntegrationEmailDescribeOutputArrayOutputWithContext(context.Context) NotificationIntegrationEmailDescribeOutputArrayOutput
+}
+
+type NotificationIntegrationEmailDescribeOutputArray []NotificationIntegrationEmailDescribeOutputInput
+
+func (NotificationIntegrationEmailDescribeOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationEmailDescribeOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationEmailDescribeOutputArray) ToNotificationIntegrationEmailDescribeOutputArrayOutput() NotificationIntegrationEmailDescribeOutputArrayOutput {
+	return i.ToNotificationIntegrationEmailDescribeOutputArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationEmailDescribeOutputArray) ToNotificationIntegrationEmailDescribeOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationEmailDescribeOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationEmailDescribeOutputArrayOutput)
+}
+
+type NotificationIntegrationEmailDescribeOutputOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationEmailDescribeOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationEmailDescribeOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationEmailDescribeOutputOutput) ToNotificationIntegrationEmailDescribeOutputOutput() NotificationIntegrationEmailDescribeOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationEmailDescribeOutputOutput) ToNotificationIntegrationEmailDescribeOutputOutputWithContext(ctx context.Context) NotificationIntegrationEmailDescribeOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationEmailDescribeOutputOutput) AllowedRecipients() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NotificationIntegrationEmailDescribeOutput) []string { return v.AllowedRecipients }).(pulumi.StringArrayOutput)
+}
+
+func (o NotificationIntegrationEmailDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationEmailDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationEmailDescribeOutputOutput) DefaultRecipients() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NotificationIntegrationEmailDescribeOutput) []string { return v.DefaultRecipients }).(pulumi.StringArrayOutput)
+}
+
+func (o NotificationIntegrationEmailDescribeOutputOutput) DefaultSubject() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationEmailDescribeOutput) *string { return v.DefaultSubject }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationEmailDescribeOutputOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationEmailDescribeOutput) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationEmailDescribeOutputOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationEmailDescribeOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o NotificationIntegrationEmailDescribeOutputOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationEmailDescribeOutput) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+type NotificationIntegrationEmailDescribeOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationEmailDescribeOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationEmailDescribeOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationEmailDescribeOutputArrayOutput) ToNotificationIntegrationEmailDescribeOutputArrayOutput() NotificationIntegrationEmailDescribeOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationEmailDescribeOutputArrayOutput) ToNotificationIntegrationEmailDescribeOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationEmailDescribeOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationEmailDescribeOutputArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationEmailDescribeOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationEmailDescribeOutput {
+		return vs[0].([]NotificationIntegrationEmailDescribeOutput)[vs[1].(int)]
+	}).(NotificationIntegrationEmailDescribeOutputOutput)
+}
+
+type NotificationIntegrationEmailShowOutput struct {
+	Category  *string `pulumi:"category"`
+	Comment   *string `pulumi:"comment"`
+	CreatedOn *string `pulumi:"createdOn"`
+	Direction *string `pulumi:"direction"`
+	Enabled   *bool   `pulumi:"enabled"`
+	Name      *string `pulumi:"name"`
+	Type      *string `pulumi:"type"`
+}
+
+// NotificationIntegrationEmailShowOutputInput is an input type that accepts NotificationIntegrationEmailShowOutputArgs and NotificationIntegrationEmailShowOutputOutput values.
+// You can construct a concrete instance of `NotificationIntegrationEmailShowOutputInput` via:
+//
+//	NotificationIntegrationEmailShowOutputArgs{...}
+type NotificationIntegrationEmailShowOutputInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationEmailShowOutputOutput() NotificationIntegrationEmailShowOutputOutput
+	ToNotificationIntegrationEmailShowOutputOutputWithContext(context.Context) NotificationIntegrationEmailShowOutputOutput
+}
+
+type NotificationIntegrationEmailShowOutputArgs struct {
+	Category  pulumi.StringPtrInput `pulumi:"category"`
+	Comment   pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn pulumi.StringPtrInput `pulumi:"createdOn"`
+	Direction pulumi.StringPtrInput `pulumi:"direction"`
+	Enabled   pulumi.BoolPtrInput   `pulumi:"enabled"`
+	Name      pulumi.StringPtrInput `pulumi:"name"`
+	Type      pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (NotificationIntegrationEmailShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationEmailShowOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationEmailShowOutputArgs) ToNotificationIntegrationEmailShowOutputOutput() NotificationIntegrationEmailShowOutputOutput {
+	return i.ToNotificationIntegrationEmailShowOutputOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationEmailShowOutputArgs) ToNotificationIntegrationEmailShowOutputOutputWithContext(ctx context.Context) NotificationIntegrationEmailShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationEmailShowOutputOutput)
+}
+
+// NotificationIntegrationEmailShowOutputArrayInput is an input type that accepts NotificationIntegrationEmailShowOutputArray and NotificationIntegrationEmailShowOutputArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationEmailShowOutputArrayInput` via:
+//
+//	NotificationIntegrationEmailShowOutputArray{ NotificationIntegrationEmailShowOutputArgs{...} }
+type NotificationIntegrationEmailShowOutputArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationEmailShowOutputArrayOutput() NotificationIntegrationEmailShowOutputArrayOutput
+	ToNotificationIntegrationEmailShowOutputArrayOutputWithContext(context.Context) NotificationIntegrationEmailShowOutputArrayOutput
+}
+
+type NotificationIntegrationEmailShowOutputArray []NotificationIntegrationEmailShowOutputInput
+
+func (NotificationIntegrationEmailShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationEmailShowOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationEmailShowOutputArray) ToNotificationIntegrationEmailShowOutputArrayOutput() NotificationIntegrationEmailShowOutputArrayOutput {
+	return i.ToNotificationIntegrationEmailShowOutputArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationEmailShowOutputArray) ToNotificationIntegrationEmailShowOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationEmailShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationEmailShowOutputArrayOutput)
+}
+
+type NotificationIntegrationEmailShowOutputOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationEmailShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationEmailShowOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationEmailShowOutputOutput) ToNotificationIntegrationEmailShowOutputOutput() NotificationIntegrationEmailShowOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationEmailShowOutputOutput) ToNotificationIntegrationEmailShowOutputOutputWithContext(ctx context.Context) NotificationIntegrationEmailShowOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationEmailShowOutputOutput) Category() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationEmailShowOutput) *string { return v.Category }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationEmailShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationEmailShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationEmailShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationEmailShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationEmailShowOutputOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationEmailShowOutput) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationEmailShowOutputOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationEmailShowOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o NotificationIntegrationEmailShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationEmailShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationEmailShowOutputOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationEmailShowOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type NotificationIntegrationEmailShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationEmailShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationEmailShowOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationEmailShowOutputArrayOutput) ToNotificationIntegrationEmailShowOutputArrayOutput() NotificationIntegrationEmailShowOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationEmailShowOutputArrayOutput) ToNotificationIntegrationEmailShowOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationEmailShowOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationEmailShowOutputArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationEmailShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationEmailShowOutput {
+		return vs[0].([]NotificationIntegrationEmailShowOutput)[vs[1].(int)]
+	}).(NotificationIntegrationEmailShowOutputOutput)
+}
+
+type NotificationIntegrationInboundAzureStorageQueueDescribeOutput struct {
+	AzureConsentUrl             *string `pulumi:"azureConsentUrl"`
+	AzureMultiTenantAppName     *string `pulumi:"azureMultiTenantAppName"`
+	AzureStorageQueuePrimaryUri *string `pulumi:"azureStorageQueuePrimaryUri"`
+	Comment                     *string `pulumi:"comment"`
+	Direction                   *string `pulumi:"direction"`
+	Enabled                     *bool   `pulumi:"enabled"`
+	Id                          *string `pulumi:"id"`
+	NotificationProvider        *string `pulumi:"notificationProvider"`
+	UsePrivatelinkEndpoint      *bool   `pulumi:"usePrivatelinkEndpoint"`
+}
+
+// NotificationIntegrationInboundAzureStorageQueueDescribeOutputInput is an input type that accepts NotificationIntegrationInboundAzureStorageQueueDescribeOutputArgs and NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput values.
+// You can construct a concrete instance of `NotificationIntegrationInboundAzureStorageQueueDescribeOutputInput` via:
+//
+//	NotificationIntegrationInboundAzureStorageQueueDescribeOutputArgs{...}
+type NotificationIntegrationInboundAzureStorageQueueDescribeOutputInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput() NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput
+	ToNotificationIntegrationInboundAzureStorageQueueDescribeOutputOutputWithContext(context.Context) NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput
+}
+
+type NotificationIntegrationInboundAzureStorageQueueDescribeOutputArgs struct {
+	AzureConsentUrl             pulumi.StringPtrInput `pulumi:"azureConsentUrl"`
+	AzureMultiTenantAppName     pulumi.StringPtrInput `pulumi:"azureMultiTenantAppName"`
+	AzureStorageQueuePrimaryUri pulumi.StringPtrInput `pulumi:"azureStorageQueuePrimaryUri"`
+	Comment                     pulumi.StringPtrInput `pulumi:"comment"`
+	Direction                   pulumi.StringPtrInput `pulumi:"direction"`
+	Enabled                     pulumi.BoolPtrInput   `pulumi:"enabled"`
+	Id                          pulumi.StringPtrInput `pulumi:"id"`
+	NotificationProvider        pulumi.StringPtrInput `pulumi:"notificationProvider"`
+	UsePrivatelinkEndpoint      pulumi.BoolPtrInput   `pulumi:"usePrivatelinkEndpoint"`
+}
+
+func (NotificationIntegrationInboundAzureStorageQueueDescribeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationInboundAzureStorageQueueDescribeOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationInboundAzureStorageQueueDescribeOutputArgs) ToNotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput() NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput {
+	return i.ToNotificationIntegrationInboundAzureStorageQueueDescribeOutputOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationInboundAzureStorageQueueDescribeOutputArgs) ToNotificationIntegrationInboundAzureStorageQueueDescribeOutputOutputWithContext(ctx context.Context) NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput)
+}
+
+// NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayInput is an input type that accepts NotificationIntegrationInboundAzureStorageQueueDescribeOutputArray and NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayInput` via:
+//
+//	NotificationIntegrationInboundAzureStorageQueueDescribeOutputArray{ NotificationIntegrationInboundAzureStorageQueueDescribeOutputArgs{...} }
+type NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput() NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput
+	ToNotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutputWithContext(context.Context) NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput
+}
+
+type NotificationIntegrationInboundAzureStorageQueueDescribeOutputArray []NotificationIntegrationInboundAzureStorageQueueDescribeOutputInput
+
+func (NotificationIntegrationInboundAzureStorageQueueDescribeOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationInboundAzureStorageQueueDescribeOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationInboundAzureStorageQueueDescribeOutputArray) ToNotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput() NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput {
+	return i.ToNotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationInboundAzureStorageQueueDescribeOutputArray) ToNotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput)
+}
+
+type NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationInboundAzureStorageQueueDescribeOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput) ToNotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput() NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput) ToNotificationIntegrationInboundAzureStorageQueueDescribeOutputOutputWithContext(ctx context.Context) NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput) AzureConsentUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundAzureStorageQueueDescribeOutput) *string {
+		return v.AzureConsentUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput) AzureMultiTenantAppName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundAzureStorageQueueDescribeOutput) *string {
+		return v.AzureMultiTenantAppName
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput) AzureStorageQueuePrimaryUri() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundAzureStorageQueueDescribeOutput) *string {
+		return v.AzureStorageQueuePrimaryUri
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundAzureStorageQueueDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundAzureStorageQueueDescribeOutput) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundAzureStorageQueueDescribeOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundAzureStorageQueueDescribeOutput) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput) NotificationProvider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundAzureStorageQueueDescribeOutput) *string {
+		return v.NotificationProvider
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput) UsePrivatelinkEndpoint() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundAzureStorageQueueDescribeOutput) *bool {
+		return v.UsePrivatelinkEndpoint
+	}).(pulumi.BoolPtrOutput)
+}
+
+type NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationInboundAzureStorageQueueDescribeOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput) ToNotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput() NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput) ToNotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationInboundAzureStorageQueueDescribeOutput {
+		return vs[0].([]NotificationIntegrationInboundAzureStorageQueueDescribeOutput)[vs[1].(int)]
+	}).(NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput)
+}
+
+type NotificationIntegrationInboundAzureStorageQueueShowOutput struct {
+	Category  *string `pulumi:"category"`
+	Comment   *string `pulumi:"comment"`
+	CreatedOn *string `pulumi:"createdOn"`
+	Direction *string `pulumi:"direction"`
+	Enabled   *bool   `pulumi:"enabled"`
+	Name      *string `pulumi:"name"`
+	Type      *string `pulumi:"type"`
+}
+
+// NotificationIntegrationInboundAzureStorageQueueShowOutputInput is an input type that accepts NotificationIntegrationInboundAzureStorageQueueShowOutputArgs and NotificationIntegrationInboundAzureStorageQueueShowOutputOutput values.
+// You can construct a concrete instance of `NotificationIntegrationInboundAzureStorageQueueShowOutputInput` via:
+//
+//	NotificationIntegrationInboundAzureStorageQueueShowOutputArgs{...}
+type NotificationIntegrationInboundAzureStorageQueueShowOutputInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationInboundAzureStorageQueueShowOutputOutput() NotificationIntegrationInboundAzureStorageQueueShowOutputOutput
+	ToNotificationIntegrationInboundAzureStorageQueueShowOutputOutputWithContext(context.Context) NotificationIntegrationInboundAzureStorageQueueShowOutputOutput
+}
+
+type NotificationIntegrationInboundAzureStorageQueueShowOutputArgs struct {
+	Category  pulumi.StringPtrInput `pulumi:"category"`
+	Comment   pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn pulumi.StringPtrInput `pulumi:"createdOn"`
+	Direction pulumi.StringPtrInput `pulumi:"direction"`
+	Enabled   pulumi.BoolPtrInput   `pulumi:"enabled"`
+	Name      pulumi.StringPtrInput `pulumi:"name"`
+	Type      pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (NotificationIntegrationInboundAzureStorageQueueShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationInboundAzureStorageQueueShowOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationInboundAzureStorageQueueShowOutputArgs) ToNotificationIntegrationInboundAzureStorageQueueShowOutputOutput() NotificationIntegrationInboundAzureStorageQueueShowOutputOutput {
+	return i.ToNotificationIntegrationInboundAzureStorageQueueShowOutputOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationInboundAzureStorageQueueShowOutputArgs) ToNotificationIntegrationInboundAzureStorageQueueShowOutputOutputWithContext(ctx context.Context) NotificationIntegrationInboundAzureStorageQueueShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationInboundAzureStorageQueueShowOutputOutput)
+}
+
+// NotificationIntegrationInboundAzureStorageQueueShowOutputArrayInput is an input type that accepts NotificationIntegrationInboundAzureStorageQueueShowOutputArray and NotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationInboundAzureStorageQueueShowOutputArrayInput` via:
+//
+//	NotificationIntegrationInboundAzureStorageQueueShowOutputArray{ NotificationIntegrationInboundAzureStorageQueueShowOutputArgs{...} }
+type NotificationIntegrationInboundAzureStorageQueueShowOutputArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput() NotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput
+	ToNotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutputWithContext(context.Context) NotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput
+}
+
+type NotificationIntegrationInboundAzureStorageQueueShowOutputArray []NotificationIntegrationInboundAzureStorageQueueShowOutputInput
+
+func (NotificationIntegrationInboundAzureStorageQueueShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationInboundAzureStorageQueueShowOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationInboundAzureStorageQueueShowOutputArray) ToNotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput() NotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput {
+	return i.ToNotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationInboundAzureStorageQueueShowOutputArray) ToNotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput)
+}
+
+type NotificationIntegrationInboundAzureStorageQueueShowOutputOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationInboundAzureStorageQueueShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationInboundAzureStorageQueueShowOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueShowOutputOutput) ToNotificationIntegrationInboundAzureStorageQueueShowOutputOutput() NotificationIntegrationInboundAzureStorageQueueShowOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueShowOutputOutput) ToNotificationIntegrationInboundAzureStorageQueueShowOutputOutputWithContext(ctx context.Context) NotificationIntegrationInboundAzureStorageQueueShowOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueShowOutputOutput) Category() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundAzureStorageQueueShowOutput) *string { return v.Category }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundAzureStorageQueueShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundAzureStorageQueueShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueShowOutputOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundAzureStorageQueueShowOutput) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueShowOutputOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundAzureStorageQueueShowOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundAzureStorageQueueShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueShowOutputOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundAzureStorageQueueShowOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type NotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationInboundAzureStorageQueueShowOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput) ToNotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput() NotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput) ToNotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationInboundAzureStorageQueueShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationInboundAzureStorageQueueShowOutput {
+		return vs[0].([]NotificationIntegrationInboundAzureStorageQueueShowOutput)[vs[1].(int)]
+	}).(NotificationIntegrationInboundAzureStorageQueueShowOutputOutput)
+}
+
+type NotificationIntegrationInboundGcpPubsubDescribeOutput struct {
+	Comment                   *string `pulumi:"comment"`
+	Direction                 *string `pulumi:"direction"`
+	Enabled                   *bool   `pulumi:"enabled"`
+	GcpPubsubServiceAccount   *string `pulumi:"gcpPubsubServiceAccount"`
+	GcpPubsubSubscriptionName *string `pulumi:"gcpPubsubSubscriptionName"`
+	Id                        *string `pulumi:"id"`
+	NotificationProvider      *string `pulumi:"notificationProvider"`
+}
+
+// NotificationIntegrationInboundGcpPubsubDescribeOutputInput is an input type that accepts NotificationIntegrationInboundGcpPubsubDescribeOutputArgs and NotificationIntegrationInboundGcpPubsubDescribeOutputOutput values.
+// You can construct a concrete instance of `NotificationIntegrationInboundGcpPubsubDescribeOutputInput` via:
+//
+//	NotificationIntegrationInboundGcpPubsubDescribeOutputArgs{...}
+type NotificationIntegrationInboundGcpPubsubDescribeOutputInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationInboundGcpPubsubDescribeOutputOutput() NotificationIntegrationInboundGcpPubsubDescribeOutputOutput
+	ToNotificationIntegrationInboundGcpPubsubDescribeOutputOutputWithContext(context.Context) NotificationIntegrationInboundGcpPubsubDescribeOutputOutput
+}
+
+type NotificationIntegrationInboundGcpPubsubDescribeOutputArgs struct {
+	Comment                   pulumi.StringPtrInput `pulumi:"comment"`
+	Direction                 pulumi.StringPtrInput `pulumi:"direction"`
+	Enabled                   pulumi.BoolPtrInput   `pulumi:"enabled"`
+	GcpPubsubServiceAccount   pulumi.StringPtrInput `pulumi:"gcpPubsubServiceAccount"`
+	GcpPubsubSubscriptionName pulumi.StringPtrInput `pulumi:"gcpPubsubSubscriptionName"`
+	Id                        pulumi.StringPtrInput `pulumi:"id"`
+	NotificationProvider      pulumi.StringPtrInput `pulumi:"notificationProvider"`
+}
+
+func (NotificationIntegrationInboundGcpPubsubDescribeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationInboundGcpPubsubDescribeOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationInboundGcpPubsubDescribeOutputArgs) ToNotificationIntegrationInboundGcpPubsubDescribeOutputOutput() NotificationIntegrationInboundGcpPubsubDescribeOutputOutput {
+	return i.ToNotificationIntegrationInboundGcpPubsubDescribeOutputOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationInboundGcpPubsubDescribeOutputArgs) ToNotificationIntegrationInboundGcpPubsubDescribeOutputOutputWithContext(ctx context.Context) NotificationIntegrationInboundGcpPubsubDescribeOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationInboundGcpPubsubDescribeOutputOutput)
+}
+
+// NotificationIntegrationInboundGcpPubsubDescribeOutputArrayInput is an input type that accepts NotificationIntegrationInboundGcpPubsubDescribeOutputArray and NotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationInboundGcpPubsubDescribeOutputArrayInput` via:
+//
+//	NotificationIntegrationInboundGcpPubsubDescribeOutputArray{ NotificationIntegrationInboundGcpPubsubDescribeOutputArgs{...} }
+type NotificationIntegrationInboundGcpPubsubDescribeOutputArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput() NotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput
+	ToNotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutputWithContext(context.Context) NotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput
+}
+
+type NotificationIntegrationInboundGcpPubsubDescribeOutputArray []NotificationIntegrationInboundGcpPubsubDescribeOutputInput
+
+func (NotificationIntegrationInboundGcpPubsubDescribeOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationInboundGcpPubsubDescribeOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationInboundGcpPubsubDescribeOutputArray) ToNotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput() NotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput {
+	return i.ToNotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationInboundGcpPubsubDescribeOutputArray) ToNotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput)
+}
+
+type NotificationIntegrationInboundGcpPubsubDescribeOutputOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationInboundGcpPubsubDescribeOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationInboundGcpPubsubDescribeOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationInboundGcpPubsubDescribeOutputOutput) ToNotificationIntegrationInboundGcpPubsubDescribeOutputOutput() NotificationIntegrationInboundGcpPubsubDescribeOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundGcpPubsubDescribeOutputOutput) ToNotificationIntegrationInboundGcpPubsubDescribeOutputOutputWithContext(ctx context.Context) NotificationIntegrationInboundGcpPubsubDescribeOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundGcpPubsubDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundGcpPubsubDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundGcpPubsubDescribeOutputOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundGcpPubsubDescribeOutput) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundGcpPubsubDescribeOutputOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundGcpPubsubDescribeOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o NotificationIntegrationInboundGcpPubsubDescribeOutputOutput) GcpPubsubServiceAccount() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundGcpPubsubDescribeOutput) *string {
+		return v.GcpPubsubServiceAccount
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundGcpPubsubDescribeOutputOutput) GcpPubsubSubscriptionName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundGcpPubsubDescribeOutput) *string {
+		return v.GcpPubsubSubscriptionName
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundGcpPubsubDescribeOutputOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundGcpPubsubDescribeOutput) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundGcpPubsubDescribeOutputOutput) NotificationProvider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundGcpPubsubDescribeOutput) *string { return v.NotificationProvider }).(pulumi.StringPtrOutput)
+}
+
+type NotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationInboundGcpPubsubDescribeOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput) ToNotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput() NotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput) ToNotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationInboundGcpPubsubDescribeOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationInboundGcpPubsubDescribeOutput {
+		return vs[0].([]NotificationIntegrationInboundGcpPubsubDescribeOutput)[vs[1].(int)]
+	}).(NotificationIntegrationInboundGcpPubsubDescribeOutputOutput)
+}
+
+type NotificationIntegrationInboundGcpPubsubShowOutput struct {
+	Category  *string `pulumi:"category"`
+	Comment   *string `pulumi:"comment"`
+	CreatedOn *string `pulumi:"createdOn"`
+	Direction *string `pulumi:"direction"`
+	Enabled   *bool   `pulumi:"enabled"`
+	Name      *string `pulumi:"name"`
+	Type      *string `pulumi:"type"`
+}
+
+// NotificationIntegrationInboundGcpPubsubShowOutputInput is an input type that accepts NotificationIntegrationInboundGcpPubsubShowOutputArgs and NotificationIntegrationInboundGcpPubsubShowOutputOutput values.
+// You can construct a concrete instance of `NotificationIntegrationInboundGcpPubsubShowOutputInput` via:
+//
+//	NotificationIntegrationInboundGcpPubsubShowOutputArgs{...}
+type NotificationIntegrationInboundGcpPubsubShowOutputInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationInboundGcpPubsubShowOutputOutput() NotificationIntegrationInboundGcpPubsubShowOutputOutput
+	ToNotificationIntegrationInboundGcpPubsubShowOutputOutputWithContext(context.Context) NotificationIntegrationInboundGcpPubsubShowOutputOutput
+}
+
+type NotificationIntegrationInboundGcpPubsubShowOutputArgs struct {
+	Category  pulumi.StringPtrInput `pulumi:"category"`
+	Comment   pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn pulumi.StringPtrInput `pulumi:"createdOn"`
+	Direction pulumi.StringPtrInput `pulumi:"direction"`
+	Enabled   pulumi.BoolPtrInput   `pulumi:"enabled"`
+	Name      pulumi.StringPtrInput `pulumi:"name"`
+	Type      pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (NotificationIntegrationInboundGcpPubsubShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationInboundGcpPubsubShowOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationInboundGcpPubsubShowOutputArgs) ToNotificationIntegrationInboundGcpPubsubShowOutputOutput() NotificationIntegrationInboundGcpPubsubShowOutputOutput {
+	return i.ToNotificationIntegrationInboundGcpPubsubShowOutputOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationInboundGcpPubsubShowOutputArgs) ToNotificationIntegrationInboundGcpPubsubShowOutputOutputWithContext(ctx context.Context) NotificationIntegrationInboundGcpPubsubShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationInboundGcpPubsubShowOutputOutput)
+}
+
+// NotificationIntegrationInboundGcpPubsubShowOutputArrayInput is an input type that accepts NotificationIntegrationInboundGcpPubsubShowOutputArray and NotificationIntegrationInboundGcpPubsubShowOutputArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationInboundGcpPubsubShowOutputArrayInput` via:
+//
+//	NotificationIntegrationInboundGcpPubsubShowOutputArray{ NotificationIntegrationInboundGcpPubsubShowOutputArgs{...} }
+type NotificationIntegrationInboundGcpPubsubShowOutputArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationInboundGcpPubsubShowOutputArrayOutput() NotificationIntegrationInboundGcpPubsubShowOutputArrayOutput
+	ToNotificationIntegrationInboundGcpPubsubShowOutputArrayOutputWithContext(context.Context) NotificationIntegrationInboundGcpPubsubShowOutputArrayOutput
+}
+
+type NotificationIntegrationInboundGcpPubsubShowOutputArray []NotificationIntegrationInboundGcpPubsubShowOutputInput
+
+func (NotificationIntegrationInboundGcpPubsubShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationInboundGcpPubsubShowOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationInboundGcpPubsubShowOutputArray) ToNotificationIntegrationInboundGcpPubsubShowOutputArrayOutput() NotificationIntegrationInboundGcpPubsubShowOutputArrayOutput {
+	return i.ToNotificationIntegrationInboundGcpPubsubShowOutputArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationInboundGcpPubsubShowOutputArray) ToNotificationIntegrationInboundGcpPubsubShowOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationInboundGcpPubsubShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationInboundGcpPubsubShowOutputArrayOutput)
+}
+
+type NotificationIntegrationInboundGcpPubsubShowOutputOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationInboundGcpPubsubShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationInboundGcpPubsubShowOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationInboundGcpPubsubShowOutputOutput) ToNotificationIntegrationInboundGcpPubsubShowOutputOutput() NotificationIntegrationInboundGcpPubsubShowOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundGcpPubsubShowOutputOutput) ToNotificationIntegrationInboundGcpPubsubShowOutputOutputWithContext(ctx context.Context) NotificationIntegrationInboundGcpPubsubShowOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundGcpPubsubShowOutputOutput) Category() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundGcpPubsubShowOutput) *string { return v.Category }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundGcpPubsubShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundGcpPubsubShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundGcpPubsubShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundGcpPubsubShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundGcpPubsubShowOutputOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundGcpPubsubShowOutput) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundGcpPubsubShowOutputOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundGcpPubsubShowOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o NotificationIntegrationInboundGcpPubsubShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundGcpPubsubShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundGcpPubsubShowOutputOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundGcpPubsubShowOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type NotificationIntegrationInboundGcpPubsubShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationInboundGcpPubsubShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationInboundGcpPubsubShowOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationInboundGcpPubsubShowOutputArrayOutput) ToNotificationIntegrationInboundGcpPubsubShowOutputArrayOutput() NotificationIntegrationInboundGcpPubsubShowOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundGcpPubsubShowOutputArrayOutput) ToNotificationIntegrationInboundGcpPubsubShowOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationInboundGcpPubsubShowOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundGcpPubsubShowOutputArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationInboundGcpPubsubShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationInboundGcpPubsubShowOutput {
+		return vs[0].([]NotificationIntegrationInboundGcpPubsubShowOutput)[vs[1].(int)]
+	}).(NotificationIntegrationInboundGcpPubsubShowOutputOutput)
+}
+
+type NotificationIntegrationInboundMultiQueueDescribeOutput struct {
+	Active    *string                                                       `pulumi:"active"`
+	Comment   *string                                                       `pulumi:"comment"`
+	Direction *string                                                       `pulumi:"direction"`
+	Enabled   *bool                                                         `pulumi:"enabled"`
+	Id        *string                                                       `pulumi:"id"`
+	Queues    []NotificationIntegrationInboundMultiQueueDescribeOutputQueue `pulumi:"queues"`
+}
+
+// NotificationIntegrationInboundMultiQueueDescribeOutputInput is an input type that accepts NotificationIntegrationInboundMultiQueueDescribeOutputArgs and NotificationIntegrationInboundMultiQueueDescribeOutputOutput values.
+// You can construct a concrete instance of `NotificationIntegrationInboundMultiQueueDescribeOutputInput` via:
+//
+//	NotificationIntegrationInboundMultiQueueDescribeOutputArgs{...}
+type NotificationIntegrationInboundMultiQueueDescribeOutputInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationInboundMultiQueueDescribeOutputOutput() NotificationIntegrationInboundMultiQueueDescribeOutputOutput
+	ToNotificationIntegrationInboundMultiQueueDescribeOutputOutputWithContext(context.Context) NotificationIntegrationInboundMultiQueueDescribeOutputOutput
+}
+
+type NotificationIntegrationInboundMultiQueueDescribeOutputArgs struct {
+	Active    pulumi.StringPtrInput                                                 `pulumi:"active"`
+	Comment   pulumi.StringPtrInput                                                 `pulumi:"comment"`
+	Direction pulumi.StringPtrInput                                                 `pulumi:"direction"`
+	Enabled   pulumi.BoolPtrInput                                                   `pulumi:"enabled"`
+	Id        pulumi.StringPtrInput                                                 `pulumi:"id"`
+	Queues    NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayInput `pulumi:"queues"`
+}
+
+func (NotificationIntegrationInboundMultiQueueDescribeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationInboundMultiQueueDescribeOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationInboundMultiQueueDescribeOutputArgs) ToNotificationIntegrationInboundMultiQueueDescribeOutputOutput() NotificationIntegrationInboundMultiQueueDescribeOutputOutput {
+	return i.ToNotificationIntegrationInboundMultiQueueDescribeOutputOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationInboundMultiQueueDescribeOutputArgs) ToNotificationIntegrationInboundMultiQueueDescribeOutputOutputWithContext(ctx context.Context) NotificationIntegrationInboundMultiQueueDescribeOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationInboundMultiQueueDescribeOutputOutput)
+}
+
+// NotificationIntegrationInboundMultiQueueDescribeOutputArrayInput is an input type that accepts NotificationIntegrationInboundMultiQueueDescribeOutputArray and NotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationInboundMultiQueueDescribeOutputArrayInput` via:
+//
+//	NotificationIntegrationInboundMultiQueueDescribeOutputArray{ NotificationIntegrationInboundMultiQueueDescribeOutputArgs{...} }
+type NotificationIntegrationInboundMultiQueueDescribeOutputArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput() NotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput
+	ToNotificationIntegrationInboundMultiQueueDescribeOutputArrayOutputWithContext(context.Context) NotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput
+}
+
+type NotificationIntegrationInboundMultiQueueDescribeOutputArray []NotificationIntegrationInboundMultiQueueDescribeOutputInput
+
+func (NotificationIntegrationInboundMultiQueueDescribeOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationInboundMultiQueueDescribeOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationInboundMultiQueueDescribeOutputArray) ToNotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput() NotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput {
+	return i.ToNotificationIntegrationInboundMultiQueueDescribeOutputArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationInboundMultiQueueDescribeOutputArray) ToNotificationIntegrationInboundMultiQueueDescribeOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput)
+}
+
+type NotificationIntegrationInboundMultiQueueDescribeOutputOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationInboundMultiQueueDescribeOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationInboundMultiQueueDescribeOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputOutput) ToNotificationIntegrationInboundMultiQueueDescribeOutputOutput() NotificationIntegrationInboundMultiQueueDescribeOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputOutput) ToNotificationIntegrationInboundMultiQueueDescribeOutputOutputWithContext(ctx context.Context) NotificationIntegrationInboundMultiQueueDescribeOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputOutput) Active() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueDescribeOutput) *string { return v.Active }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueDescribeOutput) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueDescribeOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueDescribeOutput) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputOutput) Queues() NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueDescribeOutput) []NotificationIntegrationInboundMultiQueueDescribeOutputQueue {
+		return v.Queues
+	}).(NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput)
+}
+
+type NotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationInboundMultiQueueDescribeOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput) ToNotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput() NotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput) ToNotificationIntegrationInboundMultiQueueDescribeOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationInboundMultiQueueDescribeOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationInboundMultiQueueDescribeOutput {
+		return vs[0].([]NotificationIntegrationInboundMultiQueueDescribeOutput)[vs[1].(int)]
+	}).(NotificationIntegrationInboundMultiQueueDescribeOutputOutput)
+}
+
+type NotificationIntegrationInboundMultiQueueDescribeOutputQueue struct {
+	AwsSnsTopicArn              *string `pulumi:"awsSnsTopicArn"`
+	AzureConsentUrl             *string `pulumi:"azureConsentUrl"`
+	AzureMultiTenantAppName     *string `pulumi:"azureMultiTenantAppName"`
+	AzureStorageQueuePrimaryUri *string `pulumi:"azureStorageQueuePrimaryUri"`
+	AzureTenantId               *string `pulumi:"azureTenantId"`
+	GcpPubsubServiceAccount     *string `pulumi:"gcpPubsubServiceAccount"`
+	GcpPubsubSubscriptionName   *string `pulumi:"gcpPubsubSubscriptionName"`
+	Name                        *string `pulumi:"name"`
+	NotificationProvider        *string `pulumi:"notificationProvider"`
+	UsePrivatelinkEndpoint      *bool   `pulumi:"usePrivatelinkEndpoint"`
+}
+
+// NotificationIntegrationInboundMultiQueueDescribeOutputQueueInput is an input type that accepts NotificationIntegrationInboundMultiQueueDescribeOutputQueueArgs and NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput values.
+// You can construct a concrete instance of `NotificationIntegrationInboundMultiQueueDescribeOutputQueueInput` via:
+//
+//	NotificationIntegrationInboundMultiQueueDescribeOutputQueueArgs{...}
+type NotificationIntegrationInboundMultiQueueDescribeOutputQueueInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput() NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput
+	ToNotificationIntegrationInboundMultiQueueDescribeOutputQueueOutputWithContext(context.Context) NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput
+}
+
+type NotificationIntegrationInboundMultiQueueDescribeOutputQueueArgs struct {
+	AwsSnsTopicArn              pulumi.StringPtrInput `pulumi:"awsSnsTopicArn"`
+	AzureConsentUrl             pulumi.StringPtrInput `pulumi:"azureConsentUrl"`
+	AzureMultiTenantAppName     pulumi.StringPtrInput `pulumi:"azureMultiTenantAppName"`
+	AzureStorageQueuePrimaryUri pulumi.StringPtrInput `pulumi:"azureStorageQueuePrimaryUri"`
+	AzureTenantId               pulumi.StringPtrInput `pulumi:"azureTenantId"`
+	GcpPubsubServiceAccount     pulumi.StringPtrInput `pulumi:"gcpPubsubServiceAccount"`
+	GcpPubsubSubscriptionName   pulumi.StringPtrInput `pulumi:"gcpPubsubSubscriptionName"`
+	Name                        pulumi.StringPtrInput `pulumi:"name"`
+	NotificationProvider        pulumi.StringPtrInput `pulumi:"notificationProvider"`
+	UsePrivatelinkEndpoint      pulumi.BoolPtrInput   `pulumi:"usePrivatelinkEndpoint"`
+}
+
+func (NotificationIntegrationInboundMultiQueueDescribeOutputQueueArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationInboundMultiQueueDescribeOutputQueue)(nil)).Elem()
+}
+
+func (i NotificationIntegrationInboundMultiQueueDescribeOutputQueueArgs) ToNotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput() NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput {
+	return i.ToNotificationIntegrationInboundMultiQueueDescribeOutputQueueOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationInboundMultiQueueDescribeOutputQueueArgs) ToNotificationIntegrationInboundMultiQueueDescribeOutputQueueOutputWithContext(ctx context.Context) NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput)
+}
+
+// NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayInput is an input type that accepts NotificationIntegrationInboundMultiQueueDescribeOutputQueueArray and NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayInput` via:
+//
+//	NotificationIntegrationInboundMultiQueueDescribeOutputQueueArray{ NotificationIntegrationInboundMultiQueueDescribeOutputQueueArgs{...} }
+type NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput() NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput
+	ToNotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutputWithContext(context.Context) NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput
+}
+
+type NotificationIntegrationInboundMultiQueueDescribeOutputQueueArray []NotificationIntegrationInboundMultiQueueDescribeOutputQueueInput
+
+func (NotificationIntegrationInboundMultiQueueDescribeOutputQueueArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationInboundMultiQueueDescribeOutputQueue)(nil)).Elem()
+}
+
+func (i NotificationIntegrationInboundMultiQueueDescribeOutputQueueArray) ToNotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput() NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput {
+	return i.ToNotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationInboundMultiQueueDescribeOutputQueueArray) ToNotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutputWithContext(ctx context.Context) NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput)
+}
+
+type NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationInboundMultiQueueDescribeOutputQueue)(nil)).Elem()
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput) ToNotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput() NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput) ToNotificationIntegrationInboundMultiQueueDescribeOutputQueueOutputWithContext(ctx context.Context) NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput) AwsSnsTopicArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueDescribeOutputQueue) *string { return v.AwsSnsTopicArn }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput) AzureConsentUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueDescribeOutputQueue) *string { return v.AzureConsentUrl }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput) AzureMultiTenantAppName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueDescribeOutputQueue) *string {
+		return v.AzureMultiTenantAppName
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput) AzureStorageQueuePrimaryUri() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueDescribeOutputQueue) *string {
+		return v.AzureStorageQueuePrimaryUri
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput) AzureTenantId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueDescribeOutputQueue) *string { return v.AzureTenantId }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput) GcpPubsubServiceAccount() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueDescribeOutputQueue) *string {
+		return v.GcpPubsubServiceAccount
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput) GcpPubsubSubscriptionName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueDescribeOutputQueue) *string {
+		return v.GcpPubsubSubscriptionName
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueDescribeOutputQueue) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput) NotificationProvider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueDescribeOutputQueue) *string {
+		return v.NotificationProvider
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput) UsePrivatelinkEndpoint() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueDescribeOutputQueue) *bool {
+		return v.UsePrivatelinkEndpoint
+	}).(pulumi.BoolPtrOutput)
+}
+
+type NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationInboundMultiQueueDescribeOutputQueue)(nil)).Elem()
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput) ToNotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput() NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput) ToNotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutputWithContext(ctx context.Context) NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationInboundMultiQueueDescribeOutputQueue {
+		return vs[0].([]NotificationIntegrationInboundMultiQueueDescribeOutputQueue)[vs[1].(int)]
+	}).(NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput)
+}
+
+type NotificationIntegrationInboundMultiQueueQueue struct {
+	// Specifies the ARN of the Amazon SNS topic that receives the S3 event notifications.
+	AwsSnsTopicArn *string `pulumi:"awsSnsTopicArn"`
+	// Specifies the URL of the Azure Queue Storage queue.
+	AzureStorageQueuePrimaryUri *string `pulumi:"azureStorageQueuePrimaryUri"`
+	// Specifies the ID of the Microsoft Entra ID tenant.
+	AzureTenantId *string `pulumi:"azureTenantId"`
+	// Specifies the ID of the Pub/Sub subscription.
+	GcpPubsubSubscriptionName *string `pulumi:"gcpPubsubSubscriptionName"`
+	// Specifies the name of the queue. `active` refers to it.
+	Name string `pulumi:"name"`
+}
+
+// NotificationIntegrationInboundMultiQueueQueueInput is an input type that accepts NotificationIntegrationInboundMultiQueueQueueArgs and NotificationIntegrationInboundMultiQueueQueueOutput values.
+// You can construct a concrete instance of `NotificationIntegrationInboundMultiQueueQueueInput` via:
+//
+//	NotificationIntegrationInboundMultiQueueQueueArgs{...}
+type NotificationIntegrationInboundMultiQueueQueueInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationInboundMultiQueueQueueOutput() NotificationIntegrationInboundMultiQueueQueueOutput
+	ToNotificationIntegrationInboundMultiQueueQueueOutputWithContext(context.Context) NotificationIntegrationInboundMultiQueueQueueOutput
+}
+
+type NotificationIntegrationInboundMultiQueueQueueArgs struct {
+	// Specifies the ARN of the Amazon SNS topic that receives the S3 event notifications.
+	AwsSnsTopicArn pulumi.StringPtrInput `pulumi:"awsSnsTopicArn"`
+	// Specifies the URL of the Azure Queue Storage queue.
+	AzureStorageQueuePrimaryUri pulumi.StringPtrInput `pulumi:"azureStorageQueuePrimaryUri"`
+	// Specifies the ID of the Microsoft Entra ID tenant.
+	AzureTenantId pulumi.StringPtrInput `pulumi:"azureTenantId"`
+	// Specifies the ID of the Pub/Sub subscription.
+	GcpPubsubSubscriptionName pulumi.StringPtrInput `pulumi:"gcpPubsubSubscriptionName"`
+	// Specifies the name of the queue. `active` refers to it.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (NotificationIntegrationInboundMultiQueueQueueArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationInboundMultiQueueQueue)(nil)).Elem()
+}
+
+func (i NotificationIntegrationInboundMultiQueueQueueArgs) ToNotificationIntegrationInboundMultiQueueQueueOutput() NotificationIntegrationInboundMultiQueueQueueOutput {
+	return i.ToNotificationIntegrationInboundMultiQueueQueueOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationInboundMultiQueueQueueArgs) ToNotificationIntegrationInboundMultiQueueQueueOutputWithContext(ctx context.Context) NotificationIntegrationInboundMultiQueueQueueOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationInboundMultiQueueQueueOutput)
+}
+
+// NotificationIntegrationInboundMultiQueueQueueArrayInput is an input type that accepts NotificationIntegrationInboundMultiQueueQueueArray and NotificationIntegrationInboundMultiQueueQueueArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationInboundMultiQueueQueueArrayInput` via:
+//
+//	NotificationIntegrationInboundMultiQueueQueueArray{ NotificationIntegrationInboundMultiQueueQueueArgs{...} }
+type NotificationIntegrationInboundMultiQueueQueueArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationInboundMultiQueueQueueArrayOutput() NotificationIntegrationInboundMultiQueueQueueArrayOutput
+	ToNotificationIntegrationInboundMultiQueueQueueArrayOutputWithContext(context.Context) NotificationIntegrationInboundMultiQueueQueueArrayOutput
+}
+
+type NotificationIntegrationInboundMultiQueueQueueArray []NotificationIntegrationInboundMultiQueueQueueInput
+
+func (NotificationIntegrationInboundMultiQueueQueueArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationInboundMultiQueueQueue)(nil)).Elem()
+}
+
+func (i NotificationIntegrationInboundMultiQueueQueueArray) ToNotificationIntegrationInboundMultiQueueQueueArrayOutput() NotificationIntegrationInboundMultiQueueQueueArrayOutput {
+	return i.ToNotificationIntegrationInboundMultiQueueQueueArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationInboundMultiQueueQueueArray) ToNotificationIntegrationInboundMultiQueueQueueArrayOutputWithContext(ctx context.Context) NotificationIntegrationInboundMultiQueueQueueArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationInboundMultiQueueQueueArrayOutput)
+}
+
+type NotificationIntegrationInboundMultiQueueQueueOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationInboundMultiQueueQueueOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationInboundMultiQueueQueue)(nil)).Elem()
+}
+
+func (o NotificationIntegrationInboundMultiQueueQueueOutput) ToNotificationIntegrationInboundMultiQueueQueueOutput() NotificationIntegrationInboundMultiQueueQueueOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundMultiQueueQueueOutput) ToNotificationIntegrationInboundMultiQueueQueueOutputWithContext(ctx context.Context) NotificationIntegrationInboundMultiQueueQueueOutput {
+	return o
+}
+
+// Specifies the ARN of the Amazon SNS topic that receives the S3 event notifications.
+func (o NotificationIntegrationInboundMultiQueueQueueOutput) AwsSnsTopicArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueQueue) *string { return v.AwsSnsTopicArn }).(pulumi.StringPtrOutput)
+}
+
+// Specifies the URL of the Azure Queue Storage queue.
+func (o NotificationIntegrationInboundMultiQueueQueueOutput) AzureStorageQueuePrimaryUri() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueQueue) *string { return v.AzureStorageQueuePrimaryUri }).(pulumi.StringPtrOutput)
+}
+
+// Specifies the ID of the Microsoft Entra ID tenant.
+func (o NotificationIntegrationInboundMultiQueueQueueOutput) AzureTenantId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueQueue) *string { return v.AzureTenantId }).(pulumi.StringPtrOutput)
+}
+
+// Specifies the ID of the Pub/Sub subscription.
+func (o NotificationIntegrationInboundMultiQueueQueueOutput) GcpPubsubSubscriptionName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueQueue) *string { return v.GcpPubsubSubscriptionName }).(pulumi.StringPtrOutput)
+}
+
+// Specifies the name of the queue. `active` refers to it.
+func (o NotificationIntegrationInboundMultiQueueQueueOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueQueue) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type NotificationIntegrationInboundMultiQueueQueueArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationInboundMultiQueueQueueArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationInboundMultiQueueQueue)(nil)).Elem()
+}
+
+func (o NotificationIntegrationInboundMultiQueueQueueArrayOutput) ToNotificationIntegrationInboundMultiQueueQueueArrayOutput() NotificationIntegrationInboundMultiQueueQueueArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundMultiQueueQueueArrayOutput) ToNotificationIntegrationInboundMultiQueueQueueArrayOutputWithContext(ctx context.Context) NotificationIntegrationInboundMultiQueueQueueArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundMultiQueueQueueArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationInboundMultiQueueQueueOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationInboundMultiQueueQueue {
+		return vs[0].([]NotificationIntegrationInboundMultiQueueQueue)[vs[1].(int)]
+	}).(NotificationIntegrationInboundMultiQueueQueueOutput)
+}
+
+type NotificationIntegrationInboundMultiQueueShowOutput struct {
+	Category  *string `pulumi:"category"`
+	Comment   *string `pulumi:"comment"`
+	CreatedOn *string `pulumi:"createdOn"`
+	Direction *string `pulumi:"direction"`
+	Enabled   *bool   `pulumi:"enabled"`
+	Name      *string `pulumi:"name"`
+	Type      *string `pulumi:"type"`
+}
+
+// NotificationIntegrationInboundMultiQueueShowOutputInput is an input type that accepts NotificationIntegrationInboundMultiQueueShowOutputArgs and NotificationIntegrationInboundMultiQueueShowOutputOutput values.
+// You can construct a concrete instance of `NotificationIntegrationInboundMultiQueueShowOutputInput` via:
+//
+//	NotificationIntegrationInboundMultiQueueShowOutputArgs{...}
+type NotificationIntegrationInboundMultiQueueShowOutputInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationInboundMultiQueueShowOutputOutput() NotificationIntegrationInboundMultiQueueShowOutputOutput
+	ToNotificationIntegrationInboundMultiQueueShowOutputOutputWithContext(context.Context) NotificationIntegrationInboundMultiQueueShowOutputOutput
+}
+
+type NotificationIntegrationInboundMultiQueueShowOutputArgs struct {
+	Category  pulumi.StringPtrInput `pulumi:"category"`
+	Comment   pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn pulumi.StringPtrInput `pulumi:"createdOn"`
+	Direction pulumi.StringPtrInput `pulumi:"direction"`
+	Enabled   pulumi.BoolPtrInput   `pulumi:"enabled"`
+	Name      pulumi.StringPtrInput `pulumi:"name"`
+	Type      pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (NotificationIntegrationInboundMultiQueueShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationInboundMultiQueueShowOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationInboundMultiQueueShowOutputArgs) ToNotificationIntegrationInboundMultiQueueShowOutputOutput() NotificationIntegrationInboundMultiQueueShowOutputOutput {
+	return i.ToNotificationIntegrationInboundMultiQueueShowOutputOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationInboundMultiQueueShowOutputArgs) ToNotificationIntegrationInboundMultiQueueShowOutputOutputWithContext(ctx context.Context) NotificationIntegrationInboundMultiQueueShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationInboundMultiQueueShowOutputOutput)
+}
+
+// NotificationIntegrationInboundMultiQueueShowOutputArrayInput is an input type that accepts NotificationIntegrationInboundMultiQueueShowOutputArray and NotificationIntegrationInboundMultiQueueShowOutputArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationInboundMultiQueueShowOutputArrayInput` via:
+//
+//	NotificationIntegrationInboundMultiQueueShowOutputArray{ NotificationIntegrationInboundMultiQueueShowOutputArgs{...} }
+type NotificationIntegrationInboundMultiQueueShowOutputArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationInboundMultiQueueShowOutputArrayOutput() NotificationIntegrationInboundMultiQueueShowOutputArrayOutput
+	ToNotificationIntegrationInboundMultiQueueShowOutputArrayOutputWithContext(context.Context) NotificationIntegrationInboundMultiQueueShowOutputArrayOutput
+}
+
+type NotificationIntegrationInboundMultiQueueShowOutputArray []NotificationIntegrationInboundMultiQueueShowOutputInput
+
+func (NotificationIntegrationInboundMultiQueueShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationInboundMultiQueueShowOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationInboundMultiQueueShowOutputArray) ToNotificationIntegrationInboundMultiQueueShowOutputArrayOutput() NotificationIntegrationInboundMultiQueueShowOutputArrayOutput {
+	return i.ToNotificationIntegrationInboundMultiQueueShowOutputArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationInboundMultiQueueShowOutputArray) ToNotificationIntegrationInboundMultiQueueShowOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationInboundMultiQueueShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationInboundMultiQueueShowOutputArrayOutput)
+}
+
+type NotificationIntegrationInboundMultiQueueShowOutputOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationInboundMultiQueueShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationInboundMultiQueueShowOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationInboundMultiQueueShowOutputOutput) ToNotificationIntegrationInboundMultiQueueShowOutputOutput() NotificationIntegrationInboundMultiQueueShowOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundMultiQueueShowOutputOutput) ToNotificationIntegrationInboundMultiQueueShowOutputOutputWithContext(ctx context.Context) NotificationIntegrationInboundMultiQueueShowOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundMultiQueueShowOutputOutput) Category() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueShowOutput) *string { return v.Category }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueShowOutputOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueShowOutput) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueShowOutputOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueShowOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationInboundMultiQueueShowOutputOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationInboundMultiQueueShowOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type NotificationIntegrationInboundMultiQueueShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationInboundMultiQueueShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationInboundMultiQueueShowOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationInboundMultiQueueShowOutputArrayOutput) ToNotificationIntegrationInboundMultiQueueShowOutputArrayOutput() NotificationIntegrationInboundMultiQueueShowOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundMultiQueueShowOutputArrayOutput) ToNotificationIntegrationInboundMultiQueueShowOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationInboundMultiQueueShowOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationInboundMultiQueueShowOutputArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationInboundMultiQueueShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationInboundMultiQueueShowOutput {
+		return vs[0].([]NotificationIntegrationInboundMultiQueueShowOutput)[vs[1].(int)]
+	}).(NotificationIntegrationInboundMultiQueueShowOutputOutput)
+}
+
+type NotificationIntegrationOutboundAwsSnsDescribeOutput struct {
+	AwsSnsExternalId     *string `pulumi:"awsSnsExternalId"`
+	AwsSnsIamUserArn     *string `pulumi:"awsSnsIamUserArn"`
+	AwsSnsRoleArn        *string `pulumi:"awsSnsRoleArn"`
+	AwsSnsTopicArn       *string `pulumi:"awsSnsTopicArn"`
+	Comment              *string `pulumi:"comment"`
+	Direction            *string `pulumi:"direction"`
+	Enabled              *bool   `pulumi:"enabled"`
+	Id                   *string `pulumi:"id"`
+	NotificationProvider *string `pulumi:"notificationProvider"`
+}
+
+// NotificationIntegrationOutboundAwsSnsDescribeOutputInput is an input type that accepts NotificationIntegrationOutboundAwsSnsDescribeOutputArgs and NotificationIntegrationOutboundAwsSnsDescribeOutputOutput values.
+// You can construct a concrete instance of `NotificationIntegrationOutboundAwsSnsDescribeOutputInput` via:
+//
+//	NotificationIntegrationOutboundAwsSnsDescribeOutputArgs{...}
+type NotificationIntegrationOutboundAwsSnsDescribeOutputInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationOutboundAwsSnsDescribeOutputOutput() NotificationIntegrationOutboundAwsSnsDescribeOutputOutput
+	ToNotificationIntegrationOutboundAwsSnsDescribeOutputOutputWithContext(context.Context) NotificationIntegrationOutboundAwsSnsDescribeOutputOutput
+}
+
+type NotificationIntegrationOutboundAwsSnsDescribeOutputArgs struct {
+	AwsSnsExternalId     pulumi.StringPtrInput `pulumi:"awsSnsExternalId"`
+	AwsSnsIamUserArn     pulumi.StringPtrInput `pulumi:"awsSnsIamUserArn"`
+	AwsSnsRoleArn        pulumi.StringPtrInput `pulumi:"awsSnsRoleArn"`
+	AwsSnsTopicArn       pulumi.StringPtrInput `pulumi:"awsSnsTopicArn"`
+	Comment              pulumi.StringPtrInput `pulumi:"comment"`
+	Direction            pulumi.StringPtrInput `pulumi:"direction"`
+	Enabled              pulumi.BoolPtrInput   `pulumi:"enabled"`
+	Id                   pulumi.StringPtrInput `pulumi:"id"`
+	NotificationProvider pulumi.StringPtrInput `pulumi:"notificationProvider"`
+}
+
+func (NotificationIntegrationOutboundAwsSnsDescribeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationOutboundAwsSnsDescribeOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationOutboundAwsSnsDescribeOutputArgs) ToNotificationIntegrationOutboundAwsSnsDescribeOutputOutput() NotificationIntegrationOutboundAwsSnsDescribeOutputOutput {
+	return i.ToNotificationIntegrationOutboundAwsSnsDescribeOutputOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationOutboundAwsSnsDescribeOutputArgs) ToNotificationIntegrationOutboundAwsSnsDescribeOutputOutputWithContext(ctx context.Context) NotificationIntegrationOutboundAwsSnsDescribeOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationOutboundAwsSnsDescribeOutputOutput)
+}
+
+// NotificationIntegrationOutboundAwsSnsDescribeOutputArrayInput is an input type that accepts NotificationIntegrationOutboundAwsSnsDescribeOutputArray and NotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationOutboundAwsSnsDescribeOutputArrayInput` via:
+//
+//	NotificationIntegrationOutboundAwsSnsDescribeOutputArray{ NotificationIntegrationOutboundAwsSnsDescribeOutputArgs{...} }
+type NotificationIntegrationOutboundAwsSnsDescribeOutputArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput() NotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput
+	ToNotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutputWithContext(context.Context) NotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput
+}
+
+type NotificationIntegrationOutboundAwsSnsDescribeOutputArray []NotificationIntegrationOutboundAwsSnsDescribeOutputInput
+
+func (NotificationIntegrationOutboundAwsSnsDescribeOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationOutboundAwsSnsDescribeOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationOutboundAwsSnsDescribeOutputArray) ToNotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput() NotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput {
+	return i.ToNotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationOutboundAwsSnsDescribeOutputArray) ToNotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput)
+}
+
+type NotificationIntegrationOutboundAwsSnsDescribeOutputOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationOutboundAwsSnsDescribeOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationOutboundAwsSnsDescribeOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationOutboundAwsSnsDescribeOutputOutput) ToNotificationIntegrationOutboundAwsSnsDescribeOutputOutput() NotificationIntegrationOutboundAwsSnsDescribeOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundAwsSnsDescribeOutputOutput) ToNotificationIntegrationOutboundAwsSnsDescribeOutputOutputWithContext(ctx context.Context) NotificationIntegrationOutboundAwsSnsDescribeOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundAwsSnsDescribeOutputOutput) AwsSnsExternalId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAwsSnsDescribeOutput) *string { return v.AwsSnsExternalId }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAwsSnsDescribeOutputOutput) AwsSnsIamUserArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAwsSnsDescribeOutput) *string { return v.AwsSnsIamUserArn }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAwsSnsDescribeOutputOutput) AwsSnsRoleArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAwsSnsDescribeOutput) *string { return v.AwsSnsRoleArn }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAwsSnsDescribeOutputOutput) AwsSnsTopicArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAwsSnsDescribeOutput) *string { return v.AwsSnsTopicArn }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAwsSnsDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAwsSnsDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAwsSnsDescribeOutputOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAwsSnsDescribeOutput) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAwsSnsDescribeOutputOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAwsSnsDescribeOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAwsSnsDescribeOutputOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAwsSnsDescribeOutput) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAwsSnsDescribeOutputOutput) NotificationProvider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAwsSnsDescribeOutput) *string { return v.NotificationProvider }).(pulumi.StringPtrOutput)
+}
+
+type NotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationOutboundAwsSnsDescribeOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput) ToNotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput() NotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput) ToNotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationOutboundAwsSnsDescribeOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationOutboundAwsSnsDescribeOutput {
+		return vs[0].([]NotificationIntegrationOutboundAwsSnsDescribeOutput)[vs[1].(int)]
+	}).(NotificationIntegrationOutboundAwsSnsDescribeOutputOutput)
+}
+
+type NotificationIntegrationOutboundAwsSnsShowOutput struct {
+	Category  *string `pulumi:"category"`
+	Comment   *string `pulumi:"comment"`
+	CreatedOn *string `pulumi:"createdOn"`
+	Direction *string `pulumi:"direction"`
+	Enabled   *bool   `pulumi:"enabled"`
+	Name      *string `pulumi:"name"`
+	Type      *string `pulumi:"type"`
+}
+
+// NotificationIntegrationOutboundAwsSnsShowOutputInput is an input type that accepts NotificationIntegrationOutboundAwsSnsShowOutputArgs and NotificationIntegrationOutboundAwsSnsShowOutputOutput values.
+// You can construct a concrete instance of `NotificationIntegrationOutboundAwsSnsShowOutputInput` via:
+//
+//	NotificationIntegrationOutboundAwsSnsShowOutputArgs{...}
+type NotificationIntegrationOutboundAwsSnsShowOutputInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationOutboundAwsSnsShowOutputOutput() NotificationIntegrationOutboundAwsSnsShowOutputOutput
+	ToNotificationIntegrationOutboundAwsSnsShowOutputOutputWithContext(context.Context) NotificationIntegrationOutboundAwsSnsShowOutputOutput
+}
+
+type NotificationIntegrationOutboundAwsSnsShowOutputArgs struct {
+	Category  pulumi.StringPtrInput `pulumi:"category"`
+	Comment   pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn pulumi.StringPtrInput `pulumi:"createdOn"`
+	Direction pulumi.StringPtrInput `pulumi:"direction"`
+	Enabled   pulumi.BoolPtrInput   `pulumi:"enabled"`
+	Name      pulumi.StringPtrInput `pulumi:"name"`
+	Type      pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (NotificationIntegrationOutboundAwsSnsShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationOutboundAwsSnsShowOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationOutboundAwsSnsShowOutputArgs) ToNotificationIntegrationOutboundAwsSnsShowOutputOutput() NotificationIntegrationOutboundAwsSnsShowOutputOutput {
+	return i.ToNotificationIntegrationOutboundAwsSnsShowOutputOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationOutboundAwsSnsShowOutputArgs) ToNotificationIntegrationOutboundAwsSnsShowOutputOutputWithContext(ctx context.Context) NotificationIntegrationOutboundAwsSnsShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationOutboundAwsSnsShowOutputOutput)
+}
+
+// NotificationIntegrationOutboundAwsSnsShowOutputArrayInput is an input type that accepts NotificationIntegrationOutboundAwsSnsShowOutputArray and NotificationIntegrationOutboundAwsSnsShowOutputArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationOutboundAwsSnsShowOutputArrayInput` via:
+//
+//	NotificationIntegrationOutboundAwsSnsShowOutputArray{ NotificationIntegrationOutboundAwsSnsShowOutputArgs{...} }
+type NotificationIntegrationOutboundAwsSnsShowOutputArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationOutboundAwsSnsShowOutputArrayOutput() NotificationIntegrationOutboundAwsSnsShowOutputArrayOutput
+	ToNotificationIntegrationOutboundAwsSnsShowOutputArrayOutputWithContext(context.Context) NotificationIntegrationOutboundAwsSnsShowOutputArrayOutput
+}
+
+type NotificationIntegrationOutboundAwsSnsShowOutputArray []NotificationIntegrationOutboundAwsSnsShowOutputInput
+
+func (NotificationIntegrationOutboundAwsSnsShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationOutboundAwsSnsShowOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationOutboundAwsSnsShowOutputArray) ToNotificationIntegrationOutboundAwsSnsShowOutputArrayOutput() NotificationIntegrationOutboundAwsSnsShowOutputArrayOutput {
+	return i.ToNotificationIntegrationOutboundAwsSnsShowOutputArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationOutboundAwsSnsShowOutputArray) ToNotificationIntegrationOutboundAwsSnsShowOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationOutboundAwsSnsShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationOutboundAwsSnsShowOutputArrayOutput)
+}
+
+type NotificationIntegrationOutboundAwsSnsShowOutputOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationOutboundAwsSnsShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationOutboundAwsSnsShowOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationOutboundAwsSnsShowOutputOutput) ToNotificationIntegrationOutboundAwsSnsShowOutputOutput() NotificationIntegrationOutboundAwsSnsShowOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundAwsSnsShowOutputOutput) ToNotificationIntegrationOutboundAwsSnsShowOutputOutputWithContext(ctx context.Context) NotificationIntegrationOutboundAwsSnsShowOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundAwsSnsShowOutputOutput) Category() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAwsSnsShowOutput) *string { return v.Category }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAwsSnsShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAwsSnsShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAwsSnsShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAwsSnsShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAwsSnsShowOutputOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAwsSnsShowOutput) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAwsSnsShowOutputOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAwsSnsShowOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAwsSnsShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAwsSnsShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAwsSnsShowOutputOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAwsSnsShowOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type NotificationIntegrationOutboundAwsSnsShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationOutboundAwsSnsShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationOutboundAwsSnsShowOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationOutboundAwsSnsShowOutputArrayOutput) ToNotificationIntegrationOutboundAwsSnsShowOutputArrayOutput() NotificationIntegrationOutboundAwsSnsShowOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundAwsSnsShowOutputArrayOutput) ToNotificationIntegrationOutboundAwsSnsShowOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationOutboundAwsSnsShowOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundAwsSnsShowOutputArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationOutboundAwsSnsShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationOutboundAwsSnsShowOutput {
+		return vs[0].([]NotificationIntegrationOutboundAwsSnsShowOutput)[vs[1].(int)]
+	}).(NotificationIntegrationOutboundAwsSnsShowOutputOutput)
+}
+
+type NotificationIntegrationOutboundAzureEventGridDescribeOutput struct {
+	AzureConsentUrl             *string `pulumi:"azureConsentUrl"`
+	AzureEventGridTopicEndpoint *string `pulumi:"azureEventGridTopicEndpoint"`
+	AzureMultiTenantAppName     *string `pulumi:"azureMultiTenantAppName"`
+	Comment                     *string `pulumi:"comment"`
+	Direction                   *string `pulumi:"direction"`
+	Enabled                     *bool   `pulumi:"enabled"`
+	Id                          *string `pulumi:"id"`
+	NotificationProvider        *string `pulumi:"notificationProvider"`
+}
+
+// NotificationIntegrationOutboundAzureEventGridDescribeOutputInput is an input type that accepts NotificationIntegrationOutboundAzureEventGridDescribeOutputArgs and NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput values.
+// You can construct a concrete instance of `NotificationIntegrationOutboundAzureEventGridDescribeOutputInput` via:
+//
+//	NotificationIntegrationOutboundAzureEventGridDescribeOutputArgs{...}
+type NotificationIntegrationOutboundAzureEventGridDescribeOutputInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationOutboundAzureEventGridDescribeOutputOutput() NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput
+	ToNotificationIntegrationOutboundAzureEventGridDescribeOutputOutputWithContext(context.Context) NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput
+}
+
+type NotificationIntegrationOutboundAzureEventGridDescribeOutputArgs struct {
+	AzureConsentUrl             pulumi.StringPtrInput `pulumi:"azureConsentUrl"`
+	AzureEventGridTopicEndpoint pulumi.StringPtrInput `pulumi:"azureEventGridTopicEndpoint"`
+	AzureMultiTenantAppName     pulumi.StringPtrInput `pulumi:"azureMultiTenantAppName"`
+	Comment                     pulumi.StringPtrInput `pulumi:"comment"`
+	Direction                   pulumi.StringPtrInput `pulumi:"direction"`
+	Enabled                     pulumi.BoolPtrInput   `pulumi:"enabled"`
+	Id                          pulumi.StringPtrInput `pulumi:"id"`
+	NotificationProvider        pulumi.StringPtrInput `pulumi:"notificationProvider"`
+}
+
+func (NotificationIntegrationOutboundAzureEventGridDescribeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationOutboundAzureEventGridDescribeOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationOutboundAzureEventGridDescribeOutputArgs) ToNotificationIntegrationOutboundAzureEventGridDescribeOutputOutput() NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput {
+	return i.ToNotificationIntegrationOutboundAzureEventGridDescribeOutputOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationOutboundAzureEventGridDescribeOutputArgs) ToNotificationIntegrationOutboundAzureEventGridDescribeOutputOutputWithContext(ctx context.Context) NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput)
+}
+
+// NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayInput is an input type that accepts NotificationIntegrationOutboundAzureEventGridDescribeOutputArray and NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayInput` via:
+//
+//	NotificationIntegrationOutboundAzureEventGridDescribeOutputArray{ NotificationIntegrationOutboundAzureEventGridDescribeOutputArgs{...} }
+type NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput() NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput
+	ToNotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutputWithContext(context.Context) NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput
+}
+
+type NotificationIntegrationOutboundAzureEventGridDescribeOutputArray []NotificationIntegrationOutboundAzureEventGridDescribeOutputInput
+
+func (NotificationIntegrationOutboundAzureEventGridDescribeOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationOutboundAzureEventGridDescribeOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationOutboundAzureEventGridDescribeOutputArray) ToNotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput() NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput {
+	return i.ToNotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationOutboundAzureEventGridDescribeOutputArray) ToNotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput)
+}
+
+type NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationOutboundAzureEventGridDescribeOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput) ToNotificationIntegrationOutboundAzureEventGridDescribeOutputOutput() NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput) ToNotificationIntegrationOutboundAzureEventGridDescribeOutputOutputWithContext(ctx context.Context) NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput) AzureConsentUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAzureEventGridDescribeOutput) *string { return v.AzureConsentUrl }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput) AzureEventGridTopicEndpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAzureEventGridDescribeOutput) *string {
+		return v.AzureEventGridTopicEndpoint
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput) AzureMultiTenantAppName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAzureEventGridDescribeOutput) *string {
+		return v.AzureMultiTenantAppName
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAzureEventGridDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAzureEventGridDescribeOutput) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAzureEventGridDescribeOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAzureEventGridDescribeOutput) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput) NotificationProvider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAzureEventGridDescribeOutput) *string {
+		return v.NotificationProvider
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationOutboundAzureEventGridDescribeOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput) ToNotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput() NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput) ToNotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationOutboundAzureEventGridDescribeOutput {
+		return vs[0].([]NotificationIntegrationOutboundAzureEventGridDescribeOutput)[vs[1].(int)]
+	}).(NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput)
+}
+
+type NotificationIntegrationOutboundAzureEventGridShowOutput struct {
+	Category  *string `pulumi:"category"`
+	Comment   *string `pulumi:"comment"`
+	CreatedOn *string `pulumi:"createdOn"`
+	Direction *string `pulumi:"direction"`
+	Enabled   *bool   `pulumi:"enabled"`
+	Name      *string `pulumi:"name"`
+	Type      *string `pulumi:"type"`
+}
+
+// NotificationIntegrationOutboundAzureEventGridShowOutputInput is an input type that accepts NotificationIntegrationOutboundAzureEventGridShowOutputArgs and NotificationIntegrationOutboundAzureEventGridShowOutputOutput values.
+// You can construct a concrete instance of `NotificationIntegrationOutboundAzureEventGridShowOutputInput` via:
+//
+//	NotificationIntegrationOutboundAzureEventGridShowOutputArgs{...}
+type NotificationIntegrationOutboundAzureEventGridShowOutputInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationOutboundAzureEventGridShowOutputOutput() NotificationIntegrationOutboundAzureEventGridShowOutputOutput
+	ToNotificationIntegrationOutboundAzureEventGridShowOutputOutputWithContext(context.Context) NotificationIntegrationOutboundAzureEventGridShowOutputOutput
+}
+
+type NotificationIntegrationOutboundAzureEventGridShowOutputArgs struct {
+	Category  pulumi.StringPtrInput `pulumi:"category"`
+	Comment   pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn pulumi.StringPtrInput `pulumi:"createdOn"`
+	Direction pulumi.StringPtrInput `pulumi:"direction"`
+	Enabled   pulumi.BoolPtrInput   `pulumi:"enabled"`
+	Name      pulumi.StringPtrInput `pulumi:"name"`
+	Type      pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (NotificationIntegrationOutboundAzureEventGridShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationOutboundAzureEventGridShowOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationOutboundAzureEventGridShowOutputArgs) ToNotificationIntegrationOutboundAzureEventGridShowOutputOutput() NotificationIntegrationOutboundAzureEventGridShowOutputOutput {
+	return i.ToNotificationIntegrationOutboundAzureEventGridShowOutputOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationOutboundAzureEventGridShowOutputArgs) ToNotificationIntegrationOutboundAzureEventGridShowOutputOutputWithContext(ctx context.Context) NotificationIntegrationOutboundAzureEventGridShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationOutboundAzureEventGridShowOutputOutput)
+}
+
+// NotificationIntegrationOutboundAzureEventGridShowOutputArrayInput is an input type that accepts NotificationIntegrationOutboundAzureEventGridShowOutputArray and NotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationOutboundAzureEventGridShowOutputArrayInput` via:
+//
+//	NotificationIntegrationOutboundAzureEventGridShowOutputArray{ NotificationIntegrationOutboundAzureEventGridShowOutputArgs{...} }
+type NotificationIntegrationOutboundAzureEventGridShowOutputArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput() NotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput
+	ToNotificationIntegrationOutboundAzureEventGridShowOutputArrayOutputWithContext(context.Context) NotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput
+}
+
+type NotificationIntegrationOutboundAzureEventGridShowOutputArray []NotificationIntegrationOutboundAzureEventGridShowOutputInput
+
+func (NotificationIntegrationOutboundAzureEventGridShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationOutboundAzureEventGridShowOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationOutboundAzureEventGridShowOutputArray) ToNotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput() NotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput {
+	return i.ToNotificationIntegrationOutboundAzureEventGridShowOutputArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationOutboundAzureEventGridShowOutputArray) ToNotificationIntegrationOutboundAzureEventGridShowOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput)
+}
+
+type NotificationIntegrationOutboundAzureEventGridShowOutputOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationOutboundAzureEventGridShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationOutboundAzureEventGridShowOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridShowOutputOutput) ToNotificationIntegrationOutboundAzureEventGridShowOutputOutput() NotificationIntegrationOutboundAzureEventGridShowOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridShowOutputOutput) ToNotificationIntegrationOutboundAzureEventGridShowOutputOutputWithContext(ctx context.Context) NotificationIntegrationOutboundAzureEventGridShowOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridShowOutputOutput) Category() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAzureEventGridShowOutput) *string { return v.Category }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAzureEventGridShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAzureEventGridShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridShowOutputOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAzureEventGridShowOutput) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridShowOutputOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAzureEventGridShowOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAzureEventGridShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridShowOutputOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundAzureEventGridShowOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type NotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationOutboundAzureEventGridShowOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput) ToNotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput() NotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput) ToNotificationIntegrationOutboundAzureEventGridShowOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationOutboundAzureEventGridShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationOutboundAzureEventGridShowOutput {
+		return vs[0].([]NotificationIntegrationOutboundAzureEventGridShowOutput)[vs[1].(int)]
+	}).(NotificationIntegrationOutboundAzureEventGridShowOutputOutput)
+}
+
+type NotificationIntegrationOutboundGcpPubsubDescribeOutput struct {
+	Comment                 *string `pulumi:"comment"`
+	Direction               *string `pulumi:"direction"`
+	Enabled                 *bool   `pulumi:"enabled"`
+	GcpPubsubServiceAccount *string `pulumi:"gcpPubsubServiceAccount"`
+	GcpPubsubTopicName      *string `pulumi:"gcpPubsubTopicName"`
+	Id                      *string `pulumi:"id"`
+	NotificationProvider    *string `pulumi:"notificationProvider"`
+}
+
+// NotificationIntegrationOutboundGcpPubsubDescribeOutputInput is an input type that accepts NotificationIntegrationOutboundGcpPubsubDescribeOutputArgs and NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput values.
+// You can construct a concrete instance of `NotificationIntegrationOutboundGcpPubsubDescribeOutputInput` via:
+//
+//	NotificationIntegrationOutboundGcpPubsubDescribeOutputArgs{...}
+type NotificationIntegrationOutboundGcpPubsubDescribeOutputInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationOutboundGcpPubsubDescribeOutputOutput() NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput
+	ToNotificationIntegrationOutboundGcpPubsubDescribeOutputOutputWithContext(context.Context) NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput
+}
+
+type NotificationIntegrationOutboundGcpPubsubDescribeOutputArgs struct {
+	Comment                 pulumi.StringPtrInput `pulumi:"comment"`
+	Direction               pulumi.StringPtrInput `pulumi:"direction"`
+	Enabled                 pulumi.BoolPtrInput   `pulumi:"enabled"`
+	GcpPubsubServiceAccount pulumi.StringPtrInput `pulumi:"gcpPubsubServiceAccount"`
+	GcpPubsubTopicName      pulumi.StringPtrInput `pulumi:"gcpPubsubTopicName"`
+	Id                      pulumi.StringPtrInput `pulumi:"id"`
+	NotificationProvider    pulumi.StringPtrInput `pulumi:"notificationProvider"`
+}
+
+func (NotificationIntegrationOutboundGcpPubsubDescribeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationOutboundGcpPubsubDescribeOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationOutboundGcpPubsubDescribeOutputArgs) ToNotificationIntegrationOutboundGcpPubsubDescribeOutputOutput() NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput {
+	return i.ToNotificationIntegrationOutboundGcpPubsubDescribeOutputOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationOutboundGcpPubsubDescribeOutputArgs) ToNotificationIntegrationOutboundGcpPubsubDescribeOutputOutputWithContext(ctx context.Context) NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput)
+}
+
+// NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayInput is an input type that accepts NotificationIntegrationOutboundGcpPubsubDescribeOutputArray and NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayInput` via:
+//
+//	NotificationIntegrationOutboundGcpPubsubDescribeOutputArray{ NotificationIntegrationOutboundGcpPubsubDescribeOutputArgs{...} }
+type NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput() NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput
+	ToNotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutputWithContext(context.Context) NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput
+}
+
+type NotificationIntegrationOutboundGcpPubsubDescribeOutputArray []NotificationIntegrationOutboundGcpPubsubDescribeOutputInput
+
+func (NotificationIntegrationOutboundGcpPubsubDescribeOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationOutboundGcpPubsubDescribeOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationOutboundGcpPubsubDescribeOutputArray) ToNotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput() NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput {
+	return i.ToNotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationOutboundGcpPubsubDescribeOutputArray) ToNotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput)
+}
+
+type NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationOutboundGcpPubsubDescribeOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput) ToNotificationIntegrationOutboundGcpPubsubDescribeOutputOutput() NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput) ToNotificationIntegrationOutboundGcpPubsubDescribeOutputOutputWithContext(ctx context.Context) NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundGcpPubsubDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundGcpPubsubDescribeOutput) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundGcpPubsubDescribeOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput) GcpPubsubServiceAccount() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundGcpPubsubDescribeOutput) *string {
+		return v.GcpPubsubServiceAccount
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput) GcpPubsubTopicName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundGcpPubsubDescribeOutput) *string { return v.GcpPubsubTopicName }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundGcpPubsubDescribeOutput) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput) NotificationProvider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundGcpPubsubDescribeOutput) *string { return v.NotificationProvider }).(pulumi.StringPtrOutput)
+}
+
+type NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationOutboundGcpPubsubDescribeOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput) ToNotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput() NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput) ToNotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationOutboundGcpPubsubDescribeOutput {
+		return vs[0].([]NotificationIntegrationOutboundGcpPubsubDescribeOutput)[vs[1].(int)]
+	}).(NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput)
+}
+
+type NotificationIntegrationOutboundGcpPubsubShowOutput struct {
+	Category  *string `pulumi:"category"`
+	Comment   *string `pulumi:"comment"`
+	CreatedOn *string `pulumi:"createdOn"`
+	Direction *string `pulumi:"direction"`
+	Enabled   *bool   `pulumi:"enabled"`
+	Name      *string `pulumi:"name"`
+	Type      *string `pulumi:"type"`
+}
+
+// NotificationIntegrationOutboundGcpPubsubShowOutputInput is an input type that accepts NotificationIntegrationOutboundGcpPubsubShowOutputArgs and NotificationIntegrationOutboundGcpPubsubShowOutputOutput values.
+// You can construct a concrete instance of `NotificationIntegrationOutboundGcpPubsubShowOutputInput` via:
+//
+//	NotificationIntegrationOutboundGcpPubsubShowOutputArgs{...}
+type NotificationIntegrationOutboundGcpPubsubShowOutputInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationOutboundGcpPubsubShowOutputOutput() NotificationIntegrationOutboundGcpPubsubShowOutputOutput
+	ToNotificationIntegrationOutboundGcpPubsubShowOutputOutputWithContext(context.Context) NotificationIntegrationOutboundGcpPubsubShowOutputOutput
+}
+
+type NotificationIntegrationOutboundGcpPubsubShowOutputArgs struct {
+	Category  pulumi.StringPtrInput `pulumi:"category"`
+	Comment   pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn pulumi.StringPtrInput `pulumi:"createdOn"`
+	Direction pulumi.StringPtrInput `pulumi:"direction"`
+	Enabled   pulumi.BoolPtrInput   `pulumi:"enabled"`
+	Name      pulumi.StringPtrInput `pulumi:"name"`
+	Type      pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (NotificationIntegrationOutboundGcpPubsubShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationOutboundGcpPubsubShowOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationOutboundGcpPubsubShowOutputArgs) ToNotificationIntegrationOutboundGcpPubsubShowOutputOutput() NotificationIntegrationOutboundGcpPubsubShowOutputOutput {
+	return i.ToNotificationIntegrationOutboundGcpPubsubShowOutputOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationOutboundGcpPubsubShowOutputArgs) ToNotificationIntegrationOutboundGcpPubsubShowOutputOutputWithContext(ctx context.Context) NotificationIntegrationOutboundGcpPubsubShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationOutboundGcpPubsubShowOutputOutput)
+}
+
+// NotificationIntegrationOutboundGcpPubsubShowOutputArrayInput is an input type that accepts NotificationIntegrationOutboundGcpPubsubShowOutputArray and NotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationOutboundGcpPubsubShowOutputArrayInput` via:
+//
+//	NotificationIntegrationOutboundGcpPubsubShowOutputArray{ NotificationIntegrationOutboundGcpPubsubShowOutputArgs{...} }
+type NotificationIntegrationOutboundGcpPubsubShowOutputArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput() NotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput
+	ToNotificationIntegrationOutboundGcpPubsubShowOutputArrayOutputWithContext(context.Context) NotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput
+}
+
+type NotificationIntegrationOutboundGcpPubsubShowOutputArray []NotificationIntegrationOutboundGcpPubsubShowOutputInput
+
+func (NotificationIntegrationOutboundGcpPubsubShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationOutboundGcpPubsubShowOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationOutboundGcpPubsubShowOutputArray) ToNotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput() NotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput {
+	return i.ToNotificationIntegrationOutboundGcpPubsubShowOutputArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationOutboundGcpPubsubShowOutputArray) ToNotificationIntegrationOutboundGcpPubsubShowOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput)
+}
+
+type NotificationIntegrationOutboundGcpPubsubShowOutputOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationOutboundGcpPubsubShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationOutboundGcpPubsubShowOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubShowOutputOutput) ToNotificationIntegrationOutboundGcpPubsubShowOutputOutput() NotificationIntegrationOutboundGcpPubsubShowOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubShowOutputOutput) ToNotificationIntegrationOutboundGcpPubsubShowOutputOutputWithContext(ctx context.Context) NotificationIntegrationOutboundGcpPubsubShowOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubShowOutputOutput) Category() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundGcpPubsubShowOutput) *string { return v.Category }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundGcpPubsubShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundGcpPubsubShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubShowOutputOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundGcpPubsubShowOutput) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubShowOutputOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundGcpPubsubShowOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundGcpPubsubShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubShowOutputOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationOutboundGcpPubsubShowOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type NotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationOutboundGcpPubsubShowOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput) ToNotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput() NotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput) ToNotificationIntegrationOutboundGcpPubsubShowOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationOutboundGcpPubsubShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationOutboundGcpPubsubShowOutput {
+		return vs[0].([]NotificationIntegrationOutboundGcpPubsubShowOutput)[vs[1].(int)]
+	}).(NotificationIntegrationOutboundGcpPubsubShowOutputOutput)
+}
+
+type NotificationIntegrationWebhookDescribeOutput struct {
+	Comment             *string `pulumi:"comment"`
+	Direction           *string `pulumi:"direction"`
+	Enabled             *bool   `pulumi:"enabled"`
+	Id                  *string `pulumi:"id"`
+	WebhookBodyTemplate *string `pulumi:"webhookBodyTemplate"`
+	WebhookSecret       *string `pulumi:"webhookSecret"`
+}
+
+// NotificationIntegrationWebhookDescribeOutputInput is an input type that accepts NotificationIntegrationWebhookDescribeOutputArgs and NotificationIntegrationWebhookDescribeOutputOutput values.
+// You can construct a concrete instance of `NotificationIntegrationWebhookDescribeOutputInput` via:
+//
+//	NotificationIntegrationWebhookDescribeOutputArgs{...}
+type NotificationIntegrationWebhookDescribeOutputInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationWebhookDescribeOutputOutput() NotificationIntegrationWebhookDescribeOutputOutput
+	ToNotificationIntegrationWebhookDescribeOutputOutputWithContext(context.Context) NotificationIntegrationWebhookDescribeOutputOutput
+}
+
+type NotificationIntegrationWebhookDescribeOutputArgs struct {
+	Comment             pulumi.StringPtrInput `pulumi:"comment"`
+	Direction           pulumi.StringPtrInput `pulumi:"direction"`
+	Enabled             pulumi.BoolPtrInput   `pulumi:"enabled"`
+	Id                  pulumi.StringPtrInput `pulumi:"id"`
+	WebhookBodyTemplate pulumi.StringPtrInput `pulumi:"webhookBodyTemplate"`
+	WebhookSecret       pulumi.StringPtrInput `pulumi:"webhookSecret"`
+}
+
+func (NotificationIntegrationWebhookDescribeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationWebhookDescribeOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationWebhookDescribeOutputArgs) ToNotificationIntegrationWebhookDescribeOutputOutput() NotificationIntegrationWebhookDescribeOutputOutput {
+	return i.ToNotificationIntegrationWebhookDescribeOutputOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationWebhookDescribeOutputArgs) ToNotificationIntegrationWebhookDescribeOutputOutputWithContext(ctx context.Context) NotificationIntegrationWebhookDescribeOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationWebhookDescribeOutputOutput)
+}
+
+// NotificationIntegrationWebhookDescribeOutputArrayInput is an input type that accepts NotificationIntegrationWebhookDescribeOutputArray and NotificationIntegrationWebhookDescribeOutputArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationWebhookDescribeOutputArrayInput` via:
+//
+//	NotificationIntegrationWebhookDescribeOutputArray{ NotificationIntegrationWebhookDescribeOutputArgs{...} }
+type NotificationIntegrationWebhookDescribeOutputArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationWebhookDescribeOutputArrayOutput() NotificationIntegrationWebhookDescribeOutputArrayOutput
+	ToNotificationIntegrationWebhookDescribeOutputArrayOutputWithContext(context.Context) NotificationIntegrationWebhookDescribeOutputArrayOutput
+}
+
+type NotificationIntegrationWebhookDescribeOutputArray []NotificationIntegrationWebhookDescribeOutputInput
+
+func (NotificationIntegrationWebhookDescribeOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationWebhookDescribeOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationWebhookDescribeOutputArray) ToNotificationIntegrationWebhookDescribeOutputArrayOutput() NotificationIntegrationWebhookDescribeOutputArrayOutput {
+	return i.ToNotificationIntegrationWebhookDescribeOutputArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationWebhookDescribeOutputArray) ToNotificationIntegrationWebhookDescribeOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationWebhookDescribeOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationWebhookDescribeOutputArrayOutput)
+}
+
+type NotificationIntegrationWebhookDescribeOutputOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationWebhookDescribeOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationWebhookDescribeOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationWebhookDescribeOutputOutput) ToNotificationIntegrationWebhookDescribeOutputOutput() NotificationIntegrationWebhookDescribeOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationWebhookDescribeOutputOutput) ToNotificationIntegrationWebhookDescribeOutputOutputWithContext(ctx context.Context) NotificationIntegrationWebhookDescribeOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationWebhookDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationWebhookDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationWebhookDescribeOutputOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationWebhookDescribeOutput) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationWebhookDescribeOutputOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationWebhookDescribeOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o NotificationIntegrationWebhookDescribeOutputOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationWebhookDescribeOutput) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationWebhookDescribeOutputOutput) WebhookBodyTemplate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationWebhookDescribeOutput) *string { return v.WebhookBodyTemplate }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationWebhookDescribeOutputOutput) WebhookSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationWebhookDescribeOutput) *string { return v.WebhookSecret }).(pulumi.StringPtrOutput)
+}
+
+type NotificationIntegrationWebhookDescribeOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationWebhookDescribeOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationWebhookDescribeOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationWebhookDescribeOutputArrayOutput) ToNotificationIntegrationWebhookDescribeOutputArrayOutput() NotificationIntegrationWebhookDescribeOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationWebhookDescribeOutputArrayOutput) ToNotificationIntegrationWebhookDescribeOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationWebhookDescribeOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationWebhookDescribeOutputArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationWebhookDescribeOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationWebhookDescribeOutput {
+		return vs[0].([]NotificationIntegrationWebhookDescribeOutput)[vs[1].(int)]
+	}).(NotificationIntegrationWebhookDescribeOutputOutput)
+}
+
+type NotificationIntegrationWebhookShowOutput struct {
+	Category  *string `pulumi:"category"`
+	Comment   *string `pulumi:"comment"`
+	CreatedOn *string `pulumi:"createdOn"`
+	Direction *string `pulumi:"direction"`
+	Enabled   *bool   `pulumi:"enabled"`
+	Name      *string `pulumi:"name"`
+	Type      *string `pulumi:"type"`
+}
+
+// NotificationIntegrationWebhookShowOutputInput is an input type that accepts NotificationIntegrationWebhookShowOutputArgs and NotificationIntegrationWebhookShowOutputOutput values.
+// You can construct a concrete instance of `NotificationIntegrationWebhookShowOutputInput` via:
+//
+//	NotificationIntegrationWebhookShowOutputArgs{...}
+type NotificationIntegrationWebhookShowOutputInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationWebhookShowOutputOutput() NotificationIntegrationWebhookShowOutputOutput
+	ToNotificationIntegrationWebhookShowOutputOutputWithContext(context.Context) NotificationIntegrationWebhookShowOutputOutput
+}
+
+type NotificationIntegrationWebhookShowOutputArgs struct {
+	Category  pulumi.StringPtrInput `pulumi:"category"`
+	Comment   pulumi.StringPtrInput `pulumi:"comment"`
+	CreatedOn pulumi.StringPtrInput `pulumi:"createdOn"`
+	Direction pulumi.StringPtrInput `pulumi:"direction"`
+	Enabled   pulumi.BoolPtrInput   `pulumi:"enabled"`
+	Name      pulumi.StringPtrInput `pulumi:"name"`
+	Type      pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (NotificationIntegrationWebhookShowOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationWebhookShowOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationWebhookShowOutputArgs) ToNotificationIntegrationWebhookShowOutputOutput() NotificationIntegrationWebhookShowOutputOutput {
+	return i.ToNotificationIntegrationWebhookShowOutputOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationWebhookShowOutputArgs) ToNotificationIntegrationWebhookShowOutputOutputWithContext(ctx context.Context) NotificationIntegrationWebhookShowOutputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationWebhookShowOutputOutput)
+}
+
+// NotificationIntegrationWebhookShowOutputArrayInput is an input type that accepts NotificationIntegrationWebhookShowOutputArray and NotificationIntegrationWebhookShowOutputArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationWebhookShowOutputArrayInput` via:
+//
+//	NotificationIntegrationWebhookShowOutputArray{ NotificationIntegrationWebhookShowOutputArgs{...} }
+type NotificationIntegrationWebhookShowOutputArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationWebhookShowOutputArrayOutput() NotificationIntegrationWebhookShowOutputArrayOutput
+	ToNotificationIntegrationWebhookShowOutputArrayOutputWithContext(context.Context) NotificationIntegrationWebhookShowOutputArrayOutput
+}
+
+type NotificationIntegrationWebhookShowOutputArray []NotificationIntegrationWebhookShowOutputInput
+
+func (NotificationIntegrationWebhookShowOutputArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationWebhookShowOutput)(nil)).Elem()
+}
+
+func (i NotificationIntegrationWebhookShowOutputArray) ToNotificationIntegrationWebhookShowOutputArrayOutput() NotificationIntegrationWebhookShowOutputArrayOutput {
+	return i.ToNotificationIntegrationWebhookShowOutputArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationWebhookShowOutputArray) ToNotificationIntegrationWebhookShowOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationWebhookShowOutputArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationWebhookShowOutputArrayOutput)
+}
+
+type NotificationIntegrationWebhookShowOutputOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationWebhookShowOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationWebhookShowOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationWebhookShowOutputOutput) ToNotificationIntegrationWebhookShowOutputOutput() NotificationIntegrationWebhookShowOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationWebhookShowOutputOutput) ToNotificationIntegrationWebhookShowOutputOutputWithContext(ctx context.Context) NotificationIntegrationWebhookShowOutputOutput {
+	return o
+}
+
+func (o NotificationIntegrationWebhookShowOutputOutput) Category() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationWebhookShowOutput) *string { return v.Category }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationWebhookShowOutputOutput) Comment() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationWebhookShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationWebhookShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationWebhookShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationWebhookShowOutputOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationWebhookShowOutput) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationWebhookShowOutputOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationWebhookShowOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+func (o NotificationIntegrationWebhookShowOutputOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationWebhookShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+func (o NotificationIntegrationWebhookShowOutputOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotificationIntegrationWebhookShowOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type NotificationIntegrationWebhookShowOutputArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationWebhookShowOutputArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationWebhookShowOutput)(nil)).Elem()
+}
+
+func (o NotificationIntegrationWebhookShowOutputArrayOutput) ToNotificationIntegrationWebhookShowOutputArrayOutput() NotificationIntegrationWebhookShowOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationWebhookShowOutputArrayOutput) ToNotificationIntegrationWebhookShowOutputArrayOutputWithContext(ctx context.Context) NotificationIntegrationWebhookShowOutputArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationWebhookShowOutputArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationWebhookShowOutputOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationWebhookShowOutput {
+		return vs[0].([]NotificationIntegrationWebhookShowOutput)[vs[1].(int)]
+	}).(NotificationIntegrationWebhookShowOutputOutput)
+}
+
+type NotificationIntegrationWebhookWebhookHeader struct {
+	// Specifies the name of the header.
+	Header string `pulumi:"header"`
+	// Specifies the value of the header.
+	Value string `pulumi:"value"`
+}
+
+// NotificationIntegrationWebhookWebhookHeaderInput is an input type that accepts NotificationIntegrationWebhookWebhookHeaderArgs and NotificationIntegrationWebhookWebhookHeaderOutput values.
+// You can construct a concrete instance of `NotificationIntegrationWebhookWebhookHeaderInput` via:
+//
+//	NotificationIntegrationWebhookWebhookHeaderArgs{...}
+type NotificationIntegrationWebhookWebhookHeaderInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationWebhookWebhookHeaderOutput() NotificationIntegrationWebhookWebhookHeaderOutput
+	ToNotificationIntegrationWebhookWebhookHeaderOutputWithContext(context.Context) NotificationIntegrationWebhookWebhookHeaderOutput
+}
+
+type NotificationIntegrationWebhookWebhookHeaderArgs struct {
+	// Specifies the name of the header.
+	Header pulumi.StringInput `pulumi:"header"`
+	// Specifies the value of the header.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (NotificationIntegrationWebhookWebhookHeaderArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationWebhookWebhookHeader)(nil)).Elem()
+}
+
+func (i NotificationIntegrationWebhookWebhookHeaderArgs) ToNotificationIntegrationWebhookWebhookHeaderOutput() NotificationIntegrationWebhookWebhookHeaderOutput {
+	return i.ToNotificationIntegrationWebhookWebhookHeaderOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationWebhookWebhookHeaderArgs) ToNotificationIntegrationWebhookWebhookHeaderOutputWithContext(ctx context.Context) NotificationIntegrationWebhookWebhookHeaderOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationWebhookWebhookHeaderOutput)
+}
+
+// NotificationIntegrationWebhookWebhookHeaderArrayInput is an input type that accepts NotificationIntegrationWebhookWebhookHeaderArray and NotificationIntegrationWebhookWebhookHeaderArrayOutput values.
+// You can construct a concrete instance of `NotificationIntegrationWebhookWebhookHeaderArrayInput` via:
+//
+//	NotificationIntegrationWebhookWebhookHeaderArray{ NotificationIntegrationWebhookWebhookHeaderArgs{...} }
+type NotificationIntegrationWebhookWebhookHeaderArrayInput interface {
+	pulumi.Input
+
+	ToNotificationIntegrationWebhookWebhookHeaderArrayOutput() NotificationIntegrationWebhookWebhookHeaderArrayOutput
+	ToNotificationIntegrationWebhookWebhookHeaderArrayOutputWithContext(context.Context) NotificationIntegrationWebhookWebhookHeaderArrayOutput
+}
+
+type NotificationIntegrationWebhookWebhookHeaderArray []NotificationIntegrationWebhookWebhookHeaderInput
+
+func (NotificationIntegrationWebhookWebhookHeaderArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationWebhookWebhookHeader)(nil)).Elem()
+}
+
+func (i NotificationIntegrationWebhookWebhookHeaderArray) ToNotificationIntegrationWebhookWebhookHeaderArrayOutput() NotificationIntegrationWebhookWebhookHeaderArrayOutput {
+	return i.ToNotificationIntegrationWebhookWebhookHeaderArrayOutputWithContext(context.Background())
+}
+
+func (i NotificationIntegrationWebhookWebhookHeaderArray) ToNotificationIntegrationWebhookWebhookHeaderArrayOutputWithContext(ctx context.Context) NotificationIntegrationWebhookWebhookHeaderArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotificationIntegrationWebhookWebhookHeaderArrayOutput)
+}
+
+type NotificationIntegrationWebhookWebhookHeaderOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationWebhookWebhookHeaderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotificationIntegrationWebhookWebhookHeader)(nil)).Elem()
+}
+
+func (o NotificationIntegrationWebhookWebhookHeaderOutput) ToNotificationIntegrationWebhookWebhookHeaderOutput() NotificationIntegrationWebhookWebhookHeaderOutput {
+	return o
+}
+
+func (o NotificationIntegrationWebhookWebhookHeaderOutput) ToNotificationIntegrationWebhookWebhookHeaderOutputWithContext(ctx context.Context) NotificationIntegrationWebhookWebhookHeaderOutput {
+	return o
+}
+
+// Specifies the name of the header.
+func (o NotificationIntegrationWebhookWebhookHeaderOutput) Header() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationIntegrationWebhookWebhookHeader) string { return v.Header }).(pulumi.StringOutput)
+}
+
+// Specifies the value of the header.
+func (o NotificationIntegrationWebhookWebhookHeaderOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v NotificationIntegrationWebhookWebhookHeader) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type NotificationIntegrationWebhookWebhookHeaderArrayOutput struct{ *pulumi.OutputState }
+
+func (NotificationIntegrationWebhookWebhookHeaderArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotificationIntegrationWebhookWebhookHeader)(nil)).Elem()
+}
+
+func (o NotificationIntegrationWebhookWebhookHeaderArrayOutput) ToNotificationIntegrationWebhookWebhookHeaderArrayOutput() NotificationIntegrationWebhookWebhookHeaderArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationWebhookWebhookHeaderArrayOutput) ToNotificationIntegrationWebhookWebhookHeaderArrayOutputWithContext(ctx context.Context) NotificationIntegrationWebhookWebhookHeaderArrayOutput {
+	return o
+}
+
+func (o NotificationIntegrationWebhookWebhookHeaderArrayOutput) Index(i pulumi.IntInput) NotificationIntegrationWebhookWebhookHeaderOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotificationIntegrationWebhookWebhookHeader {
+		return vs[0].([]NotificationIntegrationWebhookWebhookHeader)[vs[1].(int)]
+	}).(NotificationIntegrationWebhookWebhookHeaderOutput)
 }
 
 type OauthIntegrationForCustomClientsDescribeOutput struct {
@@ -62132,6204 +68282,15 @@ func (o OauthIntegrationForPartnerApplicationsDescribeOutputPreAuthorizedRolesLi
 	}).(OauthIntegrationForPartnerApplicationsDescribeOutputPreAuthorizedRolesListOutput)
 }
 
-type OauthIntegrationForPartnerApplicationsRelatedParameter struct {
-	OauthAddPrivilegedRolesToBlockedLists []OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedList `pulumi:"oauthAddPrivilegedRolesToBlockedLists"`
-}
-
-// OauthIntegrationForPartnerApplicationsRelatedParameterInput is an input type that accepts OauthIntegrationForPartnerApplicationsRelatedParameterArgs and OauthIntegrationForPartnerApplicationsRelatedParameterOutput values.
-// You can construct a concrete instance of `OauthIntegrationForPartnerApplicationsRelatedParameterInput` via:
-//
-//	OauthIntegrationForPartnerApplicationsRelatedParameterArgs{...}
-type OauthIntegrationForPartnerApplicationsRelatedParameterInput interface {
-	pulumi.Input
-
-	ToOauthIntegrationForPartnerApplicationsRelatedParameterOutput() OauthIntegrationForPartnerApplicationsRelatedParameterOutput
-	ToOauthIntegrationForPartnerApplicationsRelatedParameterOutputWithContext(context.Context) OauthIntegrationForPartnerApplicationsRelatedParameterOutput
-}
-
-type OauthIntegrationForPartnerApplicationsRelatedParameterArgs struct {
-	OauthAddPrivilegedRolesToBlockedLists OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayInput `pulumi:"oauthAddPrivilegedRolesToBlockedLists"`
-}
-
-func (OauthIntegrationForPartnerApplicationsRelatedParameterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*OauthIntegrationForPartnerApplicationsRelatedParameter)(nil)).Elem()
-}
-
-func (i OauthIntegrationForPartnerApplicationsRelatedParameterArgs) ToOauthIntegrationForPartnerApplicationsRelatedParameterOutput() OauthIntegrationForPartnerApplicationsRelatedParameterOutput {
-	return i.ToOauthIntegrationForPartnerApplicationsRelatedParameterOutputWithContext(context.Background())
-}
-
-func (i OauthIntegrationForPartnerApplicationsRelatedParameterArgs) ToOauthIntegrationForPartnerApplicationsRelatedParameterOutputWithContext(ctx context.Context) OauthIntegrationForPartnerApplicationsRelatedParameterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OauthIntegrationForPartnerApplicationsRelatedParameterOutput)
-}
-
-// OauthIntegrationForPartnerApplicationsRelatedParameterArrayInput is an input type that accepts OauthIntegrationForPartnerApplicationsRelatedParameterArray and OauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput values.
-// You can construct a concrete instance of `OauthIntegrationForPartnerApplicationsRelatedParameterArrayInput` via:
-//
-//	OauthIntegrationForPartnerApplicationsRelatedParameterArray{ OauthIntegrationForPartnerApplicationsRelatedParameterArgs{...} }
-type OauthIntegrationForPartnerApplicationsRelatedParameterArrayInput interface {
-	pulumi.Input
-
-	ToOauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput() OauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput
-	ToOauthIntegrationForPartnerApplicationsRelatedParameterArrayOutputWithContext(context.Context) OauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput
-}
-
-type OauthIntegrationForPartnerApplicationsRelatedParameterArray []OauthIntegrationForPartnerApplicationsRelatedParameterInput
-
-func (OauthIntegrationForPartnerApplicationsRelatedParameterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OauthIntegrationForPartnerApplicationsRelatedParameter)(nil)).Elem()
-}
-
-func (i OauthIntegrationForPartnerApplicationsRelatedParameterArray) ToOauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput() OauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput {
-	return i.ToOauthIntegrationForPartnerApplicationsRelatedParameterArrayOutputWithContext(context.Background())
-}
-
-func (i OauthIntegrationForPartnerApplicationsRelatedParameterArray) ToOauthIntegrationForPartnerApplicationsRelatedParameterArrayOutputWithContext(ctx context.Context) OauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput)
-}
-
-type OauthIntegrationForPartnerApplicationsRelatedParameterOutput struct{ *pulumi.OutputState }
-
-func (OauthIntegrationForPartnerApplicationsRelatedParameterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*OauthIntegrationForPartnerApplicationsRelatedParameter)(nil)).Elem()
-}
-
-func (o OauthIntegrationForPartnerApplicationsRelatedParameterOutput) ToOauthIntegrationForPartnerApplicationsRelatedParameterOutput() OauthIntegrationForPartnerApplicationsRelatedParameterOutput {
-	return o
-}
-
-func (o OauthIntegrationForPartnerApplicationsRelatedParameterOutput) ToOauthIntegrationForPartnerApplicationsRelatedParameterOutputWithContext(ctx context.Context) OauthIntegrationForPartnerApplicationsRelatedParameterOutput {
-	return o
-}
-
-func (o OauthIntegrationForPartnerApplicationsRelatedParameterOutput) OauthAddPrivilegedRolesToBlockedLists() OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput {
-	return o.ApplyT(func(v OauthIntegrationForPartnerApplicationsRelatedParameter) []OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedList {
-		return v.OauthAddPrivilegedRolesToBlockedLists
-	}).(OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput)
-}
-
-type OauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput struct{ *pulumi.OutputState }
-
-func (OauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OauthIntegrationForPartnerApplicationsRelatedParameter)(nil)).Elem()
-}
-
-func (o OauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput) ToOauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput() OauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput {
-	return o
-}
-
-func (o OauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput) ToOauthIntegrationForPartnerApplicationsRelatedParameterArrayOutputWithContext(ctx context.Context) OauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput {
-	return o
-}
-
-func (o OauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput) Index(i pulumi.IntInput) OauthIntegrationForPartnerApplicationsRelatedParameterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OauthIntegrationForPartnerApplicationsRelatedParameter {
-		return vs[0].([]OauthIntegrationForPartnerApplicationsRelatedParameter)[vs[1].(int)]
-	}).(OauthIntegrationForPartnerApplicationsRelatedParameterOutput)
-}
-
-type OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedList struct {
-	Default     *string `pulumi:"default"`
-	Description *string `pulumi:"description"`
-	Key         *string `pulumi:"key"`
-	Level       *string `pulumi:"level"`
-	Value       *string `pulumi:"value"`
-}
-
-// OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListInput is an input type that accepts OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArgs and OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput values.
-// You can construct a concrete instance of `OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListInput` via:
-//
-//	OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArgs{...}
-type OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListInput interface {
-	pulumi.Input
-
-	ToOauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput() OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput
-	ToOauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutputWithContext(context.Context) OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput
-}
-
-type OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArgs struct {
-	Default     pulumi.StringPtrInput `pulumi:"default"`
-	Description pulumi.StringPtrInput `pulumi:"description"`
-	Key         pulumi.StringPtrInput `pulumi:"key"`
-	Level       pulumi.StringPtrInput `pulumi:"level"`
-	Value       pulumi.StringPtrInput `pulumi:"value"`
-}
-
-func (OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedList)(nil)).Elem()
-}
-
-func (i OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArgs) ToOauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput() OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput {
-	return i.ToOauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutputWithContext(context.Background())
-}
-
-func (i OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArgs) ToOauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutputWithContext(ctx context.Context) OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput)
-}
-
-// OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayInput is an input type that accepts OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArray and OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput values.
-// You can construct a concrete instance of `OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayInput` via:
-//
-//	OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArray{ OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArgs{...} }
-type OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayInput interface {
-	pulumi.Input
-
-	ToOauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput() OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput
-	ToOauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutputWithContext(context.Context) OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput
-}
-
-type OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArray []OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListInput
-
-func (OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedList)(nil)).Elem()
-}
-
-func (i OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArray) ToOauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput() OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput {
-	return i.ToOauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutputWithContext(context.Background())
-}
-
-func (i OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArray) ToOauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutputWithContext(ctx context.Context) OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput)
-}
-
-type OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput struct{ *pulumi.OutputState }
-
-func (OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedList)(nil)).Elem()
-}
-
-func (o OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput) ToOauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput() OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput {
-	return o
-}
-
-func (o OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput) ToOauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutputWithContext(ctx context.Context) OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput {
-	return o
-}
-
-func (o OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput) Default() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedList) *string {
-		return v.Default
-	}).(pulumi.StringPtrOutput)
-}
-
-func (o OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedList) *string {
-		return v.Description
-	}).(pulumi.StringPtrOutput)
-}
-
-func (o OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedList) *string {
-		return v.Key
-	}).(pulumi.StringPtrOutput)
-}
-
-func (o OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput) Level() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedList) *string {
-		return v.Level
-	}).(pulumi.StringPtrOutput)
-}
-
-func (o OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedList) *string {
-		return v.Value
-	}).(pulumi.StringPtrOutput)
-}
-
-type OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput struct{ *pulumi.OutputState }
-
-func (OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedList)(nil)).Elem()
-}
-
-func (o OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput) ToOauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput() OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput {
-	return o
-}
-
-func (o OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput) ToOauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutputWithContext(ctx context.Context) OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput {
-	return o
-}
-
-func (o OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput) Index(i pulumi.IntInput) OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedList {
-		return vs[0].([]OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedList)[vs[1].(int)]
-	}).(OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput)
-}
-
-type OauthIntegrationForPartnerApplicationsShowOutput struct {
-	Category        *string `pulumi:"category"`
-	Comment         *string `pulumi:"comment"`
-	CreatedOn       *string `pulumi:"createdOn"`
-	Enabled         *bool   `pulumi:"enabled"`
-	IntegrationType *string `pulumi:"integrationType"`
-	Name            *string `pulumi:"name"`
-}
-
-// OauthIntegrationForPartnerApplicationsShowOutputInput is an input type that accepts OauthIntegrationForPartnerApplicationsShowOutputArgs and OauthIntegrationForPartnerApplicationsShowOutputOutput values.
-// You can construct a concrete instance of `OauthIntegrationForPartnerApplicationsShowOutputInput` via:
-//
-//	OauthIntegrationForPartnerApplicationsShowOutputArgs{...}
-type OauthIntegrationForPartnerApplicationsShowOutputInput interface {
-	pulumi.Input
-
-	ToOauthIntegrationForPartnerApplicationsShowOutputOutput() OauthIntegrationForPartnerApplicationsShowOutputOutput
-	ToOauthIntegrationForPartnerApplicationsShowOutputOutputWithContext(context.Context) OauthIntegrationForPartnerApplicationsShowOutputOutput
-}
-
-type OauthIntegrationForPartnerApplicationsShowOutputArgs struct {
-	Category        pulumi.StringPtrInput `pulumi:"category"`
-	Comment         pulumi.StringPtrInput `pulumi:"comment"`
-	CreatedOn       pulumi.StringPtrInput `pulumi:"createdOn"`
-	Enabled         pulumi.BoolPtrInput   `pulumi:"enabled"`
-	IntegrationType pulumi.StringPtrInput `pulumi:"integrationType"`
-	Name            pulumi.StringPtrInput `pulumi:"name"`
-}
-
-func (OauthIntegrationForPartnerApplicationsShowOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*OauthIntegrationForPartnerApplicationsShowOutput)(nil)).Elem()
-}
-
-func (i OauthIntegrationForPartnerApplicationsShowOutputArgs) ToOauthIntegrationForPartnerApplicationsShowOutputOutput() OauthIntegrationForPartnerApplicationsShowOutputOutput {
-	return i.ToOauthIntegrationForPartnerApplicationsShowOutputOutputWithContext(context.Background())
-}
-
-func (i OauthIntegrationForPartnerApplicationsShowOutputArgs) ToOauthIntegrationForPartnerApplicationsShowOutputOutputWithContext(ctx context.Context) OauthIntegrationForPartnerApplicationsShowOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OauthIntegrationForPartnerApplicationsShowOutputOutput)
-}
-
-// OauthIntegrationForPartnerApplicationsShowOutputArrayInput is an input type that accepts OauthIntegrationForPartnerApplicationsShowOutputArray and OauthIntegrationForPartnerApplicationsShowOutputArrayOutput values.
-// You can construct a concrete instance of `OauthIntegrationForPartnerApplicationsShowOutputArrayInput` via:
-//
-//	OauthIntegrationForPartnerApplicationsShowOutputArray{ OauthIntegrationForPartnerApplicationsShowOutputArgs{...} }
-type OauthIntegrationForPartnerApplicationsShowOutputArrayInput interface {
-	pulumi.Input
-
-	ToOauthIntegrationForPartnerApplicationsShowOutputArrayOutput() OauthIntegrationForPartnerApplicationsShowOutputArrayOutput
-	ToOauthIntegrationForPartnerApplicationsShowOutputArrayOutputWithContext(context.Context) OauthIntegrationForPartnerApplicationsShowOutputArrayOutput
-}
-
-type OauthIntegrationForPartnerApplicationsShowOutputArray []OauthIntegrationForPartnerApplicationsShowOutputInput
-
-func (OauthIntegrationForPartnerApplicationsShowOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OauthIntegrationForPartnerApplicationsShowOutput)(nil)).Elem()
-}
-
-func (i OauthIntegrationForPartnerApplicationsShowOutputArray) ToOauthIntegrationForPartnerApplicationsShowOutputArrayOutput() OauthIntegrationForPartnerApplicationsShowOutputArrayOutput {
-	return i.ToOauthIntegrationForPartnerApplicationsShowOutputArrayOutputWithContext(context.Background())
-}
-
-func (i OauthIntegrationForPartnerApplicationsShowOutputArray) ToOauthIntegrationForPartnerApplicationsShowOutputArrayOutputWithContext(ctx context.Context) OauthIntegrationForPartnerApplicationsShowOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OauthIntegrationForPartnerApplicationsShowOutputArrayOutput)
-}
-
-type OauthIntegrationForPartnerApplicationsShowOutputOutput struct{ *pulumi.OutputState }
-
-func (OauthIntegrationForPartnerApplicationsShowOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*OauthIntegrationForPartnerApplicationsShowOutput)(nil)).Elem()
-}
-
-func (o OauthIntegrationForPartnerApplicationsShowOutputOutput) ToOauthIntegrationForPartnerApplicationsShowOutputOutput() OauthIntegrationForPartnerApplicationsShowOutputOutput {
-	return o
-}
-
-func (o OauthIntegrationForPartnerApplicationsShowOutputOutput) ToOauthIntegrationForPartnerApplicationsShowOutputOutputWithContext(ctx context.Context) OauthIntegrationForPartnerApplicationsShowOutputOutput {
-	return o
-}
-
-func (o OauthIntegrationForPartnerApplicationsShowOutputOutput) Category() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OauthIntegrationForPartnerApplicationsShowOutput) *string { return v.Category }).(pulumi.StringPtrOutput)
-}
-
-func (o OauthIntegrationForPartnerApplicationsShowOutputOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OauthIntegrationForPartnerApplicationsShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
-}
-
-func (o OauthIntegrationForPartnerApplicationsShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OauthIntegrationForPartnerApplicationsShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
-}
-
-func (o OauthIntegrationForPartnerApplicationsShowOutputOutput) Enabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v OauthIntegrationForPartnerApplicationsShowOutput) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
-}
-
-func (o OauthIntegrationForPartnerApplicationsShowOutputOutput) IntegrationType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OauthIntegrationForPartnerApplicationsShowOutput) *string { return v.IntegrationType }).(pulumi.StringPtrOutput)
-}
-
-func (o OauthIntegrationForPartnerApplicationsShowOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OauthIntegrationForPartnerApplicationsShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-type OauthIntegrationForPartnerApplicationsShowOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (OauthIntegrationForPartnerApplicationsShowOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OauthIntegrationForPartnerApplicationsShowOutput)(nil)).Elem()
-}
-
-func (o OauthIntegrationForPartnerApplicationsShowOutputArrayOutput) ToOauthIntegrationForPartnerApplicationsShowOutputArrayOutput() OauthIntegrationForPartnerApplicationsShowOutputArrayOutput {
-	return o
-}
-
-func (o OauthIntegrationForPartnerApplicationsShowOutputArrayOutput) ToOauthIntegrationForPartnerApplicationsShowOutputArrayOutputWithContext(ctx context.Context) OauthIntegrationForPartnerApplicationsShowOutputArrayOutput {
-	return o
-}
-
-func (o OauthIntegrationForPartnerApplicationsShowOutputArrayOutput) Index(i pulumi.IntInput) OauthIntegrationForPartnerApplicationsShowOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OauthIntegrationForPartnerApplicationsShowOutput {
-		return vs[0].([]OauthIntegrationForPartnerApplicationsShowOutput)[vs[1].(int)]
-	}).(OauthIntegrationForPartnerApplicationsShowOutputOutput)
-}
-
-type ObjectParameterObjectIdentifier struct {
-	// Name of the database that the object was created in.
-	Database *string `pulumi:"database"`
-	// Name of the object to set the parameter for.
-	Name string `pulumi:"name"`
-	// Name of the schema that the object was created in.
-	Schema *string `pulumi:"schema"`
-}
-
-// ObjectParameterObjectIdentifierInput is an input type that accepts ObjectParameterObjectIdentifierArgs and ObjectParameterObjectIdentifierOutput values.
-// You can construct a concrete instance of `ObjectParameterObjectIdentifierInput` via:
-//
-//	ObjectParameterObjectIdentifierArgs{...}
-type ObjectParameterObjectIdentifierInput interface {
-	pulumi.Input
-
-	ToObjectParameterObjectIdentifierOutput() ObjectParameterObjectIdentifierOutput
-	ToObjectParameterObjectIdentifierOutputWithContext(context.Context) ObjectParameterObjectIdentifierOutput
-}
-
-type ObjectParameterObjectIdentifierArgs struct {
-	// Name of the database that the object was created in.
-	Database pulumi.StringPtrInput `pulumi:"database"`
-	// Name of the object to set the parameter for.
-	Name pulumi.StringInput `pulumi:"name"`
-	// Name of the schema that the object was created in.
-	Schema pulumi.StringPtrInput `pulumi:"schema"`
-}
-
-func (ObjectParameterObjectIdentifierArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObjectParameterObjectIdentifier)(nil)).Elem()
-}
-
-func (i ObjectParameterObjectIdentifierArgs) ToObjectParameterObjectIdentifierOutput() ObjectParameterObjectIdentifierOutput {
-	return i.ToObjectParameterObjectIdentifierOutputWithContext(context.Background())
-}
-
-func (i ObjectParameterObjectIdentifierArgs) ToObjectParameterObjectIdentifierOutputWithContext(ctx context.Context) ObjectParameterObjectIdentifierOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObjectParameterObjectIdentifierOutput)
-}
-
-// ObjectParameterObjectIdentifierArrayInput is an input type that accepts ObjectParameterObjectIdentifierArray and ObjectParameterObjectIdentifierArrayOutput values.
-// You can construct a concrete instance of `ObjectParameterObjectIdentifierArrayInput` via:
-//
-//	ObjectParameterObjectIdentifierArray{ ObjectParameterObjectIdentifierArgs{...} }
-type ObjectParameterObjectIdentifierArrayInput interface {
-	pulumi.Input
-
-	ToObjectParameterObjectIdentifierArrayOutput() ObjectParameterObjectIdentifierArrayOutput
-	ToObjectParameterObjectIdentifierArrayOutputWithContext(context.Context) ObjectParameterObjectIdentifierArrayOutput
-}
-
-type ObjectParameterObjectIdentifierArray []ObjectParameterObjectIdentifierInput
-
-func (ObjectParameterObjectIdentifierArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ObjectParameterObjectIdentifier)(nil)).Elem()
-}
-
-func (i ObjectParameterObjectIdentifierArray) ToObjectParameterObjectIdentifierArrayOutput() ObjectParameterObjectIdentifierArrayOutput {
-	return i.ToObjectParameterObjectIdentifierArrayOutputWithContext(context.Background())
-}
-
-func (i ObjectParameterObjectIdentifierArray) ToObjectParameterObjectIdentifierArrayOutputWithContext(ctx context.Context) ObjectParameterObjectIdentifierArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ObjectParameterObjectIdentifierArrayOutput)
-}
-
-type ObjectParameterObjectIdentifierOutput struct{ *pulumi.OutputState }
-
-func (ObjectParameterObjectIdentifierOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ObjectParameterObjectIdentifier)(nil)).Elem()
-}
-
-func (o ObjectParameterObjectIdentifierOutput) ToObjectParameterObjectIdentifierOutput() ObjectParameterObjectIdentifierOutput {
-	return o
-}
-
-func (o ObjectParameterObjectIdentifierOutput) ToObjectParameterObjectIdentifierOutputWithContext(ctx context.Context) ObjectParameterObjectIdentifierOutput {
-	return o
-}
-
-// Name of the database that the object was created in.
-func (o ObjectParameterObjectIdentifierOutput) Database() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ObjectParameterObjectIdentifier) *string { return v.Database }).(pulumi.StringPtrOutput)
-}
-
-// Name of the object to set the parameter for.
-func (o ObjectParameterObjectIdentifierOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v ObjectParameterObjectIdentifier) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// Name of the schema that the object was created in.
-func (o ObjectParameterObjectIdentifierOutput) Schema() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ObjectParameterObjectIdentifier) *string { return v.Schema }).(pulumi.StringPtrOutput)
-}
-
-type ObjectParameterObjectIdentifierArrayOutput struct{ *pulumi.OutputState }
-
-func (ObjectParameterObjectIdentifierArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ObjectParameterObjectIdentifier)(nil)).Elem()
-}
-
-func (o ObjectParameterObjectIdentifierArrayOutput) ToObjectParameterObjectIdentifierArrayOutput() ObjectParameterObjectIdentifierArrayOutput {
-	return o
-}
-
-func (o ObjectParameterObjectIdentifierArrayOutput) ToObjectParameterObjectIdentifierArrayOutputWithContext(ctx context.Context) ObjectParameterObjectIdentifierArrayOutput {
-	return o
-}
-
-func (o ObjectParameterObjectIdentifierArrayOutput) Index(i pulumi.IntInput) ObjectParameterObjectIdentifierOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ObjectParameterObjectIdentifier {
-		return vs[0].([]ObjectParameterObjectIdentifier)[vs[1].(int)]
-	}).(ObjectParameterObjectIdentifierOutput)
-}
-
-type OpenflowConnectorDescribeOutput struct {
-	Comment                         *string `pulumi:"comment"`
-	ConnectorDefinition             *string `pulumi:"connectorDefinition"`
-	ConnectorUrl                    *string `pulumi:"connectorUrl"`
-	DefaultVersion                  *string `pulumi:"defaultVersion"`
-	DefaultVersionAlias             *string `pulumi:"defaultVersionAlias"`
-	DefaultVersionGitCommitHash     *string `pulumi:"defaultVersionGitCommitHash"`
-	DefaultVersionLocationUri       *string `pulumi:"defaultVersionLocationUri"`
-	DefaultVersionName              *string `pulumi:"defaultVersionName"`
-	DefaultVersionSourceLocationUri *string `pulumi:"defaultVersionSourceLocationUri"`
-	DisplayName                     *string `pulumi:"displayName"`
-	LastVersionAlias                *string `pulumi:"lastVersionAlias"`
-	LastVersionGitCommitHash        *string `pulumi:"lastVersionGitCommitHash"`
-	LastVersionLocationUri          *string `pulumi:"lastVersionLocationUri"`
-	LastVersionName                 *string `pulumi:"lastVersionName"`
-	LastVersionSourceLocationUri    *string `pulumi:"lastVersionSourceLocationUri"`
-	LiveVersionLocationUri          *string `pulumi:"liveVersionLocationUri"`
-	Name                            *string `pulumi:"name"`
-	Owner                           *string `pulumi:"owner"`
-	Runtime                         *string `pulumi:"runtime"`
-	Status                          *string `pulumi:"status"`
-}
-
-// OpenflowConnectorDescribeOutputInput is an input type that accepts OpenflowConnectorDescribeOutputArgs and OpenflowConnectorDescribeOutputOutput values.
-// You can construct a concrete instance of `OpenflowConnectorDescribeOutputInput` via:
-//
-//	OpenflowConnectorDescribeOutputArgs{...}
-type OpenflowConnectorDescribeOutputInput interface {
-	pulumi.Input
-
-	ToOpenflowConnectorDescribeOutputOutput() OpenflowConnectorDescribeOutputOutput
-	ToOpenflowConnectorDescribeOutputOutputWithContext(context.Context) OpenflowConnectorDescribeOutputOutput
-}
-
-type OpenflowConnectorDescribeOutputArgs struct {
-	Comment                         pulumi.StringPtrInput `pulumi:"comment"`
-	ConnectorDefinition             pulumi.StringPtrInput `pulumi:"connectorDefinition"`
-	ConnectorUrl                    pulumi.StringPtrInput `pulumi:"connectorUrl"`
-	DefaultVersion                  pulumi.StringPtrInput `pulumi:"defaultVersion"`
-	DefaultVersionAlias             pulumi.StringPtrInput `pulumi:"defaultVersionAlias"`
-	DefaultVersionGitCommitHash     pulumi.StringPtrInput `pulumi:"defaultVersionGitCommitHash"`
-	DefaultVersionLocationUri       pulumi.StringPtrInput `pulumi:"defaultVersionLocationUri"`
-	DefaultVersionName              pulumi.StringPtrInput `pulumi:"defaultVersionName"`
-	DefaultVersionSourceLocationUri pulumi.StringPtrInput `pulumi:"defaultVersionSourceLocationUri"`
-	DisplayName                     pulumi.StringPtrInput `pulumi:"displayName"`
-	LastVersionAlias                pulumi.StringPtrInput `pulumi:"lastVersionAlias"`
-	LastVersionGitCommitHash        pulumi.StringPtrInput `pulumi:"lastVersionGitCommitHash"`
-	LastVersionLocationUri          pulumi.StringPtrInput `pulumi:"lastVersionLocationUri"`
-	LastVersionName                 pulumi.StringPtrInput `pulumi:"lastVersionName"`
-	LastVersionSourceLocationUri    pulumi.StringPtrInput `pulumi:"lastVersionSourceLocationUri"`
-	LiveVersionLocationUri          pulumi.StringPtrInput `pulumi:"liveVersionLocationUri"`
-	Name                            pulumi.StringPtrInput `pulumi:"name"`
-	Owner                           pulumi.StringPtrInput `pulumi:"owner"`
-	Runtime                         pulumi.StringPtrInput `pulumi:"runtime"`
-	Status                          pulumi.StringPtrInput `pulumi:"status"`
-}
-
-func (OpenflowConnectorDescribeOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowConnectorDescribeOutput)(nil)).Elem()
-}
-
-func (i OpenflowConnectorDescribeOutputArgs) ToOpenflowConnectorDescribeOutputOutput() OpenflowConnectorDescribeOutputOutput {
-	return i.ToOpenflowConnectorDescribeOutputOutputWithContext(context.Background())
-}
-
-func (i OpenflowConnectorDescribeOutputArgs) ToOpenflowConnectorDescribeOutputOutputWithContext(ctx context.Context) OpenflowConnectorDescribeOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowConnectorDescribeOutputOutput)
-}
-
-// OpenflowConnectorDescribeOutputArrayInput is an input type that accepts OpenflowConnectorDescribeOutputArray and OpenflowConnectorDescribeOutputArrayOutput values.
-// You can construct a concrete instance of `OpenflowConnectorDescribeOutputArrayInput` via:
-//
-//	OpenflowConnectorDescribeOutputArray{ OpenflowConnectorDescribeOutputArgs{...} }
-type OpenflowConnectorDescribeOutputArrayInput interface {
-	pulumi.Input
-
-	ToOpenflowConnectorDescribeOutputArrayOutput() OpenflowConnectorDescribeOutputArrayOutput
-	ToOpenflowConnectorDescribeOutputArrayOutputWithContext(context.Context) OpenflowConnectorDescribeOutputArrayOutput
-}
-
-type OpenflowConnectorDescribeOutputArray []OpenflowConnectorDescribeOutputInput
-
-func (OpenflowConnectorDescribeOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowConnectorDescribeOutput)(nil)).Elem()
-}
-
-func (i OpenflowConnectorDescribeOutputArray) ToOpenflowConnectorDescribeOutputArrayOutput() OpenflowConnectorDescribeOutputArrayOutput {
-	return i.ToOpenflowConnectorDescribeOutputArrayOutputWithContext(context.Background())
-}
-
-func (i OpenflowConnectorDescribeOutputArray) ToOpenflowConnectorDescribeOutputArrayOutputWithContext(ctx context.Context) OpenflowConnectorDescribeOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowConnectorDescribeOutputArrayOutput)
-}
-
-type OpenflowConnectorDescribeOutputOutput struct{ *pulumi.OutputState }
-
-func (OpenflowConnectorDescribeOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowConnectorDescribeOutput)(nil)).Elem()
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) ToOpenflowConnectorDescribeOutputOutput() OpenflowConnectorDescribeOutputOutput {
-	return o
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) ToOpenflowConnectorDescribeOutputOutputWithContext(ctx context.Context) OpenflowConnectorDescribeOutputOutput {
-	return o
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) ConnectorDefinition() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.ConnectorDefinition }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) ConnectorUrl() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.ConnectorUrl }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) DefaultVersion() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.DefaultVersion }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) DefaultVersionAlias() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.DefaultVersionAlias }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) DefaultVersionGitCommitHash() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.DefaultVersionGitCommitHash }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) DefaultVersionLocationUri() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.DefaultVersionLocationUri }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) DefaultVersionName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.DefaultVersionName }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) DefaultVersionSourceLocationUri() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.DefaultVersionSourceLocationUri }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) DisplayName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.DisplayName }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) LastVersionAlias() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.LastVersionAlias }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) LastVersionGitCommitHash() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.LastVersionGitCommitHash }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) LastVersionLocationUri() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.LastVersionLocationUri }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) LastVersionName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.LastVersionName }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) LastVersionSourceLocationUri() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.LastVersionSourceLocationUri }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) LiveVersionLocationUri() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.LiveVersionLocationUri }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) Owner() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) Runtime() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.Runtime }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorDescribeOutputOutput) Status() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorDescribeOutput) *string { return v.Status }).(pulumi.StringPtrOutput)
-}
-
-type OpenflowConnectorDescribeOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (OpenflowConnectorDescribeOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowConnectorDescribeOutput)(nil)).Elem()
-}
-
-func (o OpenflowConnectorDescribeOutputArrayOutput) ToOpenflowConnectorDescribeOutputArrayOutput() OpenflowConnectorDescribeOutputArrayOutput {
-	return o
-}
-
-func (o OpenflowConnectorDescribeOutputArrayOutput) ToOpenflowConnectorDescribeOutputArrayOutputWithContext(ctx context.Context) OpenflowConnectorDescribeOutputArrayOutput {
-	return o
-}
-
-func (o OpenflowConnectorDescribeOutputArrayOutput) Index(i pulumi.IntInput) OpenflowConnectorDescribeOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OpenflowConnectorDescribeOutput {
-		return vs[0].([]OpenflowConnectorDescribeOutput)[vs[1].(int)]
-	}).(OpenflowConnectorDescribeOutputOutput)
-}
-
-type OpenflowConnectorFrom struct {
-	// Catalog definition ID for the connector type, for example `OPENFLOW_POSTGRES_CDC`. List the available IDs with the `getOpenflowConnectorDefinitions` data source. A connector created this way is a draft: it settles on STOPPED and stays there until a configuration version is committed, which this resource does not do.
-	Definition *string `pulumi:"definition"`
-	// Path to the bundle within the stage. The bundle's root is used when omitted.
-	Path *string `pulumi:"path"`
-	// Identifier of a stage holding a complete configuration bundle, which is how a connector arrives already configured and able to start without a commit. A git repository stage works here too.
-	Stage *string `pulumi:"stage"`
-}
-
-// OpenflowConnectorFromInput is an input type that accepts OpenflowConnectorFromArgs and OpenflowConnectorFromOutput values.
-// You can construct a concrete instance of `OpenflowConnectorFromInput` via:
-//
-//	OpenflowConnectorFromArgs{...}
-type OpenflowConnectorFromInput interface {
-	pulumi.Input
-
-	ToOpenflowConnectorFromOutput() OpenflowConnectorFromOutput
-	ToOpenflowConnectorFromOutputWithContext(context.Context) OpenflowConnectorFromOutput
-}
-
-type OpenflowConnectorFromArgs struct {
-	// Catalog definition ID for the connector type, for example `OPENFLOW_POSTGRES_CDC`. List the available IDs with the `getOpenflowConnectorDefinitions` data source. A connector created this way is a draft: it settles on STOPPED and stays there until a configuration version is committed, which this resource does not do.
-	Definition pulumi.StringPtrInput `pulumi:"definition"`
-	// Path to the bundle within the stage. The bundle's root is used when omitted.
-	Path pulumi.StringPtrInput `pulumi:"path"`
-	// Identifier of a stage holding a complete configuration bundle, which is how a connector arrives already configured and able to start without a commit. A git repository stage works here too.
-	Stage pulumi.StringPtrInput `pulumi:"stage"`
-}
-
-func (OpenflowConnectorFromArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowConnectorFrom)(nil)).Elem()
-}
-
-func (i OpenflowConnectorFromArgs) ToOpenflowConnectorFromOutput() OpenflowConnectorFromOutput {
-	return i.ToOpenflowConnectorFromOutputWithContext(context.Background())
-}
-
-func (i OpenflowConnectorFromArgs) ToOpenflowConnectorFromOutputWithContext(ctx context.Context) OpenflowConnectorFromOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowConnectorFromOutput)
-}
-
-func (i OpenflowConnectorFromArgs) ToOpenflowConnectorFromPtrOutput() OpenflowConnectorFromPtrOutput {
-	return i.ToOpenflowConnectorFromPtrOutputWithContext(context.Background())
-}
-
-func (i OpenflowConnectorFromArgs) ToOpenflowConnectorFromPtrOutputWithContext(ctx context.Context) OpenflowConnectorFromPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowConnectorFromOutput).ToOpenflowConnectorFromPtrOutputWithContext(ctx)
-}
-
-// OpenflowConnectorFromPtrInput is an input type that accepts OpenflowConnectorFromArgs, OpenflowConnectorFromPtr and OpenflowConnectorFromPtrOutput values.
-// You can construct a concrete instance of `OpenflowConnectorFromPtrInput` via:
-//
-//	        OpenflowConnectorFromArgs{...}
-//
-//	or:
-//
-//	        nil
-type OpenflowConnectorFromPtrInput interface {
-	pulumi.Input
-
-	ToOpenflowConnectorFromPtrOutput() OpenflowConnectorFromPtrOutput
-	ToOpenflowConnectorFromPtrOutputWithContext(context.Context) OpenflowConnectorFromPtrOutput
-}
-
-type openflowConnectorFromPtrType OpenflowConnectorFromArgs
-
-func OpenflowConnectorFromPtr(v *OpenflowConnectorFromArgs) OpenflowConnectorFromPtrInput {
-	return (*openflowConnectorFromPtrType)(v)
-}
-
-func (*openflowConnectorFromPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**OpenflowConnectorFrom)(nil)).Elem()
-}
-
-func (i *openflowConnectorFromPtrType) ToOpenflowConnectorFromPtrOutput() OpenflowConnectorFromPtrOutput {
-	return i.ToOpenflowConnectorFromPtrOutputWithContext(context.Background())
-}
-
-func (i *openflowConnectorFromPtrType) ToOpenflowConnectorFromPtrOutputWithContext(ctx context.Context) OpenflowConnectorFromPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowConnectorFromPtrOutput)
-}
-
-type OpenflowConnectorFromOutput struct{ *pulumi.OutputState }
-
-func (OpenflowConnectorFromOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowConnectorFrom)(nil)).Elem()
-}
-
-func (o OpenflowConnectorFromOutput) ToOpenflowConnectorFromOutput() OpenflowConnectorFromOutput {
-	return o
-}
-
-func (o OpenflowConnectorFromOutput) ToOpenflowConnectorFromOutputWithContext(ctx context.Context) OpenflowConnectorFromOutput {
-	return o
-}
-
-func (o OpenflowConnectorFromOutput) ToOpenflowConnectorFromPtrOutput() OpenflowConnectorFromPtrOutput {
-	return o.ToOpenflowConnectorFromPtrOutputWithContext(context.Background())
-}
-
-func (o OpenflowConnectorFromOutput) ToOpenflowConnectorFromPtrOutputWithContext(ctx context.Context) OpenflowConnectorFromPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v OpenflowConnectorFrom) *OpenflowConnectorFrom {
-		return &v
-	}).(OpenflowConnectorFromPtrOutput)
-}
-
-// Catalog definition ID for the connector type, for example `OPENFLOW_POSTGRES_CDC`. List the available IDs with the `getOpenflowConnectorDefinitions` data source. A connector created this way is a draft: it settles on STOPPED and stays there until a configuration version is committed, which this resource does not do.
-func (o OpenflowConnectorFromOutput) Definition() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorFrom) *string { return v.Definition }).(pulumi.StringPtrOutput)
-}
-
-// Path to the bundle within the stage. The bundle's root is used when omitted.
-func (o OpenflowConnectorFromOutput) Path() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorFrom) *string { return v.Path }).(pulumi.StringPtrOutput)
-}
-
-// Identifier of a stage holding a complete configuration bundle, which is how a connector arrives already configured and able to start without a commit. A git repository stage works here too.
-func (o OpenflowConnectorFromOutput) Stage() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorFrom) *string { return v.Stage }).(pulumi.StringPtrOutput)
-}
-
-type OpenflowConnectorFromPtrOutput struct{ *pulumi.OutputState }
-
-func (OpenflowConnectorFromPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**OpenflowConnectorFrom)(nil)).Elem()
-}
-
-func (o OpenflowConnectorFromPtrOutput) ToOpenflowConnectorFromPtrOutput() OpenflowConnectorFromPtrOutput {
-	return o
-}
-
-func (o OpenflowConnectorFromPtrOutput) ToOpenflowConnectorFromPtrOutputWithContext(ctx context.Context) OpenflowConnectorFromPtrOutput {
-	return o
-}
-
-func (o OpenflowConnectorFromPtrOutput) Elem() OpenflowConnectorFromOutput {
-	return o.ApplyT(func(v *OpenflowConnectorFrom) OpenflowConnectorFrom {
-		if v != nil {
-			return *v
-		}
-		var ret OpenflowConnectorFrom
-		return ret
-	}).(OpenflowConnectorFromOutput)
-}
-
-// Catalog definition ID for the connector type, for example `OPENFLOW_POSTGRES_CDC`. List the available IDs with the `getOpenflowConnectorDefinitions` data source. A connector created this way is a draft: it settles on STOPPED and stays there until a configuration version is committed, which this resource does not do.
-func (o OpenflowConnectorFromPtrOutput) Definition() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *OpenflowConnectorFrom) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Definition
-	}).(pulumi.StringPtrOutput)
-}
-
-// Path to the bundle within the stage. The bundle's root is used when omitted.
-func (o OpenflowConnectorFromPtrOutput) Path() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *OpenflowConnectorFrom) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Path
-	}).(pulumi.StringPtrOutput)
-}
-
-// Identifier of a stage holding a complete configuration bundle, which is how a connector arrives already configured and able to start without a commit. A git repository stage works here too.
-func (o OpenflowConnectorFromPtrOutput) Stage() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *OpenflowConnectorFrom) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Stage
-	}).(pulumi.StringPtrOutput)
-}
-
-type OpenflowConnectorShowOutput struct {
-	Comment                         *string `pulumi:"comment"`
-	ConnectorDefinition             *string `pulumi:"connectorDefinition"`
-	ConnectorUrl                    *string `pulumi:"connectorUrl"`
-	CreatedOn                       *string `pulumi:"createdOn"`
-	DatabaseName                    *string `pulumi:"databaseName"`
-	DefaultVersion                  *string `pulumi:"defaultVersion"`
-	DefaultVersionAlias             *string `pulumi:"defaultVersionAlias"`
-	DefaultVersionLocationUri       *string `pulumi:"defaultVersionLocationUri"`
-	DefaultVersionName              *string `pulumi:"defaultVersionName"`
-	DefaultVersionSourceLocationUri *string `pulumi:"defaultVersionSourceLocationUri"`
-	DisplayName                     *string `pulumi:"displayName"`
-	LiveVersionLocationUri          *string `pulumi:"liveVersionLocationUri"`
-	Name                            *string `pulumi:"name"`
-	Owner                           *string `pulumi:"owner"`
-	Runtime                         *string `pulumi:"runtime"`
-	SchemaName                      *string `pulumi:"schemaName"`
-	Status                          *string `pulumi:"status"`
-	UpdatedOn                       *string `pulumi:"updatedOn"`
-}
-
-// OpenflowConnectorShowOutputInput is an input type that accepts OpenflowConnectorShowOutputArgs and OpenflowConnectorShowOutputOutput values.
-// You can construct a concrete instance of `OpenflowConnectorShowOutputInput` via:
-//
-//	OpenflowConnectorShowOutputArgs{...}
-type OpenflowConnectorShowOutputInput interface {
-	pulumi.Input
-
-	ToOpenflowConnectorShowOutputOutput() OpenflowConnectorShowOutputOutput
-	ToOpenflowConnectorShowOutputOutputWithContext(context.Context) OpenflowConnectorShowOutputOutput
-}
-
-type OpenflowConnectorShowOutputArgs struct {
-	Comment                         pulumi.StringPtrInput `pulumi:"comment"`
-	ConnectorDefinition             pulumi.StringPtrInput `pulumi:"connectorDefinition"`
-	ConnectorUrl                    pulumi.StringPtrInput `pulumi:"connectorUrl"`
-	CreatedOn                       pulumi.StringPtrInput `pulumi:"createdOn"`
-	DatabaseName                    pulumi.StringPtrInput `pulumi:"databaseName"`
-	DefaultVersion                  pulumi.StringPtrInput `pulumi:"defaultVersion"`
-	DefaultVersionAlias             pulumi.StringPtrInput `pulumi:"defaultVersionAlias"`
-	DefaultVersionLocationUri       pulumi.StringPtrInput `pulumi:"defaultVersionLocationUri"`
-	DefaultVersionName              pulumi.StringPtrInput `pulumi:"defaultVersionName"`
-	DefaultVersionSourceLocationUri pulumi.StringPtrInput `pulumi:"defaultVersionSourceLocationUri"`
-	DisplayName                     pulumi.StringPtrInput `pulumi:"displayName"`
-	LiveVersionLocationUri          pulumi.StringPtrInput `pulumi:"liveVersionLocationUri"`
-	Name                            pulumi.StringPtrInput `pulumi:"name"`
-	Owner                           pulumi.StringPtrInput `pulumi:"owner"`
-	Runtime                         pulumi.StringPtrInput `pulumi:"runtime"`
-	SchemaName                      pulumi.StringPtrInput `pulumi:"schemaName"`
-	Status                          pulumi.StringPtrInput `pulumi:"status"`
-	UpdatedOn                       pulumi.StringPtrInput `pulumi:"updatedOn"`
-}
-
-func (OpenflowConnectorShowOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowConnectorShowOutput)(nil)).Elem()
-}
-
-func (i OpenflowConnectorShowOutputArgs) ToOpenflowConnectorShowOutputOutput() OpenflowConnectorShowOutputOutput {
-	return i.ToOpenflowConnectorShowOutputOutputWithContext(context.Background())
-}
-
-func (i OpenflowConnectorShowOutputArgs) ToOpenflowConnectorShowOutputOutputWithContext(ctx context.Context) OpenflowConnectorShowOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowConnectorShowOutputOutput)
-}
-
-// OpenflowConnectorShowOutputArrayInput is an input type that accepts OpenflowConnectorShowOutputArray and OpenflowConnectorShowOutputArrayOutput values.
-// You can construct a concrete instance of `OpenflowConnectorShowOutputArrayInput` via:
-//
-//	OpenflowConnectorShowOutputArray{ OpenflowConnectorShowOutputArgs{...} }
-type OpenflowConnectorShowOutputArrayInput interface {
-	pulumi.Input
-
-	ToOpenflowConnectorShowOutputArrayOutput() OpenflowConnectorShowOutputArrayOutput
-	ToOpenflowConnectorShowOutputArrayOutputWithContext(context.Context) OpenflowConnectorShowOutputArrayOutput
-}
-
-type OpenflowConnectorShowOutputArray []OpenflowConnectorShowOutputInput
-
-func (OpenflowConnectorShowOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowConnectorShowOutput)(nil)).Elem()
-}
-
-func (i OpenflowConnectorShowOutputArray) ToOpenflowConnectorShowOutputArrayOutput() OpenflowConnectorShowOutputArrayOutput {
-	return i.ToOpenflowConnectorShowOutputArrayOutputWithContext(context.Background())
-}
-
-func (i OpenflowConnectorShowOutputArray) ToOpenflowConnectorShowOutputArrayOutputWithContext(ctx context.Context) OpenflowConnectorShowOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowConnectorShowOutputArrayOutput)
-}
-
-type OpenflowConnectorShowOutputOutput struct{ *pulumi.OutputState }
-
-func (OpenflowConnectorShowOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowConnectorShowOutput)(nil)).Elem()
-}
-
-func (o OpenflowConnectorShowOutputOutput) ToOpenflowConnectorShowOutputOutput() OpenflowConnectorShowOutputOutput {
-	return o
-}
-
-func (o OpenflowConnectorShowOutputOutput) ToOpenflowConnectorShowOutputOutputWithContext(ctx context.Context) OpenflowConnectorShowOutputOutput {
-	return o
-}
-
-func (o OpenflowConnectorShowOutputOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) ConnectorDefinition() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.ConnectorDefinition }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) ConnectorUrl() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.ConnectorUrl }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) DatabaseName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.DatabaseName }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) DefaultVersion() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.DefaultVersion }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) DefaultVersionAlias() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.DefaultVersionAlias }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) DefaultVersionLocationUri() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.DefaultVersionLocationUri }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) DefaultVersionName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.DefaultVersionName }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) DefaultVersionSourceLocationUri() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.DefaultVersionSourceLocationUri }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) DisplayName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.DisplayName }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) LiveVersionLocationUri() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.LiveVersionLocationUri }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) Owner() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) Runtime() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.Runtime }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) SchemaName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) Status() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.Status }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowConnectorShowOutputOutput) UpdatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowConnectorShowOutput) *string { return v.UpdatedOn }).(pulumi.StringPtrOutput)
-}
-
-type OpenflowConnectorShowOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (OpenflowConnectorShowOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowConnectorShowOutput)(nil)).Elem()
-}
-
-func (o OpenflowConnectorShowOutputArrayOutput) ToOpenflowConnectorShowOutputArrayOutput() OpenflowConnectorShowOutputArrayOutput {
-	return o
-}
-
-func (o OpenflowConnectorShowOutputArrayOutput) ToOpenflowConnectorShowOutputArrayOutputWithContext(ctx context.Context) OpenflowConnectorShowOutputArrayOutput {
-	return o
-}
-
-func (o OpenflowConnectorShowOutputArrayOutput) Index(i pulumi.IntInput) OpenflowConnectorShowOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OpenflowConnectorShowOutput {
-		return vs[0].([]OpenflowConnectorShowOutput)[vs[1].(int)]
-	}).(OpenflowConnectorShowOutputOutput)
-}
-
-type OpenflowDeploymentByocDescribeOutput struct {
-	Comment                    *string `pulumi:"comment"`
-	CustomIngressHostname      *string `pulumi:"customIngressHostname"`
-	DisplayName                *string `pulumi:"displayName"`
-	Key                        *string `pulumi:"key"`
-	Name                       *string `pulumi:"name"`
-	Owner                      *string `pulumi:"owner"`
-	Status                     *string `pulumi:"status"`
-	Type                       *string `pulumi:"type"`
-	UsePrivateLink             *bool   `pulumi:"usePrivateLink"`
-	UseUserAuthOverPrivateLink *bool   `pulumi:"useUserAuthOverPrivateLink"`
-	VpcType                    *string `pulumi:"vpcType"`
-}
-
-// OpenflowDeploymentByocDescribeOutputInput is an input type that accepts OpenflowDeploymentByocDescribeOutputArgs and OpenflowDeploymentByocDescribeOutputOutput values.
-// You can construct a concrete instance of `OpenflowDeploymentByocDescribeOutputInput` via:
-//
-//	OpenflowDeploymentByocDescribeOutputArgs{...}
-type OpenflowDeploymentByocDescribeOutputInput interface {
-	pulumi.Input
-
-	ToOpenflowDeploymentByocDescribeOutputOutput() OpenflowDeploymentByocDescribeOutputOutput
-	ToOpenflowDeploymentByocDescribeOutputOutputWithContext(context.Context) OpenflowDeploymentByocDescribeOutputOutput
-}
-
-type OpenflowDeploymentByocDescribeOutputArgs struct {
-	Comment                    pulumi.StringPtrInput `pulumi:"comment"`
-	CustomIngressHostname      pulumi.StringPtrInput `pulumi:"customIngressHostname"`
-	DisplayName                pulumi.StringPtrInput `pulumi:"displayName"`
-	Key                        pulumi.StringPtrInput `pulumi:"key"`
-	Name                       pulumi.StringPtrInput `pulumi:"name"`
-	Owner                      pulumi.StringPtrInput `pulumi:"owner"`
-	Status                     pulumi.StringPtrInput `pulumi:"status"`
-	Type                       pulumi.StringPtrInput `pulumi:"type"`
-	UsePrivateLink             pulumi.BoolPtrInput   `pulumi:"usePrivateLink"`
-	UseUserAuthOverPrivateLink pulumi.BoolPtrInput   `pulumi:"useUserAuthOverPrivateLink"`
-	VpcType                    pulumi.StringPtrInput `pulumi:"vpcType"`
-}
-
-func (OpenflowDeploymentByocDescribeOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowDeploymentByocDescribeOutput)(nil)).Elem()
-}
-
-func (i OpenflowDeploymentByocDescribeOutputArgs) ToOpenflowDeploymentByocDescribeOutputOutput() OpenflowDeploymentByocDescribeOutputOutput {
-	return i.ToOpenflowDeploymentByocDescribeOutputOutputWithContext(context.Background())
-}
-
-func (i OpenflowDeploymentByocDescribeOutputArgs) ToOpenflowDeploymentByocDescribeOutputOutputWithContext(ctx context.Context) OpenflowDeploymentByocDescribeOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowDeploymentByocDescribeOutputOutput)
-}
-
-// OpenflowDeploymentByocDescribeOutputArrayInput is an input type that accepts OpenflowDeploymentByocDescribeOutputArray and OpenflowDeploymentByocDescribeOutputArrayOutput values.
-// You can construct a concrete instance of `OpenflowDeploymentByocDescribeOutputArrayInput` via:
-//
-//	OpenflowDeploymentByocDescribeOutputArray{ OpenflowDeploymentByocDescribeOutputArgs{...} }
-type OpenflowDeploymentByocDescribeOutputArrayInput interface {
-	pulumi.Input
-
-	ToOpenflowDeploymentByocDescribeOutputArrayOutput() OpenflowDeploymentByocDescribeOutputArrayOutput
-	ToOpenflowDeploymentByocDescribeOutputArrayOutputWithContext(context.Context) OpenflowDeploymentByocDescribeOutputArrayOutput
-}
-
-type OpenflowDeploymentByocDescribeOutputArray []OpenflowDeploymentByocDescribeOutputInput
-
-func (OpenflowDeploymentByocDescribeOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowDeploymentByocDescribeOutput)(nil)).Elem()
-}
-
-func (i OpenflowDeploymentByocDescribeOutputArray) ToOpenflowDeploymentByocDescribeOutputArrayOutput() OpenflowDeploymentByocDescribeOutputArrayOutput {
-	return i.ToOpenflowDeploymentByocDescribeOutputArrayOutputWithContext(context.Background())
-}
-
-func (i OpenflowDeploymentByocDescribeOutputArray) ToOpenflowDeploymentByocDescribeOutputArrayOutputWithContext(ctx context.Context) OpenflowDeploymentByocDescribeOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowDeploymentByocDescribeOutputArrayOutput)
-}
-
-type OpenflowDeploymentByocDescribeOutputOutput struct{ *pulumi.OutputState }
-
-func (OpenflowDeploymentByocDescribeOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowDeploymentByocDescribeOutput)(nil)).Elem()
-}
-
-func (o OpenflowDeploymentByocDescribeOutputOutput) ToOpenflowDeploymentByocDescribeOutputOutput() OpenflowDeploymentByocDescribeOutputOutput {
-	return o
-}
-
-func (o OpenflowDeploymentByocDescribeOutputOutput) ToOpenflowDeploymentByocDescribeOutputOutputWithContext(ctx context.Context) OpenflowDeploymentByocDescribeOutputOutput {
-	return o
-}
-
-func (o OpenflowDeploymentByocDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocDescribeOutputOutput) CustomIngressHostname() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocDescribeOutput) *string { return v.CustomIngressHostname }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocDescribeOutputOutput) DisplayName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocDescribeOutput) *string { return v.DisplayName }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocDescribeOutputOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocDescribeOutput) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocDescribeOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocDescribeOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocDescribeOutputOutput) Owner() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocDescribeOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocDescribeOutputOutput) Status() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocDescribeOutput) *string { return v.Status }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocDescribeOutputOutput) Type() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocDescribeOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocDescribeOutputOutput) UsePrivateLink() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocDescribeOutput) *bool { return v.UsePrivateLink }).(pulumi.BoolPtrOutput)
-}
-
-func (o OpenflowDeploymentByocDescribeOutputOutput) UseUserAuthOverPrivateLink() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocDescribeOutput) *bool { return v.UseUserAuthOverPrivateLink }).(pulumi.BoolPtrOutput)
-}
-
-func (o OpenflowDeploymentByocDescribeOutputOutput) VpcType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocDescribeOutput) *string { return v.VpcType }).(pulumi.StringPtrOutput)
-}
-
-type OpenflowDeploymentByocDescribeOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (OpenflowDeploymentByocDescribeOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowDeploymentByocDescribeOutput)(nil)).Elem()
-}
-
-func (o OpenflowDeploymentByocDescribeOutputArrayOutput) ToOpenflowDeploymentByocDescribeOutputArrayOutput() OpenflowDeploymentByocDescribeOutputArrayOutput {
-	return o
-}
-
-func (o OpenflowDeploymentByocDescribeOutputArrayOutput) ToOpenflowDeploymentByocDescribeOutputArrayOutputWithContext(ctx context.Context) OpenflowDeploymentByocDescribeOutputArrayOutput {
-	return o
-}
-
-func (o OpenflowDeploymentByocDescribeOutputArrayOutput) Index(i pulumi.IntInput) OpenflowDeploymentByocDescribeOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OpenflowDeploymentByocDescribeOutput {
-		return vs[0].([]OpenflowDeploymentByocDescribeOutput)[vs[1].(int)]
-	}).(OpenflowDeploymentByocDescribeOutputOutput)
-}
-
-type OpenflowDeploymentByocParameter struct {
-	EventTables []OpenflowDeploymentByocParameterEventTable `pulumi:"eventTables"`
-}
-
-// OpenflowDeploymentByocParameterInput is an input type that accepts OpenflowDeploymentByocParameterArgs and OpenflowDeploymentByocParameterOutput values.
-// You can construct a concrete instance of `OpenflowDeploymentByocParameterInput` via:
-//
-//	OpenflowDeploymentByocParameterArgs{...}
-type OpenflowDeploymentByocParameterInput interface {
-	pulumi.Input
-
-	ToOpenflowDeploymentByocParameterOutput() OpenflowDeploymentByocParameterOutput
-	ToOpenflowDeploymentByocParameterOutputWithContext(context.Context) OpenflowDeploymentByocParameterOutput
-}
-
-type OpenflowDeploymentByocParameterArgs struct {
-	EventTables OpenflowDeploymentByocParameterEventTableArrayInput `pulumi:"eventTables"`
-}
-
-func (OpenflowDeploymentByocParameterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowDeploymentByocParameter)(nil)).Elem()
-}
-
-func (i OpenflowDeploymentByocParameterArgs) ToOpenflowDeploymentByocParameterOutput() OpenflowDeploymentByocParameterOutput {
-	return i.ToOpenflowDeploymentByocParameterOutputWithContext(context.Background())
-}
-
-func (i OpenflowDeploymentByocParameterArgs) ToOpenflowDeploymentByocParameterOutputWithContext(ctx context.Context) OpenflowDeploymentByocParameterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowDeploymentByocParameterOutput)
-}
-
-// OpenflowDeploymentByocParameterArrayInput is an input type that accepts OpenflowDeploymentByocParameterArray and OpenflowDeploymentByocParameterArrayOutput values.
-// You can construct a concrete instance of `OpenflowDeploymentByocParameterArrayInput` via:
-//
-//	OpenflowDeploymentByocParameterArray{ OpenflowDeploymentByocParameterArgs{...} }
-type OpenflowDeploymentByocParameterArrayInput interface {
-	pulumi.Input
-
-	ToOpenflowDeploymentByocParameterArrayOutput() OpenflowDeploymentByocParameterArrayOutput
-	ToOpenflowDeploymentByocParameterArrayOutputWithContext(context.Context) OpenflowDeploymentByocParameterArrayOutput
-}
-
-type OpenflowDeploymentByocParameterArray []OpenflowDeploymentByocParameterInput
-
-func (OpenflowDeploymentByocParameterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowDeploymentByocParameter)(nil)).Elem()
-}
-
-func (i OpenflowDeploymentByocParameterArray) ToOpenflowDeploymentByocParameterArrayOutput() OpenflowDeploymentByocParameterArrayOutput {
-	return i.ToOpenflowDeploymentByocParameterArrayOutputWithContext(context.Background())
-}
-
-func (i OpenflowDeploymentByocParameterArray) ToOpenflowDeploymentByocParameterArrayOutputWithContext(ctx context.Context) OpenflowDeploymentByocParameterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowDeploymentByocParameterArrayOutput)
-}
-
-type OpenflowDeploymentByocParameterOutput struct{ *pulumi.OutputState }
-
-func (OpenflowDeploymentByocParameterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowDeploymentByocParameter)(nil)).Elem()
-}
-
-func (o OpenflowDeploymentByocParameterOutput) ToOpenflowDeploymentByocParameterOutput() OpenflowDeploymentByocParameterOutput {
-	return o
-}
-
-func (o OpenflowDeploymentByocParameterOutput) ToOpenflowDeploymentByocParameterOutputWithContext(ctx context.Context) OpenflowDeploymentByocParameterOutput {
-	return o
-}
-
-func (o OpenflowDeploymentByocParameterOutput) EventTables() OpenflowDeploymentByocParameterEventTableArrayOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocParameter) []OpenflowDeploymentByocParameterEventTable {
-		return v.EventTables
-	}).(OpenflowDeploymentByocParameterEventTableArrayOutput)
-}
-
-type OpenflowDeploymentByocParameterArrayOutput struct{ *pulumi.OutputState }
-
-func (OpenflowDeploymentByocParameterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowDeploymentByocParameter)(nil)).Elem()
-}
-
-func (o OpenflowDeploymentByocParameterArrayOutput) ToOpenflowDeploymentByocParameterArrayOutput() OpenflowDeploymentByocParameterArrayOutput {
-	return o
-}
-
-func (o OpenflowDeploymentByocParameterArrayOutput) ToOpenflowDeploymentByocParameterArrayOutputWithContext(ctx context.Context) OpenflowDeploymentByocParameterArrayOutput {
-	return o
-}
-
-func (o OpenflowDeploymentByocParameterArrayOutput) Index(i pulumi.IntInput) OpenflowDeploymentByocParameterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OpenflowDeploymentByocParameter {
-		return vs[0].([]OpenflowDeploymentByocParameter)[vs[1].(int)]
-	}).(OpenflowDeploymentByocParameterOutput)
-}
-
-type OpenflowDeploymentByocParameterEventTable struct {
-	Default     *string `pulumi:"default"`
-	Description *string `pulumi:"description"`
-	Key         *string `pulumi:"key"`
-	Level       *string `pulumi:"level"`
-	Value       *string `pulumi:"value"`
-}
-
-// OpenflowDeploymentByocParameterEventTableInput is an input type that accepts OpenflowDeploymentByocParameterEventTableArgs and OpenflowDeploymentByocParameterEventTableOutput values.
-// You can construct a concrete instance of `OpenflowDeploymentByocParameterEventTableInput` via:
-//
-//	OpenflowDeploymentByocParameterEventTableArgs{...}
-type OpenflowDeploymentByocParameterEventTableInput interface {
-	pulumi.Input
-
-	ToOpenflowDeploymentByocParameterEventTableOutput() OpenflowDeploymentByocParameterEventTableOutput
-	ToOpenflowDeploymentByocParameterEventTableOutputWithContext(context.Context) OpenflowDeploymentByocParameterEventTableOutput
-}
-
-type OpenflowDeploymentByocParameterEventTableArgs struct {
-	Default     pulumi.StringPtrInput `pulumi:"default"`
-	Description pulumi.StringPtrInput `pulumi:"description"`
-	Key         pulumi.StringPtrInput `pulumi:"key"`
-	Level       pulumi.StringPtrInput `pulumi:"level"`
-	Value       pulumi.StringPtrInput `pulumi:"value"`
-}
-
-func (OpenflowDeploymentByocParameterEventTableArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowDeploymentByocParameterEventTable)(nil)).Elem()
-}
-
-func (i OpenflowDeploymentByocParameterEventTableArgs) ToOpenflowDeploymentByocParameterEventTableOutput() OpenflowDeploymentByocParameterEventTableOutput {
-	return i.ToOpenflowDeploymentByocParameterEventTableOutputWithContext(context.Background())
-}
-
-func (i OpenflowDeploymentByocParameterEventTableArgs) ToOpenflowDeploymentByocParameterEventTableOutputWithContext(ctx context.Context) OpenflowDeploymentByocParameterEventTableOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowDeploymentByocParameterEventTableOutput)
-}
-
-// OpenflowDeploymentByocParameterEventTableArrayInput is an input type that accepts OpenflowDeploymentByocParameterEventTableArray and OpenflowDeploymentByocParameterEventTableArrayOutput values.
-// You can construct a concrete instance of `OpenflowDeploymentByocParameterEventTableArrayInput` via:
-//
-//	OpenflowDeploymentByocParameterEventTableArray{ OpenflowDeploymentByocParameterEventTableArgs{...} }
-type OpenflowDeploymentByocParameterEventTableArrayInput interface {
-	pulumi.Input
-
-	ToOpenflowDeploymentByocParameterEventTableArrayOutput() OpenflowDeploymentByocParameterEventTableArrayOutput
-	ToOpenflowDeploymentByocParameterEventTableArrayOutputWithContext(context.Context) OpenflowDeploymentByocParameterEventTableArrayOutput
-}
-
-type OpenflowDeploymentByocParameterEventTableArray []OpenflowDeploymentByocParameterEventTableInput
-
-func (OpenflowDeploymentByocParameterEventTableArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowDeploymentByocParameterEventTable)(nil)).Elem()
-}
-
-func (i OpenflowDeploymentByocParameterEventTableArray) ToOpenflowDeploymentByocParameterEventTableArrayOutput() OpenflowDeploymentByocParameterEventTableArrayOutput {
-	return i.ToOpenflowDeploymentByocParameterEventTableArrayOutputWithContext(context.Background())
-}
-
-func (i OpenflowDeploymentByocParameterEventTableArray) ToOpenflowDeploymentByocParameterEventTableArrayOutputWithContext(ctx context.Context) OpenflowDeploymentByocParameterEventTableArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowDeploymentByocParameterEventTableArrayOutput)
-}
-
-type OpenflowDeploymentByocParameterEventTableOutput struct{ *pulumi.OutputState }
-
-func (OpenflowDeploymentByocParameterEventTableOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowDeploymentByocParameterEventTable)(nil)).Elem()
-}
-
-func (o OpenflowDeploymentByocParameterEventTableOutput) ToOpenflowDeploymentByocParameterEventTableOutput() OpenflowDeploymentByocParameterEventTableOutput {
-	return o
-}
-
-func (o OpenflowDeploymentByocParameterEventTableOutput) ToOpenflowDeploymentByocParameterEventTableOutputWithContext(ctx context.Context) OpenflowDeploymentByocParameterEventTableOutput {
-	return o
-}
-
-func (o OpenflowDeploymentByocParameterEventTableOutput) Default() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocParameterEventTable) *string { return v.Default }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocParameterEventTableOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocParameterEventTable) *string { return v.Description }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocParameterEventTableOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocParameterEventTable) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocParameterEventTableOutput) Level() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocParameterEventTable) *string { return v.Level }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocParameterEventTableOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocParameterEventTable) *string { return v.Value }).(pulumi.StringPtrOutput)
-}
-
-type OpenflowDeploymentByocParameterEventTableArrayOutput struct{ *pulumi.OutputState }
-
-func (OpenflowDeploymentByocParameterEventTableArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowDeploymentByocParameterEventTable)(nil)).Elem()
-}
-
-func (o OpenflowDeploymentByocParameterEventTableArrayOutput) ToOpenflowDeploymentByocParameterEventTableArrayOutput() OpenflowDeploymentByocParameterEventTableArrayOutput {
-	return o
-}
-
-func (o OpenflowDeploymentByocParameterEventTableArrayOutput) ToOpenflowDeploymentByocParameterEventTableArrayOutputWithContext(ctx context.Context) OpenflowDeploymentByocParameterEventTableArrayOutput {
-	return o
-}
-
-func (o OpenflowDeploymentByocParameterEventTableArrayOutput) Index(i pulumi.IntInput) OpenflowDeploymentByocParameterEventTableOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OpenflowDeploymentByocParameterEventTable {
-		return vs[0].([]OpenflowDeploymentByocParameterEventTable)[vs[1].(int)]
-	}).(OpenflowDeploymentByocParameterEventTableOutput)
-}
-
-type OpenflowDeploymentByocShowOutput struct {
-	Comment                    *string `pulumi:"comment"`
-	CreatedOn                  *string `pulumi:"createdOn"`
-	CustomIngressHostname      *string `pulumi:"customIngressHostname"`
-	DisplayName                *string `pulumi:"displayName"`
-	Key                        *string `pulumi:"key"`
-	Name                       *string `pulumi:"name"`
-	Owner                      *string `pulumi:"owner"`
-	Status                     *string `pulumi:"status"`
-	Type                       *string `pulumi:"type"`
-	UpdatedOn                  *string `pulumi:"updatedOn"`
-	UsePrivateLink             *bool   `pulumi:"usePrivateLink"`
-	UseUserAuthOverPrivateLink *bool   `pulumi:"useUserAuthOverPrivateLink"`
-	VpcType                    *string `pulumi:"vpcType"`
-}
-
-// OpenflowDeploymentByocShowOutputInput is an input type that accepts OpenflowDeploymentByocShowOutputArgs and OpenflowDeploymentByocShowOutputOutput values.
-// You can construct a concrete instance of `OpenflowDeploymentByocShowOutputInput` via:
-//
-//	OpenflowDeploymentByocShowOutputArgs{...}
-type OpenflowDeploymentByocShowOutputInput interface {
-	pulumi.Input
-
-	ToOpenflowDeploymentByocShowOutputOutput() OpenflowDeploymentByocShowOutputOutput
-	ToOpenflowDeploymentByocShowOutputOutputWithContext(context.Context) OpenflowDeploymentByocShowOutputOutput
-}
-
-type OpenflowDeploymentByocShowOutputArgs struct {
-	Comment                    pulumi.StringPtrInput `pulumi:"comment"`
-	CreatedOn                  pulumi.StringPtrInput `pulumi:"createdOn"`
-	CustomIngressHostname      pulumi.StringPtrInput `pulumi:"customIngressHostname"`
-	DisplayName                pulumi.StringPtrInput `pulumi:"displayName"`
-	Key                        pulumi.StringPtrInput `pulumi:"key"`
-	Name                       pulumi.StringPtrInput `pulumi:"name"`
-	Owner                      pulumi.StringPtrInput `pulumi:"owner"`
-	Status                     pulumi.StringPtrInput `pulumi:"status"`
-	Type                       pulumi.StringPtrInput `pulumi:"type"`
-	UpdatedOn                  pulumi.StringPtrInput `pulumi:"updatedOn"`
-	UsePrivateLink             pulumi.BoolPtrInput   `pulumi:"usePrivateLink"`
-	UseUserAuthOverPrivateLink pulumi.BoolPtrInput   `pulumi:"useUserAuthOverPrivateLink"`
-	VpcType                    pulumi.StringPtrInput `pulumi:"vpcType"`
-}
-
-func (OpenflowDeploymentByocShowOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowDeploymentByocShowOutput)(nil)).Elem()
-}
-
-func (i OpenflowDeploymentByocShowOutputArgs) ToOpenflowDeploymentByocShowOutputOutput() OpenflowDeploymentByocShowOutputOutput {
-	return i.ToOpenflowDeploymentByocShowOutputOutputWithContext(context.Background())
-}
-
-func (i OpenflowDeploymentByocShowOutputArgs) ToOpenflowDeploymentByocShowOutputOutputWithContext(ctx context.Context) OpenflowDeploymentByocShowOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowDeploymentByocShowOutputOutput)
-}
-
-// OpenflowDeploymentByocShowOutputArrayInput is an input type that accepts OpenflowDeploymentByocShowOutputArray and OpenflowDeploymentByocShowOutputArrayOutput values.
-// You can construct a concrete instance of `OpenflowDeploymentByocShowOutputArrayInput` via:
-//
-//	OpenflowDeploymentByocShowOutputArray{ OpenflowDeploymentByocShowOutputArgs{...} }
-type OpenflowDeploymentByocShowOutputArrayInput interface {
-	pulumi.Input
-
-	ToOpenflowDeploymentByocShowOutputArrayOutput() OpenflowDeploymentByocShowOutputArrayOutput
-	ToOpenflowDeploymentByocShowOutputArrayOutputWithContext(context.Context) OpenflowDeploymentByocShowOutputArrayOutput
-}
-
-type OpenflowDeploymentByocShowOutputArray []OpenflowDeploymentByocShowOutputInput
-
-func (OpenflowDeploymentByocShowOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowDeploymentByocShowOutput)(nil)).Elem()
-}
-
-func (i OpenflowDeploymentByocShowOutputArray) ToOpenflowDeploymentByocShowOutputArrayOutput() OpenflowDeploymentByocShowOutputArrayOutput {
-	return i.ToOpenflowDeploymentByocShowOutputArrayOutputWithContext(context.Background())
-}
-
-func (i OpenflowDeploymentByocShowOutputArray) ToOpenflowDeploymentByocShowOutputArrayOutputWithContext(ctx context.Context) OpenflowDeploymentByocShowOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowDeploymentByocShowOutputArrayOutput)
-}
-
-type OpenflowDeploymentByocShowOutputOutput struct{ *pulumi.OutputState }
-
-func (OpenflowDeploymentByocShowOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowDeploymentByocShowOutput)(nil)).Elem()
-}
-
-func (o OpenflowDeploymentByocShowOutputOutput) ToOpenflowDeploymentByocShowOutputOutput() OpenflowDeploymentByocShowOutputOutput {
-	return o
-}
-
-func (o OpenflowDeploymentByocShowOutputOutput) ToOpenflowDeploymentByocShowOutputOutputWithContext(ctx context.Context) OpenflowDeploymentByocShowOutputOutput {
-	return o
-}
-
-func (o OpenflowDeploymentByocShowOutputOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocShowOutputOutput) CustomIngressHostname() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocShowOutput) *string { return v.CustomIngressHostname }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocShowOutputOutput) DisplayName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocShowOutput) *string { return v.DisplayName }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocShowOutputOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocShowOutput) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocShowOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocShowOutputOutput) Owner() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocShowOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocShowOutputOutput) Status() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocShowOutput) *string { return v.Status }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocShowOutputOutput) Type() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocShowOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocShowOutputOutput) UpdatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocShowOutput) *string { return v.UpdatedOn }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentByocShowOutputOutput) UsePrivateLink() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocShowOutput) *bool { return v.UsePrivateLink }).(pulumi.BoolPtrOutput)
-}
-
-func (o OpenflowDeploymentByocShowOutputOutput) UseUserAuthOverPrivateLink() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocShowOutput) *bool { return v.UseUserAuthOverPrivateLink }).(pulumi.BoolPtrOutput)
-}
-
-func (o OpenflowDeploymentByocShowOutputOutput) VpcType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentByocShowOutput) *string { return v.VpcType }).(pulumi.StringPtrOutput)
-}
-
-type OpenflowDeploymentByocShowOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (OpenflowDeploymentByocShowOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowDeploymentByocShowOutput)(nil)).Elem()
-}
-
-func (o OpenflowDeploymentByocShowOutputArrayOutput) ToOpenflowDeploymentByocShowOutputArrayOutput() OpenflowDeploymentByocShowOutputArrayOutput {
-	return o
-}
-
-func (o OpenflowDeploymentByocShowOutputArrayOutput) ToOpenflowDeploymentByocShowOutputArrayOutputWithContext(ctx context.Context) OpenflowDeploymentByocShowOutputArrayOutput {
-	return o
-}
-
-func (o OpenflowDeploymentByocShowOutputArrayOutput) Index(i pulumi.IntInput) OpenflowDeploymentByocShowOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OpenflowDeploymentByocShowOutput {
-		return vs[0].([]OpenflowDeploymentByocShowOutput)[vs[1].(int)]
-	}).(OpenflowDeploymentByocShowOutputOutput)
-}
-
-type OpenflowDeploymentSnowflakeManagedDescribeOutput struct {
-	Comment                    *string `pulumi:"comment"`
-	CustomIngressHostname      *string `pulumi:"customIngressHostname"`
-	DisplayName                *string `pulumi:"displayName"`
-	Key                        *string `pulumi:"key"`
-	Name                       *string `pulumi:"name"`
-	Owner                      *string `pulumi:"owner"`
-	Status                     *string `pulumi:"status"`
-	Type                       *string `pulumi:"type"`
-	UsePrivateLink             *bool   `pulumi:"usePrivateLink"`
-	UseUserAuthOverPrivateLink *bool   `pulumi:"useUserAuthOverPrivateLink"`
-	VpcType                    *string `pulumi:"vpcType"`
-}
-
-// OpenflowDeploymentSnowflakeManagedDescribeOutputInput is an input type that accepts OpenflowDeploymentSnowflakeManagedDescribeOutputArgs and OpenflowDeploymentSnowflakeManagedDescribeOutputOutput values.
-// You can construct a concrete instance of `OpenflowDeploymentSnowflakeManagedDescribeOutputInput` via:
-//
-//	OpenflowDeploymentSnowflakeManagedDescribeOutputArgs{...}
-type OpenflowDeploymentSnowflakeManagedDescribeOutputInput interface {
-	pulumi.Input
-
-	ToOpenflowDeploymentSnowflakeManagedDescribeOutputOutput() OpenflowDeploymentSnowflakeManagedDescribeOutputOutput
-	ToOpenflowDeploymentSnowflakeManagedDescribeOutputOutputWithContext(context.Context) OpenflowDeploymentSnowflakeManagedDescribeOutputOutput
-}
-
-type OpenflowDeploymentSnowflakeManagedDescribeOutputArgs struct {
-	Comment                    pulumi.StringPtrInput `pulumi:"comment"`
-	CustomIngressHostname      pulumi.StringPtrInput `pulumi:"customIngressHostname"`
-	DisplayName                pulumi.StringPtrInput `pulumi:"displayName"`
-	Key                        pulumi.StringPtrInput `pulumi:"key"`
-	Name                       pulumi.StringPtrInput `pulumi:"name"`
-	Owner                      pulumi.StringPtrInput `pulumi:"owner"`
-	Status                     pulumi.StringPtrInput `pulumi:"status"`
-	Type                       pulumi.StringPtrInput `pulumi:"type"`
-	UsePrivateLink             pulumi.BoolPtrInput   `pulumi:"usePrivateLink"`
-	UseUserAuthOverPrivateLink pulumi.BoolPtrInput   `pulumi:"useUserAuthOverPrivateLink"`
-	VpcType                    pulumi.StringPtrInput `pulumi:"vpcType"`
-}
-
-func (OpenflowDeploymentSnowflakeManagedDescribeOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowDeploymentSnowflakeManagedDescribeOutput)(nil)).Elem()
-}
-
-func (i OpenflowDeploymentSnowflakeManagedDescribeOutputArgs) ToOpenflowDeploymentSnowflakeManagedDescribeOutputOutput() OpenflowDeploymentSnowflakeManagedDescribeOutputOutput {
-	return i.ToOpenflowDeploymentSnowflakeManagedDescribeOutputOutputWithContext(context.Background())
-}
-
-func (i OpenflowDeploymentSnowflakeManagedDescribeOutputArgs) ToOpenflowDeploymentSnowflakeManagedDescribeOutputOutputWithContext(ctx context.Context) OpenflowDeploymentSnowflakeManagedDescribeOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowDeploymentSnowflakeManagedDescribeOutputOutput)
-}
-
-// OpenflowDeploymentSnowflakeManagedDescribeOutputArrayInput is an input type that accepts OpenflowDeploymentSnowflakeManagedDescribeOutputArray and OpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput values.
-// You can construct a concrete instance of `OpenflowDeploymentSnowflakeManagedDescribeOutputArrayInput` via:
-//
-//	OpenflowDeploymentSnowflakeManagedDescribeOutputArray{ OpenflowDeploymentSnowflakeManagedDescribeOutputArgs{...} }
-type OpenflowDeploymentSnowflakeManagedDescribeOutputArrayInput interface {
-	pulumi.Input
-
-	ToOpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput() OpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput
-	ToOpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutputWithContext(context.Context) OpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput
-}
-
-type OpenflowDeploymentSnowflakeManagedDescribeOutputArray []OpenflowDeploymentSnowflakeManagedDescribeOutputInput
-
-func (OpenflowDeploymentSnowflakeManagedDescribeOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowDeploymentSnowflakeManagedDescribeOutput)(nil)).Elem()
-}
-
-func (i OpenflowDeploymentSnowflakeManagedDescribeOutputArray) ToOpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput() OpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput {
-	return i.ToOpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutputWithContext(context.Background())
-}
-
-func (i OpenflowDeploymentSnowflakeManagedDescribeOutputArray) ToOpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutputWithContext(ctx context.Context) OpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput)
-}
-
-type OpenflowDeploymentSnowflakeManagedDescribeOutputOutput struct{ *pulumi.OutputState }
-
-func (OpenflowDeploymentSnowflakeManagedDescribeOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowDeploymentSnowflakeManagedDescribeOutput)(nil)).Elem()
-}
-
-func (o OpenflowDeploymentSnowflakeManagedDescribeOutputOutput) ToOpenflowDeploymentSnowflakeManagedDescribeOutputOutput() OpenflowDeploymentSnowflakeManagedDescribeOutputOutput {
-	return o
-}
-
-func (o OpenflowDeploymentSnowflakeManagedDescribeOutputOutput) ToOpenflowDeploymentSnowflakeManagedDescribeOutputOutputWithContext(ctx context.Context) OpenflowDeploymentSnowflakeManagedDescribeOutputOutput {
-	return o
-}
-
-func (o OpenflowDeploymentSnowflakeManagedDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedDescribeOutputOutput) CustomIngressHostname() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedDescribeOutput) *string { return v.CustomIngressHostname }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedDescribeOutputOutput) DisplayName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedDescribeOutput) *string { return v.DisplayName }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedDescribeOutputOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedDescribeOutput) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedDescribeOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedDescribeOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedDescribeOutputOutput) Owner() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedDescribeOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedDescribeOutputOutput) Status() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedDescribeOutput) *string { return v.Status }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedDescribeOutputOutput) Type() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedDescribeOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedDescribeOutputOutput) UsePrivateLink() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedDescribeOutput) *bool { return v.UsePrivateLink }).(pulumi.BoolPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedDescribeOutputOutput) UseUserAuthOverPrivateLink() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedDescribeOutput) *bool { return v.UseUserAuthOverPrivateLink }).(pulumi.BoolPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedDescribeOutputOutput) VpcType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedDescribeOutput) *string { return v.VpcType }).(pulumi.StringPtrOutput)
-}
-
-type OpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (OpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowDeploymentSnowflakeManagedDescribeOutput)(nil)).Elem()
-}
-
-func (o OpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput) ToOpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput() OpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput {
-	return o
-}
-
-func (o OpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput) ToOpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutputWithContext(ctx context.Context) OpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput {
-	return o
-}
-
-func (o OpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput) Index(i pulumi.IntInput) OpenflowDeploymentSnowflakeManagedDescribeOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OpenflowDeploymentSnowflakeManagedDescribeOutput {
-		return vs[0].([]OpenflowDeploymentSnowflakeManagedDescribeOutput)[vs[1].(int)]
-	}).(OpenflowDeploymentSnowflakeManagedDescribeOutputOutput)
-}
-
-type OpenflowDeploymentSnowflakeManagedParameter struct {
-	EventTables []OpenflowDeploymentSnowflakeManagedParameterEventTable `pulumi:"eventTables"`
-}
-
-// OpenflowDeploymentSnowflakeManagedParameterInput is an input type that accepts OpenflowDeploymentSnowflakeManagedParameterArgs and OpenflowDeploymentSnowflakeManagedParameterOutput values.
-// You can construct a concrete instance of `OpenflowDeploymentSnowflakeManagedParameterInput` via:
-//
-//	OpenflowDeploymentSnowflakeManagedParameterArgs{...}
-type OpenflowDeploymentSnowflakeManagedParameterInput interface {
-	pulumi.Input
-
-	ToOpenflowDeploymentSnowflakeManagedParameterOutput() OpenflowDeploymentSnowflakeManagedParameterOutput
-	ToOpenflowDeploymentSnowflakeManagedParameterOutputWithContext(context.Context) OpenflowDeploymentSnowflakeManagedParameterOutput
-}
-
-type OpenflowDeploymentSnowflakeManagedParameterArgs struct {
-	EventTables OpenflowDeploymentSnowflakeManagedParameterEventTableArrayInput `pulumi:"eventTables"`
-}
-
-func (OpenflowDeploymentSnowflakeManagedParameterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowDeploymentSnowflakeManagedParameter)(nil)).Elem()
-}
-
-func (i OpenflowDeploymentSnowflakeManagedParameterArgs) ToOpenflowDeploymentSnowflakeManagedParameterOutput() OpenflowDeploymentSnowflakeManagedParameterOutput {
-	return i.ToOpenflowDeploymentSnowflakeManagedParameterOutputWithContext(context.Background())
-}
-
-func (i OpenflowDeploymentSnowflakeManagedParameterArgs) ToOpenflowDeploymentSnowflakeManagedParameterOutputWithContext(ctx context.Context) OpenflowDeploymentSnowflakeManagedParameterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowDeploymentSnowflakeManagedParameterOutput)
-}
-
-// OpenflowDeploymentSnowflakeManagedParameterArrayInput is an input type that accepts OpenflowDeploymentSnowflakeManagedParameterArray and OpenflowDeploymentSnowflakeManagedParameterArrayOutput values.
-// You can construct a concrete instance of `OpenflowDeploymentSnowflakeManagedParameterArrayInput` via:
-//
-//	OpenflowDeploymentSnowflakeManagedParameterArray{ OpenflowDeploymentSnowflakeManagedParameterArgs{...} }
-type OpenflowDeploymentSnowflakeManagedParameterArrayInput interface {
-	pulumi.Input
-
-	ToOpenflowDeploymentSnowflakeManagedParameterArrayOutput() OpenflowDeploymentSnowflakeManagedParameterArrayOutput
-	ToOpenflowDeploymentSnowflakeManagedParameterArrayOutputWithContext(context.Context) OpenflowDeploymentSnowflakeManagedParameterArrayOutput
-}
-
-type OpenflowDeploymentSnowflakeManagedParameterArray []OpenflowDeploymentSnowflakeManagedParameterInput
-
-func (OpenflowDeploymentSnowflakeManagedParameterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowDeploymentSnowflakeManagedParameter)(nil)).Elem()
-}
-
-func (i OpenflowDeploymentSnowflakeManagedParameterArray) ToOpenflowDeploymentSnowflakeManagedParameterArrayOutput() OpenflowDeploymentSnowflakeManagedParameterArrayOutput {
-	return i.ToOpenflowDeploymentSnowflakeManagedParameterArrayOutputWithContext(context.Background())
-}
-
-func (i OpenflowDeploymentSnowflakeManagedParameterArray) ToOpenflowDeploymentSnowflakeManagedParameterArrayOutputWithContext(ctx context.Context) OpenflowDeploymentSnowflakeManagedParameterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowDeploymentSnowflakeManagedParameterArrayOutput)
-}
-
-type OpenflowDeploymentSnowflakeManagedParameterOutput struct{ *pulumi.OutputState }
-
-func (OpenflowDeploymentSnowflakeManagedParameterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowDeploymentSnowflakeManagedParameter)(nil)).Elem()
-}
-
-func (o OpenflowDeploymentSnowflakeManagedParameterOutput) ToOpenflowDeploymentSnowflakeManagedParameterOutput() OpenflowDeploymentSnowflakeManagedParameterOutput {
-	return o
-}
-
-func (o OpenflowDeploymentSnowflakeManagedParameterOutput) ToOpenflowDeploymentSnowflakeManagedParameterOutputWithContext(ctx context.Context) OpenflowDeploymentSnowflakeManagedParameterOutput {
-	return o
-}
-
-func (o OpenflowDeploymentSnowflakeManagedParameterOutput) EventTables() OpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedParameter) []OpenflowDeploymentSnowflakeManagedParameterEventTable {
-		return v.EventTables
-	}).(OpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput)
-}
-
-type OpenflowDeploymentSnowflakeManagedParameterArrayOutput struct{ *pulumi.OutputState }
-
-func (OpenflowDeploymentSnowflakeManagedParameterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowDeploymentSnowflakeManagedParameter)(nil)).Elem()
-}
-
-func (o OpenflowDeploymentSnowflakeManagedParameterArrayOutput) ToOpenflowDeploymentSnowflakeManagedParameterArrayOutput() OpenflowDeploymentSnowflakeManagedParameterArrayOutput {
-	return o
-}
-
-func (o OpenflowDeploymentSnowflakeManagedParameterArrayOutput) ToOpenflowDeploymentSnowflakeManagedParameterArrayOutputWithContext(ctx context.Context) OpenflowDeploymentSnowflakeManagedParameterArrayOutput {
-	return o
-}
-
-func (o OpenflowDeploymentSnowflakeManagedParameterArrayOutput) Index(i pulumi.IntInput) OpenflowDeploymentSnowflakeManagedParameterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OpenflowDeploymentSnowflakeManagedParameter {
-		return vs[0].([]OpenflowDeploymentSnowflakeManagedParameter)[vs[1].(int)]
-	}).(OpenflowDeploymentSnowflakeManagedParameterOutput)
-}
-
-type OpenflowDeploymentSnowflakeManagedParameterEventTable struct {
-	Default     *string `pulumi:"default"`
-	Description *string `pulumi:"description"`
-	Key         *string `pulumi:"key"`
-	Level       *string `pulumi:"level"`
-	Value       *string `pulumi:"value"`
-}
-
-// OpenflowDeploymentSnowflakeManagedParameterEventTableInput is an input type that accepts OpenflowDeploymentSnowflakeManagedParameterEventTableArgs and OpenflowDeploymentSnowflakeManagedParameterEventTableOutput values.
-// You can construct a concrete instance of `OpenflowDeploymentSnowflakeManagedParameterEventTableInput` via:
-//
-//	OpenflowDeploymentSnowflakeManagedParameterEventTableArgs{...}
-type OpenflowDeploymentSnowflakeManagedParameterEventTableInput interface {
-	pulumi.Input
-
-	ToOpenflowDeploymentSnowflakeManagedParameterEventTableOutput() OpenflowDeploymentSnowflakeManagedParameterEventTableOutput
-	ToOpenflowDeploymentSnowflakeManagedParameterEventTableOutputWithContext(context.Context) OpenflowDeploymentSnowflakeManagedParameterEventTableOutput
-}
-
-type OpenflowDeploymentSnowflakeManagedParameterEventTableArgs struct {
-	Default     pulumi.StringPtrInput `pulumi:"default"`
-	Description pulumi.StringPtrInput `pulumi:"description"`
-	Key         pulumi.StringPtrInput `pulumi:"key"`
-	Level       pulumi.StringPtrInput `pulumi:"level"`
-	Value       pulumi.StringPtrInput `pulumi:"value"`
-}
-
-func (OpenflowDeploymentSnowflakeManagedParameterEventTableArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowDeploymentSnowflakeManagedParameterEventTable)(nil)).Elem()
-}
-
-func (i OpenflowDeploymentSnowflakeManagedParameterEventTableArgs) ToOpenflowDeploymentSnowflakeManagedParameterEventTableOutput() OpenflowDeploymentSnowflakeManagedParameterEventTableOutput {
-	return i.ToOpenflowDeploymentSnowflakeManagedParameterEventTableOutputWithContext(context.Background())
-}
-
-func (i OpenflowDeploymentSnowflakeManagedParameterEventTableArgs) ToOpenflowDeploymentSnowflakeManagedParameterEventTableOutputWithContext(ctx context.Context) OpenflowDeploymentSnowflakeManagedParameterEventTableOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowDeploymentSnowflakeManagedParameterEventTableOutput)
-}
-
-// OpenflowDeploymentSnowflakeManagedParameterEventTableArrayInput is an input type that accepts OpenflowDeploymentSnowflakeManagedParameterEventTableArray and OpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput values.
-// You can construct a concrete instance of `OpenflowDeploymentSnowflakeManagedParameterEventTableArrayInput` via:
-//
-//	OpenflowDeploymentSnowflakeManagedParameterEventTableArray{ OpenflowDeploymentSnowflakeManagedParameterEventTableArgs{...} }
-type OpenflowDeploymentSnowflakeManagedParameterEventTableArrayInput interface {
-	pulumi.Input
-
-	ToOpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput() OpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput
-	ToOpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutputWithContext(context.Context) OpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput
-}
-
-type OpenflowDeploymentSnowflakeManagedParameterEventTableArray []OpenflowDeploymentSnowflakeManagedParameterEventTableInput
-
-func (OpenflowDeploymentSnowflakeManagedParameterEventTableArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowDeploymentSnowflakeManagedParameterEventTable)(nil)).Elem()
-}
-
-func (i OpenflowDeploymentSnowflakeManagedParameterEventTableArray) ToOpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput() OpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput {
-	return i.ToOpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutputWithContext(context.Background())
-}
-
-func (i OpenflowDeploymentSnowflakeManagedParameterEventTableArray) ToOpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutputWithContext(ctx context.Context) OpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput)
-}
-
-type OpenflowDeploymentSnowflakeManagedParameterEventTableOutput struct{ *pulumi.OutputState }
-
-func (OpenflowDeploymentSnowflakeManagedParameterEventTableOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowDeploymentSnowflakeManagedParameterEventTable)(nil)).Elem()
-}
-
-func (o OpenflowDeploymentSnowflakeManagedParameterEventTableOutput) ToOpenflowDeploymentSnowflakeManagedParameterEventTableOutput() OpenflowDeploymentSnowflakeManagedParameterEventTableOutput {
-	return o
-}
-
-func (o OpenflowDeploymentSnowflakeManagedParameterEventTableOutput) ToOpenflowDeploymentSnowflakeManagedParameterEventTableOutputWithContext(ctx context.Context) OpenflowDeploymentSnowflakeManagedParameterEventTableOutput {
-	return o
-}
-
-func (o OpenflowDeploymentSnowflakeManagedParameterEventTableOutput) Default() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedParameterEventTable) *string { return v.Default }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedParameterEventTableOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedParameterEventTable) *string { return v.Description }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedParameterEventTableOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedParameterEventTable) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedParameterEventTableOutput) Level() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedParameterEventTable) *string { return v.Level }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedParameterEventTableOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedParameterEventTable) *string { return v.Value }).(pulumi.StringPtrOutput)
-}
-
-type OpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput struct{ *pulumi.OutputState }
-
-func (OpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowDeploymentSnowflakeManagedParameterEventTable)(nil)).Elem()
-}
-
-func (o OpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput) ToOpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput() OpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput {
-	return o
-}
-
-func (o OpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput) ToOpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutputWithContext(ctx context.Context) OpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput {
-	return o
-}
-
-func (o OpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput) Index(i pulumi.IntInput) OpenflowDeploymentSnowflakeManagedParameterEventTableOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OpenflowDeploymentSnowflakeManagedParameterEventTable {
-		return vs[0].([]OpenflowDeploymentSnowflakeManagedParameterEventTable)[vs[1].(int)]
-	}).(OpenflowDeploymentSnowflakeManagedParameterEventTableOutput)
-}
-
-type OpenflowDeploymentSnowflakeManagedShowOutput struct {
-	Comment                    *string `pulumi:"comment"`
-	CreatedOn                  *string `pulumi:"createdOn"`
-	CustomIngressHostname      *string `pulumi:"customIngressHostname"`
-	DisplayName                *string `pulumi:"displayName"`
-	Key                        *string `pulumi:"key"`
-	Name                       *string `pulumi:"name"`
-	Owner                      *string `pulumi:"owner"`
-	Status                     *string `pulumi:"status"`
-	Type                       *string `pulumi:"type"`
-	UpdatedOn                  *string `pulumi:"updatedOn"`
-	UsePrivateLink             *bool   `pulumi:"usePrivateLink"`
-	UseUserAuthOverPrivateLink *bool   `pulumi:"useUserAuthOverPrivateLink"`
-	VpcType                    *string `pulumi:"vpcType"`
-}
-
-// OpenflowDeploymentSnowflakeManagedShowOutputInput is an input type that accepts OpenflowDeploymentSnowflakeManagedShowOutputArgs and OpenflowDeploymentSnowflakeManagedShowOutputOutput values.
-// You can construct a concrete instance of `OpenflowDeploymentSnowflakeManagedShowOutputInput` via:
-//
-//	OpenflowDeploymentSnowflakeManagedShowOutputArgs{...}
-type OpenflowDeploymentSnowflakeManagedShowOutputInput interface {
-	pulumi.Input
-
-	ToOpenflowDeploymentSnowflakeManagedShowOutputOutput() OpenflowDeploymentSnowflakeManagedShowOutputOutput
-	ToOpenflowDeploymentSnowflakeManagedShowOutputOutputWithContext(context.Context) OpenflowDeploymentSnowflakeManagedShowOutputOutput
-}
-
-type OpenflowDeploymentSnowflakeManagedShowOutputArgs struct {
-	Comment                    pulumi.StringPtrInput `pulumi:"comment"`
-	CreatedOn                  pulumi.StringPtrInput `pulumi:"createdOn"`
-	CustomIngressHostname      pulumi.StringPtrInput `pulumi:"customIngressHostname"`
-	DisplayName                pulumi.StringPtrInput `pulumi:"displayName"`
-	Key                        pulumi.StringPtrInput `pulumi:"key"`
-	Name                       pulumi.StringPtrInput `pulumi:"name"`
-	Owner                      pulumi.StringPtrInput `pulumi:"owner"`
-	Status                     pulumi.StringPtrInput `pulumi:"status"`
-	Type                       pulumi.StringPtrInput `pulumi:"type"`
-	UpdatedOn                  pulumi.StringPtrInput `pulumi:"updatedOn"`
-	UsePrivateLink             pulumi.BoolPtrInput   `pulumi:"usePrivateLink"`
-	UseUserAuthOverPrivateLink pulumi.BoolPtrInput   `pulumi:"useUserAuthOverPrivateLink"`
-	VpcType                    pulumi.StringPtrInput `pulumi:"vpcType"`
-}
-
-func (OpenflowDeploymentSnowflakeManagedShowOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowDeploymentSnowflakeManagedShowOutput)(nil)).Elem()
-}
-
-func (i OpenflowDeploymentSnowflakeManagedShowOutputArgs) ToOpenflowDeploymentSnowflakeManagedShowOutputOutput() OpenflowDeploymentSnowflakeManagedShowOutputOutput {
-	return i.ToOpenflowDeploymentSnowflakeManagedShowOutputOutputWithContext(context.Background())
-}
-
-func (i OpenflowDeploymentSnowflakeManagedShowOutputArgs) ToOpenflowDeploymentSnowflakeManagedShowOutputOutputWithContext(ctx context.Context) OpenflowDeploymentSnowflakeManagedShowOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowDeploymentSnowflakeManagedShowOutputOutput)
-}
-
-// OpenflowDeploymentSnowflakeManagedShowOutputArrayInput is an input type that accepts OpenflowDeploymentSnowflakeManagedShowOutputArray and OpenflowDeploymentSnowflakeManagedShowOutputArrayOutput values.
-// You can construct a concrete instance of `OpenflowDeploymentSnowflakeManagedShowOutputArrayInput` via:
-//
-//	OpenflowDeploymentSnowflakeManagedShowOutputArray{ OpenflowDeploymentSnowflakeManagedShowOutputArgs{...} }
-type OpenflowDeploymentSnowflakeManagedShowOutputArrayInput interface {
-	pulumi.Input
-
-	ToOpenflowDeploymentSnowflakeManagedShowOutputArrayOutput() OpenflowDeploymentSnowflakeManagedShowOutputArrayOutput
-	ToOpenflowDeploymentSnowflakeManagedShowOutputArrayOutputWithContext(context.Context) OpenflowDeploymentSnowflakeManagedShowOutputArrayOutput
-}
-
-type OpenflowDeploymentSnowflakeManagedShowOutputArray []OpenflowDeploymentSnowflakeManagedShowOutputInput
-
-func (OpenflowDeploymentSnowflakeManagedShowOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowDeploymentSnowflakeManagedShowOutput)(nil)).Elem()
-}
-
-func (i OpenflowDeploymentSnowflakeManagedShowOutputArray) ToOpenflowDeploymentSnowflakeManagedShowOutputArrayOutput() OpenflowDeploymentSnowflakeManagedShowOutputArrayOutput {
-	return i.ToOpenflowDeploymentSnowflakeManagedShowOutputArrayOutputWithContext(context.Background())
-}
-
-func (i OpenflowDeploymentSnowflakeManagedShowOutputArray) ToOpenflowDeploymentSnowflakeManagedShowOutputArrayOutputWithContext(ctx context.Context) OpenflowDeploymentSnowflakeManagedShowOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowDeploymentSnowflakeManagedShowOutputArrayOutput)
-}
-
-type OpenflowDeploymentSnowflakeManagedShowOutputOutput struct{ *pulumi.OutputState }
-
-func (OpenflowDeploymentSnowflakeManagedShowOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowDeploymentSnowflakeManagedShowOutput)(nil)).Elem()
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputOutput) ToOpenflowDeploymentSnowflakeManagedShowOutputOutput() OpenflowDeploymentSnowflakeManagedShowOutputOutput {
-	return o
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputOutput) ToOpenflowDeploymentSnowflakeManagedShowOutputOutputWithContext(ctx context.Context) OpenflowDeploymentSnowflakeManagedShowOutputOutput {
-	return o
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputOutput) CustomIngressHostname() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedShowOutput) *string { return v.CustomIngressHostname }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputOutput) DisplayName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedShowOutput) *string { return v.DisplayName }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedShowOutput) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputOutput) Owner() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedShowOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputOutput) Status() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedShowOutput) *string { return v.Status }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputOutput) Type() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedShowOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputOutput) UpdatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedShowOutput) *string { return v.UpdatedOn }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputOutput) UsePrivateLink() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedShowOutput) *bool { return v.UsePrivateLink }).(pulumi.BoolPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputOutput) UseUserAuthOverPrivateLink() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedShowOutput) *bool { return v.UseUserAuthOverPrivateLink }).(pulumi.BoolPtrOutput)
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputOutput) VpcType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowDeploymentSnowflakeManagedShowOutput) *string { return v.VpcType }).(pulumi.StringPtrOutput)
-}
-
-type OpenflowDeploymentSnowflakeManagedShowOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (OpenflowDeploymentSnowflakeManagedShowOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowDeploymentSnowflakeManagedShowOutput)(nil)).Elem()
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputArrayOutput) ToOpenflowDeploymentSnowflakeManagedShowOutputArrayOutput() OpenflowDeploymentSnowflakeManagedShowOutputArrayOutput {
-	return o
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputArrayOutput) ToOpenflowDeploymentSnowflakeManagedShowOutputArrayOutputWithContext(ctx context.Context) OpenflowDeploymentSnowflakeManagedShowOutputArrayOutput {
-	return o
-}
-
-func (o OpenflowDeploymentSnowflakeManagedShowOutputArrayOutput) Index(i pulumi.IntInput) OpenflowDeploymentSnowflakeManagedShowOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OpenflowDeploymentSnowflakeManagedShowOutput {
-		return vs[0].([]OpenflowDeploymentSnowflakeManagedShowOutput)[vs[1].(int)]
-	}).(OpenflowDeploymentSnowflakeManagedShowOutputOutput)
-}
-
-type OpenflowRuntimeDescribeOutput struct {
-	Comment                    *string  `pulumi:"comment"`
-	Deployment                 *string  `pulumi:"deployment"`
-	DisplayName                *string  `pulumi:"displayName"`
-	ExecuteAsRole              *string  `pulumi:"executeAsRole"`
-	ExternalAccessIntegrations []string `pulumi:"externalAccessIntegrations"`
-	InitiallySuspended         *bool    `pulumi:"initiallySuspended"`
-	Key                        *string  `pulumi:"key"`
-	MaxNodes                   *int     `pulumi:"maxNodes"`
-	MinNodes                   *int     `pulumi:"minNodes"`
-	Name                       *string  `pulumi:"name"`
-	NodeType                   *string  `pulumi:"nodeType"`
-	NodeTypeTier               *string  `pulumi:"nodeTypeTier"`
-	Owner                      *string  `pulumi:"owner"`
-	ServerUrl                  *string  `pulumi:"serverUrl"`
-	Status                     *string  `pulumi:"status"`
-}
-
-// OpenflowRuntimeDescribeOutputInput is an input type that accepts OpenflowRuntimeDescribeOutputArgs and OpenflowRuntimeDescribeOutputOutput values.
-// You can construct a concrete instance of `OpenflowRuntimeDescribeOutputInput` via:
-//
-//	OpenflowRuntimeDescribeOutputArgs{...}
-type OpenflowRuntimeDescribeOutputInput interface {
-	pulumi.Input
-
-	ToOpenflowRuntimeDescribeOutputOutput() OpenflowRuntimeDescribeOutputOutput
-	ToOpenflowRuntimeDescribeOutputOutputWithContext(context.Context) OpenflowRuntimeDescribeOutputOutput
-}
-
-type OpenflowRuntimeDescribeOutputArgs struct {
-	Comment                    pulumi.StringPtrInput   `pulumi:"comment"`
-	Deployment                 pulumi.StringPtrInput   `pulumi:"deployment"`
-	DisplayName                pulumi.StringPtrInput   `pulumi:"displayName"`
-	ExecuteAsRole              pulumi.StringPtrInput   `pulumi:"executeAsRole"`
-	ExternalAccessIntegrations pulumi.StringArrayInput `pulumi:"externalAccessIntegrations"`
-	InitiallySuspended         pulumi.BoolPtrInput     `pulumi:"initiallySuspended"`
-	Key                        pulumi.StringPtrInput   `pulumi:"key"`
-	MaxNodes                   pulumi.IntPtrInput      `pulumi:"maxNodes"`
-	MinNodes                   pulumi.IntPtrInput      `pulumi:"minNodes"`
-	Name                       pulumi.StringPtrInput   `pulumi:"name"`
-	NodeType                   pulumi.StringPtrInput   `pulumi:"nodeType"`
-	NodeTypeTier               pulumi.StringPtrInput   `pulumi:"nodeTypeTier"`
-	Owner                      pulumi.StringPtrInput   `pulumi:"owner"`
-	ServerUrl                  pulumi.StringPtrInput   `pulumi:"serverUrl"`
-	Status                     pulumi.StringPtrInput   `pulumi:"status"`
-}
-
-func (OpenflowRuntimeDescribeOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowRuntimeDescribeOutput)(nil)).Elem()
-}
-
-func (i OpenflowRuntimeDescribeOutputArgs) ToOpenflowRuntimeDescribeOutputOutput() OpenflowRuntimeDescribeOutputOutput {
-	return i.ToOpenflowRuntimeDescribeOutputOutputWithContext(context.Background())
-}
-
-func (i OpenflowRuntimeDescribeOutputArgs) ToOpenflowRuntimeDescribeOutputOutputWithContext(ctx context.Context) OpenflowRuntimeDescribeOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowRuntimeDescribeOutputOutput)
-}
-
-// OpenflowRuntimeDescribeOutputArrayInput is an input type that accepts OpenflowRuntimeDescribeOutputArray and OpenflowRuntimeDescribeOutputArrayOutput values.
-// You can construct a concrete instance of `OpenflowRuntimeDescribeOutputArrayInput` via:
-//
-//	OpenflowRuntimeDescribeOutputArray{ OpenflowRuntimeDescribeOutputArgs{...} }
-type OpenflowRuntimeDescribeOutputArrayInput interface {
-	pulumi.Input
-
-	ToOpenflowRuntimeDescribeOutputArrayOutput() OpenflowRuntimeDescribeOutputArrayOutput
-	ToOpenflowRuntimeDescribeOutputArrayOutputWithContext(context.Context) OpenflowRuntimeDescribeOutputArrayOutput
-}
-
-type OpenflowRuntimeDescribeOutputArray []OpenflowRuntimeDescribeOutputInput
-
-func (OpenflowRuntimeDescribeOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowRuntimeDescribeOutput)(nil)).Elem()
-}
-
-func (i OpenflowRuntimeDescribeOutputArray) ToOpenflowRuntimeDescribeOutputArrayOutput() OpenflowRuntimeDescribeOutputArrayOutput {
-	return i.ToOpenflowRuntimeDescribeOutputArrayOutputWithContext(context.Background())
-}
-
-func (i OpenflowRuntimeDescribeOutputArray) ToOpenflowRuntimeDescribeOutputArrayOutputWithContext(ctx context.Context) OpenflowRuntimeDescribeOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowRuntimeDescribeOutputArrayOutput)
-}
-
-type OpenflowRuntimeDescribeOutputOutput struct{ *pulumi.OutputState }
-
-func (OpenflowRuntimeDescribeOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowRuntimeDescribeOutput)(nil)).Elem()
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) ToOpenflowRuntimeDescribeOutputOutput() OpenflowRuntimeDescribeOutputOutput {
-	return o
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) ToOpenflowRuntimeDescribeOutputOutputWithContext(ctx context.Context) OpenflowRuntimeDescribeOutputOutput {
-	return o
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) Deployment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeDescribeOutput) *string { return v.Deployment }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) DisplayName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeDescribeOutput) *string { return v.DisplayName }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) ExecuteAsRole() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeDescribeOutput) *string { return v.ExecuteAsRole }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) ExternalAccessIntegrations() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v OpenflowRuntimeDescribeOutput) []string { return v.ExternalAccessIntegrations }).(pulumi.StringArrayOutput)
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) InitiallySuspended() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeDescribeOutput) *bool { return v.InitiallySuspended }).(pulumi.BoolPtrOutput)
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeDescribeOutput) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) MaxNodes() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeDescribeOutput) *int { return v.MaxNodes }).(pulumi.IntPtrOutput)
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) MinNodes() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeDescribeOutput) *int { return v.MinNodes }).(pulumi.IntPtrOutput)
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeDescribeOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) NodeType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeDescribeOutput) *string { return v.NodeType }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) NodeTypeTier() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeDescribeOutput) *string { return v.NodeTypeTier }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) Owner() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeDescribeOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) ServerUrl() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeDescribeOutput) *string { return v.ServerUrl }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeDescribeOutputOutput) Status() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeDescribeOutput) *string { return v.Status }).(pulumi.StringPtrOutput)
-}
-
-type OpenflowRuntimeDescribeOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (OpenflowRuntimeDescribeOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowRuntimeDescribeOutput)(nil)).Elem()
-}
-
-func (o OpenflowRuntimeDescribeOutputArrayOutput) ToOpenflowRuntimeDescribeOutputArrayOutput() OpenflowRuntimeDescribeOutputArrayOutput {
-	return o
-}
-
-func (o OpenflowRuntimeDescribeOutputArrayOutput) ToOpenflowRuntimeDescribeOutputArrayOutputWithContext(ctx context.Context) OpenflowRuntimeDescribeOutputArrayOutput {
-	return o
-}
-
-func (o OpenflowRuntimeDescribeOutputArrayOutput) Index(i pulumi.IntInput) OpenflowRuntimeDescribeOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OpenflowRuntimeDescribeOutput {
-		return vs[0].([]OpenflowRuntimeDescribeOutput)[vs[1].(int)]
-	}).(OpenflowRuntimeDescribeOutputOutput)
-}
-
-type OpenflowRuntimeShowOutput struct {
-	Comment                    *string  `pulumi:"comment"`
-	CreatedOn                  *string  `pulumi:"createdOn"`
-	DatabaseName               *string  `pulumi:"databaseName"`
-	Deployment                 *string  `pulumi:"deployment"`
-	DisplayName                *string  `pulumi:"displayName"`
-	ExecuteAsRole              *string  `pulumi:"executeAsRole"`
-	ExternalAccessIntegrations []string `pulumi:"externalAccessIntegrations"`
-	InitiallySuspended         *bool    `pulumi:"initiallySuspended"`
-	Key                        *string  `pulumi:"key"`
-	MaxNodes                   *int     `pulumi:"maxNodes"`
-	MinNodes                   *int     `pulumi:"minNodes"`
-	Name                       *string  `pulumi:"name"`
-	NodeType                   *string  `pulumi:"nodeType"`
-	Owner                      *string  `pulumi:"owner"`
-	SchemaName                 *string  `pulumi:"schemaName"`
-	Status                     *string  `pulumi:"status"`
-	UpdatedOn                  *string  `pulumi:"updatedOn"`
-}
-
-// OpenflowRuntimeShowOutputInput is an input type that accepts OpenflowRuntimeShowOutputArgs and OpenflowRuntimeShowOutputOutput values.
-// You can construct a concrete instance of `OpenflowRuntimeShowOutputInput` via:
-//
-//	OpenflowRuntimeShowOutputArgs{...}
-type OpenflowRuntimeShowOutputInput interface {
-	pulumi.Input
-
-	ToOpenflowRuntimeShowOutputOutput() OpenflowRuntimeShowOutputOutput
-	ToOpenflowRuntimeShowOutputOutputWithContext(context.Context) OpenflowRuntimeShowOutputOutput
-}
-
-type OpenflowRuntimeShowOutputArgs struct {
-	Comment                    pulumi.StringPtrInput   `pulumi:"comment"`
-	CreatedOn                  pulumi.StringPtrInput   `pulumi:"createdOn"`
-	DatabaseName               pulumi.StringPtrInput   `pulumi:"databaseName"`
-	Deployment                 pulumi.StringPtrInput   `pulumi:"deployment"`
-	DisplayName                pulumi.StringPtrInput   `pulumi:"displayName"`
-	ExecuteAsRole              pulumi.StringPtrInput   `pulumi:"executeAsRole"`
-	ExternalAccessIntegrations pulumi.StringArrayInput `pulumi:"externalAccessIntegrations"`
-	InitiallySuspended         pulumi.BoolPtrInput     `pulumi:"initiallySuspended"`
-	Key                        pulumi.StringPtrInput   `pulumi:"key"`
-	MaxNodes                   pulumi.IntPtrInput      `pulumi:"maxNodes"`
-	MinNodes                   pulumi.IntPtrInput      `pulumi:"minNodes"`
-	Name                       pulumi.StringPtrInput   `pulumi:"name"`
-	NodeType                   pulumi.StringPtrInput   `pulumi:"nodeType"`
-	Owner                      pulumi.StringPtrInput   `pulumi:"owner"`
-	SchemaName                 pulumi.StringPtrInput   `pulumi:"schemaName"`
-	Status                     pulumi.StringPtrInput   `pulumi:"status"`
-	UpdatedOn                  pulumi.StringPtrInput   `pulumi:"updatedOn"`
-}
-
-func (OpenflowRuntimeShowOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowRuntimeShowOutput)(nil)).Elem()
-}
-
-func (i OpenflowRuntimeShowOutputArgs) ToOpenflowRuntimeShowOutputOutput() OpenflowRuntimeShowOutputOutput {
-	return i.ToOpenflowRuntimeShowOutputOutputWithContext(context.Background())
-}
-
-func (i OpenflowRuntimeShowOutputArgs) ToOpenflowRuntimeShowOutputOutputWithContext(ctx context.Context) OpenflowRuntimeShowOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowRuntimeShowOutputOutput)
-}
-
-// OpenflowRuntimeShowOutputArrayInput is an input type that accepts OpenflowRuntimeShowOutputArray and OpenflowRuntimeShowOutputArrayOutput values.
-// You can construct a concrete instance of `OpenflowRuntimeShowOutputArrayInput` via:
-//
-//	OpenflowRuntimeShowOutputArray{ OpenflowRuntimeShowOutputArgs{...} }
-type OpenflowRuntimeShowOutputArrayInput interface {
-	pulumi.Input
-
-	ToOpenflowRuntimeShowOutputArrayOutput() OpenflowRuntimeShowOutputArrayOutput
-	ToOpenflowRuntimeShowOutputArrayOutputWithContext(context.Context) OpenflowRuntimeShowOutputArrayOutput
-}
-
-type OpenflowRuntimeShowOutputArray []OpenflowRuntimeShowOutputInput
-
-func (OpenflowRuntimeShowOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowRuntimeShowOutput)(nil)).Elem()
-}
-
-func (i OpenflowRuntimeShowOutputArray) ToOpenflowRuntimeShowOutputArrayOutput() OpenflowRuntimeShowOutputArrayOutput {
-	return i.ToOpenflowRuntimeShowOutputArrayOutputWithContext(context.Background())
-}
-
-func (i OpenflowRuntimeShowOutputArray) ToOpenflowRuntimeShowOutputArrayOutputWithContext(ctx context.Context) OpenflowRuntimeShowOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(OpenflowRuntimeShowOutputArrayOutput)
-}
-
-type OpenflowRuntimeShowOutputOutput struct{ *pulumi.OutputState }
-
-func (OpenflowRuntimeShowOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*OpenflowRuntimeShowOutput)(nil)).Elem()
-}
-
-func (o OpenflowRuntimeShowOutputOutput) ToOpenflowRuntimeShowOutputOutput() OpenflowRuntimeShowOutputOutput {
-	return o
-}
-
-func (o OpenflowRuntimeShowOutputOutput) ToOpenflowRuntimeShowOutputOutputWithContext(ctx context.Context) OpenflowRuntimeShowOutputOutput {
-	return o
-}
-
-func (o OpenflowRuntimeShowOutputOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeShowOutputOutput) DatabaseName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) *string { return v.DatabaseName }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeShowOutputOutput) Deployment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) *string { return v.Deployment }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeShowOutputOutput) DisplayName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) *string { return v.DisplayName }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeShowOutputOutput) ExecuteAsRole() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) *string { return v.ExecuteAsRole }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeShowOutputOutput) ExternalAccessIntegrations() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) []string { return v.ExternalAccessIntegrations }).(pulumi.StringArrayOutput)
-}
-
-func (o OpenflowRuntimeShowOutputOutput) InitiallySuspended() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) *bool { return v.InitiallySuspended }).(pulumi.BoolPtrOutput)
-}
-
-func (o OpenflowRuntimeShowOutputOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeShowOutputOutput) MaxNodes() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) *int { return v.MaxNodes }).(pulumi.IntPtrOutput)
-}
-
-func (o OpenflowRuntimeShowOutputOutput) MinNodes() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) *int { return v.MinNodes }).(pulumi.IntPtrOutput)
-}
-
-func (o OpenflowRuntimeShowOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeShowOutputOutput) NodeType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) *string { return v.NodeType }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeShowOutputOutput) Owner() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeShowOutputOutput) SchemaName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeShowOutputOutput) Status() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) *string { return v.Status }).(pulumi.StringPtrOutput)
-}
-
-func (o OpenflowRuntimeShowOutputOutput) UpdatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v OpenflowRuntimeShowOutput) *string { return v.UpdatedOn }).(pulumi.StringPtrOutput)
-}
-
-type OpenflowRuntimeShowOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (OpenflowRuntimeShowOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]OpenflowRuntimeShowOutput)(nil)).Elem()
-}
-
-func (o OpenflowRuntimeShowOutputArrayOutput) ToOpenflowRuntimeShowOutputArrayOutput() OpenflowRuntimeShowOutputArrayOutput {
-	return o
-}
-
-func (o OpenflowRuntimeShowOutputArrayOutput) ToOpenflowRuntimeShowOutputArrayOutputWithContext(ctx context.Context) OpenflowRuntimeShowOutputArrayOutput {
-	return o
-}
-
-func (o OpenflowRuntimeShowOutputArrayOutput) Index(i pulumi.IntInput) OpenflowRuntimeShowOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OpenflowRuntimeShowOutput {
-		return vs[0].([]OpenflowRuntimeShowOutput)[vs[1].(int)]
-	}).(OpenflowRuntimeShowOutputOutput)
-}
-
-type PasswordPolicyDescribeOutput struct {
-	Comment                   *string `pulumi:"comment"`
-	DatabaseName              *string `pulumi:"databaseName"`
-	Name                      *string `pulumi:"name"`
-	Owner                     *string `pulumi:"owner"`
-	PasswordHistory           *int    `pulumi:"passwordHistory"`
-	PasswordLockoutTimeMins   *int    `pulumi:"passwordLockoutTimeMins"`
-	PasswordMaxAgeDays        *int    `pulumi:"passwordMaxAgeDays"`
-	PasswordMaxLength         *int    `pulumi:"passwordMaxLength"`
-	PasswordMaxRetries        *int    `pulumi:"passwordMaxRetries"`
-	PasswordMinAgeDays        *int    `pulumi:"passwordMinAgeDays"`
-	PasswordMinLength         *int    `pulumi:"passwordMinLength"`
-	PasswordMinLowerCaseChars *int    `pulumi:"passwordMinLowerCaseChars"`
-	PasswordMinNumericChars   *int    `pulumi:"passwordMinNumericChars"`
-	PasswordMinSpecialChars   *int    `pulumi:"passwordMinSpecialChars"`
-	PasswordMinUpperCaseChars *int    `pulumi:"passwordMinUpperCaseChars"`
-	SchemaName                *string `pulumi:"schemaName"`
-}
-
-// PasswordPolicyDescribeOutputInput is an input type that accepts PasswordPolicyDescribeOutputArgs and PasswordPolicyDescribeOutputOutput values.
-// You can construct a concrete instance of `PasswordPolicyDescribeOutputInput` via:
-//
-//	PasswordPolicyDescribeOutputArgs{...}
-type PasswordPolicyDescribeOutputInput interface {
-	pulumi.Input
-
-	ToPasswordPolicyDescribeOutputOutput() PasswordPolicyDescribeOutputOutput
-	ToPasswordPolicyDescribeOutputOutputWithContext(context.Context) PasswordPolicyDescribeOutputOutput
-}
-
-type PasswordPolicyDescribeOutputArgs struct {
-	Comment                   pulumi.StringPtrInput `pulumi:"comment"`
-	DatabaseName              pulumi.StringPtrInput `pulumi:"databaseName"`
-	Name                      pulumi.StringPtrInput `pulumi:"name"`
-	Owner                     pulumi.StringPtrInput `pulumi:"owner"`
-	PasswordHistory           pulumi.IntPtrInput    `pulumi:"passwordHistory"`
-	PasswordLockoutTimeMins   pulumi.IntPtrInput    `pulumi:"passwordLockoutTimeMins"`
-	PasswordMaxAgeDays        pulumi.IntPtrInput    `pulumi:"passwordMaxAgeDays"`
-	PasswordMaxLength         pulumi.IntPtrInput    `pulumi:"passwordMaxLength"`
-	PasswordMaxRetries        pulumi.IntPtrInput    `pulumi:"passwordMaxRetries"`
-	PasswordMinAgeDays        pulumi.IntPtrInput    `pulumi:"passwordMinAgeDays"`
-	PasswordMinLength         pulumi.IntPtrInput    `pulumi:"passwordMinLength"`
-	PasswordMinLowerCaseChars pulumi.IntPtrInput    `pulumi:"passwordMinLowerCaseChars"`
-	PasswordMinNumericChars   pulumi.IntPtrInput    `pulumi:"passwordMinNumericChars"`
-	PasswordMinSpecialChars   pulumi.IntPtrInput    `pulumi:"passwordMinSpecialChars"`
-	PasswordMinUpperCaseChars pulumi.IntPtrInput    `pulumi:"passwordMinUpperCaseChars"`
-	SchemaName                pulumi.StringPtrInput `pulumi:"schemaName"`
-}
-
-func (PasswordPolicyDescribeOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PasswordPolicyDescribeOutput)(nil)).Elem()
-}
-
-func (i PasswordPolicyDescribeOutputArgs) ToPasswordPolicyDescribeOutputOutput() PasswordPolicyDescribeOutputOutput {
-	return i.ToPasswordPolicyDescribeOutputOutputWithContext(context.Background())
-}
-
-func (i PasswordPolicyDescribeOutputArgs) ToPasswordPolicyDescribeOutputOutputWithContext(ctx context.Context) PasswordPolicyDescribeOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PasswordPolicyDescribeOutputOutput)
-}
-
-// PasswordPolicyDescribeOutputArrayInput is an input type that accepts PasswordPolicyDescribeOutputArray and PasswordPolicyDescribeOutputArrayOutput values.
-// You can construct a concrete instance of `PasswordPolicyDescribeOutputArrayInput` via:
-//
-//	PasswordPolicyDescribeOutputArray{ PasswordPolicyDescribeOutputArgs{...} }
-type PasswordPolicyDescribeOutputArrayInput interface {
-	pulumi.Input
-
-	ToPasswordPolicyDescribeOutputArrayOutput() PasswordPolicyDescribeOutputArrayOutput
-	ToPasswordPolicyDescribeOutputArrayOutputWithContext(context.Context) PasswordPolicyDescribeOutputArrayOutput
-}
-
-type PasswordPolicyDescribeOutputArray []PasswordPolicyDescribeOutputInput
-
-func (PasswordPolicyDescribeOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PasswordPolicyDescribeOutput)(nil)).Elem()
-}
-
-func (i PasswordPolicyDescribeOutputArray) ToPasswordPolicyDescribeOutputArrayOutput() PasswordPolicyDescribeOutputArrayOutput {
-	return i.ToPasswordPolicyDescribeOutputArrayOutputWithContext(context.Background())
-}
-
-func (i PasswordPolicyDescribeOutputArray) ToPasswordPolicyDescribeOutputArrayOutputWithContext(ctx context.Context) PasswordPolicyDescribeOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PasswordPolicyDescribeOutputArrayOutput)
-}
-
-type PasswordPolicyDescribeOutputOutput struct{ *pulumi.OutputState }
-
-func (PasswordPolicyDescribeOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PasswordPolicyDescribeOutput)(nil)).Elem()
-}
-
-func (o PasswordPolicyDescribeOutputOutput) ToPasswordPolicyDescribeOutputOutput() PasswordPolicyDescribeOutputOutput {
-	return o
-}
-
-func (o PasswordPolicyDescribeOutputOutput) ToPasswordPolicyDescribeOutputOutputWithContext(ctx context.Context) PasswordPolicyDescribeOutputOutput {
-	return o
-}
-
-func (o PasswordPolicyDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
-}
-
-func (o PasswordPolicyDescribeOutputOutput) DatabaseName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyDescribeOutput) *string { return v.DatabaseName }).(pulumi.StringPtrOutput)
-}
-
-func (o PasswordPolicyDescribeOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyDescribeOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o PasswordPolicyDescribeOutputOutput) Owner() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyDescribeOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
-}
-
-func (o PasswordPolicyDescribeOutputOutput) PasswordHistory() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyDescribeOutput) *int { return v.PasswordHistory }).(pulumi.IntPtrOutput)
-}
-
-func (o PasswordPolicyDescribeOutputOutput) PasswordLockoutTimeMins() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyDescribeOutput) *int { return v.PasswordLockoutTimeMins }).(pulumi.IntPtrOutput)
-}
-
-func (o PasswordPolicyDescribeOutputOutput) PasswordMaxAgeDays() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyDescribeOutput) *int { return v.PasswordMaxAgeDays }).(pulumi.IntPtrOutput)
-}
-
-func (o PasswordPolicyDescribeOutputOutput) PasswordMaxLength() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyDescribeOutput) *int { return v.PasswordMaxLength }).(pulumi.IntPtrOutput)
-}
-
-func (o PasswordPolicyDescribeOutputOutput) PasswordMaxRetries() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyDescribeOutput) *int { return v.PasswordMaxRetries }).(pulumi.IntPtrOutput)
-}
-
-func (o PasswordPolicyDescribeOutputOutput) PasswordMinAgeDays() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyDescribeOutput) *int { return v.PasswordMinAgeDays }).(pulumi.IntPtrOutput)
-}
-
-func (o PasswordPolicyDescribeOutputOutput) PasswordMinLength() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyDescribeOutput) *int { return v.PasswordMinLength }).(pulumi.IntPtrOutput)
-}
-
-func (o PasswordPolicyDescribeOutputOutput) PasswordMinLowerCaseChars() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyDescribeOutput) *int { return v.PasswordMinLowerCaseChars }).(pulumi.IntPtrOutput)
-}
-
-func (o PasswordPolicyDescribeOutputOutput) PasswordMinNumericChars() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyDescribeOutput) *int { return v.PasswordMinNumericChars }).(pulumi.IntPtrOutput)
-}
-
-func (o PasswordPolicyDescribeOutputOutput) PasswordMinSpecialChars() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyDescribeOutput) *int { return v.PasswordMinSpecialChars }).(pulumi.IntPtrOutput)
-}
-
-func (o PasswordPolicyDescribeOutputOutput) PasswordMinUpperCaseChars() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyDescribeOutput) *int { return v.PasswordMinUpperCaseChars }).(pulumi.IntPtrOutput)
-}
-
-func (o PasswordPolicyDescribeOutputOutput) SchemaName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyDescribeOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
-}
-
-type PasswordPolicyDescribeOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (PasswordPolicyDescribeOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PasswordPolicyDescribeOutput)(nil)).Elem()
-}
-
-func (o PasswordPolicyDescribeOutputArrayOutput) ToPasswordPolicyDescribeOutputArrayOutput() PasswordPolicyDescribeOutputArrayOutput {
-	return o
-}
-
-func (o PasswordPolicyDescribeOutputArrayOutput) ToPasswordPolicyDescribeOutputArrayOutputWithContext(ctx context.Context) PasswordPolicyDescribeOutputArrayOutput {
-	return o
-}
-
-func (o PasswordPolicyDescribeOutputArrayOutput) Index(i pulumi.IntInput) PasswordPolicyDescribeOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PasswordPolicyDescribeOutput {
-		return vs[0].([]PasswordPolicyDescribeOutput)[vs[1].(int)]
-	}).(PasswordPolicyDescribeOutputOutput)
-}
-
-type PasswordPolicyShowOutput struct {
-	Comment       *string `pulumi:"comment"`
-	CreatedOn     *string `pulumi:"createdOn"`
-	DatabaseName  *string `pulumi:"databaseName"`
-	Kind          *string `pulumi:"kind"`
-	Name          *string `pulumi:"name"`
-	Options       *string `pulumi:"options"`
-	Owner         *string `pulumi:"owner"`
-	OwnerRoleType *string `pulumi:"ownerRoleType"`
-	SchemaName    *string `pulumi:"schemaName"`
-}
-
-// PasswordPolicyShowOutputInput is an input type that accepts PasswordPolicyShowOutputArgs and PasswordPolicyShowOutputOutput values.
-// You can construct a concrete instance of `PasswordPolicyShowOutputInput` via:
-//
-//	PasswordPolicyShowOutputArgs{...}
-type PasswordPolicyShowOutputInput interface {
-	pulumi.Input
-
-	ToPasswordPolicyShowOutputOutput() PasswordPolicyShowOutputOutput
-	ToPasswordPolicyShowOutputOutputWithContext(context.Context) PasswordPolicyShowOutputOutput
-}
-
-type PasswordPolicyShowOutputArgs struct {
-	Comment       pulumi.StringPtrInput `pulumi:"comment"`
-	CreatedOn     pulumi.StringPtrInput `pulumi:"createdOn"`
-	DatabaseName  pulumi.StringPtrInput `pulumi:"databaseName"`
-	Kind          pulumi.StringPtrInput `pulumi:"kind"`
-	Name          pulumi.StringPtrInput `pulumi:"name"`
-	Options       pulumi.StringPtrInput `pulumi:"options"`
-	Owner         pulumi.StringPtrInput `pulumi:"owner"`
-	OwnerRoleType pulumi.StringPtrInput `pulumi:"ownerRoleType"`
-	SchemaName    pulumi.StringPtrInput `pulumi:"schemaName"`
-}
-
-func (PasswordPolicyShowOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PasswordPolicyShowOutput)(nil)).Elem()
-}
-
-func (i PasswordPolicyShowOutputArgs) ToPasswordPolicyShowOutputOutput() PasswordPolicyShowOutputOutput {
-	return i.ToPasswordPolicyShowOutputOutputWithContext(context.Background())
-}
-
-func (i PasswordPolicyShowOutputArgs) ToPasswordPolicyShowOutputOutputWithContext(ctx context.Context) PasswordPolicyShowOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PasswordPolicyShowOutputOutput)
-}
-
-// PasswordPolicyShowOutputArrayInput is an input type that accepts PasswordPolicyShowOutputArray and PasswordPolicyShowOutputArrayOutput values.
-// You can construct a concrete instance of `PasswordPolicyShowOutputArrayInput` via:
-//
-//	PasswordPolicyShowOutputArray{ PasswordPolicyShowOutputArgs{...} }
-type PasswordPolicyShowOutputArrayInput interface {
-	pulumi.Input
-
-	ToPasswordPolicyShowOutputArrayOutput() PasswordPolicyShowOutputArrayOutput
-	ToPasswordPolicyShowOutputArrayOutputWithContext(context.Context) PasswordPolicyShowOutputArrayOutput
-}
-
-type PasswordPolicyShowOutputArray []PasswordPolicyShowOutputInput
-
-func (PasswordPolicyShowOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PasswordPolicyShowOutput)(nil)).Elem()
-}
-
-func (i PasswordPolicyShowOutputArray) ToPasswordPolicyShowOutputArrayOutput() PasswordPolicyShowOutputArrayOutput {
-	return i.ToPasswordPolicyShowOutputArrayOutputWithContext(context.Background())
-}
-
-func (i PasswordPolicyShowOutputArray) ToPasswordPolicyShowOutputArrayOutputWithContext(ctx context.Context) PasswordPolicyShowOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PasswordPolicyShowOutputArrayOutput)
-}
-
-type PasswordPolicyShowOutputOutput struct{ *pulumi.OutputState }
-
-func (PasswordPolicyShowOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PasswordPolicyShowOutput)(nil)).Elem()
-}
-
-func (o PasswordPolicyShowOutputOutput) ToPasswordPolicyShowOutputOutput() PasswordPolicyShowOutputOutput {
-	return o
-}
-
-func (o PasswordPolicyShowOutputOutput) ToPasswordPolicyShowOutputOutputWithContext(ctx context.Context) PasswordPolicyShowOutputOutput {
-	return o
-}
-
-func (o PasswordPolicyShowOutputOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
-}
-
-func (o PasswordPolicyShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
-}
-
-func (o PasswordPolicyShowOutputOutput) DatabaseName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyShowOutput) *string { return v.DatabaseName }).(pulumi.StringPtrOutput)
-}
-
-func (o PasswordPolicyShowOutputOutput) Kind() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyShowOutput) *string { return v.Kind }).(pulumi.StringPtrOutput)
-}
-
-func (o PasswordPolicyShowOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o PasswordPolicyShowOutputOutput) Options() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyShowOutput) *string { return v.Options }).(pulumi.StringPtrOutput)
-}
-
-func (o PasswordPolicyShowOutputOutput) Owner() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyShowOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
-}
-
-func (o PasswordPolicyShowOutputOutput) OwnerRoleType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyShowOutput) *string { return v.OwnerRoleType }).(pulumi.StringPtrOutput)
-}
-
-func (o PasswordPolicyShowOutputOutput) SchemaName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PasswordPolicyShowOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
-}
-
-type PasswordPolicyShowOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (PasswordPolicyShowOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PasswordPolicyShowOutput)(nil)).Elem()
-}
-
-func (o PasswordPolicyShowOutputArrayOutput) ToPasswordPolicyShowOutputArrayOutput() PasswordPolicyShowOutputArrayOutput {
-	return o
-}
-
-func (o PasswordPolicyShowOutputArrayOutput) ToPasswordPolicyShowOutputArrayOutputWithContext(ctx context.Context) PasswordPolicyShowOutputArrayOutput {
-	return o
-}
-
-func (o PasswordPolicyShowOutputArrayOutput) Index(i pulumi.IntInput) PasswordPolicyShowOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PasswordPolicyShowOutput {
-		return vs[0].([]PasswordPolicyShowOutput)[vs[1].(int)]
-	}).(PasswordPolicyShowOutputOutput)
-}
-
-type PipeDescribeOutput struct {
-	Comment             *string `pulumi:"comment"`
-	CreatedOn           *string `pulumi:"createdOn"`
-	DatabaseName        *string `pulumi:"databaseName"`
-	Definition          *string `pulumi:"definition"`
-	ErrorIntegration    *string `pulumi:"errorIntegration"`
-	Integration         *string `pulumi:"integration"`
-	InvalidReason       *string `pulumi:"invalidReason"`
-	Kind                *string `pulumi:"kind"`
-	Name                *string `pulumi:"name"`
-	NotificationChannel *string `pulumi:"notificationChannel"`
-	Owner               *string `pulumi:"owner"`
-	OwnerRoleType       *string `pulumi:"ownerRoleType"`
-	Pattern             *string `pulumi:"pattern"`
-	SchemaName          *string `pulumi:"schemaName"`
-}
-
-// PipeDescribeOutputInput is an input type that accepts PipeDescribeOutputArgs and PipeDescribeOutputOutput values.
-// You can construct a concrete instance of `PipeDescribeOutputInput` via:
-//
-//	PipeDescribeOutputArgs{...}
-type PipeDescribeOutputInput interface {
-	pulumi.Input
-
-	ToPipeDescribeOutputOutput() PipeDescribeOutputOutput
-	ToPipeDescribeOutputOutputWithContext(context.Context) PipeDescribeOutputOutput
-}
-
-type PipeDescribeOutputArgs struct {
-	Comment             pulumi.StringPtrInput `pulumi:"comment"`
-	CreatedOn           pulumi.StringPtrInput `pulumi:"createdOn"`
-	DatabaseName        pulumi.StringPtrInput `pulumi:"databaseName"`
-	Definition          pulumi.StringPtrInput `pulumi:"definition"`
-	ErrorIntegration    pulumi.StringPtrInput `pulumi:"errorIntegration"`
-	Integration         pulumi.StringPtrInput `pulumi:"integration"`
-	InvalidReason       pulumi.StringPtrInput `pulumi:"invalidReason"`
-	Kind                pulumi.StringPtrInput `pulumi:"kind"`
-	Name                pulumi.StringPtrInput `pulumi:"name"`
-	NotificationChannel pulumi.StringPtrInput `pulumi:"notificationChannel"`
-	Owner               pulumi.StringPtrInput `pulumi:"owner"`
-	OwnerRoleType       pulumi.StringPtrInput `pulumi:"ownerRoleType"`
-	Pattern             pulumi.StringPtrInput `pulumi:"pattern"`
-	SchemaName          pulumi.StringPtrInput `pulumi:"schemaName"`
-}
-
-func (PipeDescribeOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PipeDescribeOutput)(nil)).Elem()
-}
-
-func (i PipeDescribeOutputArgs) ToPipeDescribeOutputOutput() PipeDescribeOutputOutput {
-	return i.ToPipeDescribeOutputOutputWithContext(context.Background())
-}
-
-func (i PipeDescribeOutputArgs) ToPipeDescribeOutputOutputWithContext(ctx context.Context) PipeDescribeOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PipeDescribeOutputOutput)
-}
-
-// PipeDescribeOutputArrayInput is an input type that accepts PipeDescribeOutputArray and PipeDescribeOutputArrayOutput values.
-// You can construct a concrete instance of `PipeDescribeOutputArrayInput` via:
-//
-//	PipeDescribeOutputArray{ PipeDescribeOutputArgs{...} }
-type PipeDescribeOutputArrayInput interface {
-	pulumi.Input
-
-	ToPipeDescribeOutputArrayOutput() PipeDescribeOutputArrayOutput
-	ToPipeDescribeOutputArrayOutputWithContext(context.Context) PipeDescribeOutputArrayOutput
-}
-
-type PipeDescribeOutputArray []PipeDescribeOutputInput
-
-func (PipeDescribeOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PipeDescribeOutput)(nil)).Elem()
-}
-
-func (i PipeDescribeOutputArray) ToPipeDescribeOutputArrayOutput() PipeDescribeOutputArrayOutput {
-	return i.ToPipeDescribeOutputArrayOutputWithContext(context.Background())
-}
-
-func (i PipeDescribeOutputArray) ToPipeDescribeOutputArrayOutputWithContext(ctx context.Context) PipeDescribeOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PipeDescribeOutputArrayOutput)
-}
-
-type PipeDescribeOutputOutput struct{ *pulumi.OutputState }
-
-func (PipeDescribeOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PipeDescribeOutput)(nil)).Elem()
-}
-
-func (o PipeDescribeOutputOutput) ToPipeDescribeOutputOutput() PipeDescribeOutputOutput {
-	return o
-}
-
-func (o PipeDescribeOutputOutput) ToPipeDescribeOutputOutputWithContext(ctx context.Context) PipeDescribeOutputOutput {
-	return o
-}
-
-func (o PipeDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeDescribeOutputOutput) CreatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeDescribeOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeDescribeOutputOutput) DatabaseName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeDescribeOutput) *string { return v.DatabaseName }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeDescribeOutputOutput) Definition() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeDescribeOutput) *string { return v.Definition }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeDescribeOutputOutput) ErrorIntegration() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeDescribeOutput) *string { return v.ErrorIntegration }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeDescribeOutputOutput) Integration() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeDescribeOutput) *string { return v.Integration }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeDescribeOutputOutput) InvalidReason() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeDescribeOutput) *string { return v.InvalidReason }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeDescribeOutputOutput) Kind() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeDescribeOutput) *string { return v.Kind }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeDescribeOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeDescribeOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeDescribeOutputOutput) NotificationChannel() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeDescribeOutput) *string { return v.NotificationChannel }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeDescribeOutputOutput) Owner() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeDescribeOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeDescribeOutputOutput) OwnerRoleType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeDescribeOutput) *string { return v.OwnerRoleType }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeDescribeOutputOutput) Pattern() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeDescribeOutput) *string { return v.Pattern }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeDescribeOutputOutput) SchemaName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeDescribeOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
-}
-
-type PipeDescribeOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (PipeDescribeOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PipeDescribeOutput)(nil)).Elem()
-}
-
-func (o PipeDescribeOutputArrayOutput) ToPipeDescribeOutputArrayOutput() PipeDescribeOutputArrayOutput {
-	return o
-}
-
-func (o PipeDescribeOutputArrayOutput) ToPipeDescribeOutputArrayOutputWithContext(ctx context.Context) PipeDescribeOutputArrayOutput {
-	return o
-}
-
-func (o PipeDescribeOutputArrayOutput) Index(i pulumi.IntInput) PipeDescribeOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PipeDescribeOutput {
-		return vs[0].([]PipeDescribeOutput)[vs[1].(int)]
-	}).(PipeDescribeOutputOutput)
-}
-
-type PipeParameter struct {
-	LogEventLevels       []PipeParameterLogEventLevel       `pulumi:"logEventLevels"`
-	PipeExecutionPauseds []PipeParameterPipeExecutionPaused `pulumi:"pipeExecutionPauseds"`
-}
-
-// PipeParameterInput is an input type that accepts PipeParameterArgs and PipeParameterOutput values.
-// You can construct a concrete instance of `PipeParameterInput` via:
-//
-//	PipeParameterArgs{...}
-type PipeParameterInput interface {
-	pulumi.Input
-
-	ToPipeParameterOutput() PipeParameterOutput
-	ToPipeParameterOutputWithContext(context.Context) PipeParameterOutput
-}
-
-type PipeParameterArgs struct {
-	LogEventLevels       PipeParameterLogEventLevelArrayInput       `pulumi:"logEventLevels"`
-	PipeExecutionPauseds PipeParameterPipeExecutionPausedArrayInput `pulumi:"pipeExecutionPauseds"`
-}
-
-func (PipeParameterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PipeParameter)(nil)).Elem()
-}
-
-func (i PipeParameterArgs) ToPipeParameterOutput() PipeParameterOutput {
-	return i.ToPipeParameterOutputWithContext(context.Background())
-}
-
-func (i PipeParameterArgs) ToPipeParameterOutputWithContext(ctx context.Context) PipeParameterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PipeParameterOutput)
-}
-
-// PipeParameterArrayInput is an input type that accepts PipeParameterArray and PipeParameterArrayOutput values.
-// You can construct a concrete instance of `PipeParameterArrayInput` via:
-//
-//	PipeParameterArray{ PipeParameterArgs{...} }
-type PipeParameterArrayInput interface {
-	pulumi.Input
-
-	ToPipeParameterArrayOutput() PipeParameterArrayOutput
-	ToPipeParameterArrayOutputWithContext(context.Context) PipeParameterArrayOutput
-}
-
-type PipeParameterArray []PipeParameterInput
-
-func (PipeParameterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PipeParameter)(nil)).Elem()
-}
-
-func (i PipeParameterArray) ToPipeParameterArrayOutput() PipeParameterArrayOutput {
-	return i.ToPipeParameterArrayOutputWithContext(context.Background())
-}
-
-func (i PipeParameterArray) ToPipeParameterArrayOutputWithContext(ctx context.Context) PipeParameterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PipeParameterArrayOutput)
-}
-
-type PipeParameterOutput struct{ *pulumi.OutputState }
-
-func (PipeParameterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PipeParameter)(nil)).Elem()
-}
-
-func (o PipeParameterOutput) ToPipeParameterOutput() PipeParameterOutput {
-	return o
-}
-
-func (o PipeParameterOutput) ToPipeParameterOutputWithContext(ctx context.Context) PipeParameterOutput {
-	return o
-}
-
-func (o PipeParameterOutput) LogEventLevels() PipeParameterLogEventLevelArrayOutput {
-	return o.ApplyT(func(v PipeParameter) []PipeParameterLogEventLevel { return v.LogEventLevels }).(PipeParameterLogEventLevelArrayOutput)
-}
-
-func (o PipeParameterOutput) PipeExecutionPauseds() PipeParameterPipeExecutionPausedArrayOutput {
-	return o.ApplyT(func(v PipeParameter) []PipeParameterPipeExecutionPaused { return v.PipeExecutionPauseds }).(PipeParameterPipeExecutionPausedArrayOutput)
-}
-
-type PipeParameterArrayOutput struct{ *pulumi.OutputState }
-
-func (PipeParameterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PipeParameter)(nil)).Elem()
-}
-
-func (o PipeParameterArrayOutput) ToPipeParameterArrayOutput() PipeParameterArrayOutput {
-	return o
-}
-
-func (o PipeParameterArrayOutput) ToPipeParameterArrayOutputWithContext(ctx context.Context) PipeParameterArrayOutput {
-	return o
-}
-
-func (o PipeParameterArrayOutput) Index(i pulumi.IntInput) PipeParameterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PipeParameter {
-		return vs[0].([]PipeParameter)[vs[1].(int)]
-	}).(PipeParameterOutput)
-}
-
-type PipeParameterLogEventLevel struct {
-	Default     *string `pulumi:"default"`
-	Description *string `pulumi:"description"`
-	Key         *string `pulumi:"key"`
-	Level       *string `pulumi:"level"`
-	Value       *string `pulumi:"value"`
-}
-
-// PipeParameterLogEventLevelInput is an input type that accepts PipeParameterLogEventLevelArgs and PipeParameterLogEventLevelOutput values.
-// You can construct a concrete instance of `PipeParameterLogEventLevelInput` via:
-//
-//	PipeParameterLogEventLevelArgs{...}
-type PipeParameterLogEventLevelInput interface {
-	pulumi.Input
-
-	ToPipeParameterLogEventLevelOutput() PipeParameterLogEventLevelOutput
-	ToPipeParameterLogEventLevelOutputWithContext(context.Context) PipeParameterLogEventLevelOutput
-}
-
-type PipeParameterLogEventLevelArgs struct {
-	Default     pulumi.StringPtrInput `pulumi:"default"`
-	Description pulumi.StringPtrInput `pulumi:"description"`
-	Key         pulumi.StringPtrInput `pulumi:"key"`
-	Level       pulumi.StringPtrInput `pulumi:"level"`
-	Value       pulumi.StringPtrInput `pulumi:"value"`
-}
-
-func (PipeParameterLogEventLevelArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PipeParameterLogEventLevel)(nil)).Elem()
-}
-
-func (i PipeParameterLogEventLevelArgs) ToPipeParameterLogEventLevelOutput() PipeParameterLogEventLevelOutput {
-	return i.ToPipeParameterLogEventLevelOutputWithContext(context.Background())
-}
-
-func (i PipeParameterLogEventLevelArgs) ToPipeParameterLogEventLevelOutputWithContext(ctx context.Context) PipeParameterLogEventLevelOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PipeParameterLogEventLevelOutput)
-}
-
-// PipeParameterLogEventLevelArrayInput is an input type that accepts PipeParameterLogEventLevelArray and PipeParameterLogEventLevelArrayOutput values.
-// You can construct a concrete instance of `PipeParameterLogEventLevelArrayInput` via:
-//
-//	PipeParameterLogEventLevelArray{ PipeParameterLogEventLevelArgs{...} }
-type PipeParameterLogEventLevelArrayInput interface {
-	pulumi.Input
-
-	ToPipeParameterLogEventLevelArrayOutput() PipeParameterLogEventLevelArrayOutput
-	ToPipeParameterLogEventLevelArrayOutputWithContext(context.Context) PipeParameterLogEventLevelArrayOutput
-}
-
-type PipeParameterLogEventLevelArray []PipeParameterLogEventLevelInput
-
-func (PipeParameterLogEventLevelArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PipeParameterLogEventLevel)(nil)).Elem()
-}
-
-func (i PipeParameterLogEventLevelArray) ToPipeParameterLogEventLevelArrayOutput() PipeParameterLogEventLevelArrayOutput {
-	return i.ToPipeParameterLogEventLevelArrayOutputWithContext(context.Background())
-}
-
-func (i PipeParameterLogEventLevelArray) ToPipeParameterLogEventLevelArrayOutputWithContext(ctx context.Context) PipeParameterLogEventLevelArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PipeParameterLogEventLevelArrayOutput)
-}
-
-type PipeParameterLogEventLevelOutput struct{ *pulumi.OutputState }
-
-func (PipeParameterLogEventLevelOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PipeParameterLogEventLevel)(nil)).Elem()
-}
-
-func (o PipeParameterLogEventLevelOutput) ToPipeParameterLogEventLevelOutput() PipeParameterLogEventLevelOutput {
-	return o
-}
-
-func (o PipeParameterLogEventLevelOutput) ToPipeParameterLogEventLevelOutputWithContext(ctx context.Context) PipeParameterLogEventLevelOutput {
-	return o
-}
-
-func (o PipeParameterLogEventLevelOutput) Default() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeParameterLogEventLevel) *string { return v.Default }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeParameterLogEventLevelOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeParameterLogEventLevel) *string { return v.Description }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeParameterLogEventLevelOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeParameterLogEventLevel) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeParameterLogEventLevelOutput) Level() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeParameterLogEventLevel) *string { return v.Level }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeParameterLogEventLevelOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeParameterLogEventLevel) *string { return v.Value }).(pulumi.StringPtrOutput)
-}
-
-type PipeParameterLogEventLevelArrayOutput struct{ *pulumi.OutputState }
-
-func (PipeParameterLogEventLevelArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PipeParameterLogEventLevel)(nil)).Elem()
-}
-
-func (o PipeParameterLogEventLevelArrayOutput) ToPipeParameterLogEventLevelArrayOutput() PipeParameterLogEventLevelArrayOutput {
-	return o
-}
-
-func (o PipeParameterLogEventLevelArrayOutput) ToPipeParameterLogEventLevelArrayOutputWithContext(ctx context.Context) PipeParameterLogEventLevelArrayOutput {
-	return o
-}
-
-func (o PipeParameterLogEventLevelArrayOutput) Index(i pulumi.IntInput) PipeParameterLogEventLevelOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PipeParameterLogEventLevel {
-		return vs[0].([]PipeParameterLogEventLevel)[vs[1].(int)]
-	}).(PipeParameterLogEventLevelOutput)
-}
-
-type PipeParameterPipeExecutionPaused struct {
-	Default     *string `pulumi:"default"`
-	Description *string `pulumi:"description"`
-	Key         *string `pulumi:"key"`
-	Level       *string `pulumi:"level"`
-	Value       *string `pulumi:"value"`
-}
-
-// PipeParameterPipeExecutionPausedInput is an input type that accepts PipeParameterPipeExecutionPausedArgs and PipeParameterPipeExecutionPausedOutput values.
-// You can construct a concrete instance of `PipeParameterPipeExecutionPausedInput` via:
-//
-//	PipeParameterPipeExecutionPausedArgs{...}
-type PipeParameterPipeExecutionPausedInput interface {
-	pulumi.Input
-
-	ToPipeParameterPipeExecutionPausedOutput() PipeParameterPipeExecutionPausedOutput
-	ToPipeParameterPipeExecutionPausedOutputWithContext(context.Context) PipeParameterPipeExecutionPausedOutput
-}
-
-type PipeParameterPipeExecutionPausedArgs struct {
-	Default     pulumi.StringPtrInput `pulumi:"default"`
-	Description pulumi.StringPtrInput `pulumi:"description"`
-	Key         pulumi.StringPtrInput `pulumi:"key"`
-	Level       pulumi.StringPtrInput `pulumi:"level"`
-	Value       pulumi.StringPtrInput `pulumi:"value"`
-}
-
-func (PipeParameterPipeExecutionPausedArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PipeParameterPipeExecutionPaused)(nil)).Elem()
-}
-
-func (i PipeParameterPipeExecutionPausedArgs) ToPipeParameterPipeExecutionPausedOutput() PipeParameterPipeExecutionPausedOutput {
-	return i.ToPipeParameterPipeExecutionPausedOutputWithContext(context.Background())
-}
-
-func (i PipeParameterPipeExecutionPausedArgs) ToPipeParameterPipeExecutionPausedOutputWithContext(ctx context.Context) PipeParameterPipeExecutionPausedOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PipeParameterPipeExecutionPausedOutput)
-}
-
-// PipeParameterPipeExecutionPausedArrayInput is an input type that accepts PipeParameterPipeExecutionPausedArray and PipeParameterPipeExecutionPausedArrayOutput values.
-// You can construct a concrete instance of `PipeParameterPipeExecutionPausedArrayInput` via:
-//
-//	PipeParameterPipeExecutionPausedArray{ PipeParameterPipeExecutionPausedArgs{...} }
-type PipeParameterPipeExecutionPausedArrayInput interface {
-	pulumi.Input
-
-	ToPipeParameterPipeExecutionPausedArrayOutput() PipeParameterPipeExecutionPausedArrayOutput
-	ToPipeParameterPipeExecutionPausedArrayOutputWithContext(context.Context) PipeParameterPipeExecutionPausedArrayOutput
-}
-
-type PipeParameterPipeExecutionPausedArray []PipeParameterPipeExecutionPausedInput
-
-func (PipeParameterPipeExecutionPausedArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PipeParameterPipeExecutionPaused)(nil)).Elem()
-}
-
-func (i PipeParameterPipeExecutionPausedArray) ToPipeParameterPipeExecutionPausedArrayOutput() PipeParameterPipeExecutionPausedArrayOutput {
-	return i.ToPipeParameterPipeExecutionPausedArrayOutputWithContext(context.Background())
-}
-
-func (i PipeParameterPipeExecutionPausedArray) ToPipeParameterPipeExecutionPausedArrayOutputWithContext(ctx context.Context) PipeParameterPipeExecutionPausedArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PipeParameterPipeExecutionPausedArrayOutput)
-}
-
-type PipeParameterPipeExecutionPausedOutput struct{ *pulumi.OutputState }
-
-func (PipeParameterPipeExecutionPausedOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PipeParameterPipeExecutionPaused)(nil)).Elem()
-}
-
-func (o PipeParameterPipeExecutionPausedOutput) ToPipeParameterPipeExecutionPausedOutput() PipeParameterPipeExecutionPausedOutput {
-	return o
-}
-
-func (o PipeParameterPipeExecutionPausedOutput) ToPipeParameterPipeExecutionPausedOutputWithContext(ctx context.Context) PipeParameterPipeExecutionPausedOutput {
-	return o
-}
-
-func (o PipeParameterPipeExecutionPausedOutput) Default() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeParameterPipeExecutionPaused) *string { return v.Default }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeParameterPipeExecutionPausedOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeParameterPipeExecutionPaused) *string { return v.Description }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeParameterPipeExecutionPausedOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeParameterPipeExecutionPaused) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeParameterPipeExecutionPausedOutput) Level() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeParameterPipeExecutionPaused) *string { return v.Level }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeParameterPipeExecutionPausedOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeParameterPipeExecutionPaused) *string { return v.Value }).(pulumi.StringPtrOutput)
-}
-
-type PipeParameterPipeExecutionPausedArrayOutput struct{ *pulumi.OutputState }
-
-func (PipeParameterPipeExecutionPausedArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PipeParameterPipeExecutionPaused)(nil)).Elem()
-}
-
-func (o PipeParameterPipeExecutionPausedArrayOutput) ToPipeParameterPipeExecutionPausedArrayOutput() PipeParameterPipeExecutionPausedArrayOutput {
-	return o
-}
-
-func (o PipeParameterPipeExecutionPausedArrayOutput) ToPipeParameterPipeExecutionPausedArrayOutputWithContext(ctx context.Context) PipeParameterPipeExecutionPausedArrayOutput {
-	return o
-}
-
-func (o PipeParameterPipeExecutionPausedArrayOutput) Index(i pulumi.IntInput) PipeParameterPipeExecutionPausedOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PipeParameterPipeExecutionPaused {
-		return vs[0].([]PipeParameterPipeExecutionPaused)[vs[1].(int)]
-	}).(PipeParameterPipeExecutionPausedOutput)
-}
-
-type PipeShowOutput struct {
-	Comment             *string `pulumi:"comment"`
-	CreatedOn           *string `pulumi:"createdOn"`
-	DatabaseName        *string `pulumi:"databaseName"`
-	Definition          *string `pulumi:"definition"`
-	ErrorIntegration    *string `pulumi:"errorIntegration"`
-	Integration         *string `pulumi:"integration"`
-	InvalidReason       *string `pulumi:"invalidReason"`
-	Kind                *string `pulumi:"kind"`
-	Name                *string `pulumi:"name"`
-	NotificationChannel *string `pulumi:"notificationChannel"`
-	Owner               *string `pulumi:"owner"`
-	OwnerRoleType       *string `pulumi:"ownerRoleType"`
-	Pattern             *string `pulumi:"pattern"`
-	SchemaName          *string `pulumi:"schemaName"`
-}
-
-// PipeShowOutputInput is an input type that accepts PipeShowOutputArgs and PipeShowOutputOutput values.
-// You can construct a concrete instance of `PipeShowOutputInput` via:
-//
-//	PipeShowOutputArgs{...}
-type PipeShowOutputInput interface {
-	pulumi.Input
-
-	ToPipeShowOutputOutput() PipeShowOutputOutput
-	ToPipeShowOutputOutputWithContext(context.Context) PipeShowOutputOutput
-}
-
-type PipeShowOutputArgs struct {
-	Comment             pulumi.StringPtrInput `pulumi:"comment"`
-	CreatedOn           pulumi.StringPtrInput `pulumi:"createdOn"`
-	DatabaseName        pulumi.StringPtrInput `pulumi:"databaseName"`
-	Definition          pulumi.StringPtrInput `pulumi:"definition"`
-	ErrorIntegration    pulumi.StringPtrInput `pulumi:"errorIntegration"`
-	Integration         pulumi.StringPtrInput `pulumi:"integration"`
-	InvalidReason       pulumi.StringPtrInput `pulumi:"invalidReason"`
-	Kind                pulumi.StringPtrInput `pulumi:"kind"`
-	Name                pulumi.StringPtrInput `pulumi:"name"`
-	NotificationChannel pulumi.StringPtrInput `pulumi:"notificationChannel"`
-	Owner               pulumi.StringPtrInput `pulumi:"owner"`
-	OwnerRoleType       pulumi.StringPtrInput `pulumi:"ownerRoleType"`
-	Pattern             pulumi.StringPtrInput `pulumi:"pattern"`
-	SchemaName          pulumi.StringPtrInput `pulumi:"schemaName"`
-}
-
-func (PipeShowOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PipeShowOutput)(nil)).Elem()
-}
-
-func (i PipeShowOutputArgs) ToPipeShowOutputOutput() PipeShowOutputOutput {
-	return i.ToPipeShowOutputOutputWithContext(context.Background())
-}
-
-func (i PipeShowOutputArgs) ToPipeShowOutputOutputWithContext(ctx context.Context) PipeShowOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PipeShowOutputOutput)
-}
-
-// PipeShowOutputArrayInput is an input type that accepts PipeShowOutputArray and PipeShowOutputArrayOutput values.
-// You can construct a concrete instance of `PipeShowOutputArrayInput` via:
-//
-//	PipeShowOutputArray{ PipeShowOutputArgs{...} }
-type PipeShowOutputArrayInput interface {
-	pulumi.Input
-
-	ToPipeShowOutputArrayOutput() PipeShowOutputArrayOutput
-	ToPipeShowOutputArrayOutputWithContext(context.Context) PipeShowOutputArrayOutput
-}
-
-type PipeShowOutputArray []PipeShowOutputInput
-
-func (PipeShowOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PipeShowOutput)(nil)).Elem()
-}
-
-func (i PipeShowOutputArray) ToPipeShowOutputArrayOutput() PipeShowOutputArrayOutput {
-	return i.ToPipeShowOutputArrayOutputWithContext(context.Background())
-}
-
-func (i PipeShowOutputArray) ToPipeShowOutputArrayOutputWithContext(ctx context.Context) PipeShowOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PipeShowOutputArrayOutput)
-}
-
-type PipeShowOutputOutput struct{ *pulumi.OutputState }
-
-func (PipeShowOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PipeShowOutput)(nil)).Elem()
-}
-
-func (o PipeShowOutputOutput) ToPipeShowOutputOutput() PipeShowOutputOutput {
-	return o
-}
-
-func (o PipeShowOutputOutput) ToPipeShowOutputOutputWithContext(ctx context.Context) PipeShowOutputOutput {
-	return o
-}
-
-func (o PipeShowOutputOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeShowOutputOutput) DatabaseName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeShowOutput) *string { return v.DatabaseName }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeShowOutputOutput) Definition() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeShowOutput) *string { return v.Definition }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeShowOutputOutput) ErrorIntegration() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeShowOutput) *string { return v.ErrorIntegration }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeShowOutputOutput) Integration() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeShowOutput) *string { return v.Integration }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeShowOutputOutput) InvalidReason() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeShowOutput) *string { return v.InvalidReason }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeShowOutputOutput) Kind() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeShowOutput) *string { return v.Kind }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeShowOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeShowOutputOutput) NotificationChannel() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeShowOutput) *string { return v.NotificationChannel }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeShowOutputOutput) Owner() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeShowOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeShowOutputOutput) OwnerRoleType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeShowOutput) *string { return v.OwnerRoleType }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeShowOutputOutput) Pattern() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeShowOutput) *string { return v.Pattern }).(pulumi.StringPtrOutput)
-}
-
-func (o PipeShowOutputOutput) SchemaName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PipeShowOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
-}
-
-type PipeShowOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (PipeShowOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PipeShowOutput)(nil)).Elem()
-}
-
-func (o PipeShowOutputArrayOutput) ToPipeShowOutputArrayOutput() PipeShowOutputArrayOutput {
-	return o
-}
-
-func (o PipeShowOutputArrayOutput) ToPipeShowOutputArrayOutputWithContext(ctx context.Context) PipeShowOutputArrayOutput {
-	return o
-}
-
-func (o PipeShowOutputArrayOutput) Index(i pulumi.IntInput) PipeShowOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PipeShowOutput {
-		return vs[0].([]PipeShowOutput)[vs[1].(int)]
-	}).(PipeShowOutputOutput)
-}
-
-type PostgresInstanceDescribeOutput struct {
-	AuthenticationAuthority      *string `pulumi:"authenticationAuthority"`
-	Comment                      *string `pulumi:"comment"`
-	ComputeFamily                *string `pulumi:"computeFamily"`
-	CreatedOn                    *string `pulumi:"createdOn"`
-	HighAvailability             *bool   `pulumi:"highAvailability"`
-	Host                         *string `pulumi:"host"`
-	MaintenanceWindowStart       *int    `pulumi:"maintenanceWindowStart"`
-	Name                         *string `pulumi:"name"`
-	NetworkPolicy                *string `pulumi:"networkPolicy"`
-	Origin                       *string `pulumi:"origin"`
-	Owner                        *string `pulumi:"owner"`
-	OwnerRoleType                *string `pulumi:"ownerRoleType"`
-	PostgresSettings             *string `pulumi:"postgresSettings"`
-	PostgresVersion              *int    `pulumi:"postgresVersion"`
-	PrivatelinkServiceIdentifier *string `pulumi:"privatelinkServiceIdentifier"`
-	RetentionTime                *int    `pulumi:"retentionTime"`
-	State                        *string `pulumi:"state"`
-	StorageIntegration           *string `pulumi:"storageIntegration"`
-	StorageSizeGb                *int    `pulumi:"storageSizeGb"`
-	Type                         *string `pulumi:"type"`
-	UpdatedOn                    *string `pulumi:"updatedOn"`
-}
-
-// PostgresInstanceDescribeOutputInput is an input type that accepts PostgresInstanceDescribeOutputArgs and PostgresInstanceDescribeOutputOutput values.
-// You can construct a concrete instance of `PostgresInstanceDescribeOutputInput` via:
-//
-//	PostgresInstanceDescribeOutputArgs{...}
-type PostgresInstanceDescribeOutputInput interface {
-	pulumi.Input
-
-	ToPostgresInstanceDescribeOutputOutput() PostgresInstanceDescribeOutputOutput
-	ToPostgresInstanceDescribeOutputOutputWithContext(context.Context) PostgresInstanceDescribeOutputOutput
-}
-
-type PostgresInstanceDescribeOutputArgs struct {
-	AuthenticationAuthority      pulumi.StringPtrInput `pulumi:"authenticationAuthority"`
-	Comment                      pulumi.StringPtrInput `pulumi:"comment"`
-	ComputeFamily                pulumi.StringPtrInput `pulumi:"computeFamily"`
-	CreatedOn                    pulumi.StringPtrInput `pulumi:"createdOn"`
-	HighAvailability             pulumi.BoolPtrInput   `pulumi:"highAvailability"`
-	Host                         pulumi.StringPtrInput `pulumi:"host"`
-	MaintenanceWindowStart       pulumi.IntPtrInput    `pulumi:"maintenanceWindowStart"`
-	Name                         pulumi.StringPtrInput `pulumi:"name"`
-	NetworkPolicy                pulumi.StringPtrInput `pulumi:"networkPolicy"`
-	Origin                       pulumi.StringPtrInput `pulumi:"origin"`
-	Owner                        pulumi.StringPtrInput `pulumi:"owner"`
-	OwnerRoleType                pulumi.StringPtrInput `pulumi:"ownerRoleType"`
-	PostgresSettings             pulumi.StringPtrInput `pulumi:"postgresSettings"`
-	PostgresVersion              pulumi.IntPtrInput    `pulumi:"postgresVersion"`
-	PrivatelinkServiceIdentifier pulumi.StringPtrInput `pulumi:"privatelinkServiceIdentifier"`
-	RetentionTime                pulumi.IntPtrInput    `pulumi:"retentionTime"`
-	State                        pulumi.StringPtrInput `pulumi:"state"`
-	StorageIntegration           pulumi.StringPtrInput `pulumi:"storageIntegration"`
-	StorageSizeGb                pulumi.IntPtrInput    `pulumi:"storageSizeGb"`
-	Type                         pulumi.StringPtrInput `pulumi:"type"`
-	UpdatedOn                    pulumi.StringPtrInput `pulumi:"updatedOn"`
-}
-
-func (PostgresInstanceDescribeOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresInstanceDescribeOutput)(nil)).Elem()
-}
-
-func (i PostgresInstanceDescribeOutputArgs) ToPostgresInstanceDescribeOutputOutput() PostgresInstanceDescribeOutputOutput {
-	return i.ToPostgresInstanceDescribeOutputOutputWithContext(context.Background())
-}
-
-func (i PostgresInstanceDescribeOutputArgs) ToPostgresInstanceDescribeOutputOutputWithContext(ctx context.Context) PostgresInstanceDescribeOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresInstanceDescribeOutputOutput)
-}
-
-// PostgresInstanceDescribeOutputArrayInput is an input type that accepts PostgresInstanceDescribeOutputArray and PostgresInstanceDescribeOutputArrayOutput values.
-// You can construct a concrete instance of `PostgresInstanceDescribeOutputArrayInput` via:
-//
-//	PostgresInstanceDescribeOutputArray{ PostgresInstanceDescribeOutputArgs{...} }
-type PostgresInstanceDescribeOutputArrayInput interface {
-	pulumi.Input
-
-	ToPostgresInstanceDescribeOutputArrayOutput() PostgresInstanceDescribeOutputArrayOutput
-	ToPostgresInstanceDescribeOutputArrayOutputWithContext(context.Context) PostgresInstanceDescribeOutputArrayOutput
-}
-
-type PostgresInstanceDescribeOutputArray []PostgresInstanceDescribeOutputInput
-
-func (PostgresInstanceDescribeOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PostgresInstanceDescribeOutput)(nil)).Elem()
-}
-
-func (i PostgresInstanceDescribeOutputArray) ToPostgresInstanceDescribeOutputArrayOutput() PostgresInstanceDescribeOutputArrayOutput {
-	return i.ToPostgresInstanceDescribeOutputArrayOutputWithContext(context.Background())
-}
-
-func (i PostgresInstanceDescribeOutputArray) ToPostgresInstanceDescribeOutputArrayOutputWithContext(ctx context.Context) PostgresInstanceDescribeOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresInstanceDescribeOutputArrayOutput)
-}
-
-type PostgresInstanceDescribeOutputOutput struct{ *pulumi.OutputState }
-
-func (PostgresInstanceDescribeOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresInstanceDescribeOutput)(nil)).Elem()
-}
-
-func (o PostgresInstanceDescribeOutputOutput) ToPostgresInstanceDescribeOutputOutput() PostgresInstanceDescribeOutputOutput {
-	return o
-}
-
-func (o PostgresInstanceDescribeOutputOutput) ToPostgresInstanceDescribeOutputOutputWithContext(ctx context.Context) PostgresInstanceDescribeOutputOutput {
-	return o
-}
-
-func (o PostgresInstanceDescribeOutputOutput) AuthenticationAuthority() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *string { return v.AuthenticationAuthority }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) ComputeFamily() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *string { return v.ComputeFamily }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) CreatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) HighAvailability() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *bool { return v.HighAvailability }).(pulumi.BoolPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) Host() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *string { return v.Host }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) MaintenanceWindowStart() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *int { return v.MaintenanceWindowStart }).(pulumi.IntPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) NetworkPolicy() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *string { return v.NetworkPolicy }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) Origin() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *string { return v.Origin }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) Owner() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) OwnerRoleType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *string { return v.OwnerRoleType }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) PostgresSettings() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *string { return v.PostgresSettings }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) PostgresVersion() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *int { return v.PostgresVersion }).(pulumi.IntPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) PrivatelinkServiceIdentifier() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *string { return v.PrivatelinkServiceIdentifier }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) RetentionTime() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *int { return v.RetentionTime }).(pulumi.IntPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) State() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *string { return v.State }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) StorageIntegration() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *string { return v.StorageIntegration }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) StorageSizeGb() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *int { return v.StorageSizeGb }).(pulumi.IntPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) Type() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceDescribeOutputOutput) UpdatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceDescribeOutput) *string { return v.UpdatedOn }).(pulumi.StringPtrOutput)
-}
-
-type PostgresInstanceDescribeOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (PostgresInstanceDescribeOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PostgresInstanceDescribeOutput)(nil)).Elem()
-}
-
-func (o PostgresInstanceDescribeOutputArrayOutput) ToPostgresInstanceDescribeOutputArrayOutput() PostgresInstanceDescribeOutputArrayOutput {
-	return o
-}
-
-func (o PostgresInstanceDescribeOutputArrayOutput) ToPostgresInstanceDescribeOutputArrayOutputWithContext(ctx context.Context) PostgresInstanceDescribeOutputArrayOutput {
-	return o
-}
-
-func (o PostgresInstanceDescribeOutputArrayOutput) Index(i pulumi.IntInput) PostgresInstanceDescribeOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PostgresInstanceDescribeOutput {
-		return vs[0].([]PostgresInstanceDescribeOutput)[vs[1].(int)]
-	}).(PostgresInstanceDescribeOutputOutput)
-}
-
-type PostgresInstanceShowOutput struct {
-	AuthenticationAuthority      *string `pulumi:"authenticationAuthority"`
-	Comment                      *string `pulumi:"comment"`
-	ComputeFamily                *string `pulumi:"computeFamily"`
-	CreatedOn                    *string `pulumi:"createdOn"`
-	Host                         *string `pulumi:"host"`
-	IsHa                         *bool   `pulumi:"isHa"`
-	Name                         *string `pulumi:"name"`
-	Origin                       *string `pulumi:"origin"`
-	Owner                        *string `pulumi:"owner"`
-	OwnerRoleType                *string `pulumi:"ownerRoleType"`
-	PostgresSettings             *string `pulumi:"postgresSettings"`
-	PostgresVersion              *string `pulumi:"postgresVersion"`
-	PrivatelinkServiceIdentifier *string `pulumi:"privatelinkServiceIdentifier"`
-	RetentionTime                *int    `pulumi:"retentionTime"`
-	State                        *string `pulumi:"state"`
-	StorageSize                  *int    `pulumi:"storageSize"`
-	Type                         *string `pulumi:"type"`
-	UpdatedOn                    *string `pulumi:"updatedOn"`
-}
-
-// PostgresInstanceShowOutputInput is an input type that accepts PostgresInstanceShowOutputArgs and PostgresInstanceShowOutputOutput values.
-// You can construct a concrete instance of `PostgresInstanceShowOutputInput` via:
-//
-//	PostgresInstanceShowOutputArgs{...}
-type PostgresInstanceShowOutputInput interface {
-	pulumi.Input
-
-	ToPostgresInstanceShowOutputOutput() PostgresInstanceShowOutputOutput
-	ToPostgresInstanceShowOutputOutputWithContext(context.Context) PostgresInstanceShowOutputOutput
-}
-
-type PostgresInstanceShowOutputArgs struct {
-	AuthenticationAuthority      pulumi.StringPtrInput `pulumi:"authenticationAuthority"`
-	Comment                      pulumi.StringPtrInput `pulumi:"comment"`
-	ComputeFamily                pulumi.StringPtrInput `pulumi:"computeFamily"`
-	CreatedOn                    pulumi.StringPtrInput `pulumi:"createdOn"`
-	Host                         pulumi.StringPtrInput `pulumi:"host"`
-	IsHa                         pulumi.BoolPtrInput   `pulumi:"isHa"`
-	Name                         pulumi.StringPtrInput `pulumi:"name"`
-	Origin                       pulumi.StringPtrInput `pulumi:"origin"`
-	Owner                        pulumi.StringPtrInput `pulumi:"owner"`
-	OwnerRoleType                pulumi.StringPtrInput `pulumi:"ownerRoleType"`
-	PostgresSettings             pulumi.StringPtrInput `pulumi:"postgresSettings"`
-	PostgresVersion              pulumi.StringPtrInput `pulumi:"postgresVersion"`
-	PrivatelinkServiceIdentifier pulumi.StringPtrInput `pulumi:"privatelinkServiceIdentifier"`
-	RetentionTime                pulumi.IntPtrInput    `pulumi:"retentionTime"`
-	State                        pulumi.StringPtrInput `pulumi:"state"`
-	StorageSize                  pulumi.IntPtrInput    `pulumi:"storageSize"`
-	Type                         pulumi.StringPtrInput `pulumi:"type"`
-	UpdatedOn                    pulumi.StringPtrInput `pulumi:"updatedOn"`
-}
-
-func (PostgresInstanceShowOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresInstanceShowOutput)(nil)).Elem()
-}
-
-func (i PostgresInstanceShowOutputArgs) ToPostgresInstanceShowOutputOutput() PostgresInstanceShowOutputOutput {
-	return i.ToPostgresInstanceShowOutputOutputWithContext(context.Background())
-}
-
-func (i PostgresInstanceShowOutputArgs) ToPostgresInstanceShowOutputOutputWithContext(ctx context.Context) PostgresInstanceShowOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresInstanceShowOutputOutput)
-}
-
-// PostgresInstanceShowOutputArrayInput is an input type that accepts PostgresInstanceShowOutputArray and PostgresInstanceShowOutputArrayOutput values.
-// You can construct a concrete instance of `PostgresInstanceShowOutputArrayInput` via:
-//
-//	PostgresInstanceShowOutputArray{ PostgresInstanceShowOutputArgs{...} }
-type PostgresInstanceShowOutputArrayInput interface {
-	pulumi.Input
-
-	ToPostgresInstanceShowOutputArrayOutput() PostgresInstanceShowOutputArrayOutput
-	ToPostgresInstanceShowOutputArrayOutputWithContext(context.Context) PostgresInstanceShowOutputArrayOutput
-}
-
-type PostgresInstanceShowOutputArray []PostgresInstanceShowOutputInput
-
-func (PostgresInstanceShowOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PostgresInstanceShowOutput)(nil)).Elem()
-}
-
-func (i PostgresInstanceShowOutputArray) ToPostgresInstanceShowOutputArrayOutput() PostgresInstanceShowOutputArrayOutput {
-	return i.ToPostgresInstanceShowOutputArrayOutputWithContext(context.Background())
-}
-
-func (i PostgresInstanceShowOutputArray) ToPostgresInstanceShowOutputArrayOutputWithContext(ctx context.Context) PostgresInstanceShowOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresInstanceShowOutputArrayOutput)
-}
-
-type PostgresInstanceShowOutputOutput struct{ *pulumi.OutputState }
-
-func (PostgresInstanceShowOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresInstanceShowOutput)(nil)).Elem()
-}
-
-func (o PostgresInstanceShowOutputOutput) ToPostgresInstanceShowOutputOutput() PostgresInstanceShowOutputOutput {
-	return o
-}
-
-func (o PostgresInstanceShowOutputOutput) ToPostgresInstanceShowOutputOutputWithContext(ctx context.Context) PostgresInstanceShowOutputOutput {
-	return o
-}
-
-func (o PostgresInstanceShowOutputOutput) AuthenticationAuthority() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *string { return v.AuthenticationAuthority }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) ComputeFamily() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *string { return v.ComputeFamily }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) Host() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *string { return v.Host }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) IsHa() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *bool { return v.IsHa }).(pulumi.BoolPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) Origin() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *string { return v.Origin }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) Owner() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *string { return v.Owner }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) OwnerRoleType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *string { return v.OwnerRoleType }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) PostgresSettings() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *string { return v.PostgresSettings }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) PostgresVersion() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *string { return v.PostgresVersion }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) PrivatelinkServiceIdentifier() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *string { return v.PrivatelinkServiceIdentifier }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) RetentionTime() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *int { return v.RetentionTime }).(pulumi.IntPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) State() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *string { return v.State }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) StorageSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *int { return v.StorageSize }).(pulumi.IntPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) Type() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *string { return v.Type }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresInstanceShowOutputOutput) UpdatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresInstanceShowOutput) *string { return v.UpdatedOn }).(pulumi.StringPtrOutput)
-}
-
-type PostgresInstanceShowOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (PostgresInstanceShowOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PostgresInstanceShowOutput)(nil)).Elem()
-}
-
-func (o PostgresInstanceShowOutputArrayOutput) ToPostgresInstanceShowOutputArrayOutput() PostgresInstanceShowOutputArrayOutput {
-	return o
-}
-
-func (o PostgresInstanceShowOutputArrayOutput) ToPostgresInstanceShowOutputArrayOutputWithContext(ctx context.Context) PostgresInstanceShowOutputArrayOutput {
-	return o
-}
-
-func (o PostgresInstanceShowOutputArrayOutput) Index(i pulumi.IntInput) PostgresInstanceShowOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PostgresInstanceShowOutput {
-		return vs[0].([]PostgresInstanceShowOutput)[vs[1].(int)]
-	}).(PostgresInstanceShowOutputOutput)
-}
-
-type PostgresMirrorDescribeOutput struct {
-	ApplyLagBytes          *int     `pulumi:"applyLagBytes"`
-	ApplyLagOperations     *int     `pulumi:"applyLagOperations"`
-	ApplyLagSeconds        *int     `pulumi:"applyLagSeconds"`
-	CatalogIntegrationName *string  `pulumi:"catalogIntegrationName"`
-	ErrorMessage           *string  `pulumi:"errorMessage"`
-	ExternalVolume         *string  `pulumi:"externalVolume"`
-	FeedOnly               *bool    `pulumi:"feedOnly"`
-	LastAppliedCommitLsn   *string  `pulumi:"lastAppliedCommitLsn"`
-	LastAppliedCommitTime  *string  `pulumi:"lastAppliedCommitTime"`
-	LastApplyTime          *string  `pulumi:"lastApplyTime"`
-	LastOperationId        *int     `pulumi:"lastOperationId"`
-	LastOperationTime      *string  `pulumi:"lastOperationTime"`
-	Name                   *string  `pulumi:"name"`
-	PostgresDatabase       *string  `pulumi:"postgresDatabase"`
-	PostgresInstance       *string  `pulumi:"postgresInstance"`
-	PostgresSchemas        []string `pulumi:"postgresSchemas"`
-	PostgresStatus         *string  `pulumi:"postgresStatus"`
-	PostgresTables         []string `pulumi:"postgresTables"`
-	RecentQueryDurations   *string  `pulumi:"recentQueryDurations"`
-	RefreshInterval        *string  `pulumi:"refreshInterval"`
-	Status                 *string  `pulumi:"status"`
-	TargetDatabase         *string  `pulumi:"targetDatabase"`
-	TargetTableType        *string  `pulumi:"targetTableType"`
-	Warehouse              *string  `pulumi:"warehouse"`
-}
-
-// PostgresMirrorDescribeOutputInput is an input type that accepts PostgresMirrorDescribeOutputArgs and PostgresMirrorDescribeOutputOutput values.
-// You can construct a concrete instance of `PostgresMirrorDescribeOutputInput` via:
-//
-//	PostgresMirrorDescribeOutputArgs{...}
-type PostgresMirrorDescribeOutputInput interface {
-	pulumi.Input
-
-	ToPostgresMirrorDescribeOutputOutput() PostgresMirrorDescribeOutputOutput
-	ToPostgresMirrorDescribeOutputOutputWithContext(context.Context) PostgresMirrorDescribeOutputOutput
-}
-
-type PostgresMirrorDescribeOutputArgs struct {
-	ApplyLagBytes          pulumi.IntPtrInput      `pulumi:"applyLagBytes"`
-	ApplyLagOperations     pulumi.IntPtrInput      `pulumi:"applyLagOperations"`
-	ApplyLagSeconds        pulumi.IntPtrInput      `pulumi:"applyLagSeconds"`
-	CatalogIntegrationName pulumi.StringPtrInput   `pulumi:"catalogIntegrationName"`
-	ErrorMessage           pulumi.StringPtrInput   `pulumi:"errorMessage"`
-	ExternalVolume         pulumi.StringPtrInput   `pulumi:"externalVolume"`
-	FeedOnly               pulumi.BoolPtrInput     `pulumi:"feedOnly"`
-	LastAppliedCommitLsn   pulumi.StringPtrInput   `pulumi:"lastAppliedCommitLsn"`
-	LastAppliedCommitTime  pulumi.StringPtrInput   `pulumi:"lastAppliedCommitTime"`
-	LastApplyTime          pulumi.StringPtrInput   `pulumi:"lastApplyTime"`
-	LastOperationId        pulumi.IntPtrInput      `pulumi:"lastOperationId"`
-	LastOperationTime      pulumi.StringPtrInput   `pulumi:"lastOperationTime"`
-	Name                   pulumi.StringPtrInput   `pulumi:"name"`
-	PostgresDatabase       pulumi.StringPtrInput   `pulumi:"postgresDatabase"`
-	PostgresInstance       pulumi.StringPtrInput   `pulumi:"postgresInstance"`
-	PostgresSchemas        pulumi.StringArrayInput `pulumi:"postgresSchemas"`
-	PostgresStatus         pulumi.StringPtrInput   `pulumi:"postgresStatus"`
-	PostgresTables         pulumi.StringArrayInput `pulumi:"postgresTables"`
-	RecentQueryDurations   pulumi.StringPtrInput   `pulumi:"recentQueryDurations"`
-	RefreshInterval        pulumi.StringPtrInput   `pulumi:"refreshInterval"`
-	Status                 pulumi.StringPtrInput   `pulumi:"status"`
-	TargetDatabase         pulumi.StringPtrInput   `pulumi:"targetDatabase"`
-	TargetTableType        pulumi.StringPtrInput   `pulumi:"targetTableType"`
-	Warehouse              pulumi.StringPtrInput   `pulumi:"warehouse"`
-}
-
-func (PostgresMirrorDescribeOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresMirrorDescribeOutput)(nil)).Elem()
-}
-
-func (i PostgresMirrorDescribeOutputArgs) ToPostgresMirrorDescribeOutputOutput() PostgresMirrorDescribeOutputOutput {
-	return i.ToPostgresMirrorDescribeOutputOutputWithContext(context.Background())
-}
-
-func (i PostgresMirrorDescribeOutputArgs) ToPostgresMirrorDescribeOutputOutputWithContext(ctx context.Context) PostgresMirrorDescribeOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresMirrorDescribeOutputOutput)
-}
-
-// PostgresMirrorDescribeOutputArrayInput is an input type that accepts PostgresMirrorDescribeOutputArray and PostgresMirrorDescribeOutputArrayOutput values.
-// You can construct a concrete instance of `PostgresMirrorDescribeOutputArrayInput` via:
-//
-//	PostgresMirrorDescribeOutputArray{ PostgresMirrorDescribeOutputArgs{...} }
-type PostgresMirrorDescribeOutputArrayInput interface {
-	pulumi.Input
-
-	ToPostgresMirrorDescribeOutputArrayOutput() PostgresMirrorDescribeOutputArrayOutput
-	ToPostgresMirrorDescribeOutputArrayOutputWithContext(context.Context) PostgresMirrorDescribeOutputArrayOutput
-}
-
-type PostgresMirrorDescribeOutputArray []PostgresMirrorDescribeOutputInput
-
-func (PostgresMirrorDescribeOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PostgresMirrorDescribeOutput)(nil)).Elem()
-}
-
-func (i PostgresMirrorDescribeOutputArray) ToPostgresMirrorDescribeOutputArrayOutput() PostgresMirrorDescribeOutputArrayOutput {
-	return i.ToPostgresMirrorDescribeOutputArrayOutputWithContext(context.Background())
-}
-
-func (i PostgresMirrorDescribeOutputArray) ToPostgresMirrorDescribeOutputArrayOutputWithContext(ctx context.Context) PostgresMirrorDescribeOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresMirrorDescribeOutputArrayOutput)
-}
-
-type PostgresMirrorDescribeOutputOutput struct{ *pulumi.OutputState }
-
-func (PostgresMirrorDescribeOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresMirrorDescribeOutput)(nil)).Elem()
-}
-
-func (o PostgresMirrorDescribeOutputOutput) ToPostgresMirrorDescribeOutputOutput() PostgresMirrorDescribeOutputOutput {
-	return o
-}
-
-func (o PostgresMirrorDescribeOutputOutput) ToPostgresMirrorDescribeOutputOutputWithContext(ctx context.Context) PostgresMirrorDescribeOutputOutput {
-	return o
-}
-
-func (o PostgresMirrorDescribeOutputOutput) ApplyLagBytes() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *int { return v.ApplyLagBytes }).(pulumi.IntPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) ApplyLagOperations() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *int { return v.ApplyLagOperations }).(pulumi.IntPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) ApplyLagSeconds() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *int { return v.ApplyLagSeconds }).(pulumi.IntPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) CatalogIntegrationName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.CatalogIntegrationName }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) ErrorMessage() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.ErrorMessage }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) ExternalVolume() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.ExternalVolume }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) FeedOnly() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *bool { return v.FeedOnly }).(pulumi.BoolPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) LastAppliedCommitLsn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.LastAppliedCommitLsn }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) LastAppliedCommitTime() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.LastAppliedCommitTime }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) LastApplyTime() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.LastApplyTime }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) LastOperationId() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *int { return v.LastOperationId }).(pulumi.IntPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) LastOperationTime() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.LastOperationTime }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) PostgresDatabase() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.PostgresDatabase }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) PostgresInstance() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.PostgresInstance }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) PostgresSchemas() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) []string { return v.PostgresSchemas }).(pulumi.StringArrayOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) PostgresStatus() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.PostgresStatus }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) PostgresTables() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) []string { return v.PostgresTables }).(pulumi.StringArrayOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) RecentQueryDurations() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.RecentQueryDurations }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) RefreshInterval() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.RefreshInterval }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) Status() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.Status }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) TargetDatabase() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.TargetDatabase }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) TargetTableType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.TargetTableType }).(pulumi.StringPtrOutput)
-}
-
-func (o PostgresMirrorDescribeOutputOutput) Warehouse() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorDescribeOutput) *string { return v.Warehouse }).(pulumi.StringPtrOutput)
-}
-
-type PostgresMirrorDescribeOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (PostgresMirrorDescribeOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PostgresMirrorDescribeOutput)(nil)).Elem()
-}
-
-func (o PostgresMirrorDescribeOutputArrayOutput) ToPostgresMirrorDescribeOutputArrayOutput() PostgresMirrorDescribeOutputArrayOutput {
-	return o
-}
-
-func (o PostgresMirrorDescribeOutputArrayOutput) ToPostgresMirrorDescribeOutputArrayOutputWithContext(ctx context.Context) PostgresMirrorDescribeOutputArrayOutput {
-	return o
-}
-
-func (o PostgresMirrorDescribeOutputArrayOutput) Index(i pulumi.IntInput) PostgresMirrorDescribeOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PostgresMirrorDescribeOutput {
-		return vs[0].([]PostgresMirrorDescribeOutput)[vs[1].(int)]
-	}).(PostgresMirrorDescribeOutputOutput)
-}
-
-type PostgresMirrorRefreshInterval struct {
-	// Specifies the refresh interval in hours. (conflicts with `minutes` and `seconds`)
-	Hours *int `pulumi:"hours"`
-	// Specifies the refresh interval in minutes. (conflicts with `hours` and `seconds`)
-	Minutes *int `pulumi:"minutes"`
-	// Specifies the refresh interval in seconds. (conflicts with `hours` and `minutes`)
-	Seconds *int `pulumi:"seconds"`
-}
-
-// PostgresMirrorRefreshIntervalInput is an input type that accepts PostgresMirrorRefreshIntervalArgs and PostgresMirrorRefreshIntervalOutput values.
-// You can construct a concrete instance of `PostgresMirrorRefreshIntervalInput` via:
-//
-//	PostgresMirrorRefreshIntervalArgs{...}
-type PostgresMirrorRefreshIntervalInput interface {
-	pulumi.Input
-
-	ToPostgresMirrorRefreshIntervalOutput() PostgresMirrorRefreshIntervalOutput
-	ToPostgresMirrorRefreshIntervalOutputWithContext(context.Context) PostgresMirrorRefreshIntervalOutput
-}
-
-type PostgresMirrorRefreshIntervalArgs struct {
-	// Specifies the refresh interval in hours. (conflicts with `minutes` and `seconds`)
-	Hours pulumi.IntPtrInput `pulumi:"hours"`
-	// Specifies the refresh interval in minutes. (conflicts with `hours` and `seconds`)
-	Minutes pulumi.IntPtrInput `pulumi:"minutes"`
-	// Specifies the refresh interval in seconds. (conflicts with `hours` and `minutes`)
-	Seconds pulumi.IntPtrInput `pulumi:"seconds"`
-}
-
-func (PostgresMirrorRefreshIntervalArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresMirrorRefreshInterval)(nil)).Elem()
-}
-
-func (i PostgresMirrorRefreshIntervalArgs) ToPostgresMirrorRefreshIntervalOutput() PostgresMirrorRefreshIntervalOutput {
-	return i.ToPostgresMirrorRefreshIntervalOutputWithContext(context.Background())
-}
-
-func (i PostgresMirrorRefreshIntervalArgs) ToPostgresMirrorRefreshIntervalOutputWithContext(ctx context.Context) PostgresMirrorRefreshIntervalOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresMirrorRefreshIntervalOutput)
-}
-
-func (i PostgresMirrorRefreshIntervalArgs) ToPostgresMirrorRefreshIntervalPtrOutput() PostgresMirrorRefreshIntervalPtrOutput {
-	return i.ToPostgresMirrorRefreshIntervalPtrOutputWithContext(context.Background())
-}
-
-func (i PostgresMirrorRefreshIntervalArgs) ToPostgresMirrorRefreshIntervalPtrOutputWithContext(ctx context.Context) PostgresMirrorRefreshIntervalPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresMirrorRefreshIntervalOutput).ToPostgresMirrorRefreshIntervalPtrOutputWithContext(ctx)
-}
-
-// PostgresMirrorRefreshIntervalPtrInput is an input type that accepts PostgresMirrorRefreshIntervalArgs, PostgresMirrorRefreshIntervalPtr and PostgresMirrorRefreshIntervalPtrOutput values.
-// You can construct a concrete instance of `PostgresMirrorRefreshIntervalPtrInput` via:
-//
-//	        PostgresMirrorRefreshIntervalArgs{...}
-//
-//	or:
-//
-//	        nil
-type PostgresMirrorRefreshIntervalPtrInput interface {
-	pulumi.Input
-
-	ToPostgresMirrorRefreshIntervalPtrOutput() PostgresMirrorRefreshIntervalPtrOutput
-	ToPostgresMirrorRefreshIntervalPtrOutputWithContext(context.Context) PostgresMirrorRefreshIntervalPtrOutput
-}
-
-type postgresMirrorRefreshIntervalPtrType PostgresMirrorRefreshIntervalArgs
-
-func PostgresMirrorRefreshIntervalPtr(v *PostgresMirrorRefreshIntervalArgs) PostgresMirrorRefreshIntervalPtrInput {
-	return (*postgresMirrorRefreshIntervalPtrType)(v)
-}
-
-func (*postgresMirrorRefreshIntervalPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresMirrorRefreshInterval)(nil)).Elem()
-}
-
-func (i *postgresMirrorRefreshIntervalPtrType) ToPostgresMirrorRefreshIntervalPtrOutput() PostgresMirrorRefreshIntervalPtrOutput {
-	return i.ToPostgresMirrorRefreshIntervalPtrOutputWithContext(context.Background())
-}
-
-func (i *postgresMirrorRefreshIntervalPtrType) ToPostgresMirrorRefreshIntervalPtrOutputWithContext(ctx context.Context) PostgresMirrorRefreshIntervalPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresMirrorRefreshIntervalPtrOutput)
-}
-
-type PostgresMirrorRefreshIntervalOutput struct{ *pulumi.OutputState }
-
-func (PostgresMirrorRefreshIntervalOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresMirrorRefreshInterval)(nil)).Elem()
-}
-
-func (o PostgresMirrorRefreshIntervalOutput) ToPostgresMirrorRefreshIntervalOutput() PostgresMirrorRefreshIntervalOutput {
-	return o
-}
-
-func (o PostgresMirrorRefreshIntervalOutput) ToPostgresMirrorRefreshIntervalOutputWithContext(ctx context.Context) PostgresMirrorRefreshIntervalOutput {
-	return o
-}
-
-func (o PostgresMirrorRefreshIntervalOutput) ToPostgresMirrorRefreshIntervalPtrOutput() PostgresMirrorRefreshIntervalPtrOutput {
-	return o.ToPostgresMirrorRefreshIntervalPtrOutputWithContext(context.Background())
-}
-
-func (o PostgresMirrorRefreshIntervalOutput) ToPostgresMirrorRefreshIntervalPtrOutputWithContext(ctx context.Context) PostgresMirrorRefreshIntervalPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresMirrorRefreshInterval) *PostgresMirrorRefreshInterval {
-		return &v
-	}).(PostgresMirrorRefreshIntervalPtrOutput)
-}
-
-// Specifies the refresh interval in hours. (conflicts with `minutes` and `seconds`)
-func (o PostgresMirrorRefreshIntervalOutput) Hours() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorRefreshInterval) *int { return v.Hours }).(pulumi.IntPtrOutput)
-}
-
-// Specifies the refresh interval in minutes. (conflicts with `hours` and `seconds`)
-func (o PostgresMirrorRefreshIntervalOutput) Minutes() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorRefreshInterval) *int { return v.Minutes }).(pulumi.IntPtrOutput)
-}
-
-// Specifies the refresh interval in seconds. (conflicts with `hours` and `minutes`)
-func (o PostgresMirrorRefreshIntervalOutput) Seconds() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v PostgresMirrorRefreshInterval) *int { return v.Seconds }).(pulumi.IntPtrOutput)
-}
-
-type PostgresMirrorRefreshIntervalPtrOutput struct{ *pulumi.OutputState }
-
-func (PostgresMirrorRefreshIntervalPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresMirrorRefreshInterval)(nil)).Elem()
-}
-
-func (o PostgresMirrorRefreshIntervalPtrOutput) ToPostgresMirrorRefreshIntervalPtrOutput() PostgresMirrorRefreshIntervalPtrOutput {
-	return o
-}
-
-func (o PostgresMirrorRefreshIntervalPtrOutput) ToPostgresMirrorRefreshIntervalPtrOutputWithContext(ctx context.Context) PostgresMirrorRefreshIntervalPtrOutput {
-	return o
-}
-
-func (o PostgresMirrorRefreshIntervalPtrOutput) Elem() PostgresMirrorRefreshIntervalOutput {
-	return o.ApplyT(func(v *PostgresMirrorRefreshInterval) PostgresMirrorRefreshInterval {
-		if v != nil {
-			return *v
-		}
-		var ret PostgresMirrorRefreshInterval
-		return ret
-	}).(PostgresMirrorRefreshIntervalOutput)
-}
-
-// Specifies the refresh interval in hours. (conflicts with `minutes` and `seconds`)
-func (o PostgresMirrorRefreshIntervalPtrOutput) Hours() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PostgresMirrorRefreshInterval) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Hours
-	}).(pulumi.IntPtrOutput)
-}
-
-// Specifies the refresh interval in minutes. (conflicts with `hours` and `seconds`)
-func (o PostgresMirrorRefreshIntervalPtrOutput) Minutes() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PostgresMirrorRefreshInterval) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Minutes
-	}).(pulumi.IntPtrOutput)
-}
-
-// Specifies the refresh interval in seconds. (conflicts with `hours` and `minutes`)
-func (o PostgresMirrorRefreshIntervalPtrOutput) Seconds() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *PostgresMirrorRefreshInterval) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Seconds
-	}).(pulumi.IntPtrOutput)
-}
-
-type PrimaryConnectionShowOutput struct {
-	AccountLocator            *string  `pulumi:"accountLocator"`
-	AccountName               *string  `pulumi:"accountName"`
-	Comment                   *string  `pulumi:"comment"`
-	ConnectionUrl             *string  `pulumi:"connectionUrl"`
-	CreatedOn                 *string  `pulumi:"createdOn"`
-	FailoverAllowedToAccounts []string `pulumi:"failoverAllowedToAccounts"`
-	IsPrimary                 *bool    `pulumi:"isPrimary"`
-	Name                      *string  `pulumi:"name"`
-	OrganizationName          *string  `pulumi:"organizationName"`
-	Primary                   *string  `pulumi:"primary"`
-	RegionGroup               *string  `pulumi:"regionGroup"`
-	SnowflakeRegion           *string  `pulumi:"snowflakeRegion"`
-}
-
-// PrimaryConnectionShowOutputInput is an input type that accepts PrimaryConnectionShowOutputArgs and PrimaryConnectionShowOutputOutput values.
-// You can construct a concrete instance of `PrimaryConnectionShowOutputInput` via:
-//
-//	PrimaryConnectionShowOutputArgs{...}
-type PrimaryConnectionShowOutputInput interface {
-	pulumi.Input
-
-	ToPrimaryConnectionShowOutputOutput() PrimaryConnectionShowOutputOutput
-	ToPrimaryConnectionShowOutputOutputWithContext(context.Context) PrimaryConnectionShowOutputOutput
-}
-
-type PrimaryConnectionShowOutputArgs struct {
-	AccountLocator            pulumi.StringPtrInput   `pulumi:"accountLocator"`
-	AccountName               pulumi.StringPtrInput   `pulumi:"accountName"`
-	Comment                   pulumi.StringPtrInput   `pulumi:"comment"`
-	ConnectionUrl             pulumi.StringPtrInput   `pulumi:"connectionUrl"`
-	CreatedOn                 pulumi.StringPtrInput   `pulumi:"createdOn"`
-	FailoverAllowedToAccounts pulumi.StringArrayInput `pulumi:"failoverAllowedToAccounts"`
-	IsPrimary                 pulumi.BoolPtrInput     `pulumi:"isPrimary"`
-	Name                      pulumi.StringPtrInput   `pulumi:"name"`
-	OrganizationName          pulumi.StringPtrInput   `pulumi:"organizationName"`
-	Primary                   pulumi.StringPtrInput   `pulumi:"primary"`
-	RegionGroup               pulumi.StringPtrInput   `pulumi:"regionGroup"`
-	SnowflakeRegion           pulumi.StringPtrInput   `pulumi:"snowflakeRegion"`
-}
-
-func (PrimaryConnectionShowOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PrimaryConnectionShowOutput)(nil)).Elem()
-}
-
-func (i PrimaryConnectionShowOutputArgs) ToPrimaryConnectionShowOutputOutput() PrimaryConnectionShowOutputOutput {
-	return i.ToPrimaryConnectionShowOutputOutputWithContext(context.Background())
-}
-
-func (i PrimaryConnectionShowOutputArgs) ToPrimaryConnectionShowOutputOutputWithContext(ctx context.Context) PrimaryConnectionShowOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PrimaryConnectionShowOutputOutput)
-}
-
-// PrimaryConnectionShowOutputArrayInput is an input type that accepts PrimaryConnectionShowOutputArray and PrimaryConnectionShowOutputArrayOutput values.
-// You can construct a concrete instance of `PrimaryConnectionShowOutputArrayInput` via:
-//
-//	PrimaryConnectionShowOutputArray{ PrimaryConnectionShowOutputArgs{...} }
-type PrimaryConnectionShowOutputArrayInput interface {
-	pulumi.Input
-
-	ToPrimaryConnectionShowOutputArrayOutput() PrimaryConnectionShowOutputArrayOutput
-	ToPrimaryConnectionShowOutputArrayOutputWithContext(context.Context) PrimaryConnectionShowOutputArrayOutput
-}
-
-type PrimaryConnectionShowOutputArray []PrimaryConnectionShowOutputInput
-
-func (PrimaryConnectionShowOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PrimaryConnectionShowOutput)(nil)).Elem()
-}
-
-func (i PrimaryConnectionShowOutputArray) ToPrimaryConnectionShowOutputArrayOutput() PrimaryConnectionShowOutputArrayOutput {
-	return i.ToPrimaryConnectionShowOutputArrayOutputWithContext(context.Background())
-}
-
-func (i PrimaryConnectionShowOutputArray) ToPrimaryConnectionShowOutputArrayOutputWithContext(ctx context.Context) PrimaryConnectionShowOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PrimaryConnectionShowOutputArrayOutput)
-}
-
-type PrimaryConnectionShowOutputOutput struct{ *pulumi.OutputState }
-
-func (PrimaryConnectionShowOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PrimaryConnectionShowOutput)(nil)).Elem()
-}
-
-func (o PrimaryConnectionShowOutputOutput) ToPrimaryConnectionShowOutputOutput() PrimaryConnectionShowOutputOutput {
-	return o
-}
-
-func (o PrimaryConnectionShowOutputOutput) ToPrimaryConnectionShowOutputOutputWithContext(ctx context.Context) PrimaryConnectionShowOutputOutput {
-	return o
-}
-
-func (o PrimaryConnectionShowOutputOutput) AccountLocator() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PrimaryConnectionShowOutput) *string { return v.AccountLocator }).(pulumi.StringPtrOutput)
-}
-
-func (o PrimaryConnectionShowOutputOutput) AccountName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PrimaryConnectionShowOutput) *string { return v.AccountName }).(pulumi.StringPtrOutput)
-}
-
-func (o PrimaryConnectionShowOutputOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PrimaryConnectionShowOutput) *string { return v.Comment }).(pulumi.StringPtrOutput)
-}
-
-func (o PrimaryConnectionShowOutputOutput) ConnectionUrl() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PrimaryConnectionShowOutput) *string { return v.ConnectionUrl }).(pulumi.StringPtrOutput)
-}
-
-func (o PrimaryConnectionShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PrimaryConnectionShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
-}
-
-func (o PrimaryConnectionShowOutputOutput) FailoverAllowedToAccounts() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v PrimaryConnectionShowOutput) []string { return v.FailoverAllowedToAccounts }).(pulumi.StringArrayOutput)
-}
-
-func (o PrimaryConnectionShowOutputOutput) IsPrimary() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v PrimaryConnectionShowOutput) *bool { return v.IsPrimary }).(pulumi.BoolPtrOutput)
-}
-
-func (o PrimaryConnectionShowOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PrimaryConnectionShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o PrimaryConnectionShowOutputOutput) OrganizationName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PrimaryConnectionShowOutput) *string { return v.OrganizationName }).(pulumi.StringPtrOutput)
-}
-
-func (o PrimaryConnectionShowOutputOutput) Primary() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PrimaryConnectionShowOutput) *string { return v.Primary }).(pulumi.StringPtrOutput)
-}
-
-func (o PrimaryConnectionShowOutputOutput) RegionGroup() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PrimaryConnectionShowOutput) *string { return v.RegionGroup }).(pulumi.StringPtrOutput)
-}
-
-func (o PrimaryConnectionShowOutputOutput) SnowflakeRegion() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PrimaryConnectionShowOutput) *string { return v.SnowflakeRegion }).(pulumi.StringPtrOutput)
-}
-
-type PrimaryConnectionShowOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (PrimaryConnectionShowOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PrimaryConnectionShowOutput)(nil)).Elem()
-}
-
-func (o PrimaryConnectionShowOutputArrayOutput) ToPrimaryConnectionShowOutputArrayOutput() PrimaryConnectionShowOutputArrayOutput {
-	return o
-}
-
-func (o PrimaryConnectionShowOutputArrayOutput) ToPrimaryConnectionShowOutputArrayOutputWithContext(ctx context.Context) PrimaryConnectionShowOutputArrayOutput {
-	return o
-}
-
-func (o PrimaryConnectionShowOutputArrayOutput) Index(i pulumi.IntInput) PrimaryConnectionShowOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PrimaryConnectionShowOutput {
-		return vs[0].([]PrimaryConnectionShowOutput)[vs[1].(int)]
-	}).(PrimaryConnectionShowOutputOutput)
-}
-
-type ProcedureJavaArgument struct {
-	// The argument type.
-	ArgDataType string `pulumi:"argDataType"`
-	// Optional default value for the argument. For text values use single quotes. Numeric values can be unquoted. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
-	ArgDefaultValue *string `pulumi:"argDefaultValue"`
-	// The argument name. The provider wraps it in double quotes by default, so be aware of that while referencing the argument in the procedure definition.
-	ArgName string `pulumi:"argName"`
-}
-
-// ProcedureJavaArgumentInput is an input type that accepts ProcedureJavaArgumentArgs and ProcedureJavaArgumentOutput values.
-// You can construct a concrete instance of `ProcedureJavaArgumentInput` via:
-//
-//	ProcedureJavaArgumentArgs{...}
-type ProcedureJavaArgumentInput interface {
-	pulumi.Input
-
-	ToProcedureJavaArgumentOutput() ProcedureJavaArgumentOutput
-	ToProcedureJavaArgumentOutputWithContext(context.Context) ProcedureJavaArgumentOutput
-}
-
-type ProcedureJavaArgumentArgs struct {
-	// The argument type.
-	ArgDataType pulumi.StringInput `pulumi:"argDataType"`
-	// Optional default value for the argument. For text values use single quotes. Numeric values can be unquoted. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
-	ArgDefaultValue pulumi.StringPtrInput `pulumi:"argDefaultValue"`
-	// The argument name. The provider wraps it in double quotes by default, so be aware of that while referencing the argument in the procedure definition.
-	ArgName pulumi.StringInput `pulumi:"argName"`
-}
-
-func (ProcedureJavaArgumentArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaArgument)(nil)).Elem()
-}
-
-func (i ProcedureJavaArgumentArgs) ToProcedureJavaArgumentOutput() ProcedureJavaArgumentOutput {
-	return i.ToProcedureJavaArgumentOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaArgumentArgs) ToProcedureJavaArgumentOutputWithContext(ctx context.Context) ProcedureJavaArgumentOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaArgumentOutput)
-}
-
-// ProcedureJavaArgumentArrayInput is an input type that accepts ProcedureJavaArgumentArray and ProcedureJavaArgumentArrayOutput values.
-// You can construct a concrete instance of `ProcedureJavaArgumentArrayInput` via:
-//
-//	ProcedureJavaArgumentArray{ ProcedureJavaArgumentArgs{...} }
-type ProcedureJavaArgumentArrayInput interface {
-	pulumi.Input
-
-	ToProcedureJavaArgumentArrayOutput() ProcedureJavaArgumentArrayOutput
-	ToProcedureJavaArgumentArrayOutputWithContext(context.Context) ProcedureJavaArgumentArrayOutput
-}
-
-type ProcedureJavaArgumentArray []ProcedureJavaArgumentInput
-
-func (ProcedureJavaArgumentArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaArgument)(nil)).Elem()
-}
-
-func (i ProcedureJavaArgumentArray) ToProcedureJavaArgumentArrayOutput() ProcedureJavaArgumentArrayOutput {
-	return i.ToProcedureJavaArgumentArrayOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaArgumentArray) ToProcedureJavaArgumentArrayOutputWithContext(ctx context.Context) ProcedureJavaArgumentArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaArgumentArrayOutput)
-}
-
-type ProcedureJavaArgumentOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaArgumentOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaArgument)(nil)).Elem()
-}
-
-func (o ProcedureJavaArgumentOutput) ToProcedureJavaArgumentOutput() ProcedureJavaArgumentOutput {
-	return o
-}
-
-func (o ProcedureJavaArgumentOutput) ToProcedureJavaArgumentOutputWithContext(ctx context.Context) ProcedureJavaArgumentOutput {
-	return o
-}
-
-// The argument type.
-func (o ProcedureJavaArgumentOutput) ArgDataType() pulumi.StringOutput {
-	return o.ApplyT(func(v ProcedureJavaArgument) string { return v.ArgDataType }).(pulumi.StringOutput)
-}
-
-// Optional default value for the argument. For text values use single quotes. Numeric values can be unquoted. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
-func (o ProcedureJavaArgumentOutput) ArgDefaultValue() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaArgument) *string { return v.ArgDefaultValue }).(pulumi.StringPtrOutput)
-}
-
-// The argument name. The provider wraps it in double quotes by default, so be aware of that while referencing the argument in the procedure definition.
-func (o ProcedureJavaArgumentOutput) ArgName() pulumi.StringOutput {
-	return o.ApplyT(func(v ProcedureJavaArgument) string { return v.ArgName }).(pulumi.StringOutput)
-}
-
-type ProcedureJavaArgumentArrayOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaArgumentArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaArgument)(nil)).Elem()
-}
-
-func (o ProcedureJavaArgumentArrayOutput) ToProcedureJavaArgumentArrayOutput() ProcedureJavaArgumentArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaArgumentArrayOutput) ToProcedureJavaArgumentArrayOutputWithContext(ctx context.Context) ProcedureJavaArgumentArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaArgumentArrayOutput) Index(i pulumi.IntInput) ProcedureJavaArgumentOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProcedureJavaArgument {
-		return vs[0].([]ProcedureJavaArgument)[vs[1].(int)]
-	}).(ProcedureJavaArgumentOutput)
-}
-
-type ProcedureJavaImport struct {
-	// Path for import on stage, without the leading `/`.
-	PathOnStage string `pulumi:"pathOnStage"`
-	// Stage location without leading `@`. To use your user's stage set this to `~`, otherwise pass fully qualified name of the stage (with every part contained in double quotes or use `snowflake_stage.<your stage's resource name>.fully_qualified_name` if you manage this stage through terraform).
-	StageLocation string `pulumi:"stageLocation"`
-}
-
-// ProcedureJavaImportInput is an input type that accepts ProcedureJavaImportArgs and ProcedureJavaImportOutput values.
-// You can construct a concrete instance of `ProcedureJavaImportInput` via:
-//
-//	ProcedureJavaImportArgs{...}
-type ProcedureJavaImportInput interface {
-	pulumi.Input
-
-	ToProcedureJavaImportOutput() ProcedureJavaImportOutput
-	ToProcedureJavaImportOutputWithContext(context.Context) ProcedureJavaImportOutput
-}
-
-type ProcedureJavaImportArgs struct {
-	// Path for import on stage, without the leading `/`.
-	PathOnStage pulumi.StringInput `pulumi:"pathOnStage"`
-	// Stage location without leading `@`. To use your user's stage set this to `~`, otherwise pass fully qualified name of the stage (with every part contained in double quotes or use `snowflake_stage.<your stage's resource name>.fully_qualified_name` if you manage this stage through terraform).
-	StageLocation pulumi.StringInput `pulumi:"stageLocation"`
-}
-
-func (ProcedureJavaImportArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaImport)(nil)).Elem()
-}
-
-func (i ProcedureJavaImportArgs) ToProcedureJavaImportOutput() ProcedureJavaImportOutput {
-	return i.ToProcedureJavaImportOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaImportArgs) ToProcedureJavaImportOutputWithContext(ctx context.Context) ProcedureJavaImportOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaImportOutput)
-}
-
-// ProcedureJavaImportArrayInput is an input type that accepts ProcedureJavaImportArray and ProcedureJavaImportArrayOutput values.
-// You can construct a concrete instance of `ProcedureJavaImportArrayInput` via:
-//
-//	ProcedureJavaImportArray{ ProcedureJavaImportArgs{...} }
-type ProcedureJavaImportArrayInput interface {
-	pulumi.Input
-
-	ToProcedureJavaImportArrayOutput() ProcedureJavaImportArrayOutput
-	ToProcedureJavaImportArrayOutputWithContext(context.Context) ProcedureJavaImportArrayOutput
-}
-
-type ProcedureJavaImportArray []ProcedureJavaImportInput
-
-func (ProcedureJavaImportArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaImport)(nil)).Elem()
-}
-
-func (i ProcedureJavaImportArray) ToProcedureJavaImportArrayOutput() ProcedureJavaImportArrayOutput {
-	return i.ToProcedureJavaImportArrayOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaImportArray) ToProcedureJavaImportArrayOutputWithContext(ctx context.Context) ProcedureJavaImportArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaImportArrayOutput)
-}
-
-type ProcedureJavaImportOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaImportOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaImport)(nil)).Elem()
-}
-
-func (o ProcedureJavaImportOutput) ToProcedureJavaImportOutput() ProcedureJavaImportOutput {
-	return o
-}
-
-func (o ProcedureJavaImportOutput) ToProcedureJavaImportOutputWithContext(ctx context.Context) ProcedureJavaImportOutput {
-	return o
-}
-
-// Path for import on stage, without the leading `/`.
-func (o ProcedureJavaImportOutput) PathOnStage() pulumi.StringOutput {
-	return o.ApplyT(func(v ProcedureJavaImport) string { return v.PathOnStage }).(pulumi.StringOutput)
-}
-
-// Stage location without leading `@`. To use your user's stage set this to `~`, otherwise pass fully qualified name of the stage (with every part contained in double quotes or use `snowflake_stage.<your stage's resource name>.fully_qualified_name` if you manage this stage through terraform).
-func (o ProcedureJavaImportOutput) StageLocation() pulumi.StringOutput {
-	return o.ApplyT(func(v ProcedureJavaImport) string { return v.StageLocation }).(pulumi.StringOutput)
-}
-
-type ProcedureJavaImportArrayOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaImportArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaImport)(nil)).Elem()
-}
-
-func (o ProcedureJavaImportArrayOutput) ToProcedureJavaImportArrayOutput() ProcedureJavaImportArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaImportArrayOutput) ToProcedureJavaImportArrayOutputWithContext(ctx context.Context) ProcedureJavaImportArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaImportArrayOutput) Index(i pulumi.IntInput) ProcedureJavaImportOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProcedureJavaImport {
-		return vs[0].([]ProcedureJavaImport)[vs[1].(int)]
-	}).(ProcedureJavaImportOutput)
-}
-
-type ProcedureJavaParameter struct {
-	EnableConsoleOutputs []ProcedureJavaParameterEnableConsoleOutput `pulumi:"enableConsoleOutputs"`
-	LogEventLevels       []ProcedureJavaParameterLogEventLevel       `pulumi:"logEventLevels"`
-	LogLevels            []ProcedureJavaParameterLogLevel            `pulumi:"logLevels"`
-	MetricLevels         []ProcedureJavaParameterMetricLevel         `pulumi:"metricLevels"`
-	TraceLevels          []ProcedureJavaParameterTraceLevel          `pulumi:"traceLevels"`
-}
-
-// ProcedureJavaParameterInput is an input type that accepts ProcedureJavaParameterArgs and ProcedureJavaParameterOutput values.
-// You can construct a concrete instance of `ProcedureJavaParameterInput` via:
-//
-//	ProcedureJavaParameterArgs{...}
-type ProcedureJavaParameterInput interface {
-	pulumi.Input
-
-	ToProcedureJavaParameterOutput() ProcedureJavaParameterOutput
-	ToProcedureJavaParameterOutputWithContext(context.Context) ProcedureJavaParameterOutput
-}
-
-type ProcedureJavaParameterArgs struct {
-	EnableConsoleOutputs ProcedureJavaParameterEnableConsoleOutputArrayInput `pulumi:"enableConsoleOutputs"`
-	LogEventLevels       ProcedureJavaParameterLogEventLevelArrayInput       `pulumi:"logEventLevels"`
-	LogLevels            ProcedureJavaParameterLogLevelArrayInput            `pulumi:"logLevels"`
-	MetricLevels         ProcedureJavaParameterMetricLevelArrayInput         `pulumi:"metricLevels"`
-	TraceLevels          ProcedureJavaParameterTraceLevelArrayInput          `pulumi:"traceLevels"`
-}
-
-func (ProcedureJavaParameterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaParameter)(nil)).Elem()
-}
-
-func (i ProcedureJavaParameterArgs) ToProcedureJavaParameterOutput() ProcedureJavaParameterOutput {
-	return i.ToProcedureJavaParameterOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaParameterArgs) ToProcedureJavaParameterOutputWithContext(ctx context.Context) ProcedureJavaParameterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaParameterOutput)
-}
-
-// ProcedureJavaParameterArrayInput is an input type that accepts ProcedureJavaParameterArray and ProcedureJavaParameterArrayOutput values.
-// You can construct a concrete instance of `ProcedureJavaParameterArrayInput` via:
-//
-//	ProcedureJavaParameterArray{ ProcedureJavaParameterArgs{...} }
-type ProcedureJavaParameterArrayInput interface {
-	pulumi.Input
-
-	ToProcedureJavaParameterArrayOutput() ProcedureJavaParameterArrayOutput
-	ToProcedureJavaParameterArrayOutputWithContext(context.Context) ProcedureJavaParameterArrayOutput
-}
-
-type ProcedureJavaParameterArray []ProcedureJavaParameterInput
-
-func (ProcedureJavaParameterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaParameter)(nil)).Elem()
-}
-
-func (i ProcedureJavaParameterArray) ToProcedureJavaParameterArrayOutput() ProcedureJavaParameterArrayOutput {
-	return i.ToProcedureJavaParameterArrayOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaParameterArray) ToProcedureJavaParameterArrayOutputWithContext(ctx context.Context) ProcedureJavaParameterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaParameterArrayOutput)
-}
-
-type ProcedureJavaParameterOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaParameterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaParameter)(nil)).Elem()
-}
-
-func (o ProcedureJavaParameterOutput) ToProcedureJavaParameterOutput() ProcedureJavaParameterOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterOutput) ToProcedureJavaParameterOutputWithContext(ctx context.Context) ProcedureJavaParameterOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterOutput) EnableConsoleOutputs() ProcedureJavaParameterEnableConsoleOutputArrayOutput {
-	return o.ApplyT(func(v ProcedureJavaParameter) []ProcedureJavaParameterEnableConsoleOutput {
-		return v.EnableConsoleOutputs
-	}).(ProcedureJavaParameterEnableConsoleOutputArrayOutput)
-}
-
-func (o ProcedureJavaParameterOutput) LogEventLevels() ProcedureJavaParameterLogEventLevelArrayOutput {
-	return o.ApplyT(func(v ProcedureJavaParameter) []ProcedureJavaParameterLogEventLevel { return v.LogEventLevels }).(ProcedureJavaParameterLogEventLevelArrayOutput)
-}
-
-func (o ProcedureJavaParameterOutput) LogLevels() ProcedureJavaParameterLogLevelArrayOutput {
-	return o.ApplyT(func(v ProcedureJavaParameter) []ProcedureJavaParameterLogLevel { return v.LogLevels }).(ProcedureJavaParameterLogLevelArrayOutput)
-}
-
-func (o ProcedureJavaParameterOutput) MetricLevels() ProcedureJavaParameterMetricLevelArrayOutput {
-	return o.ApplyT(func(v ProcedureJavaParameter) []ProcedureJavaParameterMetricLevel { return v.MetricLevels }).(ProcedureJavaParameterMetricLevelArrayOutput)
-}
-
-func (o ProcedureJavaParameterOutput) TraceLevels() ProcedureJavaParameterTraceLevelArrayOutput {
-	return o.ApplyT(func(v ProcedureJavaParameter) []ProcedureJavaParameterTraceLevel { return v.TraceLevels }).(ProcedureJavaParameterTraceLevelArrayOutput)
-}
-
-type ProcedureJavaParameterArrayOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaParameterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaParameter)(nil)).Elem()
-}
-
-func (o ProcedureJavaParameterArrayOutput) ToProcedureJavaParameterArrayOutput() ProcedureJavaParameterArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterArrayOutput) ToProcedureJavaParameterArrayOutputWithContext(ctx context.Context) ProcedureJavaParameterArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterArrayOutput) Index(i pulumi.IntInput) ProcedureJavaParameterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProcedureJavaParameter {
-		return vs[0].([]ProcedureJavaParameter)[vs[1].(int)]
-	}).(ProcedureJavaParameterOutput)
-}
-
-type ProcedureJavaParameterEnableConsoleOutput struct {
-	Default     *string `pulumi:"default"`
-	Description *string `pulumi:"description"`
-	Key         *string `pulumi:"key"`
-	Level       *string `pulumi:"level"`
-	Value       *string `pulumi:"value"`
-}
-
-// ProcedureJavaParameterEnableConsoleOutputInput is an input type that accepts ProcedureJavaParameterEnableConsoleOutputArgs and ProcedureJavaParameterEnableConsoleOutputOutput values.
-// You can construct a concrete instance of `ProcedureJavaParameterEnableConsoleOutputInput` via:
-//
-//	ProcedureJavaParameterEnableConsoleOutputArgs{...}
-type ProcedureJavaParameterEnableConsoleOutputInput interface {
-	pulumi.Input
-
-	ToProcedureJavaParameterEnableConsoleOutputOutput() ProcedureJavaParameterEnableConsoleOutputOutput
-	ToProcedureJavaParameterEnableConsoleOutputOutputWithContext(context.Context) ProcedureJavaParameterEnableConsoleOutputOutput
-}
-
-type ProcedureJavaParameterEnableConsoleOutputArgs struct {
-	Default     pulumi.StringPtrInput `pulumi:"default"`
-	Description pulumi.StringPtrInput `pulumi:"description"`
-	Key         pulumi.StringPtrInput `pulumi:"key"`
-	Level       pulumi.StringPtrInput `pulumi:"level"`
-	Value       pulumi.StringPtrInput `pulumi:"value"`
-}
-
-func (ProcedureJavaParameterEnableConsoleOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaParameterEnableConsoleOutput)(nil)).Elem()
-}
-
-func (i ProcedureJavaParameterEnableConsoleOutputArgs) ToProcedureJavaParameterEnableConsoleOutputOutput() ProcedureJavaParameterEnableConsoleOutputOutput {
-	return i.ToProcedureJavaParameterEnableConsoleOutputOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaParameterEnableConsoleOutputArgs) ToProcedureJavaParameterEnableConsoleOutputOutputWithContext(ctx context.Context) ProcedureJavaParameterEnableConsoleOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaParameterEnableConsoleOutputOutput)
-}
-
-// ProcedureJavaParameterEnableConsoleOutputArrayInput is an input type that accepts ProcedureJavaParameterEnableConsoleOutputArray and ProcedureJavaParameterEnableConsoleOutputArrayOutput values.
-// You can construct a concrete instance of `ProcedureJavaParameterEnableConsoleOutputArrayInput` via:
-//
-//	ProcedureJavaParameterEnableConsoleOutputArray{ ProcedureJavaParameterEnableConsoleOutputArgs{...} }
-type ProcedureJavaParameterEnableConsoleOutputArrayInput interface {
-	pulumi.Input
-
-	ToProcedureJavaParameterEnableConsoleOutputArrayOutput() ProcedureJavaParameterEnableConsoleOutputArrayOutput
-	ToProcedureJavaParameterEnableConsoleOutputArrayOutputWithContext(context.Context) ProcedureJavaParameterEnableConsoleOutputArrayOutput
-}
-
-type ProcedureJavaParameterEnableConsoleOutputArray []ProcedureJavaParameterEnableConsoleOutputInput
-
-func (ProcedureJavaParameterEnableConsoleOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaParameterEnableConsoleOutput)(nil)).Elem()
-}
-
-func (i ProcedureJavaParameterEnableConsoleOutputArray) ToProcedureJavaParameterEnableConsoleOutputArrayOutput() ProcedureJavaParameterEnableConsoleOutputArrayOutput {
-	return i.ToProcedureJavaParameterEnableConsoleOutputArrayOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaParameterEnableConsoleOutputArray) ToProcedureJavaParameterEnableConsoleOutputArrayOutputWithContext(ctx context.Context) ProcedureJavaParameterEnableConsoleOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaParameterEnableConsoleOutputArrayOutput)
-}
-
-type ProcedureJavaParameterEnableConsoleOutputOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaParameterEnableConsoleOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaParameterEnableConsoleOutput)(nil)).Elem()
-}
-
-func (o ProcedureJavaParameterEnableConsoleOutputOutput) ToProcedureJavaParameterEnableConsoleOutputOutput() ProcedureJavaParameterEnableConsoleOutputOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterEnableConsoleOutputOutput) ToProcedureJavaParameterEnableConsoleOutputOutputWithContext(ctx context.Context) ProcedureJavaParameterEnableConsoleOutputOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterEnableConsoleOutputOutput) Default() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterEnableConsoleOutput) *string { return v.Default }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterEnableConsoleOutputOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterEnableConsoleOutput) *string { return v.Description }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterEnableConsoleOutputOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterEnableConsoleOutput) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterEnableConsoleOutputOutput) Level() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterEnableConsoleOutput) *string { return v.Level }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterEnableConsoleOutputOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterEnableConsoleOutput) *string { return v.Value }).(pulumi.StringPtrOutput)
-}
-
-type ProcedureJavaParameterEnableConsoleOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaParameterEnableConsoleOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaParameterEnableConsoleOutput)(nil)).Elem()
-}
-
-func (o ProcedureJavaParameterEnableConsoleOutputArrayOutput) ToProcedureJavaParameterEnableConsoleOutputArrayOutput() ProcedureJavaParameterEnableConsoleOutputArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterEnableConsoleOutputArrayOutput) ToProcedureJavaParameterEnableConsoleOutputArrayOutputWithContext(ctx context.Context) ProcedureJavaParameterEnableConsoleOutputArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterEnableConsoleOutputArrayOutput) Index(i pulumi.IntInput) ProcedureJavaParameterEnableConsoleOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProcedureJavaParameterEnableConsoleOutput {
-		return vs[0].([]ProcedureJavaParameterEnableConsoleOutput)[vs[1].(int)]
-	}).(ProcedureJavaParameterEnableConsoleOutputOutput)
-}
-
-type ProcedureJavaParameterLogEventLevel struct {
-	Default     *string `pulumi:"default"`
-	Description *string `pulumi:"description"`
-	Key         *string `pulumi:"key"`
-	Level       *string `pulumi:"level"`
-	Value       *string `pulumi:"value"`
-}
-
-// ProcedureJavaParameterLogEventLevelInput is an input type that accepts ProcedureJavaParameterLogEventLevelArgs and ProcedureJavaParameterLogEventLevelOutput values.
-// You can construct a concrete instance of `ProcedureJavaParameterLogEventLevelInput` via:
-//
-//	ProcedureJavaParameterLogEventLevelArgs{...}
-type ProcedureJavaParameterLogEventLevelInput interface {
-	pulumi.Input
-
-	ToProcedureJavaParameterLogEventLevelOutput() ProcedureJavaParameterLogEventLevelOutput
-	ToProcedureJavaParameterLogEventLevelOutputWithContext(context.Context) ProcedureJavaParameterLogEventLevelOutput
-}
-
-type ProcedureJavaParameterLogEventLevelArgs struct {
-	Default     pulumi.StringPtrInput `pulumi:"default"`
-	Description pulumi.StringPtrInput `pulumi:"description"`
-	Key         pulumi.StringPtrInput `pulumi:"key"`
-	Level       pulumi.StringPtrInput `pulumi:"level"`
-	Value       pulumi.StringPtrInput `pulumi:"value"`
-}
-
-func (ProcedureJavaParameterLogEventLevelArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaParameterLogEventLevel)(nil)).Elem()
-}
-
-func (i ProcedureJavaParameterLogEventLevelArgs) ToProcedureJavaParameterLogEventLevelOutput() ProcedureJavaParameterLogEventLevelOutput {
-	return i.ToProcedureJavaParameterLogEventLevelOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaParameterLogEventLevelArgs) ToProcedureJavaParameterLogEventLevelOutputWithContext(ctx context.Context) ProcedureJavaParameterLogEventLevelOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaParameterLogEventLevelOutput)
-}
-
-// ProcedureJavaParameterLogEventLevelArrayInput is an input type that accepts ProcedureJavaParameterLogEventLevelArray and ProcedureJavaParameterLogEventLevelArrayOutput values.
-// You can construct a concrete instance of `ProcedureJavaParameterLogEventLevelArrayInput` via:
-//
-//	ProcedureJavaParameterLogEventLevelArray{ ProcedureJavaParameterLogEventLevelArgs{...} }
-type ProcedureJavaParameterLogEventLevelArrayInput interface {
-	pulumi.Input
-
-	ToProcedureJavaParameterLogEventLevelArrayOutput() ProcedureJavaParameterLogEventLevelArrayOutput
-	ToProcedureJavaParameterLogEventLevelArrayOutputWithContext(context.Context) ProcedureJavaParameterLogEventLevelArrayOutput
-}
-
-type ProcedureJavaParameterLogEventLevelArray []ProcedureJavaParameterLogEventLevelInput
-
-func (ProcedureJavaParameterLogEventLevelArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaParameterLogEventLevel)(nil)).Elem()
-}
-
-func (i ProcedureJavaParameterLogEventLevelArray) ToProcedureJavaParameterLogEventLevelArrayOutput() ProcedureJavaParameterLogEventLevelArrayOutput {
-	return i.ToProcedureJavaParameterLogEventLevelArrayOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaParameterLogEventLevelArray) ToProcedureJavaParameterLogEventLevelArrayOutputWithContext(ctx context.Context) ProcedureJavaParameterLogEventLevelArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaParameterLogEventLevelArrayOutput)
-}
-
-type ProcedureJavaParameterLogEventLevelOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaParameterLogEventLevelOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaParameterLogEventLevel)(nil)).Elem()
-}
-
-func (o ProcedureJavaParameterLogEventLevelOutput) ToProcedureJavaParameterLogEventLevelOutput() ProcedureJavaParameterLogEventLevelOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterLogEventLevelOutput) ToProcedureJavaParameterLogEventLevelOutputWithContext(ctx context.Context) ProcedureJavaParameterLogEventLevelOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterLogEventLevelOutput) Default() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterLogEventLevel) *string { return v.Default }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterLogEventLevelOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterLogEventLevel) *string { return v.Description }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterLogEventLevelOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterLogEventLevel) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterLogEventLevelOutput) Level() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterLogEventLevel) *string { return v.Level }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterLogEventLevelOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterLogEventLevel) *string { return v.Value }).(pulumi.StringPtrOutput)
-}
-
-type ProcedureJavaParameterLogEventLevelArrayOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaParameterLogEventLevelArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaParameterLogEventLevel)(nil)).Elem()
-}
-
-func (o ProcedureJavaParameterLogEventLevelArrayOutput) ToProcedureJavaParameterLogEventLevelArrayOutput() ProcedureJavaParameterLogEventLevelArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterLogEventLevelArrayOutput) ToProcedureJavaParameterLogEventLevelArrayOutputWithContext(ctx context.Context) ProcedureJavaParameterLogEventLevelArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterLogEventLevelArrayOutput) Index(i pulumi.IntInput) ProcedureJavaParameterLogEventLevelOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProcedureJavaParameterLogEventLevel {
-		return vs[0].([]ProcedureJavaParameterLogEventLevel)[vs[1].(int)]
-	}).(ProcedureJavaParameterLogEventLevelOutput)
-}
-
-type ProcedureJavaParameterLogLevel struct {
-	Default     *string `pulumi:"default"`
-	Description *string `pulumi:"description"`
-	Key         *string `pulumi:"key"`
-	Level       *string `pulumi:"level"`
-	Value       *string `pulumi:"value"`
-}
-
-// ProcedureJavaParameterLogLevelInput is an input type that accepts ProcedureJavaParameterLogLevelArgs and ProcedureJavaParameterLogLevelOutput values.
-// You can construct a concrete instance of `ProcedureJavaParameterLogLevelInput` via:
-//
-//	ProcedureJavaParameterLogLevelArgs{...}
-type ProcedureJavaParameterLogLevelInput interface {
-	pulumi.Input
-
-	ToProcedureJavaParameterLogLevelOutput() ProcedureJavaParameterLogLevelOutput
-	ToProcedureJavaParameterLogLevelOutputWithContext(context.Context) ProcedureJavaParameterLogLevelOutput
-}
-
-type ProcedureJavaParameterLogLevelArgs struct {
-	Default     pulumi.StringPtrInput `pulumi:"default"`
-	Description pulumi.StringPtrInput `pulumi:"description"`
-	Key         pulumi.StringPtrInput `pulumi:"key"`
-	Level       pulumi.StringPtrInput `pulumi:"level"`
-	Value       pulumi.StringPtrInput `pulumi:"value"`
-}
-
-func (ProcedureJavaParameterLogLevelArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaParameterLogLevel)(nil)).Elem()
-}
-
-func (i ProcedureJavaParameterLogLevelArgs) ToProcedureJavaParameterLogLevelOutput() ProcedureJavaParameterLogLevelOutput {
-	return i.ToProcedureJavaParameterLogLevelOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaParameterLogLevelArgs) ToProcedureJavaParameterLogLevelOutputWithContext(ctx context.Context) ProcedureJavaParameterLogLevelOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaParameterLogLevelOutput)
-}
-
-// ProcedureJavaParameterLogLevelArrayInput is an input type that accepts ProcedureJavaParameterLogLevelArray and ProcedureJavaParameterLogLevelArrayOutput values.
-// You can construct a concrete instance of `ProcedureJavaParameterLogLevelArrayInput` via:
-//
-//	ProcedureJavaParameterLogLevelArray{ ProcedureJavaParameterLogLevelArgs{...} }
-type ProcedureJavaParameterLogLevelArrayInput interface {
-	pulumi.Input
-
-	ToProcedureJavaParameterLogLevelArrayOutput() ProcedureJavaParameterLogLevelArrayOutput
-	ToProcedureJavaParameterLogLevelArrayOutputWithContext(context.Context) ProcedureJavaParameterLogLevelArrayOutput
-}
-
-type ProcedureJavaParameterLogLevelArray []ProcedureJavaParameterLogLevelInput
-
-func (ProcedureJavaParameterLogLevelArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaParameterLogLevel)(nil)).Elem()
-}
-
-func (i ProcedureJavaParameterLogLevelArray) ToProcedureJavaParameterLogLevelArrayOutput() ProcedureJavaParameterLogLevelArrayOutput {
-	return i.ToProcedureJavaParameterLogLevelArrayOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaParameterLogLevelArray) ToProcedureJavaParameterLogLevelArrayOutputWithContext(ctx context.Context) ProcedureJavaParameterLogLevelArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaParameterLogLevelArrayOutput)
-}
-
-type ProcedureJavaParameterLogLevelOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaParameterLogLevelOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaParameterLogLevel)(nil)).Elem()
-}
-
-func (o ProcedureJavaParameterLogLevelOutput) ToProcedureJavaParameterLogLevelOutput() ProcedureJavaParameterLogLevelOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterLogLevelOutput) ToProcedureJavaParameterLogLevelOutputWithContext(ctx context.Context) ProcedureJavaParameterLogLevelOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterLogLevelOutput) Default() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterLogLevel) *string { return v.Default }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterLogLevelOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterLogLevel) *string { return v.Description }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterLogLevelOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterLogLevel) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterLogLevelOutput) Level() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterLogLevel) *string { return v.Level }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterLogLevelOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterLogLevel) *string { return v.Value }).(pulumi.StringPtrOutput)
-}
-
-type ProcedureJavaParameterLogLevelArrayOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaParameterLogLevelArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaParameterLogLevel)(nil)).Elem()
-}
-
-func (o ProcedureJavaParameterLogLevelArrayOutput) ToProcedureJavaParameterLogLevelArrayOutput() ProcedureJavaParameterLogLevelArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterLogLevelArrayOutput) ToProcedureJavaParameterLogLevelArrayOutputWithContext(ctx context.Context) ProcedureJavaParameterLogLevelArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterLogLevelArrayOutput) Index(i pulumi.IntInput) ProcedureJavaParameterLogLevelOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProcedureJavaParameterLogLevel {
-		return vs[0].([]ProcedureJavaParameterLogLevel)[vs[1].(int)]
-	}).(ProcedureJavaParameterLogLevelOutput)
-}
-
-type ProcedureJavaParameterMetricLevel struct {
-	Default     *string `pulumi:"default"`
-	Description *string `pulumi:"description"`
-	Key         *string `pulumi:"key"`
-	Level       *string `pulumi:"level"`
-	Value       *string `pulumi:"value"`
-}
-
-// ProcedureJavaParameterMetricLevelInput is an input type that accepts ProcedureJavaParameterMetricLevelArgs and ProcedureJavaParameterMetricLevelOutput values.
-// You can construct a concrete instance of `ProcedureJavaParameterMetricLevelInput` via:
-//
-//	ProcedureJavaParameterMetricLevelArgs{...}
-type ProcedureJavaParameterMetricLevelInput interface {
-	pulumi.Input
-
-	ToProcedureJavaParameterMetricLevelOutput() ProcedureJavaParameterMetricLevelOutput
-	ToProcedureJavaParameterMetricLevelOutputWithContext(context.Context) ProcedureJavaParameterMetricLevelOutput
-}
-
-type ProcedureJavaParameterMetricLevelArgs struct {
-	Default     pulumi.StringPtrInput `pulumi:"default"`
-	Description pulumi.StringPtrInput `pulumi:"description"`
-	Key         pulumi.StringPtrInput `pulumi:"key"`
-	Level       pulumi.StringPtrInput `pulumi:"level"`
-	Value       pulumi.StringPtrInput `pulumi:"value"`
-}
-
-func (ProcedureJavaParameterMetricLevelArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaParameterMetricLevel)(nil)).Elem()
-}
-
-func (i ProcedureJavaParameterMetricLevelArgs) ToProcedureJavaParameterMetricLevelOutput() ProcedureJavaParameterMetricLevelOutput {
-	return i.ToProcedureJavaParameterMetricLevelOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaParameterMetricLevelArgs) ToProcedureJavaParameterMetricLevelOutputWithContext(ctx context.Context) ProcedureJavaParameterMetricLevelOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaParameterMetricLevelOutput)
-}
-
-// ProcedureJavaParameterMetricLevelArrayInput is an input type that accepts ProcedureJavaParameterMetricLevelArray and ProcedureJavaParameterMetricLevelArrayOutput values.
-// You can construct a concrete instance of `ProcedureJavaParameterMetricLevelArrayInput` via:
-//
-//	ProcedureJavaParameterMetricLevelArray{ ProcedureJavaParameterMetricLevelArgs{...} }
-type ProcedureJavaParameterMetricLevelArrayInput interface {
-	pulumi.Input
-
-	ToProcedureJavaParameterMetricLevelArrayOutput() ProcedureJavaParameterMetricLevelArrayOutput
-	ToProcedureJavaParameterMetricLevelArrayOutputWithContext(context.Context) ProcedureJavaParameterMetricLevelArrayOutput
-}
-
-type ProcedureJavaParameterMetricLevelArray []ProcedureJavaParameterMetricLevelInput
-
-func (ProcedureJavaParameterMetricLevelArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaParameterMetricLevel)(nil)).Elem()
-}
-
-func (i ProcedureJavaParameterMetricLevelArray) ToProcedureJavaParameterMetricLevelArrayOutput() ProcedureJavaParameterMetricLevelArrayOutput {
-	return i.ToProcedureJavaParameterMetricLevelArrayOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaParameterMetricLevelArray) ToProcedureJavaParameterMetricLevelArrayOutputWithContext(ctx context.Context) ProcedureJavaParameterMetricLevelArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaParameterMetricLevelArrayOutput)
-}
-
-type ProcedureJavaParameterMetricLevelOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaParameterMetricLevelOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaParameterMetricLevel)(nil)).Elem()
-}
-
-func (o ProcedureJavaParameterMetricLevelOutput) ToProcedureJavaParameterMetricLevelOutput() ProcedureJavaParameterMetricLevelOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterMetricLevelOutput) ToProcedureJavaParameterMetricLevelOutputWithContext(ctx context.Context) ProcedureJavaParameterMetricLevelOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterMetricLevelOutput) Default() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterMetricLevel) *string { return v.Default }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterMetricLevelOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterMetricLevel) *string { return v.Description }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterMetricLevelOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterMetricLevel) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterMetricLevelOutput) Level() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterMetricLevel) *string { return v.Level }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterMetricLevelOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterMetricLevel) *string { return v.Value }).(pulumi.StringPtrOutput)
-}
-
-type ProcedureJavaParameterMetricLevelArrayOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaParameterMetricLevelArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaParameterMetricLevel)(nil)).Elem()
-}
-
-func (o ProcedureJavaParameterMetricLevelArrayOutput) ToProcedureJavaParameterMetricLevelArrayOutput() ProcedureJavaParameterMetricLevelArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterMetricLevelArrayOutput) ToProcedureJavaParameterMetricLevelArrayOutputWithContext(ctx context.Context) ProcedureJavaParameterMetricLevelArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterMetricLevelArrayOutput) Index(i pulumi.IntInput) ProcedureJavaParameterMetricLevelOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProcedureJavaParameterMetricLevel {
-		return vs[0].([]ProcedureJavaParameterMetricLevel)[vs[1].(int)]
-	}).(ProcedureJavaParameterMetricLevelOutput)
-}
-
-type ProcedureJavaParameterTraceLevel struct {
-	Default     *string `pulumi:"default"`
-	Description *string `pulumi:"description"`
-	Key         *string `pulumi:"key"`
-	Level       *string `pulumi:"level"`
-	Value       *string `pulumi:"value"`
-}
-
-// ProcedureJavaParameterTraceLevelInput is an input type that accepts ProcedureJavaParameterTraceLevelArgs and ProcedureJavaParameterTraceLevelOutput values.
-// You can construct a concrete instance of `ProcedureJavaParameterTraceLevelInput` via:
-//
-//	ProcedureJavaParameterTraceLevelArgs{...}
-type ProcedureJavaParameterTraceLevelInput interface {
-	pulumi.Input
-
-	ToProcedureJavaParameterTraceLevelOutput() ProcedureJavaParameterTraceLevelOutput
-	ToProcedureJavaParameterTraceLevelOutputWithContext(context.Context) ProcedureJavaParameterTraceLevelOutput
-}
-
-type ProcedureJavaParameterTraceLevelArgs struct {
-	Default     pulumi.StringPtrInput `pulumi:"default"`
-	Description pulumi.StringPtrInput `pulumi:"description"`
-	Key         pulumi.StringPtrInput `pulumi:"key"`
-	Level       pulumi.StringPtrInput `pulumi:"level"`
-	Value       pulumi.StringPtrInput `pulumi:"value"`
-}
-
-func (ProcedureJavaParameterTraceLevelArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaParameterTraceLevel)(nil)).Elem()
-}
-
-func (i ProcedureJavaParameterTraceLevelArgs) ToProcedureJavaParameterTraceLevelOutput() ProcedureJavaParameterTraceLevelOutput {
-	return i.ToProcedureJavaParameterTraceLevelOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaParameterTraceLevelArgs) ToProcedureJavaParameterTraceLevelOutputWithContext(ctx context.Context) ProcedureJavaParameterTraceLevelOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaParameterTraceLevelOutput)
-}
-
-// ProcedureJavaParameterTraceLevelArrayInput is an input type that accepts ProcedureJavaParameterTraceLevelArray and ProcedureJavaParameterTraceLevelArrayOutput values.
-// You can construct a concrete instance of `ProcedureJavaParameterTraceLevelArrayInput` via:
-//
-//	ProcedureJavaParameterTraceLevelArray{ ProcedureJavaParameterTraceLevelArgs{...} }
-type ProcedureJavaParameterTraceLevelArrayInput interface {
-	pulumi.Input
-
-	ToProcedureJavaParameterTraceLevelArrayOutput() ProcedureJavaParameterTraceLevelArrayOutput
-	ToProcedureJavaParameterTraceLevelArrayOutputWithContext(context.Context) ProcedureJavaParameterTraceLevelArrayOutput
-}
-
-type ProcedureJavaParameterTraceLevelArray []ProcedureJavaParameterTraceLevelInput
-
-func (ProcedureJavaParameterTraceLevelArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaParameterTraceLevel)(nil)).Elem()
-}
-
-func (i ProcedureJavaParameterTraceLevelArray) ToProcedureJavaParameterTraceLevelArrayOutput() ProcedureJavaParameterTraceLevelArrayOutput {
-	return i.ToProcedureJavaParameterTraceLevelArrayOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaParameterTraceLevelArray) ToProcedureJavaParameterTraceLevelArrayOutputWithContext(ctx context.Context) ProcedureJavaParameterTraceLevelArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaParameterTraceLevelArrayOutput)
-}
-
-type ProcedureJavaParameterTraceLevelOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaParameterTraceLevelOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaParameterTraceLevel)(nil)).Elem()
-}
-
-func (o ProcedureJavaParameterTraceLevelOutput) ToProcedureJavaParameterTraceLevelOutput() ProcedureJavaParameterTraceLevelOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterTraceLevelOutput) ToProcedureJavaParameterTraceLevelOutputWithContext(ctx context.Context) ProcedureJavaParameterTraceLevelOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterTraceLevelOutput) Default() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterTraceLevel) *string { return v.Default }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterTraceLevelOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterTraceLevel) *string { return v.Description }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterTraceLevelOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterTraceLevel) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterTraceLevelOutput) Level() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterTraceLevel) *string { return v.Level }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaParameterTraceLevelOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaParameterTraceLevel) *string { return v.Value }).(pulumi.StringPtrOutput)
-}
-
-type ProcedureJavaParameterTraceLevelArrayOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaParameterTraceLevelArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaParameterTraceLevel)(nil)).Elem()
-}
-
-func (o ProcedureJavaParameterTraceLevelArrayOutput) ToProcedureJavaParameterTraceLevelArrayOutput() ProcedureJavaParameterTraceLevelArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterTraceLevelArrayOutput) ToProcedureJavaParameterTraceLevelArrayOutputWithContext(ctx context.Context) ProcedureJavaParameterTraceLevelArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaParameterTraceLevelArrayOutput) Index(i pulumi.IntInput) ProcedureJavaParameterTraceLevelOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProcedureJavaParameterTraceLevel {
-		return vs[0].([]ProcedureJavaParameterTraceLevel)[vs[1].(int)]
-	}).(ProcedureJavaParameterTraceLevelOutput)
-}
-
-type ProcedureJavaSecret struct {
-	// Fully qualified name of the allowed [secret](https://docs.snowflake.com/en/sql-reference/sql/create-secret). You will receive an error if you specify a SECRETS value whose secret isn’t also included in an integration specified by the EXTERNAL*ACCESS*INTEGRATIONS parameter.
-	SecretId string `pulumi:"secretId"`
-	// The variable that will be used in handler code when retrieving information from the secret.
-	SecretVariableName string `pulumi:"secretVariableName"`
-}
-
-// ProcedureJavaSecretInput is an input type that accepts ProcedureJavaSecretArgs and ProcedureJavaSecretOutput values.
-// You can construct a concrete instance of `ProcedureJavaSecretInput` via:
-//
-//	ProcedureJavaSecretArgs{...}
-type ProcedureJavaSecretInput interface {
-	pulumi.Input
-
-	ToProcedureJavaSecretOutput() ProcedureJavaSecretOutput
-	ToProcedureJavaSecretOutputWithContext(context.Context) ProcedureJavaSecretOutput
-}
-
-type ProcedureJavaSecretArgs struct {
-	// Fully qualified name of the allowed [secret](https://docs.snowflake.com/en/sql-reference/sql/create-secret). You will receive an error if you specify a SECRETS value whose secret isn’t also included in an integration specified by the EXTERNAL*ACCESS*INTEGRATIONS parameter.
-	SecretId pulumi.StringInput `pulumi:"secretId"`
-	// The variable that will be used in handler code when retrieving information from the secret.
-	SecretVariableName pulumi.StringInput `pulumi:"secretVariableName"`
-}
-
-func (ProcedureJavaSecretArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaSecret)(nil)).Elem()
-}
-
-func (i ProcedureJavaSecretArgs) ToProcedureJavaSecretOutput() ProcedureJavaSecretOutput {
-	return i.ToProcedureJavaSecretOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaSecretArgs) ToProcedureJavaSecretOutputWithContext(ctx context.Context) ProcedureJavaSecretOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaSecretOutput)
-}
-
-// ProcedureJavaSecretArrayInput is an input type that accepts ProcedureJavaSecretArray and ProcedureJavaSecretArrayOutput values.
-// You can construct a concrete instance of `ProcedureJavaSecretArrayInput` via:
-//
-//	ProcedureJavaSecretArray{ ProcedureJavaSecretArgs{...} }
-type ProcedureJavaSecretArrayInput interface {
-	pulumi.Input
-
-	ToProcedureJavaSecretArrayOutput() ProcedureJavaSecretArrayOutput
-	ToProcedureJavaSecretArrayOutputWithContext(context.Context) ProcedureJavaSecretArrayOutput
-}
-
-type ProcedureJavaSecretArray []ProcedureJavaSecretInput
-
-func (ProcedureJavaSecretArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaSecret)(nil)).Elem()
-}
-
-func (i ProcedureJavaSecretArray) ToProcedureJavaSecretArrayOutput() ProcedureJavaSecretArrayOutput {
-	return i.ToProcedureJavaSecretArrayOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaSecretArray) ToProcedureJavaSecretArrayOutputWithContext(ctx context.Context) ProcedureJavaSecretArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaSecretArrayOutput)
-}
-
-type ProcedureJavaSecretOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaSecretOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaSecret)(nil)).Elem()
-}
-
-func (o ProcedureJavaSecretOutput) ToProcedureJavaSecretOutput() ProcedureJavaSecretOutput {
-	return o
-}
-
-func (o ProcedureJavaSecretOutput) ToProcedureJavaSecretOutputWithContext(ctx context.Context) ProcedureJavaSecretOutput {
-	return o
-}
-
-// Fully qualified name of the allowed [secret](https://docs.snowflake.com/en/sql-reference/sql/create-secret). You will receive an error if you specify a SECRETS value whose secret isn’t also included in an integration specified by the EXTERNAL*ACCESS*INTEGRATIONS parameter.
-func (o ProcedureJavaSecretOutput) SecretId() pulumi.StringOutput {
-	return o.ApplyT(func(v ProcedureJavaSecret) string { return v.SecretId }).(pulumi.StringOutput)
-}
-
-// The variable that will be used in handler code when retrieving information from the secret.
-func (o ProcedureJavaSecretOutput) SecretVariableName() pulumi.StringOutput {
-	return o.ApplyT(func(v ProcedureJavaSecret) string { return v.SecretVariableName }).(pulumi.StringOutput)
-}
-
-type ProcedureJavaSecretArrayOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaSecretArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaSecret)(nil)).Elem()
-}
-
-func (o ProcedureJavaSecretArrayOutput) ToProcedureJavaSecretArrayOutput() ProcedureJavaSecretArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaSecretArrayOutput) ToProcedureJavaSecretArrayOutputWithContext(ctx context.Context) ProcedureJavaSecretArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaSecretArrayOutput) Index(i pulumi.IntInput) ProcedureJavaSecretOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProcedureJavaSecret {
-		return vs[0].([]ProcedureJavaSecret)[vs[1].(int)]
-	}).(ProcedureJavaSecretOutput)
-}
-
-type ProcedureJavaShowOutput struct {
-	ArgumentsRaw               *string `pulumi:"argumentsRaw"`
-	CatalogName                *string `pulumi:"catalogName"`
-	CreatedOn                  *string `pulumi:"createdOn"`
-	Description                *string `pulumi:"description"`
-	ExternalAccessIntegrations *string `pulumi:"externalAccessIntegrations"`
-	IsAggregate                *bool   `pulumi:"isAggregate"`
-	IsAnsi                     *bool   `pulumi:"isAnsi"`
-	IsBuiltin                  *bool   `pulumi:"isBuiltin"`
-	IsSecure                   *bool   `pulumi:"isSecure"`
-	IsTableFunction            *bool   `pulumi:"isTableFunction"`
-	MaxNumArguments            *int    `pulumi:"maxNumArguments"`
-	MinNumArguments            *int    `pulumi:"minNumArguments"`
-	Name                       *string `pulumi:"name"`
-	SchemaName                 *string `pulumi:"schemaName"`
-	Secrets                    *string `pulumi:"secrets"`
-	ValidForClustering         *bool   `pulumi:"validForClustering"`
-}
-
-// ProcedureJavaShowOutputInput is an input type that accepts ProcedureJavaShowOutputArgs and ProcedureJavaShowOutputOutput values.
-// You can construct a concrete instance of `ProcedureJavaShowOutputInput` via:
-//
-//	ProcedureJavaShowOutputArgs{...}
-type ProcedureJavaShowOutputInput interface {
-	pulumi.Input
-
-	ToProcedureJavaShowOutputOutput() ProcedureJavaShowOutputOutput
-	ToProcedureJavaShowOutputOutputWithContext(context.Context) ProcedureJavaShowOutputOutput
-}
-
-type ProcedureJavaShowOutputArgs struct {
-	ArgumentsRaw               pulumi.StringPtrInput `pulumi:"argumentsRaw"`
-	CatalogName                pulumi.StringPtrInput `pulumi:"catalogName"`
-	CreatedOn                  pulumi.StringPtrInput `pulumi:"createdOn"`
-	Description                pulumi.StringPtrInput `pulumi:"description"`
-	ExternalAccessIntegrations pulumi.StringPtrInput `pulumi:"externalAccessIntegrations"`
-	IsAggregate                pulumi.BoolPtrInput   `pulumi:"isAggregate"`
-	IsAnsi                     pulumi.BoolPtrInput   `pulumi:"isAnsi"`
-	IsBuiltin                  pulumi.BoolPtrInput   `pulumi:"isBuiltin"`
-	IsSecure                   pulumi.BoolPtrInput   `pulumi:"isSecure"`
-	IsTableFunction            pulumi.BoolPtrInput   `pulumi:"isTableFunction"`
-	MaxNumArguments            pulumi.IntPtrInput    `pulumi:"maxNumArguments"`
-	MinNumArguments            pulumi.IntPtrInput    `pulumi:"minNumArguments"`
-	Name                       pulumi.StringPtrInput `pulumi:"name"`
-	SchemaName                 pulumi.StringPtrInput `pulumi:"schemaName"`
-	Secrets                    pulumi.StringPtrInput `pulumi:"secrets"`
-	ValidForClustering         pulumi.BoolPtrInput   `pulumi:"validForClustering"`
-}
-
-func (ProcedureJavaShowOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaShowOutput)(nil)).Elem()
-}
-
-func (i ProcedureJavaShowOutputArgs) ToProcedureJavaShowOutputOutput() ProcedureJavaShowOutputOutput {
-	return i.ToProcedureJavaShowOutputOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaShowOutputArgs) ToProcedureJavaShowOutputOutputWithContext(ctx context.Context) ProcedureJavaShowOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaShowOutputOutput)
-}
-
-// ProcedureJavaShowOutputArrayInput is an input type that accepts ProcedureJavaShowOutputArray and ProcedureJavaShowOutputArrayOutput values.
-// You can construct a concrete instance of `ProcedureJavaShowOutputArrayInput` via:
-//
-//	ProcedureJavaShowOutputArray{ ProcedureJavaShowOutputArgs{...} }
-type ProcedureJavaShowOutputArrayInput interface {
-	pulumi.Input
-
-	ToProcedureJavaShowOutputArrayOutput() ProcedureJavaShowOutputArrayOutput
-	ToProcedureJavaShowOutputArrayOutputWithContext(context.Context) ProcedureJavaShowOutputArrayOutput
-}
-
-type ProcedureJavaShowOutputArray []ProcedureJavaShowOutputInput
-
-func (ProcedureJavaShowOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaShowOutput)(nil)).Elem()
-}
-
-func (i ProcedureJavaShowOutputArray) ToProcedureJavaShowOutputArrayOutput() ProcedureJavaShowOutputArrayOutput {
-	return i.ToProcedureJavaShowOutputArrayOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaShowOutputArray) ToProcedureJavaShowOutputArrayOutputWithContext(ctx context.Context) ProcedureJavaShowOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaShowOutputArrayOutput)
-}
-
-type ProcedureJavaShowOutputOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaShowOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaShowOutput)(nil)).Elem()
-}
-
-func (o ProcedureJavaShowOutputOutput) ToProcedureJavaShowOutputOutput() ProcedureJavaShowOutputOutput {
-	return o
-}
-
-func (o ProcedureJavaShowOutputOutput) ToProcedureJavaShowOutputOutputWithContext(ctx context.Context) ProcedureJavaShowOutputOutput {
-	return o
-}
-
-func (o ProcedureJavaShowOutputOutput) ArgumentsRaw() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaShowOutput) *string { return v.ArgumentsRaw }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaShowOutputOutput) CatalogName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaShowOutput) *string { return v.CatalogName }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaShowOutputOutput) CreatedOn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaShowOutput) *string { return v.CreatedOn }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaShowOutputOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaShowOutput) *string { return v.Description }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaShowOutputOutput) ExternalAccessIntegrations() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaShowOutput) *string { return v.ExternalAccessIntegrations }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaShowOutputOutput) IsAggregate() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaShowOutput) *bool { return v.IsAggregate }).(pulumi.BoolPtrOutput)
-}
-
-func (o ProcedureJavaShowOutputOutput) IsAnsi() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaShowOutput) *bool { return v.IsAnsi }).(pulumi.BoolPtrOutput)
-}
-
-func (o ProcedureJavaShowOutputOutput) IsBuiltin() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaShowOutput) *bool { return v.IsBuiltin }).(pulumi.BoolPtrOutput)
-}
-
-func (o ProcedureJavaShowOutputOutput) IsSecure() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaShowOutput) *bool { return v.IsSecure }).(pulumi.BoolPtrOutput)
-}
-
-func (o ProcedureJavaShowOutputOutput) IsTableFunction() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaShowOutput) *bool { return v.IsTableFunction }).(pulumi.BoolPtrOutput)
-}
-
-func (o ProcedureJavaShowOutputOutput) MaxNumArguments() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaShowOutput) *int { return v.MaxNumArguments }).(pulumi.IntPtrOutput)
-}
-
-func (o ProcedureJavaShowOutputOutput) MinNumArguments() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaShowOutput) *int { return v.MinNumArguments }).(pulumi.IntPtrOutput)
-}
-
-func (o ProcedureJavaShowOutputOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaShowOutput) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaShowOutputOutput) SchemaName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaShowOutput) *string { return v.SchemaName }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaShowOutputOutput) Secrets() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaShowOutput) *string { return v.Secrets }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavaShowOutputOutput) ValidForClustering() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v ProcedureJavaShowOutput) *bool { return v.ValidForClustering }).(pulumi.BoolPtrOutput)
-}
-
-type ProcedureJavaShowOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaShowOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavaShowOutput)(nil)).Elem()
-}
-
-func (o ProcedureJavaShowOutputArrayOutput) ToProcedureJavaShowOutputArrayOutput() ProcedureJavaShowOutputArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaShowOutputArrayOutput) ToProcedureJavaShowOutputArrayOutputWithContext(ctx context.Context) ProcedureJavaShowOutputArrayOutput {
-	return o
-}
-
-func (o ProcedureJavaShowOutputArrayOutput) Index(i pulumi.IntInput) ProcedureJavaShowOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProcedureJavaShowOutput {
-		return vs[0].([]ProcedureJavaShowOutput)[vs[1].(int)]
-	}).(ProcedureJavaShowOutputOutput)
-}
-
-type ProcedureJavaTargetPath struct {
-	// Path for import on stage, without the leading `/`.
-	PathOnStage string `pulumi:"pathOnStage"`
-	// Stage location without leading `@`. To use your user's stage set this to `~`, otherwise pass fully qualified name of the stage (with every part contained in double quotes or use `snowflake_stage.<your stage's resource name>.fully_qualified_name` if you manage this stage through terraform).
-	StageLocation string `pulumi:"stageLocation"`
-}
-
-// ProcedureJavaTargetPathInput is an input type that accepts ProcedureJavaTargetPathArgs and ProcedureJavaTargetPathOutput values.
-// You can construct a concrete instance of `ProcedureJavaTargetPathInput` via:
-//
-//	ProcedureJavaTargetPathArgs{...}
-type ProcedureJavaTargetPathInput interface {
-	pulumi.Input
-
-	ToProcedureJavaTargetPathOutput() ProcedureJavaTargetPathOutput
-	ToProcedureJavaTargetPathOutputWithContext(context.Context) ProcedureJavaTargetPathOutput
-}
-
-type ProcedureJavaTargetPathArgs struct {
-	// Path for import on stage, without the leading `/`.
-	PathOnStage pulumi.StringInput `pulumi:"pathOnStage"`
-	// Stage location without leading `@`. To use your user's stage set this to `~`, otherwise pass fully qualified name of the stage (with every part contained in double quotes or use `snowflake_stage.<your stage's resource name>.fully_qualified_name` if you manage this stage through terraform).
-	StageLocation pulumi.StringInput `pulumi:"stageLocation"`
-}
-
-func (ProcedureJavaTargetPathArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaTargetPath)(nil)).Elem()
-}
-
-func (i ProcedureJavaTargetPathArgs) ToProcedureJavaTargetPathOutput() ProcedureJavaTargetPathOutput {
-	return i.ToProcedureJavaTargetPathOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaTargetPathArgs) ToProcedureJavaTargetPathOutputWithContext(ctx context.Context) ProcedureJavaTargetPathOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaTargetPathOutput)
-}
-
-func (i ProcedureJavaTargetPathArgs) ToProcedureJavaTargetPathPtrOutput() ProcedureJavaTargetPathPtrOutput {
-	return i.ToProcedureJavaTargetPathPtrOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavaTargetPathArgs) ToProcedureJavaTargetPathPtrOutputWithContext(ctx context.Context) ProcedureJavaTargetPathPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaTargetPathOutput).ToProcedureJavaTargetPathPtrOutputWithContext(ctx)
-}
-
-// ProcedureJavaTargetPathPtrInput is an input type that accepts ProcedureJavaTargetPathArgs, ProcedureJavaTargetPathPtr and ProcedureJavaTargetPathPtrOutput values.
-// You can construct a concrete instance of `ProcedureJavaTargetPathPtrInput` via:
-//
-//	        ProcedureJavaTargetPathArgs{...}
-//
-//	or:
-//
-//	        nil
-type ProcedureJavaTargetPathPtrInput interface {
-	pulumi.Input
-
-	ToProcedureJavaTargetPathPtrOutput() ProcedureJavaTargetPathPtrOutput
-	ToProcedureJavaTargetPathPtrOutputWithContext(context.Context) ProcedureJavaTargetPathPtrOutput
-}
-
-type procedureJavaTargetPathPtrType ProcedureJavaTargetPathArgs
-
-func ProcedureJavaTargetPathPtr(v *ProcedureJavaTargetPathArgs) ProcedureJavaTargetPathPtrInput {
-	return (*procedureJavaTargetPathPtrType)(v)
-}
-
-func (*procedureJavaTargetPathPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ProcedureJavaTargetPath)(nil)).Elem()
-}
-
-func (i *procedureJavaTargetPathPtrType) ToProcedureJavaTargetPathPtrOutput() ProcedureJavaTargetPathPtrOutput {
-	return i.ToProcedureJavaTargetPathPtrOutputWithContext(context.Background())
-}
-
-func (i *procedureJavaTargetPathPtrType) ToProcedureJavaTargetPathPtrOutputWithContext(ctx context.Context) ProcedureJavaTargetPathPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavaTargetPathPtrOutput)
-}
-
-type ProcedureJavaTargetPathOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaTargetPathOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavaTargetPath)(nil)).Elem()
-}
-
-func (o ProcedureJavaTargetPathOutput) ToProcedureJavaTargetPathOutput() ProcedureJavaTargetPathOutput {
-	return o
-}
-
-func (o ProcedureJavaTargetPathOutput) ToProcedureJavaTargetPathOutputWithContext(ctx context.Context) ProcedureJavaTargetPathOutput {
-	return o
-}
-
-func (o ProcedureJavaTargetPathOutput) ToProcedureJavaTargetPathPtrOutput() ProcedureJavaTargetPathPtrOutput {
-	return o.ToProcedureJavaTargetPathPtrOutputWithContext(context.Background())
-}
-
-func (o ProcedureJavaTargetPathOutput) ToProcedureJavaTargetPathPtrOutputWithContext(ctx context.Context) ProcedureJavaTargetPathPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProcedureJavaTargetPath) *ProcedureJavaTargetPath {
-		return &v
-	}).(ProcedureJavaTargetPathPtrOutput)
-}
-
-// Path for import on stage, without the leading `/`.
-func (o ProcedureJavaTargetPathOutput) PathOnStage() pulumi.StringOutput {
-	return o.ApplyT(func(v ProcedureJavaTargetPath) string { return v.PathOnStage }).(pulumi.StringOutput)
-}
-
-// Stage location without leading `@`. To use your user's stage set this to `~`, otherwise pass fully qualified name of the stage (with every part contained in double quotes or use `snowflake_stage.<your stage's resource name>.fully_qualified_name` if you manage this stage through terraform).
-func (o ProcedureJavaTargetPathOutput) StageLocation() pulumi.StringOutput {
-	return o.ApplyT(func(v ProcedureJavaTargetPath) string { return v.StageLocation }).(pulumi.StringOutput)
-}
-
-type ProcedureJavaTargetPathPtrOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavaTargetPathPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ProcedureJavaTargetPath)(nil)).Elem()
-}
-
-func (o ProcedureJavaTargetPathPtrOutput) ToProcedureJavaTargetPathPtrOutput() ProcedureJavaTargetPathPtrOutput {
-	return o
-}
-
-func (o ProcedureJavaTargetPathPtrOutput) ToProcedureJavaTargetPathPtrOutputWithContext(ctx context.Context) ProcedureJavaTargetPathPtrOutput {
-	return o
-}
-
-func (o ProcedureJavaTargetPathPtrOutput) Elem() ProcedureJavaTargetPathOutput {
-	return o.ApplyT(func(v *ProcedureJavaTargetPath) ProcedureJavaTargetPath {
-		if v != nil {
-			return *v
-		}
-		var ret ProcedureJavaTargetPath
-		return ret
-	}).(ProcedureJavaTargetPathOutput)
-}
-
-// Path for import on stage, without the leading `/`.
-func (o ProcedureJavaTargetPathPtrOutput) PathOnStage() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ProcedureJavaTargetPath) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.PathOnStage
-	}).(pulumi.StringPtrOutput)
-}
-
-// Stage location without leading `@`. To use your user's stage set this to `~`, otherwise pass fully qualified name of the stage (with every part contained in double quotes or use `snowflake_stage.<your stage's resource name>.fully_qualified_name` if you manage this stage through terraform).
-func (o ProcedureJavaTargetPathPtrOutput) StageLocation() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ProcedureJavaTargetPath) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.StageLocation
-	}).(pulumi.StringPtrOutput)
-}
-
-type ProcedureJavascriptArgument struct {
-	// The argument type.
-	ArgDataType string `pulumi:"argDataType"`
-	// Optional default value for the argument. For text values use single quotes. Numeric values can be unquoted. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
-	ArgDefaultValue *string `pulumi:"argDefaultValue"`
-	// The argument name. The provider wraps it in double quotes by default, so be aware of that while referencing the argument in the procedure definition.
-	ArgName string `pulumi:"argName"`
-}
-
-// ProcedureJavascriptArgumentInput is an input type that accepts ProcedureJavascriptArgumentArgs and ProcedureJavascriptArgumentOutput values.
-// You can construct a concrete instance of `ProcedureJavascriptArgumentInput` via:
-//
-//	ProcedureJavascriptArgumentArgs{...}
-type ProcedureJavascriptArgumentInput interface {
-	pulumi.Input
-
-	ToProcedureJavascriptArgumentOutput() ProcedureJavascriptArgumentOutput
-	ToProcedureJavascriptArgumentOutputWithContext(context.Context) ProcedureJavascriptArgumentOutput
-}
-
-type ProcedureJavascriptArgumentArgs struct {
-	// The argument type.
-	ArgDataType pulumi.StringInput `pulumi:"argDataType"`
-	// Optional default value for the argument. For text values use single quotes. Numeric values can be unquoted. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
-	ArgDefaultValue pulumi.StringPtrInput `pulumi:"argDefaultValue"`
-	// The argument name. The provider wraps it in double quotes by default, so be aware of that while referencing the argument in the procedure definition.
-	ArgName pulumi.StringInput `pulumi:"argName"`
-}
-
-func (ProcedureJavascriptArgumentArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavascriptArgument)(nil)).Elem()
-}
-
-func (i ProcedureJavascriptArgumentArgs) ToProcedureJavascriptArgumentOutput() ProcedureJavascriptArgumentOutput {
-	return i.ToProcedureJavascriptArgumentOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavascriptArgumentArgs) ToProcedureJavascriptArgumentOutputWithContext(ctx context.Context) ProcedureJavascriptArgumentOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavascriptArgumentOutput)
-}
-
-// ProcedureJavascriptArgumentArrayInput is an input type that accepts ProcedureJavascriptArgumentArray and ProcedureJavascriptArgumentArrayOutput values.
-// You can construct a concrete instance of `ProcedureJavascriptArgumentArrayInput` via:
-//
-//	ProcedureJavascriptArgumentArray{ ProcedureJavascriptArgumentArgs{...} }
-type ProcedureJavascriptArgumentArrayInput interface {
-	pulumi.Input
-
-	ToProcedureJavascriptArgumentArrayOutput() ProcedureJavascriptArgumentArrayOutput
-	ToProcedureJavascriptArgumentArrayOutputWithContext(context.Context) ProcedureJavascriptArgumentArrayOutput
-}
-
-type ProcedureJavascriptArgumentArray []ProcedureJavascriptArgumentInput
-
-func (ProcedureJavascriptArgumentArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavascriptArgument)(nil)).Elem()
-}
-
-func (i ProcedureJavascriptArgumentArray) ToProcedureJavascriptArgumentArrayOutput() ProcedureJavascriptArgumentArrayOutput {
-	return i.ToProcedureJavascriptArgumentArrayOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavascriptArgumentArray) ToProcedureJavascriptArgumentArrayOutputWithContext(ctx context.Context) ProcedureJavascriptArgumentArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavascriptArgumentArrayOutput)
-}
-
-type ProcedureJavascriptArgumentOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavascriptArgumentOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavascriptArgument)(nil)).Elem()
-}
-
-func (o ProcedureJavascriptArgumentOutput) ToProcedureJavascriptArgumentOutput() ProcedureJavascriptArgumentOutput {
-	return o
-}
-
-func (o ProcedureJavascriptArgumentOutput) ToProcedureJavascriptArgumentOutputWithContext(ctx context.Context) ProcedureJavascriptArgumentOutput {
-	return o
-}
-
-// The argument type.
-func (o ProcedureJavascriptArgumentOutput) ArgDataType() pulumi.StringOutput {
-	return o.ApplyT(func(v ProcedureJavascriptArgument) string { return v.ArgDataType }).(pulumi.StringOutput)
-}
-
-// Optional default value for the argument. For text values use single quotes. Numeric values can be unquoted. External changes for this field won't be detected. In case you want to apply external changes, you can re-create the resource manually using "terraform taint".
-func (o ProcedureJavascriptArgumentOutput) ArgDefaultValue() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavascriptArgument) *string { return v.ArgDefaultValue }).(pulumi.StringPtrOutput)
-}
-
-// The argument name. The provider wraps it in double quotes by default, so be aware of that while referencing the argument in the procedure definition.
-func (o ProcedureJavascriptArgumentOutput) ArgName() pulumi.StringOutput {
-	return o.ApplyT(func(v ProcedureJavascriptArgument) string { return v.ArgName }).(pulumi.StringOutput)
-}
-
-type ProcedureJavascriptArgumentArrayOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavascriptArgumentArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavascriptArgument)(nil)).Elem()
-}
-
-func (o ProcedureJavascriptArgumentArrayOutput) ToProcedureJavascriptArgumentArrayOutput() ProcedureJavascriptArgumentArrayOutput {
-	return o
-}
-
-func (o ProcedureJavascriptArgumentArrayOutput) ToProcedureJavascriptArgumentArrayOutputWithContext(ctx context.Context) ProcedureJavascriptArgumentArrayOutput {
-	return o
-}
-
-func (o ProcedureJavascriptArgumentArrayOutput) Index(i pulumi.IntInput) ProcedureJavascriptArgumentOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProcedureJavascriptArgument {
-		return vs[0].([]ProcedureJavascriptArgument)[vs[1].(int)]
-	}).(ProcedureJavascriptArgumentOutput)
-}
-
-type ProcedureJavascriptParameter struct {
-	EnableConsoleOutputs []ProcedureJavascriptParameterEnableConsoleOutput `pulumi:"enableConsoleOutputs"`
-	LogEventLevels       []ProcedureJavascriptParameterLogEventLevel       `pulumi:"logEventLevels"`
-	LogLevels            []ProcedureJavascriptParameterLogLevel            `pulumi:"logLevels"`
-	MetricLevels         []ProcedureJavascriptParameterMetricLevel         `pulumi:"metricLevels"`
-	TraceLevels          []ProcedureJavascriptParameterTraceLevel          `pulumi:"traceLevels"`
-}
-
-// ProcedureJavascriptParameterInput is an input type that accepts ProcedureJavascriptParameterArgs and ProcedureJavascriptParameterOutput values.
-// You can construct a concrete instance of `ProcedureJavascriptParameterInput` via:
-//
-//	ProcedureJavascriptParameterArgs{...}
-type ProcedureJavascriptParameterInput interface {
-	pulumi.Input
-
-	ToProcedureJavascriptParameterOutput() ProcedureJavascriptParameterOutput
-	ToProcedureJavascriptParameterOutputWithContext(context.Context) ProcedureJavascriptParameterOutput
-}
-
-type ProcedureJavascriptParameterArgs struct {
-	EnableConsoleOutputs ProcedureJavascriptParameterEnableConsoleOutputArrayInput `pulumi:"enableConsoleOutputs"`
-	LogEventLevels       ProcedureJavascriptParameterLogEventLevelArrayInput       `pulumi:"logEventLevels"`
-	LogLevels            ProcedureJavascriptParameterLogLevelArrayInput            `pulumi:"logLevels"`
-	MetricLevels         ProcedureJavascriptParameterMetricLevelArrayInput         `pulumi:"metricLevels"`
-	TraceLevels          ProcedureJavascriptParameterTraceLevelArrayInput          `pulumi:"traceLevels"`
-}
-
-func (ProcedureJavascriptParameterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavascriptParameter)(nil)).Elem()
-}
-
-func (i ProcedureJavascriptParameterArgs) ToProcedureJavascriptParameterOutput() ProcedureJavascriptParameterOutput {
-	return i.ToProcedureJavascriptParameterOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavascriptParameterArgs) ToProcedureJavascriptParameterOutputWithContext(ctx context.Context) ProcedureJavascriptParameterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavascriptParameterOutput)
-}
-
-// ProcedureJavascriptParameterArrayInput is an input type that accepts ProcedureJavascriptParameterArray and ProcedureJavascriptParameterArrayOutput values.
-// You can construct a concrete instance of `ProcedureJavascriptParameterArrayInput` via:
-//
-//	ProcedureJavascriptParameterArray{ ProcedureJavascriptParameterArgs{...} }
-type ProcedureJavascriptParameterArrayInput interface {
-	pulumi.Input
-
-	ToProcedureJavascriptParameterArrayOutput() ProcedureJavascriptParameterArrayOutput
-	ToProcedureJavascriptParameterArrayOutputWithContext(context.Context) ProcedureJavascriptParameterArrayOutput
-}
-
-type ProcedureJavascriptParameterArray []ProcedureJavascriptParameterInput
-
-func (ProcedureJavascriptParameterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavascriptParameter)(nil)).Elem()
-}
-
-func (i ProcedureJavascriptParameterArray) ToProcedureJavascriptParameterArrayOutput() ProcedureJavascriptParameterArrayOutput {
-	return i.ToProcedureJavascriptParameterArrayOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavascriptParameterArray) ToProcedureJavascriptParameterArrayOutputWithContext(ctx context.Context) ProcedureJavascriptParameterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavascriptParameterArrayOutput)
-}
-
-type ProcedureJavascriptParameterOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavascriptParameterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavascriptParameter)(nil)).Elem()
-}
-
-func (o ProcedureJavascriptParameterOutput) ToProcedureJavascriptParameterOutput() ProcedureJavascriptParameterOutput {
-	return o
-}
-
-func (o ProcedureJavascriptParameterOutput) ToProcedureJavascriptParameterOutputWithContext(ctx context.Context) ProcedureJavascriptParameterOutput {
-	return o
-}
-
-func (o ProcedureJavascriptParameterOutput) EnableConsoleOutputs() ProcedureJavascriptParameterEnableConsoleOutputArrayOutput {
-	return o.ApplyT(func(v ProcedureJavascriptParameter) []ProcedureJavascriptParameterEnableConsoleOutput {
-		return v.EnableConsoleOutputs
-	}).(ProcedureJavascriptParameterEnableConsoleOutputArrayOutput)
-}
-
-func (o ProcedureJavascriptParameterOutput) LogEventLevels() ProcedureJavascriptParameterLogEventLevelArrayOutput {
-	return o.ApplyT(func(v ProcedureJavascriptParameter) []ProcedureJavascriptParameterLogEventLevel {
-		return v.LogEventLevels
-	}).(ProcedureJavascriptParameterLogEventLevelArrayOutput)
-}
-
-func (o ProcedureJavascriptParameterOutput) LogLevels() ProcedureJavascriptParameterLogLevelArrayOutput {
-	return o.ApplyT(func(v ProcedureJavascriptParameter) []ProcedureJavascriptParameterLogLevel { return v.LogLevels }).(ProcedureJavascriptParameterLogLevelArrayOutput)
-}
-
-func (o ProcedureJavascriptParameterOutput) MetricLevels() ProcedureJavascriptParameterMetricLevelArrayOutput {
-	return o.ApplyT(func(v ProcedureJavascriptParameter) []ProcedureJavascriptParameterMetricLevel { return v.MetricLevels }).(ProcedureJavascriptParameterMetricLevelArrayOutput)
-}
-
-func (o ProcedureJavascriptParameterOutput) TraceLevels() ProcedureJavascriptParameterTraceLevelArrayOutput {
-	return o.ApplyT(func(v ProcedureJavascriptParameter) []ProcedureJavascriptParameterTraceLevel { return v.TraceLevels }).(ProcedureJavascriptParameterTraceLevelArrayOutput)
-}
-
-type ProcedureJavascriptParameterArrayOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavascriptParameterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavascriptParameter)(nil)).Elem()
-}
-
-func (o ProcedureJavascriptParameterArrayOutput) ToProcedureJavascriptParameterArrayOutput() ProcedureJavascriptParameterArrayOutput {
-	return o
-}
-
-func (o ProcedureJavascriptParameterArrayOutput) ToProcedureJavascriptParameterArrayOutputWithContext(ctx context.Context) ProcedureJavascriptParameterArrayOutput {
-	return o
-}
-
-func (o ProcedureJavascriptParameterArrayOutput) Index(i pulumi.IntInput) ProcedureJavascriptParameterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProcedureJavascriptParameter {
-		return vs[0].([]ProcedureJavascriptParameter)[vs[1].(int)]
-	}).(ProcedureJavascriptParameterOutput)
-}
-
-type ProcedureJavascriptParameterEnableConsoleOutput struct {
-	Default     *string `pulumi:"default"`
-	Description *string `pulumi:"description"`
-	Key         *string `pulumi:"key"`
-	Level       *string `pulumi:"level"`
-	Value       *string `pulumi:"value"`
-}
-
-// ProcedureJavascriptParameterEnableConsoleOutputInput is an input type that accepts ProcedureJavascriptParameterEnableConsoleOutputArgs and ProcedureJavascriptParameterEnableConsoleOutputOutput values.
-// You can construct a concrete instance of `ProcedureJavascriptParameterEnableConsoleOutputInput` via:
-//
-//	ProcedureJavascriptParameterEnableConsoleOutputArgs{...}
-type ProcedureJavascriptParameterEnableConsoleOutputInput interface {
-	pulumi.Input
-
-	ToProcedureJavascriptParameterEnableConsoleOutputOutput() ProcedureJavascriptParameterEnableConsoleOutputOutput
-	ToProcedureJavascriptParameterEnableConsoleOutputOutputWithContext(context.Context) ProcedureJavascriptParameterEnableConsoleOutputOutput
-}
-
-type ProcedureJavascriptParameterEnableConsoleOutputArgs struct {
-	Default     pulumi.StringPtrInput `pulumi:"default"`
-	Description pulumi.StringPtrInput `pulumi:"description"`
-	Key         pulumi.StringPtrInput `pulumi:"key"`
-	Level       pulumi.StringPtrInput `pulumi:"level"`
-	Value       pulumi.StringPtrInput `pulumi:"value"`
-}
-
-func (ProcedureJavascriptParameterEnableConsoleOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavascriptParameterEnableConsoleOutput)(nil)).Elem()
-}
-
-func (i ProcedureJavascriptParameterEnableConsoleOutputArgs) ToProcedureJavascriptParameterEnableConsoleOutputOutput() ProcedureJavascriptParameterEnableConsoleOutputOutput {
-	return i.ToProcedureJavascriptParameterEnableConsoleOutputOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavascriptParameterEnableConsoleOutputArgs) ToProcedureJavascriptParameterEnableConsoleOutputOutputWithContext(ctx context.Context) ProcedureJavascriptParameterEnableConsoleOutputOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavascriptParameterEnableConsoleOutputOutput)
-}
-
-// ProcedureJavascriptParameterEnableConsoleOutputArrayInput is an input type that accepts ProcedureJavascriptParameterEnableConsoleOutputArray and ProcedureJavascriptParameterEnableConsoleOutputArrayOutput values.
-// You can construct a concrete instance of `ProcedureJavascriptParameterEnableConsoleOutputArrayInput` via:
-//
-//	ProcedureJavascriptParameterEnableConsoleOutputArray{ ProcedureJavascriptParameterEnableConsoleOutputArgs{...} }
-type ProcedureJavascriptParameterEnableConsoleOutputArrayInput interface {
-	pulumi.Input
-
-	ToProcedureJavascriptParameterEnableConsoleOutputArrayOutput() ProcedureJavascriptParameterEnableConsoleOutputArrayOutput
-	ToProcedureJavascriptParameterEnableConsoleOutputArrayOutputWithContext(context.Context) ProcedureJavascriptParameterEnableConsoleOutputArrayOutput
-}
-
-type ProcedureJavascriptParameterEnableConsoleOutputArray []ProcedureJavascriptParameterEnableConsoleOutputInput
-
-func (ProcedureJavascriptParameterEnableConsoleOutputArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavascriptParameterEnableConsoleOutput)(nil)).Elem()
-}
-
-func (i ProcedureJavascriptParameterEnableConsoleOutputArray) ToProcedureJavascriptParameterEnableConsoleOutputArrayOutput() ProcedureJavascriptParameterEnableConsoleOutputArrayOutput {
-	return i.ToProcedureJavascriptParameterEnableConsoleOutputArrayOutputWithContext(context.Background())
-}
-
-func (i ProcedureJavascriptParameterEnableConsoleOutputArray) ToProcedureJavascriptParameterEnableConsoleOutputArrayOutputWithContext(ctx context.Context) ProcedureJavascriptParameterEnableConsoleOutputArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ProcedureJavascriptParameterEnableConsoleOutputArrayOutput)
-}
-
-type ProcedureJavascriptParameterEnableConsoleOutputOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavascriptParameterEnableConsoleOutputOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProcedureJavascriptParameterEnableConsoleOutput)(nil)).Elem()
-}
-
-func (o ProcedureJavascriptParameterEnableConsoleOutputOutput) ToProcedureJavascriptParameterEnableConsoleOutputOutput() ProcedureJavascriptParameterEnableConsoleOutputOutput {
-	return o
-}
-
-func (o ProcedureJavascriptParameterEnableConsoleOutputOutput) ToProcedureJavascriptParameterEnableConsoleOutputOutputWithContext(ctx context.Context) ProcedureJavascriptParameterEnableConsoleOutputOutput {
-	return o
-}
-
-func (o ProcedureJavascriptParameterEnableConsoleOutputOutput) Default() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavascriptParameterEnableConsoleOutput) *string { return v.Default }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavascriptParameterEnableConsoleOutputOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavascriptParameterEnableConsoleOutput) *string { return v.Description }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavascriptParameterEnableConsoleOutputOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavascriptParameterEnableConsoleOutput) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavascriptParameterEnableConsoleOutputOutput) Level() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavascriptParameterEnableConsoleOutput) *string { return v.Level }).(pulumi.StringPtrOutput)
-}
-
-func (o ProcedureJavascriptParameterEnableConsoleOutputOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProcedureJavascriptParameterEnableConsoleOutput) *string { return v.Value }).(pulumi.StringPtrOutput)
-}
-
-type ProcedureJavascriptParameterEnableConsoleOutputArrayOutput struct{ *pulumi.OutputState }
-
-func (ProcedureJavascriptParameterEnableConsoleOutputArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ProcedureJavascriptParameterEnableConsoleOutput)(nil)).Elem()
-}
-
-func (o ProcedureJavascriptParameterEnableConsoleOutputArrayOutput) ToProcedureJavascriptParameterEnableConsoleOutputArrayOutput() ProcedureJavascriptParameterEnableConsoleOutputArrayOutput {
-	return o
-}
-
-func (o ProcedureJavascriptParameterEnableConsoleOutputArrayOutput) ToProcedureJavascriptParameterEnableConsoleOutputArrayOutputWithContext(ctx context.Context) ProcedureJavascriptParameterEnableConsoleOutputArrayOutput {
-	return o
-}
-
-func (o ProcedureJavascriptParameterEnableConsoleOutputArrayOutput) Index(i pulumi.IntInput) ProcedureJavascriptParameterEnableConsoleOutputOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProcedureJavascriptParameterEnableConsoleOutput {
-		return vs[0].([]ProcedureJavascriptParameterEnableConsoleOutput)[vs[1].(int)]
-	}).(ProcedureJavascriptParameterEnableConsoleOutputOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AccountRoleShowOutputInput)(nil)).Elem(), AccountRoleShowOutputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AccountRoleShowOutputArrayInput)(nil)).Elem(), AccountRoleShowOutputArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AccountShowOutputInput)(nil)).Elem(), AccountShowOutputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AccountShowOutputArrayInput)(nil)).Elem(), AccountShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregationPolicyDescribeOutputInput)(nil)).Elem(), AggregationPolicyDescribeOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregationPolicyDescribeOutputArrayInput)(nil)).Elem(), AggregationPolicyDescribeOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregationPolicyShowOutputInput)(nil)).Elem(), AggregationPolicyShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregationPolicyShowOutputArrayInput)(nil)).Elem(), AggregationPolicyShowOutputArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertAlertScheduleInput)(nil)).Elem(), AlertAlertScheduleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertAlertSchedulePtrInput)(nil)).Elem(), AlertAlertScheduleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertAlertScheduleCronInput)(nil)).Elem(), AlertAlertScheduleCronArgs{})
@@ -68470,6 +68431,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*BackupPolicySchedulePtrInput)(nil)).Elem(), BackupPolicyScheduleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BackupPolicyShowOutputInput)(nil)).Elem(), BackupPolicyShowOutputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BackupPolicyShowOutputArrayInput)(nil)).Elem(), BackupPolicyShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BackupSetDescribeOutputInput)(nil)).Elem(), BackupSetDescribeOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BackupSetDescribeOutputArrayInput)(nil)).Elem(), BackupSetDescribeOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BackupSetShowOutputInput)(nil)).Elem(), BackupSetShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BackupSetShowOutputArrayInput)(nil)).Elem(), BackupSetShowOutputArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CatalogIntegrationAwsGlueDescribeOutputInput)(nil)).Elem(), CatalogIntegrationAwsGlueDescribeOutputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CatalogIntegrationAwsGlueDescribeOutputArrayInput)(nil)).Elem(), CatalogIntegrationAwsGlueDescribeOutputArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CatalogIntegrationAwsGlueShowOutputInput)(nil)).Elem(), CatalogIntegrationAwsGlueShowOutputArgs{})
@@ -68532,6 +68497,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CortexSearchServiceDescribeOutputArrayInput)(nil)).Elem(), CortexSearchServiceDescribeOutputArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CurrentOrganizationAccountShowOutputInput)(nil)).Elem(), CurrentOrganizationAccountShowOutputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CurrentOrganizationAccountShowOutputArrayInput)(nil)).Elem(), CurrentOrganizationAccountShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DataMovementPolicyDescribeOutputInput)(nil)).Elem(), DataMovementPolicyDescribeOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DataMovementPolicyDescribeOutputArrayInput)(nil)).Elem(), DataMovementPolicyDescribeOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DataMovementPolicyShowOutputInput)(nil)).Elem(), DataMovementPolicyShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DataMovementPolicyShowOutputArrayInput)(nil)).Elem(), DataMovementPolicyShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DataMovementRuleDescribeOutputInput)(nil)).Elem(), DataMovementRuleDescribeOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DataMovementRuleDescribeOutputArrayInput)(nil)).Elem(), DataMovementRuleDescribeOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DataMovementRuleShowOutputInput)(nil)).Elem(), DataMovementRuleShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DataMovementRuleShowOutputArrayInput)(nil)).Elem(), DataMovementRuleShowOutputArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterInput)(nil)).Elem(), DatabaseParameterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterArrayInput)(nil)).Elem(), DatabaseParameterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterCatalogInput)(nil)).Elem(), DatabaseParameterCatalogArgs{})
@@ -68554,10 +68527,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterLogLevelArrayInput)(nil)).Elem(), DatabaseParameterLogLevelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterMaxDataExtensionTimeInDayInput)(nil)).Elem(), DatabaseParameterMaxDataExtensionTimeInDayArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterMaxDataExtensionTimeInDayArrayInput)(nil)).Elem(), DatabaseParameterMaxDataExtensionTimeInDayArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterMetricLevelInput)(nil)).Elem(), DatabaseParameterMetricLevelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterMetricLevelArrayInput)(nil)).Elem(), DatabaseParameterMetricLevelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterQuotedIdentifiersIgnoreCaseInput)(nil)).Elem(), DatabaseParameterQuotedIdentifiersIgnoreCaseArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterQuotedIdentifiersIgnoreCaseArrayInput)(nil)).Elem(), DatabaseParameterQuotedIdentifiersIgnoreCaseArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterReplaceInvalidCharacterInput)(nil)).Elem(), DatabaseParameterReplaceInvalidCharacterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterReplaceInvalidCharacterArrayInput)(nil)).Elem(), DatabaseParameterReplaceInvalidCharacterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterServiceCallerTokenValiditySecInput)(nil)).Elem(), DatabaseParameterServiceCallerTokenValiditySecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterServiceCallerTokenValiditySecArrayInput)(nil)).Elem(), DatabaseParameterServiceCallerTokenValiditySecArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterStorageSerializationPolicyInput)(nil)).Elem(), DatabaseParameterStorageSerializationPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterStorageSerializationPolicyArrayInput)(nil)).Elem(), DatabaseParameterStorageSerializationPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseParameterSuspendTaskAfterNumFailureInput)(nil)).Elem(), DatabaseParameterSuspendTaskAfterNumFailureArgs{})
@@ -68578,6 +68555,28 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseReplicationEnableToAccountArrayInput)(nil)).Elem(), DatabaseReplicationEnableToAccountArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseRoleShowOutputInput)(nil)).Elem(), DatabaseRoleShowOutputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DatabaseRoleShowOutputArrayInput)(nil)).Elem(), DatabaseRoleShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbtProjectDescribeOutputInput)(nil)).Elem(), DbtProjectDescribeOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbtProjectDescribeOutputArrayInput)(nil)).Elem(), DbtProjectDescribeOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbtProjectFromInput)(nil)).Elem(), DbtProjectFromArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbtProjectFromPtrInput)(nil)).Elem(), DbtProjectFromArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbtProjectFromDbtProjectInput)(nil)).Elem(), DbtProjectFromDbtProjectArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbtProjectFromDbtProjectPtrInput)(nil)).Elem(), DbtProjectFromDbtProjectArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbtProjectFromGitRepositoryInput)(nil)).Elem(), DbtProjectFromGitRepositoryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbtProjectFromGitRepositoryPtrInput)(nil)).Elem(), DbtProjectFromGitRepositoryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbtProjectFromStageInput)(nil)).Elem(), DbtProjectFromStageArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbtProjectFromStagePtrInput)(nil)).Elem(), DbtProjectFromStageArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbtProjectFromWorkspaceInput)(nil)).Elem(), DbtProjectFromWorkspaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbtProjectFromWorkspacePtrInput)(nil)).Elem(), DbtProjectFromWorkspaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbtProjectShowOutputInput)(nil)).Elem(), DbtProjectShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbtProjectShowOutputArrayInput)(nil)).Elem(), DbtProjectShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DcmProjectDescribeOutputInput)(nil)).Elem(), DcmProjectDescribeOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DcmProjectDescribeOutputArrayInput)(nil)).Elem(), DcmProjectDescribeOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DcmProjectParameterInput)(nil)).Elem(), DcmProjectParameterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DcmProjectParameterArrayInput)(nil)).Elem(), DcmProjectParameterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DcmProjectParameterLogLevelInput)(nil)).Elem(), DcmProjectParameterLogLevelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DcmProjectParameterLogLevelArrayInput)(nil)).Elem(), DcmProjectParameterLogLevelArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DcmProjectShowOutputInput)(nil)).Elem(), DcmProjectShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DcmProjectShowOutputArrayInput)(nil)).Elem(), DcmProjectShowOutputArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DynamicTableTargetLagInput)(nil)).Elem(), DynamicTableTargetLagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DynamicTableTargetLagPtrInput)(nil)).Elem(), DynamicTableTargetLagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExternalAccessIntegrationAllowedApiAuthenticationIntegrationsInput)(nil)).Elem(), ExternalAccessIntegrationAllowedApiAuthenticationIntegrationsArgs{})
@@ -68646,12 +68645,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ExternalVolumeShowOutputArrayInput)(nil)).Elem(), ExternalVolumeShowOutputArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExternalVolumeStorageLocationInput)(nil)).Elem(), ExternalVolumeStorageLocationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExternalVolumeStorageLocationArrayInput)(nil)).Elem(), ExternalVolumeStorageLocationArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*FailoverGroupFromReplicaInput)(nil)).Elem(), FailoverGroupFromReplicaArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*FailoverGroupFromReplicaPtrInput)(nil)).Elem(), FailoverGroupFromReplicaArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*FailoverGroupReplicationScheduleInput)(nil)).Elem(), FailoverGroupReplicationScheduleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*FailoverGroupReplicationSchedulePtrInput)(nil)).Elem(), FailoverGroupReplicationScheduleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*FailoverGroupReplicationScheduleCronInput)(nil)).Elem(), FailoverGroupReplicationScheduleCronArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*FailoverGroupReplicationScheduleCronPtrInput)(nil)).Elem(), FailoverGroupReplicationScheduleCronArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FailoverGroupSecondaryShowOutputInput)(nil)).Elem(), FailoverGroupSecondaryShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FailoverGroupSecondaryShowOutputArrayInput)(nil)).Elem(), FailoverGroupSecondaryShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FailoverGroupShowOutputInput)(nil)).Elem(), FailoverGroupShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FailoverGroupShowOutputArrayInput)(nil)).Elem(), FailoverGroupShowOutputArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FileFormatAvroDescribeOutputInput)(nil)).Elem(), FileFormatAvroDescribeOutputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FileFormatAvroDescribeOutputArrayInput)(nil)).Elem(), FileFormatAvroDescribeOutputArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FileFormatAvroShowOutputInput)(nil)).Elem(), FileFormatAvroShowOutputArgs{})
@@ -68974,6 +68971,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*JobServiceFromSpecificationTemplateUsingArrayInput)(nil)).Elem(), JobServiceFromSpecificationTemplateUsingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*JobServiceShowOutputInput)(nil)).Elem(), JobServiceShowOutputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*JobServiceShowOutputArrayInput)(nil)).Elem(), JobServiceShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*JoinPolicyDescribeOutputInput)(nil)).Elem(), JoinPolicyDescribeOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*JoinPolicyDescribeOutputArrayInput)(nil)).Elem(), JoinPolicyDescribeOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*JoinPolicyShowOutputInput)(nil)).Elem(), JoinPolicyShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*JoinPolicyShowOutputArrayInput)(nil)).Elem(), JoinPolicyShowOutputArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LegacyServiceUserDefaultWorkloadIdentityInput)(nil)).Elem(), LegacyServiceUserDefaultWorkloadIdentityArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LegacyServiceUserDefaultWorkloadIdentityPtrInput)(nil)).Elem(), LegacyServiceUserDefaultWorkloadIdentityArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LegacyServiceUserDefaultWorkloadIdentityAwsInput)(nil)).Elem(), LegacyServiceUserDefaultWorkloadIdentityAwsArgs{})
@@ -69130,6 +69131,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ListingManifestFromStagePtrInput)(nil)).Elem(), ListingManifestFromStageArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListingShowOutputInput)(nil)).Elem(), ListingShowOutputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListingShowOutputArrayInput)(nil)).Elem(), ListingShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MaintenancePolicyDescribeOutputInput)(nil)).Elem(), MaintenancePolicyDescribeOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MaintenancePolicyDescribeOutputArrayInput)(nil)).Elem(), MaintenancePolicyDescribeOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MaintenancePolicyShowOutputInput)(nil)).Elem(), MaintenancePolicyShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MaintenancePolicyShowOutputArrayInput)(nil)).Elem(), MaintenancePolicyShowOutputArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MaskingPolicyArgumentInput)(nil)).Elem(), MaskingPolicyArgumentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MaskingPolicyArgumentArrayInput)(nil)).Elem(), MaskingPolicyArgumentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MaskingPolicyDescribeOutputInput)(nil)).Elem(), MaskingPolicyDescribeOutputArgs{})
@@ -69158,6 +69163,44 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*NotebookFromArrayInput)(nil)).Elem(), NotebookFromArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NotebookShowOutputInput)(nil)).Elem(), NotebookShowOutputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NotebookShowOutputArrayInput)(nil)).Elem(), NotebookShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationEmailDescribeOutputInput)(nil)).Elem(), NotificationIntegrationEmailDescribeOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationEmailDescribeOutputArrayInput)(nil)).Elem(), NotificationIntegrationEmailDescribeOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationEmailShowOutputInput)(nil)).Elem(), NotificationIntegrationEmailShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationEmailShowOutputArrayInput)(nil)).Elem(), NotificationIntegrationEmailShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationInboundAzureStorageQueueDescribeOutputInput)(nil)).Elem(), NotificationIntegrationInboundAzureStorageQueueDescribeOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayInput)(nil)).Elem(), NotificationIntegrationInboundAzureStorageQueueDescribeOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationInboundAzureStorageQueueShowOutputInput)(nil)).Elem(), NotificationIntegrationInboundAzureStorageQueueShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationInboundAzureStorageQueueShowOutputArrayInput)(nil)).Elem(), NotificationIntegrationInboundAzureStorageQueueShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationInboundGcpPubsubDescribeOutputInput)(nil)).Elem(), NotificationIntegrationInboundGcpPubsubDescribeOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationInboundGcpPubsubDescribeOutputArrayInput)(nil)).Elem(), NotificationIntegrationInboundGcpPubsubDescribeOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationInboundGcpPubsubShowOutputInput)(nil)).Elem(), NotificationIntegrationInboundGcpPubsubShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationInboundGcpPubsubShowOutputArrayInput)(nil)).Elem(), NotificationIntegrationInboundGcpPubsubShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationInboundMultiQueueDescribeOutputInput)(nil)).Elem(), NotificationIntegrationInboundMultiQueueDescribeOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationInboundMultiQueueDescribeOutputArrayInput)(nil)).Elem(), NotificationIntegrationInboundMultiQueueDescribeOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationInboundMultiQueueDescribeOutputQueueInput)(nil)).Elem(), NotificationIntegrationInboundMultiQueueDescribeOutputQueueArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayInput)(nil)).Elem(), NotificationIntegrationInboundMultiQueueDescribeOutputQueueArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationInboundMultiQueueQueueInput)(nil)).Elem(), NotificationIntegrationInboundMultiQueueQueueArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationInboundMultiQueueQueueArrayInput)(nil)).Elem(), NotificationIntegrationInboundMultiQueueQueueArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationInboundMultiQueueShowOutputInput)(nil)).Elem(), NotificationIntegrationInboundMultiQueueShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationInboundMultiQueueShowOutputArrayInput)(nil)).Elem(), NotificationIntegrationInboundMultiQueueShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationOutboundAwsSnsDescribeOutputInput)(nil)).Elem(), NotificationIntegrationOutboundAwsSnsDescribeOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationOutboundAwsSnsDescribeOutputArrayInput)(nil)).Elem(), NotificationIntegrationOutboundAwsSnsDescribeOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationOutboundAwsSnsShowOutputInput)(nil)).Elem(), NotificationIntegrationOutboundAwsSnsShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationOutboundAwsSnsShowOutputArrayInput)(nil)).Elem(), NotificationIntegrationOutboundAwsSnsShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationOutboundAzureEventGridDescribeOutputInput)(nil)).Elem(), NotificationIntegrationOutboundAzureEventGridDescribeOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayInput)(nil)).Elem(), NotificationIntegrationOutboundAzureEventGridDescribeOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationOutboundAzureEventGridShowOutputInput)(nil)).Elem(), NotificationIntegrationOutboundAzureEventGridShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationOutboundAzureEventGridShowOutputArrayInput)(nil)).Elem(), NotificationIntegrationOutboundAzureEventGridShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationOutboundGcpPubsubDescribeOutputInput)(nil)).Elem(), NotificationIntegrationOutboundGcpPubsubDescribeOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayInput)(nil)).Elem(), NotificationIntegrationOutboundGcpPubsubDescribeOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationOutboundGcpPubsubShowOutputInput)(nil)).Elem(), NotificationIntegrationOutboundGcpPubsubShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationOutboundGcpPubsubShowOutputArrayInput)(nil)).Elem(), NotificationIntegrationOutboundGcpPubsubShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationWebhookDescribeOutputInput)(nil)).Elem(), NotificationIntegrationWebhookDescribeOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationWebhookDescribeOutputArrayInput)(nil)).Elem(), NotificationIntegrationWebhookDescribeOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationWebhookShowOutputInput)(nil)).Elem(), NotificationIntegrationWebhookShowOutputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationWebhookShowOutputArrayInput)(nil)).Elem(), NotificationIntegrationWebhookShowOutputArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationWebhookWebhookHeaderInput)(nil)).Elem(), NotificationIntegrationWebhookWebhookHeaderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotificationIntegrationWebhookWebhookHeaderArrayInput)(nil)).Elem(), NotificationIntegrationWebhookWebhookHeaderArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OauthIntegrationForCustomClientsDescribeOutputInput)(nil)).Elem(), OauthIntegrationForCustomClientsDescribeOutputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OauthIntegrationForCustomClientsDescribeOutputArrayInput)(nil)).Elem(), OauthIntegrationForCustomClientsDescribeOutputArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OauthIntegrationForCustomClientsDescribeOutputAllowedRolesListInput)(nil)).Elem(), OauthIntegrationForCustomClientsDescribeOutputAllowedRolesListArgs{})
@@ -69240,96 +69283,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OauthIntegrationForPartnerApplicationsDescribeOutputOauthUseSecondaryRoleArrayInput)(nil)).Elem(), OauthIntegrationForPartnerApplicationsDescribeOutputOauthUseSecondaryRoleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OauthIntegrationForPartnerApplicationsDescribeOutputPreAuthorizedRolesListInput)(nil)).Elem(), OauthIntegrationForPartnerApplicationsDescribeOutputPreAuthorizedRolesListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OauthIntegrationForPartnerApplicationsDescribeOutputPreAuthorizedRolesListArrayInput)(nil)).Elem(), OauthIntegrationForPartnerApplicationsDescribeOutputPreAuthorizedRolesListArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OauthIntegrationForPartnerApplicationsRelatedParameterInput)(nil)).Elem(), OauthIntegrationForPartnerApplicationsRelatedParameterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OauthIntegrationForPartnerApplicationsRelatedParameterArrayInput)(nil)).Elem(), OauthIntegrationForPartnerApplicationsRelatedParameterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListInput)(nil)).Elem(), OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayInput)(nil)).Elem(), OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OauthIntegrationForPartnerApplicationsShowOutputInput)(nil)).Elem(), OauthIntegrationForPartnerApplicationsShowOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OauthIntegrationForPartnerApplicationsShowOutputArrayInput)(nil)).Elem(), OauthIntegrationForPartnerApplicationsShowOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObjectParameterObjectIdentifierInput)(nil)).Elem(), ObjectParameterObjectIdentifierArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ObjectParameterObjectIdentifierArrayInput)(nil)).Elem(), ObjectParameterObjectIdentifierArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowConnectorDescribeOutputInput)(nil)).Elem(), OpenflowConnectorDescribeOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowConnectorDescribeOutputArrayInput)(nil)).Elem(), OpenflowConnectorDescribeOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowConnectorFromInput)(nil)).Elem(), OpenflowConnectorFromArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowConnectorFromPtrInput)(nil)).Elem(), OpenflowConnectorFromArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowConnectorShowOutputInput)(nil)).Elem(), OpenflowConnectorShowOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowConnectorShowOutputArrayInput)(nil)).Elem(), OpenflowConnectorShowOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowDeploymentByocDescribeOutputInput)(nil)).Elem(), OpenflowDeploymentByocDescribeOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowDeploymentByocDescribeOutputArrayInput)(nil)).Elem(), OpenflowDeploymentByocDescribeOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowDeploymentByocParameterInput)(nil)).Elem(), OpenflowDeploymentByocParameterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowDeploymentByocParameterArrayInput)(nil)).Elem(), OpenflowDeploymentByocParameterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowDeploymentByocParameterEventTableInput)(nil)).Elem(), OpenflowDeploymentByocParameterEventTableArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowDeploymentByocParameterEventTableArrayInput)(nil)).Elem(), OpenflowDeploymentByocParameterEventTableArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowDeploymentByocShowOutputInput)(nil)).Elem(), OpenflowDeploymentByocShowOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowDeploymentByocShowOutputArrayInput)(nil)).Elem(), OpenflowDeploymentByocShowOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowDeploymentSnowflakeManagedDescribeOutputInput)(nil)).Elem(), OpenflowDeploymentSnowflakeManagedDescribeOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowDeploymentSnowflakeManagedDescribeOutputArrayInput)(nil)).Elem(), OpenflowDeploymentSnowflakeManagedDescribeOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowDeploymentSnowflakeManagedParameterInput)(nil)).Elem(), OpenflowDeploymentSnowflakeManagedParameterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowDeploymentSnowflakeManagedParameterArrayInput)(nil)).Elem(), OpenflowDeploymentSnowflakeManagedParameterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowDeploymentSnowflakeManagedParameterEventTableInput)(nil)).Elem(), OpenflowDeploymentSnowflakeManagedParameterEventTableArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowDeploymentSnowflakeManagedParameterEventTableArrayInput)(nil)).Elem(), OpenflowDeploymentSnowflakeManagedParameterEventTableArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowDeploymentSnowflakeManagedShowOutputInput)(nil)).Elem(), OpenflowDeploymentSnowflakeManagedShowOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowDeploymentSnowflakeManagedShowOutputArrayInput)(nil)).Elem(), OpenflowDeploymentSnowflakeManagedShowOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowRuntimeDescribeOutputInput)(nil)).Elem(), OpenflowRuntimeDescribeOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowRuntimeDescribeOutputArrayInput)(nil)).Elem(), OpenflowRuntimeDescribeOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowRuntimeShowOutputInput)(nil)).Elem(), OpenflowRuntimeShowOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*OpenflowRuntimeShowOutputArrayInput)(nil)).Elem(), OpenflowRuntimeShowOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PasswordPolicyDescribeOutputInput)(nil)).Elem(), PasswordPolicyDescribeOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PasswordPolicyDescribeOutputArrayInput)(nil)).Elem(), PasswordPolicyDescribeOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PasswordPolicyShowOutputInput)(nil)).Elem(), PasswordPolicyShowOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PasswordPolicyShowOutputArrayInput)(nil)).Elem(), PasswordPolicyShowOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PipeDescribeOutputInput)(nil)).Elem(), PipeDescribeOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PipeDescribeOutputArrayInput)(nil)).Elem(), PipeDescribeOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PipeParameterInput)(nil)).Elem(), PipeParameterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PipeParameterArrayInput)(nil)).Elem(), PipeParameterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PipeParameterLogEventLevelInput)(nil)).Elem(), PipeParameterLogEventLevelArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PipeParameterLogEventLevelArrayInput)(nil)).Elem(), PipeParameterLogEventLevelArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PipeParameterPipeExecutionPausedInput)(nil)).Elem(), PipeParameterPipeExecutionPausedArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PipeParameterPipeExecutionPausedArrayInput)(nil)).Elem(), PipeParameterPipeExecutionPausedArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PipeShowOutputInput)(nil)).Elem(), PipeShowOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PipeShowOutputArrayInput)(nil)).Elem(), PipeShowOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PostgresInstanceDescribeOutputInput)(nil)).Elem(), PostgresInstanceDescribeOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PostgresInstanceDescribeOutputArrayInput)(nil)).Elem(), PostgresInstanceDescribeOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PostgresInstanceShowOutputInput)(nil)).Elem(), PostgresInstanceShowOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PostgresInstanceShowOutputArrayInput)(nil)).Elem(), PostgresInstanceShowOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PostgresMirrorDescribeOutputInput)(nil)).Elem(), PostgresMirrorDescribeOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PostgresMirrorDescribeOutputArrayInput)(nil)).Elem(), PostgresMirrorDescribeOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PostgresMirrorRefreshIntervalInput)(nil)).Elem(), PostgresMirrorRefreshIntervalArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PostgresMirrorRefreshIntervalPtrInput)(nil)).Elem(), PostgresMirrorRefreshIntervalArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PrimaryConnectionShowOutputInput)(nil)).Elem(), PrimaryConnectionShowOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PrimaryConnectionShowOutputArrayInput)(nil)).Elem(), PrimaryConnectionShowOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaArgumentInput)(nil)).Elem(), ProcedureJavaArgumentArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaArgumentArrayInput)(nil)).Elem(), ProcedureJavaArgumentArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaImportInput)(nil)).Elem(), ProcedureJavaImportArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaImportArrayInput)(nil)).Elem(), ProcedureJavaImportArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaParameterInput)(nil)).Elem(), ProcedureJavaParameterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaParameterArrayInput)(nil)).Elem(), ProcedureJavaParameterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaParameterEnableConsoleOutputInput)(nil)).Elem(), ProcedureJavaParameterEnableConsoleOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaParameterEnableConsoleOutputArrayInput)(nil)).Elem(), ProcedureJavaParameterEnableConsoleOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaParameterLogEventLevelInput)(nil)).Elem(), ProcedureJavaParameterLogEventLevelArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaParameterLogEventLevelArrayInput)(nil)).Elem(), ProcedureJavaParameterLogEventLevelArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaParameterLogLevelInput)(nil)).Elem(), ProcedureJavaParameterLogLevelArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaParameterLogLevelArrayInput)(nil)).Elem(), ProcedureJavaParameterLogLevelArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaParameterMetricLevelInput)(nil)).Elem(), ProcedureJavaParameterMetricLevelArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaParameterMetricLevelArrayInput)(nil)).Elem(), ProcedureJavaParameterMetricLevelArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaParameterTraceLevelInput)(nil)).Elem(), ProcedureJavaParameterTraceLevelArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaParameterTraceLevelArrayInput)(nil)).Elem(), ProcedureJavaParameterTraceLevelArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaSecretInput)(nil)).Elem(), ProcedureJavaSecretArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaSecretArrayInput)(nil)).Elem(), ProcedureJavaSecretArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaShowOutputInput)(nil)).Elem(), ProcedureJavaShowOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaShowOutputArrayInput)(nil)).Elem(), ProcedureJavaShowOutputArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaTargetPathInput)(nil)).Elem(), ProcedureJavaTargetPathArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavaTargetPathPtrInput)(nil)).Elem(), ProcedureJavaTargetPathArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavascriptArgumentInput)(nil)).Elem(), ProcedureJavascriptArgumentArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavascriptArgumentArrayInput)(nil)).Elem(), ProcedureJavascriptArgumentArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavascriptParameterInput)(nil)).Elem(), ProcedureJavascriptParameterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavascriptParameterArrayInput)(nil)).Elem(), ProcedureJavascriptParameterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavascriptParameterEnableConsoleOutputInput)(nil)).Elem(), ProcedureJavascriptParameterEnableConsoleOutputArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ProcedureJavascriptParameterEnableConsoleOutputArrayInput)(nil)).Elem(), ProcedureJavascriptParameterEnableConsoleOutputArray{})
 	pulumi.RegisterOutputType(AccountRoleShowOutputOutput{})
 	pulumi.RegisterOutputType(AccountRoleShowOutputArrayOutput{})
 	pulumi.RegisterOutputType(AccountShowOutputOutput{})
 	pulumi.RegisterOutputType(AccountShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(AggregationPolicyDescribeOutputOutput{})
+	pulumi.RegisterOutputType(AggregationPolicyDescribeOutputArrayOutput{})
+	pulumi.RegisterOutputType(AggregationPolicyShowOutputOutput{})
+	pulumi.RegisterOutputType(AggregationPolicyShowOutputArrayOutput{})
 	pulumi.RegisterOutputType(AlertAlertScheduleOutput{})
 	pulumi.RegisterOutputType(AlertAlertSchedulePtrOutput{})
 	pulumi.RegisterOutputType(AlertAlertScheduleCronOutput{})
@@ -69470,6 +69431,10 @@ func init() {
 	pulumi.RegisterOutputType(BackupPolicySchedulePtrOutput{})
 	pulumi.RegisterOutputType(BackupPolicyShowOutputOutput{})
 	pulumi.RegisterOutputType(BackupPolicyShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(BackupSetDescribeOutputOutput{})
+	pulumi.RegisterOutputType(BackupSetDescribeOutputArrayOutput{})
+	pulumi.RegisterOutputType(BackupSetShowOutputOutput{})
+	pulumi.RegisterOutputType(BackupSetShowOutputArrayOutput{})
 	pulumi.RegisterOutputType(CatalogIntegrationAwsGlueDescribeOutputOutput{})
 	pulumi.RegisterOutputType(CatalogIntegrationAwsGlueDescribeOutputArrayOutput{})
 	pulumi.RegisterOutputType(CatalogIntegrationAwsGlueShowOutputOutput{})
@@ -69532,6 +69497,14 @@ func init() {
 	pulumi.RegisterOutputType(CortexSearchServiceDescribeOutputArrayOutput{})
 	pulumi.RegisterOutputType(CurrentOrganizationAccountShowOutputOutput{})
 	pulumi.RegisterOutputType(CurrentOrganizationAccountShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(DataMovementPolicyDescribeOutputOutput{})
+	pulumi.RegisterOutputType(DataMovementPolicyDescribeOutputArrayOutput{})
+	pulumi.RegisterOutputType(DataMovementPolicyShowOutputOutput{})
+	pulumi.RegisterOutputType(DataMovementPolicyShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(DataMovementRuleDescribeOutputOutput{})
+	pulumi.RegisterOutputType(DataMovementRuleDescribeOutputArrayOutput{})
+	pulumi.RegisterOutputType(DataMovementRuleShowOutputOutput{})
+	pulumi.RegisterOutputType(DataMovementRuleShowOutputArrayOutput{})
 	pulumi.RegisterOutputType(DatabaseParameterOutput{})
 	pulumi.RegisterOutputType(DatabaseParameterArrayOutput{})
 	pulumi.RegisterOutputType(DatabaseParameterCatalogOutput{})
@@ -69554,10 +69527,14 @@ func init() {
 	pulumi.RegisterOutputType(DatabaseParameterLogLevelArrayOutput{})
 	pulumi.RegisterOutputType(DatabaseParameterMaxDataExtensionTimeInDayOutput{})
 	pulumi.RegisterOutputType(DatabaseParameterMaxDataExtensionTimeInDayArrayOutput{})
+	pulumi.RegisterOutputType(DatabaseParameterMetricLevelOutput{})
+	pulumi.RegisterOutputType(DatabaseParameterMetricLevelArrayOutput{})
 	pulumi.RegisterOutputType(DatabaseParameterQuotedIdentifiersIgnoreCaseOutput{})
 	pulumi.RegisterOutputType(DatabaseParameterQuotedIdentifiersIgnoreCaseArrayOutput{})
 	pulumi.RegisterOutputType(DatabaseParameterReplaceInvalidCharacterOutput{})
 	pulumi.RegisterOutputType(DatabaseParameterReplaceInvalidCharacterArrayOutput{})
+	pulumi.RegisterOutputType(DatabaseParameterServiceCallerTokenValiditySecOutput{})
+	pulumi.RegisterOutputType(DatabaseParameterServiceCallerTokenValiditySecArrayOutput{})
 	pulumi.RegisterOutputType(DatabaseParameterStorageSerializationPolicyOutput{})
 	pulumi.RegisterOutputType(DatabaseParameterStorageSerializationPolicyArrayOutput{})
 	pulumi.RegisterOutputType(DatabaseParameterSuspendTaskAfterNumFailureOutput{})
@@ -69578,6 +69555,28 @@ func init() {
 	pulumi.RegisterOutputType(DatabaseReplicationEnableToAccountArrayOutput{})
 	pulumi.RegisterOutputType(DatabaseRoleShowOutputOutput{})
 	pulumi.RegisterOutputType(DatabaseRoleShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(DbtProjectDescribeOutputOutput{})
+	pulumi.RegisterOutputType(DbtProjectDescribeOutputArrayOutput{})
+	pulumi.RegisterOutputType(DbtProjectFromOutput{})
+	pulumi.RegisterOutputType(DbtProjectFromPtrOutput{})
+	pulumi.RegisterOutputType(DbtProjectFromDbtProjectOutput{})
+	pulumi.RegisterOutputType(DbtProjectFromDbtProjectPtrOutput{})
+	pulumi.RegisterOutputType(DbtProjectFromGitRepositoryOutput{})
+	pulumi.RegisterOutputType(DbtProjectFromGitRepositoryPtrOutput{})
+	pulumi.RegisterOutputType(DbtProjectFromStageOutput{})
+	pulumi.RegisterOutputType(DbtProjectFromStagePtrOutput{})
+	pulumi.RegisterOutputType(DbtProjectFromWorkspaceOutput{})
+	pulumi.RegisterOutputType(DbtProjectFromWorkspacePtrOutput{})
+	pulumi.RegisterOutputType(DbtProjectShowOutputOutput{})
+	pulumi.RegisterOutputType(DbtProjectShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(DcmProjectDescribeOutputOutput{})
+	pulumi.RegisterOutputType(DcmProjectDescribeOutputArrayOutput{})
+	pulumi.RegisterOutputType(DcmProjectParameterOutput{})
+	pulumi.RegisterOutputType(DcmProjectParameterArrayOutput{})
+	pulumi.RegisterOutputType(DcmProjectParameterLogLevelOutput{})
+	pulumi.RegisterOutputType(DcmProjectParameterLogLevelArrayOutput{})
+	pulumi.RegisterOutputType(DcmProjectShowOutputOutput{})
+	pulumi.RegisterOutputType(DcmProjectShowOutputArrayOutput{})
 	pulumi.RegisterOutputType(DynamicTableTargetLagOutput{})
 	pulumi.RegisterOutputType(DynamicTableTargetLagPtrOutput{})
 	pulumi.RegisterOutputType(ExternalAccessIntegrationAllowedApiAuthenticationIntegrationsOutput{})
@@ -69646,12 +69645,10 @@ func init() {
 	pulumi.RegisterOutputType(ExternalVolumeShowOutputArrayOutput{})
 	pulumi.RegisterOutputType(ExternalVolumeStorageLocationOutput{})
 	pulumi.RegisterOutputType(ExternalVolumeStorageLocationArrayOutput{})
-	pulumi.RegisterOutputType(FailoverGroupFromReplicaOutput{})
-	pulumi.RegisterOutputType(FailoverGroupFromReplicaPtrOutput{})
-	pulumi.RegisterOutputType(FailoverGroupReplicationScheduleOutput{})
-	pulumi.RegisterOutputType(FailoverGroupReplicationSchedulePtrOutput{})
-	pulumi.RegisterOutputType(FailoverGroupReplicationScheduleCronOutput{})
-	pulumi.RegisterOutputType(FailoverGroupReplicationScheduleCronPtrOutput{})
+	pulumi.RegisterOutputType(FailoverGroupSecondaryShowOutputOutput{})
+	pulumi.RegisterOutputType(FailoverGroupSecondaryShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(FailoverGroupShowOutputOutput{})
+	pulumi.RegisterOutputType(FailoverGroupShowOutputArrayOutput{})
 	pulumi.RegisterOutputType(FileFormatAvroDescribeOutputOutput{})
 	pulumi.RegisterOutputType(FileFormatAvroDescribeOutputArrayOutput{})
 	pulumi.RegisterOutputType(FileFormatAvroShowOutputOutput{})
@@ -69974,6 +69971,10 @@ func init() {
 	pulumi.RegisterOutputType(JobServiceFromSpecificationTemplateUsingArrayOutput{})
 	pulumi.RegisterOutputType(JobServiceShowOutputOutput{})
 	pulumi.RegisterOutputType(JobServiceShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(JoinPolicyDescribeOutputOutput{})
+	pulumi.RegisterOutputType(JoinPolicyDescribeOutputArrayOutput{})
+	pulumi.RegisterOutputType(JoinPolicyShowOutputOutput{})
+	pulumi.RegisterOutputType(JoinPolicyShowOutputArrayOutput{})
 	pulumi.RegisterOutputType(LegacyServiceUserDefaultWorkloadIdentityOutput{})
 	pulumi.RegisterOutputType(LegacyServiceUserDefaultWorkloadIdentityPtrOutput{})
 	pulumi.RegisterOutputType(LegacyServiceUserDefaultWorkloadIdentityAwsOutput{})
@@ -70130,6 +70131,10 @@ func init() {
 	pulumi.RegisterOutputType(ListingManifestFromStagePtrOutput{})
 	pulumi.RegisterOutputType(ListingShowOutputOutput{})
 	pulumi.RegisterOutputType(ListingShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(MaintenancePolicyDescribeOutputOutput{})
+	pulumi.RegisterOutputType(MaintenancePolicyDescribeOutputArrayOutput{})
+	pulumi.RegisterOutputType(MaintenancePolicyShowOutputOutput{})
+	pulumi.RegisterOutputType(MaintenancePolicyShowOutputArrayOutput{})
 	pulumi.RegisterOutputType(MaskingPolicyArgumentOutput{})
 	pulumi.RegisterOutputType(MaskingPolicyArgumentArrayOutput{})
 	pulumi.RegisterOutputType(MaskingPolicyDescribeOutputOutput{})
@@ -70158,6 +70163,44 @@ func init() {
 	pulumi.RegisterOutputType(NotebookFromArrayOutput{})
 	pulumi.RegisterOutputType(NotebookShowOutputOutput{})
 	pulumi.RegisterOutputType(NotebookShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationEmailDescribeOutputOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationEmailDescribeOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationEmailShowOutputOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationEmailShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationInboundAzureStorageQueueDescribeOutputOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationInboundAzureStorageQueueDescribeOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationInboundAzureStorageQueueShowOutputOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationInboundAzureStorageQueueShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationInboundGcpPubsubDescribeOutputOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationInboundGcpPubsubDescribeOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationInboundGcpPubsubShowOutputOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationInboundGcpPubsubShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationInboundMultiQueueDescribeOutputOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationInboundMultiQueueDescribeOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationInboundMultiQueueDescribeOutputQueueOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationInboundMultiQueueDescribeOutputQueueArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationInboundMultiQueueQueueOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationInboundMultiQueueQueueArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationInboundMultiQueueShowOutputOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationInboundMultiQueueShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationOutboundAwsSnsDescribeOutputOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationOutboundAwsSnsDescribeOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationOutboundAwsSnsShowOutputOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationOutboundAwsSnsShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationOutboundAzureEventGridDescribeOutputOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationOutboundAzureEventGridDescribeOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationOutboundAzureEventGridShowOutputOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationOutboundAzureEventGridShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationOutboundGcpPubsubDescribeOutputOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationOutboundGcpPubsubDescribeOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationOutboundGcpPubsubShowOutputOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationOutboundGcpPubsubShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationWebhookDescribeOutputOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationWebhookDescribeOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationWebhookShowOutputOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationWebhookShowOutputArrayOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationWebhookWebhookHeaderOutput{})
+	pulumi.RegisterOutputType(NotificationIntegrationWebhookWebhookHeaderArrayOutput{})
 	pulumi.RegisterOutputType(OauthIntegrationForCustomClientsDescribeOutputOutput{})
 	pulumi.RegisterOutputType(OauthIntegrationForCustomClientsDescribeOutputArrayOutput{})
 	pulumi.RegisterOutputType(OauthIntegrationForCustomClientsDescribeOutputAllowedRolesListOutput{})
@@ -70240,90 +70283,4 @@ func init() {
 	pulumi.RegisterOutputType(OauthIntegrationForPartnerApplicationsDescribeOutputOauthUseSecondaryRoleArrayOutput{})
 	pulumi.RegisterOutputType(OauthIntegrationForPartnerApplicationsDescribeOutputPreAuthorizedRolesListOutput{})
 	pulumi.RegisterOutputType(OauthIntegrationForPartnerApplicationsDescribeOutputPreAuthorizedRolesListArrayOutput{})
-	pulumi.RegisterOutputType(OauthIntegrationForPartnerApplicationsRelatedParameterOutput{})
-	pulumi.RegisterOutputType(OauthIntegrationForPartnerApplicationsRelatedParameterArrayOutput{})
-	pulumi.RegisterOutputType(OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListOutput{})
-	pulumi.RegisterOutputType(OauthIntegrationForPartnerApplicationsRelatedParameterOauthAddPrivilegedRolesToBlockedListArrayOutput{})
-	pulumi.RegisterOutputType(OauthIntegrationForPartnerApplicationsShowOutputOutput{})
-	pulumi.RegisterOutputType(OauthIntegrationForPartnerApplicationsShowOutputArrayOutput{})
-	pulumi.RegisterOutputType(ObjectParameterObjectIdentifierOutput{})
-	pulumi.RegisterOutputType(ObjectParameterObjectIdentifierArrayOutput{})
-	pulumi.RegisterOutputType(OpenflowConnectorDescribeOutputOutput{})
-	pulumi.RegisterOutputType(OpenflowConnectorDescribeOutputArrayOutput{})
-	pulumi.RegisterOutputType(OpenflowConnectorFromOutput{})
-	pulumi.RegisterOutputType(OpenflowConnectorFromPtrOutput{})
-	pulumi.RegisterOutputType(OpenflowConnectorShowOutputOutput{})
-	pulumi.RegisterOutputType(OpenflowConnectorShowOutputArrayOutput{})
-	pulumi.RegisterOutputType(OpenflowDeploymentByocDescribeOutputOutput{})
-	pulumi.RegisterOutputType(OpenflowDeploymentByocDescribeOutputArrayOutput{})
-	pulumi.RegisterOutputType(OpenflowDeploymentByocParameterOutput{})
-	pulumi.RegisterOutputType(OpenflowDeploymentByocParameterArrayOutput{})
-	pulumi.RegisterOutputType(OpenflowDeploymentByocParameterEventTableOutput{})
-	pulumi.RegisterOutputType(OpenflowDeploymentByocParameterEventTableArrayOutput{})
-	pulumi.RegisterOutputType(OpenflowDeploymentByocShowOutputOutput{})
-	pulumi.RegisterOutputType(OpenflowDeploymentByocShowOutputArrayOutput{})
-	pulumi.RegisterOutputType(OpenflowDeploymentSnowflakeManagedDescribeOutputOutput{})
-	pulumi.RegisterOutputType(OpenflowDeploymentSnowflakeManagedDescribeOutputArrayOutput{})
-	pulumi.RegisterOutputType(OpenflowDeploymentSnowflakeManagedParameterOutput{})
-	pulumi.RegisterOutputType(OpenflowDeploymentSnowflakeManagedParameterArrayOutput{})
-	pulumi.RegisterOutputType(OpenflowDeploymentSnowflakeManagedParameterEventTableOutput{})
-	pulumi.RegisterOutputType(OpenflowDeploymentSnowflakeManagedParameterEventTableArrayOutput{})
-	pulumi.RegisterOutputType(OpenflowDeploymentSnowflakeManagedShowOutputOutput{})
-	pulumi.RegisterOutputType(OpenflowDeploymentSnowflakeManagedShowOutputArrayOutput{})
-	pulumi.RegisterOutputType(OpenflowRuntimeDescribeOutputOutput{})
-	pulumi.RegisterOutputType(OpenflowRuntimeDescribeOutputArrayOutput{})
-	pulumi.RegisterOutputType(OpenflowRuntimeShowOutputOutput{})
-	pulumi.RegisterOutputType(OpenflowRuntimeShowOutputArrayOutput{})
-	pulumi.RegisterOutputType(PasswordPolicyDescribeOutputOutput{})
-	pulumi.RegisterOutputType(PasswordPolicyDescribeOutputArrayOutput{})
-	pulumi.RegisterOutputType(PasswordPolicyShowOutputOutput{})
-	pulumi.RegisterOutputType(PasswordPolicyShowOutputArrayOutput{})
-	pulumi.RegisterOutputType(PipeDescribeOutputOutput{})
-	pulumi.RegisterOutputType(PipeDescribeOutputArrayOutput{})
-	pulumi.RegisterOutputType(PipeParameterOutput{})
-	pulumi.RegisterOutputType(PipeParameterArrayOutput{})
-	pulumi.RegisterOutputType(PipeParameterLogEventLevelOutput{})
-	pulumi.RegisterOutputType(PipeParameterLogEventLevelArrayOutput{})
-	pulumi.RegisterOutputType(PipeParameterPipeExecutionPausedOutput{})
-	pulumi.RegisterOutputType(PipeParameterPipeExecutionPausedArrayOutput{})
-	pulumi.RegisterOutputType(PipeShowOutputOutput{})
-	pulumi.RegisterOutputType(PipeShowOutputArrayOutput{})
-	pulumi.RegisterOutputType(PostgresInstanceDescribeOutputOutput{})
-	pulumi.RegisterOutputType(PostgresInstanceDescribeOutputArrayOutput{})
-	pulumi.RegisterOutputType(PostgresInstanceShowOutputOutput{})
-	pulumi.RegisterOutputType(PostgresInstanceShowOutputArrayOutput{})
-	pulumi.RegisterOutputType(PostgresMirrorDescribeOutputOutput{})
-	pulumi.RegisterOutputType(PostgresMirrorDescribeOutputArrayOutput{})
-	pulumi.RegisterOutputType(PostgresMirrorRefreshIntervalOutput{})
-	pulumi.RegisterOutputType(PostgresMirrorRefreshIntervalPtrOutput{})
-	pulumi.RegisterOutputType(PrimaryConnectionShowOutputOutput{})
-	pulumi.RegisterOutputType(PrimaryConnectionShowOutputArrayOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaArgumentOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaArgumentArrayOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaImportOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaImportArrayOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaParameterOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaParameterArrayOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaParameterEnableConsoleOutputOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaParameterEnableConsoleOutputArrayOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaParameterLogEventLevelOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaParameterLogEventLevelArrayOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaParameterLogLevelOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaParameterLogLevelArrayOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaParameterMetricLevelOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaParameterMetricLevelArrayOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaParameterTraceLevelOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaParameterTraceLevelArrayOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaSecretOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaSecretArrayOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaShowOutputOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaShowOutputArrayOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaTargetPathOutput{})
-	pulumi.RegisterOutputType(ProcedureJavaTargetPathPtrOutput{})
-	pulumi.RegisterOutputType(ProcedureJavascriptArgumentOutput{})
-	pulumi.RegisterOutputType(ProcedureJavascriptArgumentArrayOutput{})
-	pulumi.RegisterOutputType(ProcedureJavascriptParameterOutput{})
-	pulumi.RegisterOutputType(ProcedureJavascriptParameterArrayOutput{})
-	pulumi.RegisterOutputType(ProcedureJavascriptParameterEnableConsoleOutputOutput{})
-	pulumi.RegisterOutputType(ProcedureJavascriptParameterEnableConsoleOutputArrayOutput{})
 }

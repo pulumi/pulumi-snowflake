@@ -14,38 +14,38 @@ import java.util.Objects;
 @CustomType
 public final class GetSchemasSchema {
     /**
-     * @return Holds the output of DESCRIBE SCHEMA.
+     * @return Holds the output of `DESCRIBE SCHEMA` for the given schema.
      * 
      */
     private List<GetSchemasSchemaDescribeOutput> describeOutputs;
     /**
-     * @return Holds the output of SHOW PARAMETERS FOR SCHEMA.
+     * @return Holds the output of `SHOW PARAMETERS FOR SCHEMA` for the given schema.
      * 
      */
     private List<GetSchemasSchemaParameter> parameters;
     /**
-     * @return Holds the output of SHOW SCHEMAS.
+     * @return Holds the output of `SHOW SCHEMAS` for the given schema.
      * 
      */
     private List<GetSchemasSchemaShowOutput> showOutputs;
 
     private GetSchemasSchema() {}
     /**
-     * @return Holds the output of DESCRIBE SCHEMA.
+     * @return Holds the output of `DESCRIBE SCHEMA` for the given schema.
      * 
      */
     public List<GetSchemasSchemaDescribeOutput> describeOutputs() {
         return this.describeOutputs;
     }
     /**
-     * @return Holds the output of SHOW PARAMETERS FOR SCHEMA.
+     * @return Holds the output of `SHOW PARAMETERS FOR SCHEMA` for the given schema.
      * 
      */
     public List<GetSchemasSchemaParameter> parameters() {
         return this.parameters;
     }
     /**
-     * @return Holds the output of SHOW SCHEMAS.
+     * @return Holds the output of `SHOW SCHEMAS` for the given schema.
      * 
      */
     public List<GetSchemasSchemaShowOutput> showOutputs() {

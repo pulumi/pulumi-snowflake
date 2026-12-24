@@ -34,7 +34,7 @@ type Pipe struct {
 	CopyStatement pulumi.StringOutput `pulumi:"copyStatement"`
 	// The database in which to create the pipe. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringOutput `pulumi:"database"`
-	// Outputs the result of `DESCRIBE PIPE` for the given pipe.
+	// Holds the output of `DESCRIBE PIPE` for the given pipe.
 	DescribeOutputs PipeDescribeOutputArrayOutput `pulumi:"describeOutputs"`
 	// Specifies the name of the notification integration used for error notifications.
 	ErrorIntegration pulumi.StringPtrOutput `pulumi:"errorIntegration"`
@@ -60,7 +60,7 @@ type Pipe struct {
 	PipeExecutionPaused pulumi.BoolOutput `pulumi:"pipeExecutionPaused"`
 	// The schema in which to create the pipe. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema pulumi.StringOutput `pulumi:"schema"`
-	// Outputs the result of `SHOW PIPES` for the given pipe.
+	// Holds the output of `SHOW PIPES` for the given pipe.
 	ShowOutputs PipeShowOutputArrayOutput `pulumi:"showOutputs"`
 }
 
@@ -113,7 +113,7 @@ type pipeState struct {
 	CopyStatement *string `pulumi:"copyStatement"`
 	// The database in which to create the pipe. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database *string `pulumi:"database"`
-	// Outputs the result of `DESCRIBE PIPE` for the given pipe.
+	// Holds the output of `DESCRIBE PIPE` for the given pipe.
 	DescribeOutputs []PipeDescribeOutput `pulumi:"describeOutputs"`
 	// Specifies the name of the notification integration used for error notifications.
 	ErrorIntegration *string `pulumi:"errorIntegration"`
@@ -139,7 +139,7 @@ type pipeState struct {
 	PipeExecutionPaused *bool `pulumi:"pipeExecutionPaused"`
 	// The schema in which to create the pipe. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema *string `pulumi:"schema"`
-	// Outputs the result of `SHOW PIPES` for the given pipe.
+	// Holds the output of `SHOW PIPES` for the given pipe.
 	ShowOutputs []PipeShowOutput `pulumi:"showOutputs"`
 }
 
@@ -154,7 +154,7 @@ type PipeState struct {
 	CopyStatement pulumi.StringPtrInput
 	// The database in which to create the pipe. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Database pulumi.StringPtrInput
-	// Outputs the result of `DESCRIBE PIPE` for the given pipe.
+	// Holds the output of `DESCRIBE PIPE` for the given pipe.
 	DescribeOutputs PipeDescribeOutputArrayInput
 	// Specifies the name of the notification integration used for error notifications.
 	ErrorIntegration pulumi.StringPtrInput
@@ -180,7 +180,7 @@ type PipeState struct {
 	PipeExecutionPaused pulumi.BoolPtrInput
 	// The schema in which to create the pipe. Due to technical limitations (read more here), avoid using the following characters: `|`, `.`, `"`.
 	Schema pulumi.StringPtrInput
-	// Outputs the result of `SHOW PIPES` for the given pipe.
+	// Holds the output of `SHOW PIPES` for the given pipe.
 	ShowOutputs PipeShowOutputArrayInput
 }
 
@@ -357,7 +357,7 @@ func (o PipeOutput) Database() pulumi.StringOutput {
 	return o.ApplyT(func(v *Pipe) pulumi.StringOutput { return v.Database }).(pulumi.StringOutput)
 }
 
-// Outputs the result of `DESCRIBE PIPE` for the given pipe.
+// Holds the output of `DESCRIBE PIPE` for the given pipe.
 func (o PipeOutput) DescribeOutputs() PipeDescribeOutputArrayOutput {
 	return o.ApplyT(func(v *Pipe) PipeDescribeOutputArrayOutput { return v.DescribeOutputs }).(PipeDescribeOutputArrayOutput)
 }
@@ -416,7 +416,7 @@ func (o PipeOutput) Schema() pulumi.StringOutput {
 	return o.ApplyT(func(v *Pipe) pulumi.StringOutput { return v.Schema }).(pulumi.StringOutput)
 }
 
-// Outputs the result of `SHOW PIPES` for the given pipe.
+// Holds the output of `SHOW PIPES` for the given pipe.
 func (o PipeOutput) ShowOutputs() PipeShowOutputArrayOutput {
 	return o.ApplyT(func(v *Pipe) PipeShowOutputArrayOutput { return v.ShowOutputs }).(PipeShowOutputArrayOutput)
 }

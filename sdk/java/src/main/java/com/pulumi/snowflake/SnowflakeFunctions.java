@@ -14,6 +14,8 @@ import com.pulumi.snowflake.inputs.GetAccountRolesArgs;
 import com.pulumi.snowflake.inputs.GetAccountRolesPlainArgs;
 import com.pulumi.snowflake.inputs.GetAccountsArgs;
 import com.pulumi.snowflake.inputs.GetAccountsPlainArgs;
+import com.pulumi.snowflake.inputs.GetAggregationPoliciesArgs;
+import com.pulumi.snowflake.inputs.GetAggregationPoliciesPlainArgs;
 import com.pulumi.snowflake.inputs.GetAlertsArgs;
 import com.pulumi.snowflake.inputs.GetAlertsPlainArgs;
 import com.pulumi.snowflake.inputs.GetApiIntegrationsArgs;
@@ -22,6 +24,8 @@ import com.pulumi.snowflake.inputs.GetAuthenticationPoliciesArgs;
 import com.pulumi.snowflake.inputs.GetAuthenticationPoliciesPlainArgs;
 import com.pulumi.snowflake.inputs.GetBackupPoliciesArgs;
 import com.pulumi.snowflake.inputs.GetBackupPoliciesPlainArgs;
+import com.pulumi.snowflake.inputs.GetBackupSetsArgs;
+import com.pulumi.snowflake.inputs.GetBackupSetsPlainArgs;
 import com.pulumi.snowflake.inputs.GetCatalogIntegrationsArgs;
 import com.pulumi.snowflake.inputs.GetCatalogIntegrationsPlainArgs;
 import com.pulumi.snowflake.inputs.GetCodeBundlesArgs;
@@ -34,6 +38,10 @@ import com.pulumi.snowflake.inputs.GetCortexAgentsArgs;
 import com.pulumi.snowflake.inputs.GetCortexAgentsPlainArgs;
 import com.pulumi.snowflake.inputs.GetCortexSearchServicesArgs;
 import com.pulumi.snowflake.inputs.GetCortexSearchServicesPlainArgs;
+import com.pulumi.snowflake.inputs.GetDataMovementPoliciesArgs;
+import com.pulumi.snowflake.inputs.GetDataMovementPoliciesPlainArgs;
+import com.pulumi.snowflake.inputs.GetDataMovementRulesArgs;
+import com.pulumi.snowflake.inputs.GetDataMovementRulesPlainArgs;
 import com.pulumi.snowflake.inputs.GetDatabaseArgs;
 import com.pulumi.snowflake.inputs.GetDatabasePlainArgs;
 import com.pulumi.snowflake.inputs.GetDatabaseRoleArgs;
@@ -42,6 +50,10 @@ import com.pulumi.snowflake.inputs.GetDatabaseRolesArgs;
 import com.pulumi.snowflake.inputs.GetDatabaseRolesPlainArgs;
 import com.pulumi.snowflake.inputs.GetDatabasesArgs;
 import com.pulumi.snowflake.inputs.GetDatabasesPlainArgs;
+import com.pulumi.snowflake.inputs.GetDbtProjectsArgs;
+import com.pulumi.snowflake.inputs.GetDbtProjectsPlainArgs;
+import com.pulumi.snowflake.inputs.GetDcmProjectsArgs;
+import com.pulumi.snowflake.inputs.GetDcmProjectsPlainArgs;
 import com.pulumi.snowflake.inputs.GetDynamicTablesArgs;
 import com.pulumi.snowflake.inputs.GetDynamicTablesPlainArgs;
 import com.pulumi.snowflake.inputs.GetExternalAccessIntegrationsArgs;
@@ -68,8 +80,12 @@ import com.pulumi.snowflake.inputs.GetIcebergTablesArgs;
 import com.pulumi.snowflake.inputs.GetIcebergTablesPlainArgs;
 import com.pulumi.snowflake.inputs.GetImageRepositoriesArgs;
 import com.pulumi.snowflake.inputs.GetImageRepositoriesPlainArgs;
+import com.pulumi.snowflake.inputs.GetJoinPoliciesArgs;
+import com.pulumi.snowflake.inputs.GetJoinPoliciesPlainArgs;
 import com.pulumi.snowflake.inputs.GetListingsArgs;
 import com.pulumi.snowflake.inputs.GetListingsPlainArgs;
+import com.pulumi.snowflake.inputs.GetMaintenancePoliciesArgs;
+import com.pulumi.snowflake.inputs.GetMaintenancePoliciesPlainArgs;
 import com.pulumi.snowflake.inputs.GetMaskingPoliciesArgs;
 import com.pulumi.snowflake.inputs.GetMaskingPoliciesPlainArgs;
 import com.pulumi.snowflake.inputs.GetMaterializedViewsArgs;
@@ -82,6 +98,8 @@ import com.pulumi.snowflake.inputs.GetNetworkRulesArgs;
 import com.pulumi.snowflake.inputs.GetNetworkRulesPlainArgs;
 import com.pulumi.snowflake.inputs.GetNotebooksArgs;
 import com.pulumi.snowflake.inputs.GetNotebooksPlainArgs;
+import com.pulumi.snowflake.inputs.GetNotificationIntegrationsArgs;
+import com.pulumi.snowflake.inputs.GetNotificationIntegrationsPlainArgs;
 import com.pulumi.snowflake.inputs.GetOpenflowConnectorDefinitionsArgs;
 import com.pulumi.snowflake.inputs.GetOpenflowConnectorDefinitionsPlainArgs;
 import com.pulumi.snowflake.inputs.GetOpenflowConnectorsArgs;
@@ -98,6 +116,8 @@ import com.pulumi.snowflake.inputs.GetPipesArgs;
 import com.pulumi.snowflake.inputs.GetPipesPlainArgs;
 import com.pulumi.snowflake.inputs.GetPostgresMirrorsArgs;
 import com.pulumi.snowflake.inputs.GetPostgresMirrorsPlainArgs;
+import com.pulumi.snowflake.inputs.GetPrivacyPoliciesArgs;
+import com.pulumi.snowflake.inputs.GetPrivacyPoliciesPlainArgs;
 import com.pulumi.snowflake.inputs.GetProceduresArgs;
 import com.pulumi.snowflake.inputs.GetProceduresPlainArgs;
 import com.pulumi.snowflake.inputs.GetProjectionPoliciesArgs;
@@ -154,10 +174,12 @@ import com.pulumi.snowflake.inputs.GetWarehousesArgs;
 import com.pulumi.snowflake.inputs.GetWarehousesPlainArgs;
 import com.pulumi.snowflake.outputs.GetAccountRolesResult;
 import com.pulumi.snowflake.outputs.GetAccountsResult;
+import com.pulumi.snowflake.outputs.GetAggregationPoliciesResult;
 import com.pulumi.snowflake.outputs.GetAlertsResult;
 import com.pulumi.snowflake.outputs.GetApiIntegrationsResult;
 import com.pulumi.snowflake.outputs.GetAuthenticationPoliciesResult;
 import com.pulumi.snowflake.outputs.GetBackupPoliciesResult;
+import com.pulumi.snowflake.outputs.GetBackupSetsResult;
 import com.pulumi.snowflake.outputs.GetCatalogIntegrationsResult;
 import com.pulumi.snowflake.outputs.GetCodeBundlesResult;
 import com.pulumi.snowflake.outputs.GetComputePoolsResult;
@@ -166,10 +188,14 @@ import com.pulumi.snowflake.outputs.GetCortexAgentsResult;
 import com.pulumi.snowflake.outputs.GetCortexSearchServicesResult;
 import com.pulumi.snowflake.outputs.GetCurrentAccountResult;
 import com.pulumi.snowflake.outputs.GetCurrentRoleResult;
+import com.pulumi.snowflake.outputs.GetDataMovementPoliciesResult;
+import com.pulumi.snowflake.outputs.GetDataMovementRulesResult;
 import com.pulumi.snowflake.outputs.GetDatabaseResult;
 import com.pulumi.snowflake.outputs.GetDatabaseRoleResult;
 import com.pulumi.snowflake.outputs.GetDatabaseRolesResult;
 import com.pulumi.snowflake.outputs.GetDatabasesResult;
+import com.pulumi.snowflake.outputs.GetDbtProjectsResult;
+import com.pulumi.snowflake.outputs.GetDcmProjectsResult;
 import com.pulumi.snowflake.outputs.GetDynamicTablesResult;
 import com.pulumi.snowflake.outputs.GetExternalAccessIntegrationsResult;
 import com.pulumi.snowflake.outputs.GetExternalFunctionsResult;
@@ -183,13 +209,16 @@ import com.pulumi.snowflake.outputs.GetGrantsResult;
 import com.pulumi.snowflake.outputs.GetHybridTablesResult;
 import com.pulumi.snowflake.outputs.GetIcebergTablesResult;
 import com.pulumi.snowflake.outputs.GetImageRepositoriesResult;
+import com.pulumi.snowflake.outputs.GetJoinPoliciesResult;
 import com.pulumi.snowflake.outputs.GetListingsResult;
+import com.pulumi.snowflake.outputs.GetMaintenancePoliciesResult;
 import com.pulumi.snowflake.outputs.GetMaskingPoliciesResult;
 import com.pulumi.snowflake.outputs.GetMaterializedViewsResult;
 import com.pulumi.snowflake.outputs.GetMcpServersResult;
 import com.pulumi.snowflake.outputs.GetNetworkPoliciesResult;
 import com.pulumi.snowflake.outputs.GetNetworkRulesResult;
 import com.pulumi.snowflake.outputs.GetNotebooksResult;
+import com.pulumi.snowflake.outputs.GetNotificationIntegrationsResult;
 import com.pulumi.snowflake.outputs.GetOpenflowConnectorDefinitionsResult;
 import com.pulumi.snowflake.outputs.GetOpenflowConnectorsResult;
 import com.pulumi.snowflake.outputs.GetOpenflowDeploymentsResult;
@@ -198,6 +227,7 @@ import com.pulumi.snowflake.outputs.GetParametersResult;
 import com.pulumi.snowflake.outputs.GetPasswordPoliciesResult;
 import com.pulumi.snowflake.outputs.GetPipesResult;
 import com.pulumi.snowflake.outputs.GetPostgresMirrorsResult;
+import com.pulumi.snowflake.outputs.GetPrivacyPoliciesResult;
 import com.pulumi.snowflake.outputs.GetProceduresResult;
 import com.pulumi.snowflake.outputs.GetProjectionPoliciesResult;
 import com.pulumi.snowflake.outputs.GetReplicationGroupsResult;
@@ -219,6 +249,7 @@ import com.pulumi.snowflake.outputs.GetStreamsResult;
 import com.pulumi.snowflake.outputs.GetSystemGenerateScimAccessTokenResult;
 import com.pulumi.snowflake.outputs.GetSystemGetAwsSnsIamPolicyResult;
 import com.pulumi.snowflake.outputs.GetSystemGetPrivateLinkConfigResult;
+import com.pulumi.snowflake.outputs.GetSystemGetSnowflakeEgressIpRangesResult;
 import com.pulumi.snowflake.outputs.GetSystemGetSnowflakePlatformInfoResult;
 import com.pulumi.snowflake.outputs.GetTablesResult;
 import com.pulumi.snowflake.outputs.GetTagsResult;
@@ -327,6 +358,69 @@ public final class SnowflakeFunctions {
      */
     public static CompletableFuture<GetAccountsResult> getAccountsPlain(GetAccountsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("snowflake:index/getAccounts:getAccounts", TypeShape.of(GetAccountsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered aggregation policies. Filtering is aligned with the current possibilities for [SHOW AGGREGATION POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-aggregation-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `aggregationPolicies`.
+     * 
+     */
+    public static Output<GetAggregationPoliciesResult> getAggregationPolicies() {
+        return getAggregationPolicies(GetAggregationPoliciesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered aggregation policies. Filtering is aligned with the current possibilities for [SHOW AGGREGATION POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-aggregation-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `aggregationPolicies`.
+     * 
+     */
+    public static CompletableFuture<GetAggregationPoliciesResult> getAggregationPoliciesPlain() {
+        return getAggregationPoliciesPlain(GetAggregationPoliciesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered aggregation policies. Filtering is aligned with the current possibilities for [SHOW AGGREGATION POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-aggregation-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `aggregationPolicies`.
+     * 
+     */
+    public static Output<GetAggregationPoliciesResult> getAggregationPolicies(GetAggregationPoliciesArgs args) {
+        return getAggregationPolicies(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered aggregation policies. Filtering is aligned with the current possibilities for [SHOW AGGREGATION POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-aggregation-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `aggregationPolicies`.
+     * 
+     */
+    public static CompletableFuture<GetAggregationPoliciesResult> getAggregationPoliciesPlain(GetAggregationPoliciesPlainArgs args) {
+        return getAggregationPoliciesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered aggregation policies. Filtering is aligned with the current possibilities for [SHOW AGGREGATION POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-aggregation-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `aggregationPolicies`.
+     * 
+     */
+    public static Output<GetAggregationPoliciesResult> getAggregationPolicies(GetAggregationPoliciesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getAggregationPolicies:getAggregationPolicies", TypeShape.of(GetAggregationPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered aggregation policies. Filtering is aligned with the current possibilities for [SHOW AGGREGATION POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-aggregation-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `aggregationPolicies`.
+     * 
+     */
+    public static Output<GetAggregationPoliciesResult> getAggregationPolicies(GetAggregationPoliciesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getAggregationPolicies:getAggregationPolicies", TypeShape.of(GetAggregationPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered aggregation policies. Filtering is aligned with the current possibilities for [SHOW AGGREGATION POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-aggregation-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `aggregationPolicies`.
+     * 
+     */
+    public static CompletableFuture<GetAggregationPoliciesResult> getAggregationPoliciesPlain(GetAggregationPoliciesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("snowflake:index/getAggregationPolicies:getAggregationPolicies", TypeShape.of(GetAggregationPoliciesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
@@ -943,6 +1037,69 @@ public final class SnowflakeFunctions {
      */
     public static CompletableFuture<GetBackupPoliciesResult> getBackupPoliciesPlain(GetBackupPoliciesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("snowflake:index/getBackupPolicies:getBackupPolicies", TypeShape.of(GetBackupPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered backup sets. Filtering is aligned with the current possibilities for [SHOW BACKUP SETS](https://docs.snowflake.com/en/sql-reference/sql/show-backup-sets) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `backupSets`.
+     * 
+     */
+    public static Output<GetBackupSetsResult> getBackupSets() {
+        return getBackupSets(GetBackupSetsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered backup sets. Filtering is aligned with the current possibilities for [SHOW BACKUP SETS](https://docs.snowflake.com/en/sql-reference/sql/show-backup-sets) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `backupSets`.
+     * 
+     */
+    public static CompletableFuture<GetBackupSetsResult> getBackupSetsPlain() {
+        return getBackupSetsPlain(GetBackupSetsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered backup sets. Filtering is aligned with the current possibilities for [SHOW BACKUP SETS](https://docs.snowflake.com/en/sql-reference/sql/show-backup-sets) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `backupSets`.
+     * 
+     */
+    public static Output<GetBackupSetsResult> getBackupSets(GetBackupSetsArgs args) {
+        return getBackupSets(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered backup sets. Filtering is aligned with the current possibilities for [SHOW BACKUP SETS](https://docs.snowflake.com/en/sql-reference/sql/show-backup-sets) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `backupSets`.
+     * 
+     */
+    public static CompletableFuture<GetBackupSetsResult> getBackupSetsPlain(GetBackupSetsPlainArgs args) {
+        return getBackupSetsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered backup sets. Filtering is aligned with the current possibilities for [SHOW BACKUP SETS](https://docs.snowflake.com/en/sql-reference/sql/show-backup-sets) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `backupSets`.
+     * 
+     */
+    public static Output<GetBackupSetsResult> getBackupSets(GetBackupSetsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getBackupSets:getBackupSets", TypeShape.of(GetBackupSetsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered backup sets. Filtering is aligned with the current possibilities for [SHOW BACKUP SETS](https://docs.snowflake.com/en/sql-reference/sql/show-backup-sets) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `backupSets`.
+     * 
+     */
+    public static Output<GetBackupSetsResult> getBackupSets(GetBackupSetsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getBackupSets:getBackupSets", TypeShape.of(GetBackupSetsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered backup sets. Filtering is aligned with the current possibilities for [SHOW BACKUP SETS](https://docs.snowflake.com/en/sql-reference/sql/show-backup-sets) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `backupSets`.
+     * 
+     */
+    public static CompletableFuture<GetBackupSetsResult> getBackupSetsPlain(GetBackupSetsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("snowflake:index/getBackupSets:getBackupSets", TypeShape.of(GetBackupSetsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Data source used to get details of filtered catalog integrations. Filtering is aligned with the current possibilities for [SHOW CATALOG INTEGRATIONS](https://docs.snowflake.com/en/sql-reference/sql/show-catalog-integrations) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `catalogIntegrations`.
@@ -2053,6 +2210,132 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
+     * Data source used to get details of filtered data movement policies. Filtering is aligned with the current possibilities for [SHOW DATA MOVEMENT POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-data-movement-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dataMovementPolicies`.
+     * 
+     */
+    public static Output<GetDataMovementPoliciesResult> getDataMovementPolicies() {
+        return getDataMovementPolicies(GetDataMovementPoliciesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered data movement policies. Filtering is aligned with the current possibilities for [SHOW DATA MOVEMENT POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-data-movement-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dataMovementPolicies`.
+     * 
+     */
+    public static CompletableFuture<GetDataMovementPoliciesResult> getDataMovementPoliciesPlain() {
+        return getDataMovementPoliciesPlain(GetDataMovementPoliciesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered data movement policies. Filtering is aligned with the current possibilities for [SHOW DATA MOVEMENT POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-data-movement-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dataMovementPolicies`.
+     * 
+     */
+    public static Output<GetDataMovementPoliciesResult> getDataMovementPolicies(GetDataMovementPoliciesArgs args) {
+        return getDataMovementPolicies(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered data movement policies. Filtering is aligned with the current possibilities for [SHOW DATA MOVEMENT POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-data-movement-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dataMovementPolicies`.
+     * 
+     */
+    public static CompletableFuture<GetDataMovementPoliciesResult> getDataMovementPoliciesPlain(GetDataMovementPoliciesPlainArgs args) {
+        return getDataMovementPoliciesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered data movement policies. Filtering is aligned with the current possibilities for [SHOW DATA MOVEMENT POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-data-movement-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dataMovementPolicies`.
+     * 
+     */
+    public static Output<GetDataMovementPoliciesResult> getDataMovementPolicies(GetDataMovementPoliciesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getDataMovementPolicies:getDataMovementPolicies", TypeShape.of(GetDataMovementPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered data movement policies. Filtering is aligned with the current possibilities for [SHOW DATA MOVEMENT POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-data-movement-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dataMovementPolicies`.
+     * 
+     */
+    public static Output<GetDataMovementPoliciesResult> getDataMovementPolicies(GetDataMovementPoliciesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getDataMovementPolicies:getDataMovementPolicies", TypeShape.of(GetDataMovementPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered data movement policies. Filtering is aligned with the current possibilities for [SHOW DATA MOVEMENT POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-data-movement-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dataMovementPolicies`.
+     * 
+     */
+    public static CompletableFuture<GetDataMovementPoliciesResult> getDataMovementPoliciesPlain(GetDataMovementPoliciesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("snowflake:index/getDataMovementPolicies:getDataMovementPolicies", TypeShape.of(GetDataMovementPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered data movement rules. Filtering is aligned with the current possibilities for [SHOW DATA MOVEMENT RULES](https://docs.snowflake.com/en/sql-reference/sql/show-data-movement-rules) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dataMovementRules`.
+     * 
+     */
+    public static Output<GetDataMovementRulesResult> getDataMovementRules() {
+        return getDataMovementRules(GetDataMovementRulesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered data movement rules. Filtering is aligned with the current possibilities for [SHOW DATA MOVEMENT RULES](https://docs.snowflake.com/en/sql-reference/sql/show-data-movement-rules) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dataMovementRules`.
+     * 
+     */
+    public static CompletableFuture<GetDataMovementRulesResult> getDataMovementRulesPlain() {
+        return getDataMovementRulesPlain(GetDataMovementRulesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered data movement rules. Filtering is aligned with the current possibilities for [SHOW DATA MOVEMENT RULES](https://docs.snowflake.com/en/sql-reference/sql/show-data-movement-rules) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dataMovementRules`.
+     * 
+     */
+    public static Output<GetDataMovementRulesResult> getDataMovementRules(GetDataMovementRulesArgs args) {
+        return getDataMovementRules(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered data movement rules. Filtering is aligned with the current possibilities for [SHOW DATA MOVEMENT RULES](https://docs.snowflake.com/en/sql-reference/sql/show-data-movement-rules) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dataMovementRules`.
+     * 
+     */
+    public static CompletableFuture<GetDataMovementRulesResult> getDataMovementRulesPlain(GetDataMovementRulesPlainArgs args) {
+        return getDataMovementRulesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered data movement rules. Filtering is aligned with the current possibilities for [SHOW DATA MOVEMENT RULES](https://docs.snowflake.com/en/sql-reference/sql/show-data-movement-rules) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dataMovementRules`.
+     * 
+     */
+    public static Output<GetDataMovementRulesResult> getDataMovementRules(GetDataMovementRulesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getDataMovementRules:getDataMovementRules", TypeShape.of(GetDataMovementRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered data movement rules. Filtering is aligned with the current possibilities for [SHOW DATA MOVEMENT RULES](https://docs.snowflake.com/en/sql-reference/sql/show-data-movement-rules) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dataMovementRules`.
+     * 
+     */
+    public static Output<GetDataMovementRulesResult> getDataMovementRules(GetDataMovementRulesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getDataMovementRules:getDataMovementRules", TypeShape.of(GetDataMovementRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered data movement rules. Filtering is aligned with the current possibilities for [SHOW DATA MOVEMENT RULES](https://docs.snowflake.com/en/sql-reference/sql/show-data-movement-rules) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dataMovementRules`.
+     * 
+     */
+    public static CompletableFuture<GetDataMovementRulesResult> getDataMovementRulesPlain(GetDataMovementRulesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("snowflake:index/getDataMovementRules:getDataMovementRules", TypeShape.of(GetDataMovementRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -2558,6 +2841,132 @@ public final class SnowflakeFunctions {
      */
     public static CompletableFuture<GetDatabasesResult> getDatabasesPlain(GetDatabasesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("snowflake:index/getDatabases:getDatabases", TypeShape.of(GetDatabasesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered dbt projects. Filtering is aligned with the current possibilities for [SHOW DBT PROJECTS](https://docs.snowflake.com/en/sql-reference/sql/show-dbt-projects) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dbtProjects`.
+     * 
+     */
+    public static Output<GetDbtProjectsResult> getDbtProjects() {
+        return getDbtProjects(GetDbtProjectsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered dbt projects. Filtering is aligned with the current possibilities for [SHOW DBT PROJECTS](https://docs.snowflake.com/en/sql-reference/sql/show-dbt-projects) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dbtProjects`.
+     * 
+     */
+    public static CompletableFuture<GetDbtProjectsResult> getDbtProjectsPlain() {
+        return getDbtProjectsPlain(GetDbtProjectsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered dbt projects. Filtering is aligned with the current possibilities for [SHOW DBT PROJECTS](https://docs.snowflake.com/en/sql-reference/sql/show-dbt-projects) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dbtProjects`.
+     * 
+     */
+    public static Output<GetDbtProjectsResult> getDbtProjects(GetDbtProjectsArgs args) {
+        return getDbtProjects(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered dbt projects. Filtering is aligned with the current possibilities for [SHOW DBT PROJECTS](https://docs.snowflake.com/en/sql-reference/sql/show-dbt-projects) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dbtProjects`.
+     * 
+     */
+    public static CompletableFuture<GetDbtProjectsResult> getDbtProjectsPlain(GetDbtProjectsPlainArgs args) {
+        return getDbtProjectsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered dbt projects. Filtering is aligned with the current possibilities for [SHOW DBT PROJECTS](https://docs.snowflake.com/en/sql-reference/sql/show-dbt-projects) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dbtProjects`.
+     * 
+     */
+    public static Output<GetDbtProjectsResult> getDbtProjects(GetDbtProjectsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getDbtProjects:getDbtProjects", TypeShape.of(GetDbtProjectsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered dbt projects. Filtering is aligned with the current possibilities for [SHOW DBT PROJECTS](https://docs.snowflake.com/en/sql-reference/sql/show-dbt-projects) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dbtProjects`.
+     * 
+     */
+    public static Output<GetDbtProjectsResult> getDbtProjects(GetDbtProjectsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getDbtProjects:getDbtProjects", TypeShape.of(GetDbtProjectsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered dbt projects. Filtering is aligned with the current possibilities for [SHOW DBT PROJECTS](https://docs.snowflake.com/en/sql-reference/sql/show-dbt-projects) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `dbtProjects`.
+     * 
+     */
+    public static CompletableFuture<GetDbtProjectsResult> getDbtProjectsPlain(GetDbtProjectsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("snowflake:index/getDbtProjects:getDbtProjects", TypeShape.of(GetDbtProjectsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered dcm projects. Filtering is aligned with the current possibilities for [SHOW DCM PROJECTS](https://docs.snowflake.com/en/sql-reference/sql/show-dcm-projects) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `dcmProjects`.
+     * 
+     */
+    public static Output<GetDcmProjectsResult> getDcmProjects() {
+        return getDcmProjects(GetDcmProjectsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered dcm projects. Filtering is aligned with the current possibilities for [SHOW DCM PROJECTS](https://docs.snowflake.com/en/sql-reference/sql/show-dcm-projects) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `dcmProjects`.
+     * 
+     */
+    public static CompletableFuture<GetDcmProjectsResult> getDcmProjectsPlain() {
+        return getDcmProjectsPlain(GetDcmProjectsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered dcm projects. Filtering is aligned with the current possibilities for [SHOW DCM PROJECTS](https://docs.snowflake.com/en/sql-reference/sql/show-dcm-projects) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `dcmProjects`.
+     * 
+     */
+    public static Output<GetDcmProjectsResult> getDcmProjects(GetDcmProjectsArgs args) {
+        return getDcmProjects(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered dcm projects. Filtering is aligned with the current possibilities for [SHOW DCM PROJECTS](https://docs.snowflake.com/en/sql-reference/sql/show-dcm-projects) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `dcmProjects`.
+     * 
+     */
+    public static CompletableFuture<GetDcmProjectsResult> getDcmProjectsPlain(GetDcmProjectsPlainArgs args) {
+        return getDcmProjectsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered dcm projects. Filtering is aligned with the current possibilities for [SHOW DCM PROJECTS](https://docs.snowflake.com/en/sql-reference/sql/show-dcm-projects) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `dcmProjects`.
+     * 
+     */
+    public static Output<GetDcmProjectsResult> getDcmProjects(GetDcmProjectsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getDcmProjects:getDcmProjects", TypeShape.of(GetDcmProjectsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered dcm projects. Filtering is aligned with the current possibilities for [SHOW DCM PROJECTS](https://docs.snowflake.com/en/sql-reference/sql/show-dcm-projects) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `dcmProjects`.
+     * 
+     */
+    public static Output<GetDcmProjectsResult> getDcmProjects(GetDcmProjectsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getDcmProjects:getDcmProjects", TypeShape.of(GetDcmProjectsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered dcm projects. Filtering is aligned with the current possibilities for [SHOW DCM PROJECTS](https://docs.snowflake.com/en/sql-reference/sql/show-dcm-projects) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `dcmProjects`.
+     * 
+     */
+    public static CompletableFuture<GetDcmProjectsResult> getDcmProjectsPlain(GetDcmProjectsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("snowflake:index/getDcmProjects:getDcmProjects", TypeShape.of(GetDcmProjectsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
@@ -3253,6 +3662,8 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
+     * Data source used to get details of filtered failover groups. Filtering is aligned with the current possibilities for [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) query. The results of SHOW are encapsulated in one output collection `failoverGroups`.
+     * 
      * &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
      * 
      */
@@ -3261,6 +3672,8 @@ public final class SnowflakeFunctions {
     }
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered failover groups. Filtering is aligned with the current possibilities for [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) query. The results of SHOW are encapsulated in one output collection `failoverGroups`.
      * 
      * &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
      * 
@@ -3271,6 +3684,8 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
+     * Data source used to get details of filtered failover groups. Filtering is aligned with the current possibilities for [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) query. The results of SHOW are encapsulated in one output collection `failoverGroups`.
+     * 
      * &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
      * 
      */
@@ -3279,6 +3694,8 @@ public final class SnowflakeFunctions {
     }
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered failover groups. Filtering is aligned with the current possibilities for [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) query. The results of SHOW are encapsulated in one output collection `failoverGroups`.
      * 
      * &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
      * 
@@ -3289,6 +3706,8 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
+     * Data source used to get details of filtered failover groups. Filtering is aligned with the current possibilities for [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) query. The results of SHOW are encapsulated in one output collection `failoverGroups`.
+     * 
      * &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
      * 
      */
@@ -3298,6 +3717,8 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
+     * Data source used to get details of filtered failover groups. Filtering is aligned with the current possibilities for [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) query. The results of SHOW are encapsulated in one output collection `failoverGroups`.
+     * 
      * &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
      * 
      */
@@ -3306,6 +3727,8 @@ public final class SnowflakeFunctions {
     }
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered failover groups. Filtering is aligned with the current possibilities for [SHOW FAILOVER GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-failover-groups) query. The results of SHOW are encapsulated in one output collection `failoverGroups`.
      * 
      * &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
      * 
@@ -5188,6 +5611,69 @@ public final class SnowflakeFunctions {
         return Deployment.getInstance().invokeAsync("snowflake:index/getImageRepositories:getImageRepositories", TypeShape.of(GetImageRepositoriesResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered join policies. Filtering is aligned with the current possibilities for [SHOW JOIN POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-join-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `joinPolicies`.
+     * 
+     */
+    public static Output<GetJoinPoliciesResult> getJoinPolicies() {
+        return getJoinPolicies(GetJoinPoliciesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered join policies. Filtering is aligned with the current possibilities for [SHOW JOIN POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-join-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `joinPolicies`.
+     * 
+     */
+    public static CompletableFuture<GetJoinPoliciesResult> getJoinPoliciesPlain() {
+        return getJoinPoliciesPlain(GetJoinPoliciesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered join policies. Filtering is aligned with the current possibilities for [SHOW JOIN POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-join-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `joinPolicies`.
+     * 
+     */
+    public static Output<GetJoinPoliciesResult> getJoinPolicies(GetJoinPoliciesArgs args) {
+        return getJoinPolicies(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered join policies. Filtering is aligned with the current possibilities for [SHOW JOIN POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-join-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `joinPolicies`.
+     * 
+     */
+    public static CompletableFuture<GetJoinPoliciesResult> getJoinPoliciesPlain(GetJoinPoliciesPlainArgs args) {
+        return getJoinPoliciesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered join policies. Filtering is aligned with the current possibilities for [SHOW JOIN POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-join-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `joinPolicies`.
+     * 
+     */
+    public static Output<GetJoinPoliciesResult> getJoinPolicies(GetJoinPoliciesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getJoinPolicies:getJoinPolicies", TypeShape.of(GetJoinPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered join policies. Filtering is aligned with the current possibilities for [SHOW JOIN POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-join-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `joinPolicies`.
+     * 
+     */
+    public static Output<GetJoinPoliciesResult> getJoinPolicies(GetJoinPoliciesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getJoinPolicies:getJoinPolicies", TypeShape.of(GetJoinPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered join policies. Filtering is aligned with the current possibilities for [SHOW JOIN POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-join-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `joinPolicies`.
+     * 
+     */
+    public static CompletableFuture<GetJoinPoliciesResult> getJoinPoliciesPlain(GetJoinPoliciesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("snowflake:index/getJoinPolicies:getJoinPolicies", TypeShape.of(GetJoinPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * &gt; **Note** This data source focuses on base query commands (SHOW LISTINGS and DESCRIBE LISTING). Other query commands like SHOW AVAILABLE LISTINGS, DESCRIBE AVAILABLE LISTING, SHOW LISTING OFFERS, SHOW OFFERS, SHOW PRICING PLANS, and SHOW VERSIONS IN LISTING are not included and will be added depending on demand.
      * 
      * Data source used to get details of filtered listings. Filtering is aligned with the current possibilities for SHOW LISTINGS query (`like`, `startsWith`, and `limit` are supported). The results of SHOW and DESCRIBE are encapsulated in one output collection.
@@ -5249,6 +5735,69 @@ public final class SnowflakeFunctions {
      */
     public static CompletableFuture<GetListingsResult> getListingsPlain(GetListingsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("snowflake:index/getListings:getListings", TypeShape.of(GetListingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered maintenance policies. Filtering is aligned with the current possibilities for [SHOW MAINTENANCE POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-maintenance-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `maintenancePolicies`.
+     * 
+     */
+    public static Output<GetMaintenancePoliciesResult> getMaintenancePolicies() {
+        return getMaintenancePolicies(GetMaintenancePoliciesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered maintenance policies. Filtering is aligned with the current possibilities for [SHOW MAINTENANCE POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-maintenance-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `maintenancePolicies`.
+     * 
+     */
+    public static CompletableFuture<GetMaintenancePoliciesResult> getMaintenancePoliciesPlain() {
+        return getMaintenancePoliciesPlain(GetMaintenancePoliciesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered maintenance policies. Filtering is aligned with the current possibilities for [SHOW MAINTENANCE POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-maintenance-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `maintenancePolicies`.
+     * 
+     */
+    public static Output<GetMaintenancePoliciesResult> getMaintenancePolicies(GetMaintenancePoliciesArgs args) {
+        return getMaintenancePolicies(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered maintenance policies. Filtering is aligned with the current possibilities for [SHOW MAINTENANCE POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-maintenance-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `maintenancePolicies`.
+     * 
+     */
+    public static CompletableFuture<GetMaintenancePoliciesResult> getMaintenancePoliciesPlain(GetMaintenancePoliciesPlainArgs args) {
+        return getMaintenancePoliciesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered maintenance policies. Filtering is aligned with the current possibilities for [SHOW MAINTENANCE POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-maintenance-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `maintenancePolicies`.
+     * 
+     */
+    public static Output<GetMaintenancePoliciesResult> getMaintenancePolicies(GetMaintenancePoliciesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getMaintenancePolicies:getMaintenancePolicies", TypeShape.of(GetMaintenancePoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered maintenance policies. Filtering is aligned with the current possibilities for [SHOW MAINTENANCE POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-maintenance-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `maintenancePolicies`.
+     * 
+     */
+    public static Output<GetMaintenancePoliciesResult> getMaintenancePolicies(GetMaintenancePoliciesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getMaintenancePolicies:getMaintenancePolicies", TypeShape.of(GetMaintenancePoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered maintenance policies. Filtering is aligned with the current possibilities for [SHOW MAINTENANCE POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-maintenance-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `maintenancePolicies`.
+     * 
+     */
+    public static CompletableFuture<GetMaintenancePoliciesResult> getMaintenancePoliciesPlain(GetMaintenancePoliciesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("snowflake:index/getMaintenancePolicies:getMaintenancePolicies", TypeShape.of(GetMaintenancePoliciesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * &gt; **Sensitive values** This data source&#39;s `describe_output.body` field is not marked as sensitive in the provider. Ensure that no personal data, sensitive data, export-controlled data, or other regulated data is entered as metadata when using the provider. If you use one of these fields, they may be present in logs, so ensure that the provider logs are properly restricted. For more information, see Sensitive values limitations and [Metadata fields in Snowflake](https://docs.snowflake.com/en/sql-reference/metadata).
@@ -5751,6 +6300,69 @@ public final class SnowflakeFunctions {
      */
     public static CompletableFuture<GetNotebooksResult> getNotebooksPlain(GetNotebooksPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("snowflake:index/getNotebooks:getNotebooks", TypeShape.of(GetNotebooksResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered notification integrations. Filtering is aligned with the current possibilities for [SHOW NOTIFICATION INTEGRATIONS](https://docs.snowflake.com/en/sql-reference/sql/show-notification-integrations) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `notificationIntegrations`.
+     * 
+     */
+    public static Output<GetNotificationIntegrationsResult> getNotificationIntegrations() {
+        return getNotificationIntegrations(GetNotificationIntegrationsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered notification integrations. Filtering is aligned with the current possibilities for [SHOW NOTIFICATION INTEGRATIONS](https://docs.snowflake.com/en/sql-reference/sql/show-notification-integrations) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `notificationIntegrations`.
+     * 
+     */
+    public static CompletableFuture<GetNotificationIntegrationsResult> getNotificationIntegrationsPlain() {
+        return getNotificationIntegrationsPlain(GetNotificationIntegrationsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered notification integrations. Filtering is aligned with the current possibilities for [SHOW NOTIFICATION INTEGRATIONS](https://docs.snowflake.com/en/sql-reference/sql/show-notification-integrations) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `notificationIntegrations`.
+     * 
+     */
+    public static Output<GetNotificationIntegrationsResult> getNotificationIntegrations(GetNotificationIntegrationsArgs args) {
+        return getNotificationIntegrations(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered notification integrations. Filtering is aligned with the current possibilities for [SHOW NOTIFICATION INTEGRATIONS](https://docs.snowflake.com/en/sql-reference/sql/show-notification-integrations) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `notificationIntegrations`.
+     * 
+     */
+    public static CompletableFuture<GetNotificationIntegrationsResult> getNotificationIntegrationsPlain(GetNotificationIntegrationsPlainArgs args) {
+        return getNotificationIntegrationsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered notification integrations. Filtering is aligned with the current possibilities for [SHOW NOTIFICATION INTEGRATIONS](https://docs.snowflake.com/en/sql-reference/sql/show-notification-integrations) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `notificationIntegrations`.
+     * 
+     */
+    public static Output<GetNotificationIntegrationsResult> getNotificationIntegrations(GetNotificationIntegrationsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getNotificationIntegrations:getNotificationIntegrations", TypeShape.of(GetNotificationIntegrationsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered notification integrations. Filtering is aligned with the current possibilities for [SHOW NOTIFICATION INTEGRATIONS](https://docs.snowflake.com/en/sql-reference/sql/show-notification-integrations) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `notificationIntegrations`.
+     * 
+     */
+    public static Output<GetNotificationIntegrationsResult> getNotificationIntegrations(GetNotificationIntegrationsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getNotificationIntegrations:getNotificationIntegrations", TypeShape.of(GetNotificationIntegrationsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered notification integrations. Filtering is aligned with the current possibilities for [SHOW NOTIFICATION INTEGRATIONS](https://docs.snowflake.com/en/sql-reference/sql/show-notification-integrations) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `notificationIntegrations`.
+     * 
+     */
+    public static CompletableFuture<GetNotificationIntegrationsResult> getNotificationIntegrationsPlain(GetNotificationIntegrationsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("snowflake:index/getNotificationIntegrations:getNotificationIntegrations", TypeShape.of(GetNotificationIntegrationsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Data source used to get details of filtered Openflow connector definitions, the Snowflake-managed templates a connector can be created from. Filtering is aligned with the current possibilities for [SHOW OPENFLOW CONNECTOR DEFINITIONS](https://docs.snowflake.com/en/sql-reference/sql/show-openflow-connector-definitions). Definitions are read-only, so there is no describe output and no matching resource.
@@ -8163,7 +8775,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query (`like` and `in`, including `application` and `applicationPackage`). The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `pipes`.
+     * Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `pipes`.
      * 
      */
     public static Output<GetPipesResult> getPipes() {
@@ -8172,7 +8784,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query (`like` and `in`, including `application` and `applicationPackage`). The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `pipes`.
+     * Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `pipes`.
      * 
      */
     public static CompletableFuture<GetPipesResult> getPipesPlain() {
@@ -8181,7 +8793,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query (`like` and `in`, including `application` and `applicationPackage`). The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `pipes`.
+     * Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `pipes`.
      * 
      */
     public static Output<GetPipesResult> getPipes(GetPipesArgs args) {
@@ -8190,7 +8802,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query (`like` and `in`, including `application` and `applicationPackage`). The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `pipes`.
+     * Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `pipes`.
      * 
      */
     public static CompletableFuture<GetPipesResult> getPipesPlain(GetPipesPlainArgs args) {
@@ -8199,7 +8811,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query (`like` and `in`, including `application` and `applicationPackage`). The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `pipes`.
+     * Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `pipes`.
      * 
      */
     public static Output<GetPipesResult> getPipes(GetPipesArgs args, InvokeOptions options) {
@@ -8208,7 +8820,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query (`like` and `in`, including `application` and `applicationPackage`). The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `pipes`.
+     * Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `pipes`.
      * 
      */
     public static Output<GetPipesResult> getPipes(GetPipesArgs args, InvokeOutputOptions options) {
@@ -8217,7 +8829,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query (`like` and `in`, including `application` and `applicationPackage`). The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `pipes`.
+     * Data source used to get details of filtered pipes. Filtering is aligned with the current possibilities for [SHOW PIPES](https://docs.snowflake.com/en/sql-reference/sql/show-pipes) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `pipes`.
      * 
      */
     public static CompletableFuture<GetPipesResult> getPipesPlain(GetPipesPlainArgs args, InvokeOptions options) {
@@ -8313,6 +8925,69 @@ public final class SnowflakeFunctions {
      */
     public static CompletableFuture<GetPostgresMirrorsResult> getPostgresMirrorsPlain(GetPostgresMirrorsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("snowflake:index/getPostgresMirrors:getPostgresMirrors", TypeShape.of(GetPostgresMirrorsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered privacy policies. Filtering is aligned with the current possibilities for [SHOW PRIVACY POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-privacy-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `privacyPolicies`.
+     * 
+     */
+    public static Output<GetPrivacyPoliciesResult> getPrivacyPolicies() {
+        return getPrivacyPolicies(GetPrivacyPoliciesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered privacy policies. Filtering is aligned with the current possibilities for [SHOW PRIVACY POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-privacy-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `privacyPolicies`.
+     * 
+     */
+    public static CompletableFuture<GetPrivacyPoliciesResult> getPrivacyPoliciesPlain() {
+        return getPrivacyPoliciesPlain(GetPrivacyPoliciesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered privacy policies. Filtering is aligned with the current possibilities for [SHOW PRIVACY POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-privacy-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `privacyPolicies`.
+     * 
+     */
+    public static Output<GetPrivacyPoliciesResult> getPrivacyPolicies(GetPrivacyPoliciesArgs args) {
+        return getPrivacyPolicies(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered privacy policies. Filtering is aligned with the current possibilities for [SHOW PRIVACY POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-privacy-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `privacyPolicies`.
+     * 
+     */
+    public static CompletableFuture<GetPrivacyPoliciesResult> getPrivacyPoliciesPlain(GetPrivacyPoliciesPlainArgs args) {
+        return getPrivacyPoliciesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered privacy policies. Filtering is aligned with the current possibilities for [SHOW PRIVACY POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-privacy-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `privacyPolicies`.
+     * 
+     */
+    public static Output<GetPrivacyPoliciesResult> getPrivacyPolicies(GetPrivacyPoliciesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getPrivacyPolicies:getPrivacyPolicies", TypeShape.of(GetPrivacyPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered privacy policies. Filtering is aligned with the current possibilities for [SHOW PRIVACY POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-privacy-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `privacyPolicies`.
+     * 
+     */
+    public static Output<GetPrivacyPoliciesResult> getPrivacyPolicies(GetPrivacyPoliciesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getPrivacyPolicies:getPrivacyPolicies", TypeShape.of(GetPrivacyPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get details of filtered privacy policies. Filtering is aligned with the current possibilities for [SHOW PRIVACY POLICIES](https://docs.snowflake.com/en/sql-reference/sql/show-privacy-policies) query. The results of SHOW and DESCRIBE are encapsulated in one output collection `privacyPolicies`.
+     * 
+     */
+    public static CompletableFuture<GetPrivacyPoliciesResult> getPrivacyPoliciesPlain(GetPrivacyPoliciesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("snowflake:index/getPrivacyPolicies:getPrivacyPolicies", TypeShape.of(GetPrivacyPoliciesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
@@ -8595,7 +9270,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Data source used to get details of replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replicationGroups`.
+     * Data source used to get details of filtered replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replicationGroups`.
      * 
      * ## Example Usage
      * 
@@ -8646,7 +9321,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Data source used to get details of replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replicationGroups`.
+     * Data source used to get details of filtered replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replicationGroups`.
      * 
      * ## Example Usage
      * 
@@ -8697,7 +9372,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Data source used to get details of replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replicationGroups`.
+     * Data source used to get details of filtered replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replicationGroups`.
      * 
      * ## Example Usage
      * 
@@ -8748,7 +9423,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Data source used to get details of replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replicationGroups`.
+     * Data source used to get details of filtered replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replicationGroups`.
      * 
      * ## Example Usage
      * 
@@ -8799,7 +9474,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Data source used to get details of replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replicationGroups`.
+     * Data source used to get details of filtered replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replicationGroups`.
      * 
      * ## Example Usage
      * 
@@ -8850,7 +9525,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Data source used to get details of replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replicationGroups`.
+     * Data source used to get details of filtered replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replicationGroups`.
      * 
      * ## Example Usage
      * 
@@ -8901,7 +9576,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Data source used to get details of replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replicationGroups`.
+     * Data source used to get details of filtered replication groups. Filtering is aligned with the current possibilities for [SHOW REPLICATION GROUPS](https://docs.snowflake.com/en/sql-reference/sql/show-replication-groups) query. The results of SHOW are encapsulated in one output collection `replicationGroups`.
      * 
      * ## Example Usage
      * 
@@ -9065,7 +9740,7 @@ public final class SnowflakeFunctions {
      * &lt;!-- TODO(SNOW-1844996): Remove this note.--&gt;
      * &gt; **Note** Field `WITH PRIVILEGES` is currently missing. It will be added in the future.
      * 
-     * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+     * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `schemas`.
      * 
      */
     public static Output<GetSchemasResult> getSchemas() {
@@ -9075,7 +9750,7 @@ public final class SnowflakeFunctions {
      * &lt;!-- TODO(SNOW-1844996): Remove this note.--&gt;
      * &gt; **Note** Field `WITH PRIVILEGES` is currently missing. It will be added in the future.
      * 
-     * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+     * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `schemas`.
      * 
      */
     public static CompletableFuture<GetSchemasResult> getSchemasPlain() {
@@ -9085,7 +9760,7 @@ public final class SnowflakeFunctions {
      * &lt;!-- TODO(SNOW-1844996): Remove this note.--&gt;
      * &gt; **Note** Field `WITH PRIVILEGES` is currently missing. It will be added in the future.
      * 
-     * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+     * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `schemas`.
      * 
      */
     public static Output<GetSchemasResult> getSchemas(GetSchemasArgs args) {
@@ -9095,7 +9770,7 @@ public final class SnowflakeFunctions {
      * &lt;!-- TODO(SNOW-1844996): Remove this note.--&gt;
      * &gt; **Note** Field `WITH PRIVILEGES` is currently missing. It will be added in the future.
      * 
-     * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+     * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `schemas`.
      * 
      */
     public static CompletableFuture<GetSchemasResult> getSchemasPlain(GetSchemasPlainArgs args) {
@@ -9105,7 +9780,7 @@ public final class SnowflakeFunctions {
      * &lt;!-- TODO(SNOW-1844996): Remove this note.--&gt;
      * &gt; **Note** Field `WITH PRIVILEGES` is currently missing. It will be added in the future.
      * 
-     * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+     * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `schemas`.
      * 
      */
     public static Output<GetSchemasResult> getSchemas(GetSchemasArgs args, InvokeOptions options) {
@@ -9115,7 +9790,7 @@ public final class SnowflakeFunctions {
      * &lt;!-- TODO(SNOW-1844996): Remove this note.--&gt;
      * &gt; **Note** Field `WITH PRIVILEGES` is currently missing. It will be added in the future.
      * 
-     * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+     * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `schemas`.
      * 
      */
     public static Output<GetSchemasResult> getSchemas(GetSchemasArgs args, InvokeOutputOptions options) {
@@ -9125,7 +9800,7 @@ public final class SnowflakeFunctions {
      * &lt;!-- TODO(SNOW-1844996): Remove this note.--&gt;
      * &gt; **Note** Field `WITH PRIVILEGES` is currently missing. It will be added in the future.
      * 
-     * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+     * Data source used to get details of filtered schemas. Filtering is aligned with the current possibilities for [SHOW SCHEMAS](https://docs.snowflake.com/en/sql-reference/sql/show-schemas) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `schemas`.
      * 
      */
     public static CompletableFuture<GetSchemasResult> getSchemasPlain(GetSchemasPlainArgs args, InvokeOptions options) {
@@ -11511,6 +12186,97 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
+     * Data source used to get the Snowflake egress IP ranges with [`SYSTEM$GET_SNOWFLAKE_EGRESS_IP_RANGES`](https://docs.snowflake.com/en/sql-reference/functions/system_get_snowflake_egress_ip_ranges). Use the ranges to allowlist Snowflake on external endpoints, such as firewalls, Git servers, and cloud storage. The ranges are regional, shared between accounts, and expire.
+     * 
+     * ## Example Usage
+     * 
+     * &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
+     * 
+     */
+    public static Output<GetSystemGetSnowflakeEgressIpRangesResult> getSystemGetSnowflakeEgressIpRanges() {
+        return getSystemGetSnowflakeEgressIpRanges(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get the Snowflake egress IP ranges with [`SYSTEM$GET_SNOWFLAKE_EGRESS_IP_RANGES`](https://docs.snowflake.com/en/sql-reference/functions/system_get_snowflake_egress_ip_ranges). Use the ranges to allowlist Snowflake on external endpoints, such as firewalls, Git servers, and cloud storage. The ranges are regional, shared between accounts, and expire.
+     * 
+     * ## Example Usage
+     * 
+     * &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
+     * 
+     */
+    public static CompletableFuture<GetSystemGetSnowflakeEgressIpRangesResult> getSystemGetSnowflakeEgressIpRangesPlain() {
+        return getSystemGetSnowflakeEgressIpRangesPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get the Snowflake egress IP ranges with [`SYSTEM$GET_SNOWFLAKE_EGRESS_IP_RANGES`](https://docs.snowflake.com/en/sql-reference/functions/system_get_snowflake_egress_ip_ranges). Use the ranges to allowlist Snowflake on external endpoints, such as firewalls, Git servers, and cloud storage. The ranges are regional, shared between accounts, and expire.
+     * 
+     * ## Example Usage
+     * 
+     * &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
+     * 
+     */
+    public static Output<GetSystemGetSnowflakeEgressIpRangesResult> getSystemGetSnowflakeEgressIpRanges(InvokeArgs args) {
+        return getSystemGetSnowflakeEgressIpRanges(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get the Snowflake egress IP ranges with [`SYSTEM$GET_SNOWFLAKE_EGRESS_IP_RANGES`](https://docs.snowflake.com/en/sql-reference/functions/system_get_snowflake_egress_ip_ranges). Use the ranges to allowlist Snowflake on external endpoints, such as firewalls, Git servers, and cloud storage. The ranges are regional, shared between accounts, and expire.
+     * 
+     * ## Example Usage
+     * 
+     * &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
+     * 
+     */
+    public static CompletableFuture<GetSystemGetSnowflakeEgressIpRangesResult> getSystemGetSnowflakeEgressIpRangesPlain(InvokeArgs args) {
+        return getSystemGetSnowflakeEgressIpRangesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get the Snowflake egress IP ranges with [`SYSTEM$GET_SNOWFLAKE_EGRESS_IP_RANGES`](https://docs.snowflake.com/en/sql-reference/functions/system_get_snowflake_egress_ip_ranges). Use the ranges to allowlist Snowflake on external endpoints, such as firewalls, Git servers, and cloud storage. The ranges are regional, shared between accounts, and expire.
+     * 
+     * ## Example Usage
+     * 
+     * &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
+     * 
+     */
+    public static Output<GetSystemGetSnowflakeEgressIpRangesResult> getSystemGetSnowflakeEgressIpRanges(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getSystemGetSnowflakeEgressIpRanges:getSystemGetSnowflakeEgressIpRanges", TypeShape.of(GetSystemGetSnowflakeEgressIpRangesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get the Snowflake egress IP ranges with [`SYSTEM$GET_SNOWFLAKE_EGRESS_IP_RANGES`](https://docs.snowflake.com/en/sql-reference/functions/system_get_snowflake_egress_ip_ranges). Use the ranges to allowlist Snowflake on external endpoints, such as firewalls, Git servers, and cloud storage. The ranges are regional, shared between accounts, and expire.
+     * 
+     * ## Example Usage
+     * 
+     * &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
+     * 
+     */
+    public static Output<GetSystemGetSnowflakeEgressIpRangesResult> getSystemGetSnowflakeEgressIpRanges(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("snowflake:index/getSystemGetSnowflakeEgressIpRanges:getSystemGetSnowflakeEgressIpRanges", TypeShape.of(GetSystemGetSnowflakeEgressIpRangesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
+     * Data source used to get the Snowflake egress IP ranges with [`SYSTEM$GET_SNOWFLAKE_EGRESS_IP_RANGES`](https://docs.snowflake.com/en/sql-reference/functions/system_get_snowflake_egress_ip_ranges). Use the ranges to allowlist Snowflake on external endpoints, such as firewalls, Git servers, and cloud storage. The ranges are regional, shared between accounts, and expire.
+     * 
+     * ## Example Usage
+     * 
+     * &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
+     * 
+     */
+    public static CompletableFuture<GetSystemGetSnowflakeEgressIpRangesResult> getSystemGetSnowflakeEgressIpRangesPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("snowflake:index/getSystemGetSnowflakeEgressIpRanges:getSystemGetSnowflakeEgressIpRanges", TypeShape.of(GetSystemGetSnowflakeEgressIpRangesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
+     * 
      * &gt; **Note** If a field has a default value, it is shown next to the type in the schema.
      * 
      */
@@ -11574,7 +12340,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Datasource used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW and DESCRIBE (COLUMNS) are encapsulated in one output collection `tables`.
+     * Data source used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `tables`.
      * 
      */
     public static Output<GetTablesResult> getTables() {
@@ -11583,7 +12349,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Datasource used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW and DESCRIBE (COLUMNS) are encapsulated in one output collection `tables`.
+     * Data source used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `tables`.
      * 
      */
     public static CompletableFuture<GetTablesResult> getTablesPlain() {
@@ -11592,7 +12358,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Datasource used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW and DESCRIBE (COLUMNS) are encapsulated in one output collection `tables`.
+     * Data source used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `tables`.
      * 
      */
     public static Output<GetTablesResult> getTables(GetTablesArgs args) {
@@ -11601,7 +12367,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Datasource used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW and DESCRIBE (COLUMNS) are encapsulated in one output collection `tables`.
+     * Data source used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `tables`.
      * 
      */
     public static CompletableFuture<GetTablesResult> getTablesPlain(GetTablesPlainArgs args) {
@@ -11610,7 +12376,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Datasource used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW and DESCRIBE (COLUMNS) are encapsulated in one output collection `tables`.
+     * Data source used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `tables`.
      * 
      */
     public static Output<GetTablesResult> getTables(GetTablesArgs args, InvokeOptions options) {
@@ -11619,7 +12385,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Datasource used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW and DESCRIBE (COLUMNS) are encapsulated in one output collection `tables`.
+     * Data source used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `tables`.
      * 
      */
     public static Output<GetTablesResult> getTables(GetTablesArgs args, InvokeOutputOptions options) {
@@ -11628,7 +12394,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Caution: Preview Feature** This feature is considered a preview feature in the provider, regardless of the state of the resource in Snowflake. We do not guarantee its stability. It will be reworked and marked as a stable feature in future releases. Breaking changes are expected, even without bumping the major version. To use this feature, add the relevant feature name to `previewFeaturesEnabled` field in the provider configuration. Please always refer to the Getting Help section in our Github repo to best determine how to get help for your questions.
      * 
-     * Datasource used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW and DESCRIBE (COLUMNS) are encapsulated in one output collection `tables`.
+     * Data source used to get details of filtered tables. Filtering is aligned with the current possibilities for [SHOW TABLES](https://docs.snowflake.com/en/sql-reference/sql/show-tables) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `tables`.
      * 
      */
     public static CompletableFuture<GetTablesResult> getTablesPlain(GetTablesPlainArgs args, InvokeOptions options) {
@@ -11924,7 +12690,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Note** Since [202507 BCR](https://docs.snowflake.com/en/release-notes/bcr-bundles/2025_07/bcr-2110), `describeOutput` field is different from Snowflake. Now, in Snowflake always `resourceConstraint` and `generation` are present. The provider, always takes the value from `resourceConstraint` and dispatches it based on the warehouse type: for Standard warehouses, it sets `generation`, for Snowpark-optimized warehouses, it sets `resourceConstraint`. This will be adjusted later.
      * 
-     * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query (only `like` is supported). The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+     * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `warehouses`.
      * 
      */
     public static Output<GetWarehousesResult> getWarehouses() {
@@ -11933,7 +12699,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Note** Since [202507 BCR](https://docs.snowflake.com/en/release-notes/bcr-bundles/2025_07/bcr-2110), `describeOutput` field is different from Snowflake. Now, in Snowflake always `resourceConstraint` and `generation` are present. The provider, always takes the value from `resourceConstraint` and dispatches it based on the warehouse type: for Standard warehouses, it sets `generation`, for Snowpark-optimized warehouses, it sets `resourceConstraint`. This will be adjusted later.
      * 
-     * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query (only `like` is supported). The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+     * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `warehouses`.
      * 
      */
     public static CompletableFuture<GetWarehousesResult> getWarehousesPlain() {
@@ -11942,7 +12708,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Note** Since [202507 BCR](https://docs.snowflake.com/en/release-notes/bcr-bundles/2025_07/bcr-2110), `describeOutput` field is different from Snowflake. Now, in Snowflake always `resourceConstraint` and `generation` are present. The provider, always takes the value from `resourceConstraint` and dispatches it based on the warehouse type: for Standard warehouses, it sets `generation`, for Snowpark-optimized warehouses, it sets `resourceConstraint`. This will be adjusted later.
      * 
-     * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query (only `like` is supported). The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+     * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `warehouses`.
      * 
      */
     public static Output<GetWarehousesResult> getWarehouses(GetWarehousesArgs args) {
@@ -11951,7 +12717,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Note** Since [202507 BCR](https://docs.snowflake.com/en/release-notes/bcr-bundles/2025_07/bcr-2110), `describeOutput` field is different from Snowflake. Now, in Snowflake always `resourceConstraint` and `generation` are present. The provider, always takes the value from `resourceConstraint` and dispatches it based on the warehouse type: for Standard warehouses, it sets `generation`, for Snowpark-optimized warehouses, it sets `resourceConstraint`. This will be adjusted later.
      * 
-     * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query (only `like` is supported). The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+     * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `warehouses`.
      * 
      */
     public static CompletableFuture<GetWarehousesResult> getWarehousesPlain(GetWarehousesPlainArgs args) {
@@ -11960,7 +12726,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Note** Since [202507 BCR](https://docs.snowflake.com/en/release-notes/bcr-bundles/2025_07/bcr-2110), `describeOutput` field is different from Snowflake. Now, in Snowflake always `resourceConstraint` and `generation` are present. The provider, always takes the value from `resourceConstraint` and dispatches it based on the warehouse type: for Standard warehouses, it sets `generation`, for Snowpark-optimized warehouses, it sets `resourceConstraint`. This will be adjusted later.
      * 
-     * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query (only `like` is supported). The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+     * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `warehouses`.
      * 
      */
     public static Output<GetWarehousesResult> getWarehouses(GetWarehousesArgs args, InvokeOptions options) {
@@ -11969,7 +12735,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Note** Since [202507 BCR](https://docs.snowflake.com/en/release-notes/bcr-bundles/2025_07/bcr-2110), `describeOutput` field is different from Snowflake. Now, in Snowflake always `resourceConstraint` and `generation` are present. The provider, always takes the value from `resourceConstraint` and dispatches it based on the warehouse type: for Standard warehouses, it sets `generation`, for Snowpark-optimized warehouses, it sets `resourceConstraint`. This will be adjusted later.
      * 
-     * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query (only `like` is supported). The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+     * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `warehouses`.
      * 
      */
     public static Output<GetWarehousesResult> getWarehouses(GetWarehousesArgs args, InvokeOutputOptions options) {
@@ -11978,7 +12744,7 @@ public final class SnowflakeFunctions {
     /**
      * &gt; **Note** Since [202507 BCR](https://docs.snowflake.com/en/release-notes/bcr-bundles/2025_07/bcr-2110), `describeOutput` field is different from Snowflake. Now, in Snowflake always `resourceConstraint` and `generation` are present. The provider, always takes the value from `resourceConstraint` and dispatches it based on the warehouse type: for Standard warehouses, it sets `generation`, for Snowpark-optimized warehouses, it sets `resourceConstraint`. This will be adjusted later.
      * 
-     * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query (only `like` is supported). The results of SHOW, DESCRIBE, and SHOW PARAMETERS IN are encapsulated in one output collection.
+     * Data source used to get details of filtered warehouses. Filtering is aligned with the current possibilities for [SHOW WAREHOUSES](https://docs.snowflake.com/en/sql-reference/sql/show-warehouses) query. The results of SHOW, DESCRIBE, and SHOW PARAMETERS are encapsulated in one output collection `warehouses`.
      * 
      */
     public static CompletableFuture<GetWarehousesResult> getWarehousesPlain(GetWarehousesPlainArgs args, InvokeOptions options) {

@@ -7,6 +7,8 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.snowflake.outputs.TableColumnDefault;
 import com.pulumi.snowflake.outputs.TableColumnIdentity;
+import com.pulumi.snowflake.outputs.TableColumnMaskingPolicy;
+import com.pulumi.snowflake.outputs.TableColumnProjectionPolicy;
 import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
@@ -15,6 +17,11 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class TableColumn {
+    /**
+     * @return Makes the column a [virtual column](https://docs.snowflake.com/en/sql-reference/virtual-columns) computed from this SQL expression, sent as `AS (&lt;expression&gt;)`. The expression can use literals, operators, deterministic system-defined functions, and virtual columns defined earlier in the table. The column `type` must be compatible with the type of the expression. A virtual column cannot have `default` or `identity`. Differences in letter case, whitespace, double quotes, and outer parentheses do not plan a change, because Snowflake reports the expression in a normalized form. Changing the expression drops the column and adds it again at the end of the table.
+     * 
+     */
+    private @Nullable String as;
     /**
      * @return (Default: ``) Column collation, e.g. utf8
      * 
@@ -36,25 +43,25 @@ public final class TableColumn {
      */
     private @Nullable TableColumnIdentity identity;
     /**
-     * @return (Default: ``) Masking policy to apply on column. It has to be a fully qualified name.
+     * @return Specifies the masking policy to set on a column. For more information about this resource, see docs.
      * 
      */
-    private @Nullable String maskingPolicy;
+    private @Nullable TableColumnMaskingPolicy maskingPolicy;
     /**
-     * @return Column name
+     * @return Column name. The provider always double-quotes it, so the name is case-sensitive: `id` and `ID` are different columns. Use uppercase to get the same column as an unquoted identifier in SQL.
      * 
      */
     private String name;
     /**
-     * @return (Default: `true`) Whether this column can contain null values. **Note**: Depending on your Snowflake version, the default value will not suffice if this column is used in a primary key constraint.
+     * @return Whether to restrict the column to NOT NULL values. When it is not set or `false`, the column allows null values, and an external change of the NOT NULL constraint is planned as a change. **Note**: A column used in a primary key constraint is NOT NULL in Snowflake, so set it to `true` for such a column.
      * 
      */
-    private @Nullable Boolean nullable;
+    private @Nullable Boolean notNull;
     /**
-     * @return Record of schema evolution.
+     * @return Specifies the projection policy to set on a column.
      * 
      */
-    private @Nullable String schemaEvolutionRecord;
+    private @Nullable TableColumnProjectionPolicy projectionPolicy;
     /**
      * @return Column type, e.g. VARIANT. For a full list of column types, see [Summary of Data Types](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
      * 
@@ -62,6 +69,13 @@ public final class TableColumn {
     private String type;
 
     private TableColumn() {}
+    /**
+     * @return Makes the column a [virtual column](https://docs.snowflake.com/en/sql-reference/virtual-columns) computed from this SQL expression, sent as `AS (&lt;expression&gt;)`. The expression can use literals, operators, deterministic system-defined functions, and virtual columns defined earlier in the table. The column `type` must be compatible with the type of the expression. A virtual column cannot have `default` or `identity`. Differences in letter case, whitespace, double quotes, and outer parentheses do not plan a change, because Snowflake reports the expression in a normalized form. Changing the expression drops the column and adds it again at the end of the table.
+     * 
+     */
+    public Optional<String> as() {
+        return Optional.ofNullable(this.as);
+    }
     /**
      * @return (Default: ``) Column collation, e.g. utf8
      * 
@@ -91,32 +105,32 @@ public final class TableColumn {
         return Optional.ofNullable(this.identity);
     }
     /**
-     * @return (Default: ``) Masking policy to apply on column. It has to be a fully qualified name.
+     * @return Specifies the masking policy to set on a column. For more information about this resource, see docs.
      * 
      */
-    public Optional<String> maskingPolicy() {
+    public Optional<TableColumnMaskingPolicy> maskingPolicy() {
         return Optional.ofNullable(this.maskingPolicy);
     }
     /**
-     * @return Column name
+     * @return Column name. The provider always double-quotes it, so the name is case-sensitive: `id` and `ID` are different columns. Use uppercase to get the same column as an unquoted identifier in SQL.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return (Default: `true`) Whether this column can contain null values. **Note**: Depending on your Snowflake version, the default value will not suffice if this column is used in a primary key constraint.
+     * @return Whether to restrict the column to NOT NULL values. When it is not set or `false`, the column allows null values, and an external change of the NOT NULL constraint is planned as a change. **Note**: A column used in a primary key constraint is NOT NULL in Snowflake, so set it to `true` for such a column.
      * 
      */
-    public Optional<Boolean> nullable() {
-        return Optional.ofNullable(this.nullable);
+    public Optional<Boolean> notNull() {
+        return Optional.ofNullable(this.notNull);
     }
     /**
-     * @return Record of schema evolution.
+     * @return Specifies the projection policy to set on a column.
      * 
      */
-    public Optional<String> schemaEvolutionRecord() {
-        return Optional.ofNullable(this.schemaEvolutionRecord);
+    public Optional<TableColumnProjectionPolicy> projectionPolicy() {
+        return Optional.ofNullable(this.projectionPolicy);
     }
     /**
      * @return Column type, e.g. VARIANT. For a full list of column types, see [Summary of Data Types](https://docs.snowflake.com/en/sql-reference/intro-summary-data-types).
@@ -135,29 +149,37 @@ public final class TableColumn {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable String as;
         private @Nullable String collate;
         private @Nullable String comment;
         private @Nullable TableColumnDefault default_;
         private @Nullable TableColumnIdentity identity;
-        private @Nullable String maskingPolicy;
+        private @Nullable TableColumnMaskingPolicy maskingPolicy;
         private String name;
-        private @Nullable Boolean nullable;
-        private @Nullable String schemaEvolutionRecord;
+        private @Nullable Boolean notNull;
+        private @Nullable TableColumnProjectionPolicy projectionPolicy;
         private String type;
         public Builder() {}
         public Builder(TableColumn defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.as = defaults.as;
     	      this.collate = defaults.collate;
     	      this.comment = defaults.comment;
     	      this.default_ = defaults.default_;
     	      this.identity = defaults.identity;
     	      this.maskingPolicy = defaults.maskingPolicy;
     	      this.name = defaults.name;
-    	      this.nullable = defaults.nullable;
-    	      this.schemaEvolutionRecord = defaults.schemaEvolutionRecord;
+    	      this.notNull = defaults.notNull;
+    	      this.projectionPolicy = defaults.projectionPolicy;
     	      this.type = defaults.type;
         }
 
+        @CustomType.Setter
+        public Builder as(@Nullable String as) {
+
+            this.as = as;
+            return this;
+        }
         @CustomType.Setter
         public Builder collate(@Nullable String collate) {
 
@@ -183,7 +205,7 @@ public final class TableColumn {
             return this;
         }
         @CustomType.Setter
-        public Builder maskingPolicy(@Nullable String maskingPolicy) {
+        public Builder maskingPolicy(@Nullable TableColumnMaskingPolicy maskingPolicy) {
 
             this.maskingPolicy = maskingPolicy;
             return this;
@@ -197,15 +219,15 @@ public final class TableColumn {
             return this;
         }
         @CustomType.Setter
-        public Builder nullable(@Nullable Boolean nullable) {
+        public Builder notNull(@Nullable Boolean notNull) {
 
-            this.nullable = nullable;
+            this.notNull = notNull;
             return this;
         }
         @CustomType.Setter
-        public Builder schemaEvolutionRecord(@Nullable String schemaEvolutionRecord) {
+        public Builder projectionPolicy(@Nullable TableColumnProjectionPolicy projectionPolicy) {
 
-            this.schemaEvolutionRecord = schemaEvolutionRecord;
+            this.projectionPolicy = projectionPolicy;
             return this;
         }
         @CustomType.Setter
@@ -218,14 +240,15 @@ public final class TableColumn {
         }
         public TableColumn build() {
             final var _resultValue = new TableColumn();
+            _resultValue.as = as;
             _resultValue.collate = collate;
             _resultValue.comment = comment;
             _resultValue.default_ = default_;
             _resultValue.identity = identity;
             _resultValue.maskingPolicy = maskingPolicy;
             _resultValue.name = name;
-            _resultValue.nullable = nullable;
-            _resultValue.schemaEvolutionRecord = schemaEvolutionRecord;
+            _resultValue.notNull = notNull;
+            _resultValue.projectionPolicy = projectionPolicy;
             _resultValue.type = type;
             return _resultValue;
         }

@@ -54,7 +54,7 @@ namespace Pulumi.Snowflake
         public Output<string> Database { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE PIPE` for the given pipe.
+        /// Holds the output of `DESCRIBE PIPE` for the given pipe.
         /// </summary>
         [Output("describeOutputs")]
         public Output<ImmutableArray<Outputs.PipeDescribeOutput>> DescribeOutputs { get; private set; } = null!;
@@ -122,7 +122,7 @@ namespace Pulumi.Snowflake
         public Output<string> Schema { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `SHOW PIPES` for the given pipe.
+        /// Holds the output of `SHOW PIPES` for the given pipe.
         /// </summary>
         [Output("showOutputs")]
         public Output<ImmutableArray<Outputs.PipeShowOutput>> ShowOutputs { get; private set; } = null!;
@@ -281,7 +281,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.PipeDescribeOutputGetArgs>? _describeOutputs;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE PIPE` for the given pipe.
+        /// Holds the output of `DESCRIBE PIPE` for the given pipe.
         /// </summary>
         public InputList<Inputs.PipeDescribeOutputGetArgs> DescribeOutputs
         {
@@ -361,7 +361,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.PipeShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Outputs the result of `SHOW PIPES` for the given pipe.
+        /// Holds the output of `SHOW PIPES` for the given pipe.
         /// </summary>
         public InputList<Inputs.PipeShowOutputGetArgs> ShowOutputs
         {

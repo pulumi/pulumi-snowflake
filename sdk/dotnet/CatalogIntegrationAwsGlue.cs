@@ -80,7 +80,7 @@ namespace Pulumi.Snowflake
         public Output<string?> Comment { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+        /// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
         /// </summary>
         [Output("describeOutputs")]
         public Output<ImmutableArray<Outputs.CatalogIntegrationAwsGlueDescribeOutput>> DescribeOutputs { get; private set; } = null!;
@@ -128,7 +128,7 @@ namespace Pulumi.Snowflake
         public Output<int?> RefreshIntervalSeconds { get; private set; } = null!;
 
         /// <summary>
-        /// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration aws glue.
+        /// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
         /// </summary>
         [Output("showOutputs")]
         public Output<ImmutableArray<Outputs.CatalogIntegrationAwsGlueShowOutput>> ShowOutputs { get; private set; } = null!;
@@ -257,7 +257,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.CatalogIntegrationAwsGlueDescribeOutputGetArgs>? _describeOutputs;
 
         /// <summary>
-        /// Outputs the result of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
+        /// Holds the output of `DESCRIBE CATALOG INTEGRATION` for the given catalog integration.
         /// </summary>
         public InputList<Inputs.CatalogIntegrationAwsGlueDescribeOutputGetArgs> DescribeOutputs
         {
@@ -311,7 +311,7 @@ namespace Pulumi.Snowflake
         private InputList<Inputs.CatalogIntegrationAwsGlueShowOutputGetArgs>? _showOutputs;
 
         /// <summary>
-        /// Outputs the result of `SHOW CATALOG INTEGRATIONS` for the given catalog integration aws glue.
+        /// Holds the output of `SHOW CATALOG INTEGRATIONS` for the given catalog integration.
         /// </summary>
         public InputList<Inputs.CatalogIntegrationAwsGlueShowOutputGetArgs> ShowOutputs
         {

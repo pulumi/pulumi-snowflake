@@ -18,6 +18,11 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTablesResult {
     /**
+     * @return Includes dropped objects that are still within the Time Travel retention period.
+     * 
+     */
+    private @Nullable Boolean history;
+    /**
      * @return The provider-assigned unique ID for this managed resource.
      * 
      */
@@ -43,17 +48,34 @@ public final class GetTablesResult {
      */
     private @Nullable String startsWith;
     /**
-     * @return Holds the aggregated output of all tables details queries.
+     * @return Holds the aggregated output of all table details queries.
      * 
      */
     private List<GetTablesTable> tables;
     /**
-     * @return (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+     * @return Returns only a subset of the output columns.
+     * 
+     */
+    private @Nullable Boolean terse;
+    /**
+     * @return (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     private @Nullable Boolean withDescribe;
+    /**
+     * @return (Default: `true`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+     * 
+     */
+    private @Nullable Boolean withParameters;
 
     private GetTablesResult() {}
+    /**
+     * @return Includes dropped objects that are still within the Time Travel retention period.
+     * 
+     */
+    public Optional<Boolean> history() {
+        return Optional.ofNullable(this.history);
+    }
     /**
      * @return The provider-assigned unique ID for this managed resource.
      * 
@@ -90,18 +112,32 @@ public final class GetTablesResult {
         return Optional.ofNullable(this.startsWith);
     }
     /**
-     * @return Holds the aggregated output of all tables details queries.
+     * @return Holds the aggregated output of all table details queries.
      * 
      */
     public List<GetTablesTable> tables() {
         return this.tables;
     }
     /**
-     * @return (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the description field. By default this value is set to true.
+     * @return Returns only a subset of the output columns.
+     * 
+     */
+    public Optional<Boolean> terse() {
+        return Optional.ofNullable(this.terse);
+    }
+    /**
+     * @return (Default: `true`) Runs DESC TABLE for each table returned by SHOW TABLES. The output of describe is saved to the describeOutput field. By default this value is set to true.
      * 
      */
     public Optional<Boolean> withDescribe() {
         return Optional.ofNullable(this.withDescribe);
+    }
+    /**
+     * @return (Default: `true`) Runs SHOW PARAMETERS FOR TABLE for each table returned by SHOW TABLES. The output of SHOW PARAMETERS is saved to the parameters field as a map. By default this value is set to true.
+     * 
+     */
+    public Optional<Boolean> withParameters() {
+        return Optional.ofNullable(this.withParameters);
     }
 
     public static Builder builder() {
@@ -113,25 +149,37 @@ public final class GetTablesResult {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Boolean history;
         private String id;
         private @Nullable GetTablesIn in;
         private @Nullable String like;
         private @Nullable GetTablesLimit limit;
         private @Nullable String startsWith;
         private List<GetTablesTable> tables;
+        private @Nullable Boolean terse;
         private @Nullable Boolean withDescribe;
+        private @Nullable Boolean withParameters;
         public Builder() {}
         public Builder(GetTablesResult defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.history = defaults.history;
     	      this.id = defaults.id;
     	      this.in = defaults.in;
     	      this.like = defaults.like;
     	      this.limit = defaults.limit;
     	      this.startsWith = defaults.startsWith;
     	      this.tables = defaults.tables;
+    	      this.terse = defaults.terse;
     	      this.withDescribe = defaults.withDescribe;
+    	      this.withParameters = defaults.withParameters;
         }
 
+        @CustomType.Setter
+        public Builder history(@Nullable Boolean history) {
+
+            this.history = history;
+            return this;
+        }
         @CustomType.Setter
         public Builder id(String id) {
             if (id == null) {
@@ -176,20 +224,35 @@ public final class GetTablesResult {
             return tables(List.of(tables));
         }
         @CustomType.Setter
+        public Builder terse(@Nullable Boolean terse) {
+
+            this.terse = terse;
+            return this;
+        }
+        @CustomType.Setter
         public Builder withDescribe(@Nullable Boolean withDescribe) {
 
             this.withDescribe = withDescribe;
             return this;
         }
+        @CustomType.Setter
+        public Builder withParameters(@Nullable Boolean withParameters) {
+
+            this.withParameters = withParameters;
+            return this;
+        }
         public GetTablesResult build() {
             final var _resultValue = new GetTablesResult();
+            _resultValue.history = history;
             _resultValue.id = id;
             _resultValue.in = in;
             _resultValue.like = like;
             _resultValue.limit = limit;
             _resultValue.startsWith = startsWith;
             _resultValue.tables = tables;
+            _resultValue.terse = terse;
             _resultValue.withDescribe = withDescribe;
+            _resultValue.withParameters = withParameters;
             return _resultValue;
         }
     }

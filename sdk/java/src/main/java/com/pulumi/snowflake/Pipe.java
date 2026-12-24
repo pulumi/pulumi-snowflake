@@ -104,14 +104,14 @@ public class Pipe extends com.pulumi.resources.CustomResource {
         return this.database;
     }
     /**
-     * Outputs the result of `DESCRIBE PIPE` for the given pipe.
+     * Holds the output of `DESCRIBE PIPE` for the given pipe.
      * 
      */
     @Export(name="describeOutputs", refs={List.class,PipeDescribeOutput.class}, tree="[0,1]")
     private Output<List<PipeDescribeOutput>> describeOutputs;
 
     /**
-     * @return Outputs the result of `DESCRIBE PIPE` for the given pipe.
+     * @return Holds the output of `DESCRIBE PIPE` for the given pipe.
      * 
      */
     public Output<List<PipeDescribeOutput>> describeOutputs() {
@@ -264,14 +264,14 @@ public class Pipe extends com.pulumi.resources.CustomResource {
         return this.schema;
     }
     /**
-     * Outputs the result of `SHOW PIPES` for the given pipe.
+     * Holds the output of `SHOW PIPES` for the given pipe.
      * 
      */
     @Export(name="showOutputs", refs={List.class,PipeShowOutput.class}, tree="[0,1]")
     private Output<List<PipeShowOutput>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW PIPES` for the given pipe.
+     * @return Holds the output of `SHOW PIPES` for the given pipe.
      * 
      */
     public Output<List<PipeShowOutput>> showOutputs() {

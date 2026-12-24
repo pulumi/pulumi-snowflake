@@ -884,6 +884,12 @@ namespace Pulumi.Snowflake
         public Output<string> ServerlessTaskMinStatementSize { get; private set; } = null!;
 
         /// <summary>
+        /// Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+        /// </summary>
+        [Output("serviceCallerTokenValiditySecs")]
+        public Output<int> ServiceCallerTokenValiditySecs { get; private set; } = null!;
+
+        /// <summary>
         /// Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.
         /// </summary>
         [Output("sessionPolicy")]
@@ -1806,6 +1812,12 @@ namespace Pulumi.Snowflake
         public Input<string>? ServerlessTaskMinStatementSize { get; set; }
 
         /// <summary>
+        /// Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+        /// </summary>
+        [Input("serviceCallerTokenValiditySecs")]
+        public Input<int>? ServiceCallerTokenValiditySecs { get; set; }
+
+        /// <summary>
         /// Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.
         /// </summary>
         [Input("sessionPolicy")]
@@ -2682,6 +2694,12 @@ namespace Pulumi.Snowflake
         /// </summary>
         [Input("serverlessTaskMinStatementSize")]
         public Input<string>? ServerlessTaskMinStatementSize { get; set; }
+
+        /// <summary>
+        /// Controls how long a caller's rights login token is valid for Snowpark Container Services. For more information, check [SERVICE*CALLER*TOKEN*VALIDITY*SECS docs](https://docs.snowflake.com/en/sql-reference/parameters#service-caller-token-validity-secs).
+        /// </summary>
+        [Input("serviceCallerTokenValiditySecs")]
+        public Input<int>? ServiceCallerTokenValiditySecs { get; set; }
 
         /// <summary>
         /// Specifies [session policy](https://docs.snowflake.com/en/user-guide/session-policies-using) for the current account.

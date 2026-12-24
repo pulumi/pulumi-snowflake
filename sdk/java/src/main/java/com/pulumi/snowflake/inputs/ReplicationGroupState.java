@@ -214,14 +214,14 @@ public final class ReplicationGroupState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+     * Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
      * 
      */
     @Import(name="showOutputs")
     private @Nullable Output<List<ReplicationGroupShowOutputArgs>> showOutputs;
 
     /**
-     * @return Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+     * @return Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
      * 
      */
     public Optional<Output<List<ReplicationGroupShowOutputArgs>>> showOutputs() {
@@ -599,7 +599,7 @@ public final class ReplicationGroupState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+         * @param showOutputs Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
          * 
          * @return builder
          * 
@@ -610,7 +610,7 @@ public final class ReplicationGroupState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+         * @param showOutputs Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
          * 
          * @return builder
          * 
@@ -620,7 +620,7 @@ public final class ReplicationGroupState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param showOutputs Outputs the result of `SHOW REPLICATION GROUPS` for the given replication group.
+         * @param showOutputs Holds the output of `SHOW REPLICATION GROUPS` for the given replication group.
          * 
          * @return builder
          * 
